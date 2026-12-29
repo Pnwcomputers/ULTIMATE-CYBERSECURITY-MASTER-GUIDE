@@ -19,8 +19,8 @@ Detection, monitoring, hardening, investigation and recovery.
 | [Reverse Engineering](../ReverseEngineering/README.md) | Section index: `ReverseEngineering/` |
 | [ARTEX Agent Architecture & How To Build The Same Patterns In Hermes](../AI/artex-agent-architecture.md) | Verified: Source |
 | [Identity Incident Response](../Cloud/Identity/identity-incident-response.md) | Verified: Source |
-| [Docker Operations, Diagnostics and Hardening Cheat Sheet](../ContainerSecurity/docker-cli-operations-reference.md) | Verified: Source |
-| [Localhost, 127.0.0.1 & 0.0.0.0 — Loopback vs. the Unspecified Address](../Documentation/localhost-127-0-0-1-vs-0-0-0-0.md) | Beginner · Verified: Source |
+| [Docker Operations, Diagnostics & Hardening Cheat Sheet](../ContainerSecurity/docker-cli-operations-reference.md) | Verified: Source |
+| [Localhost, 127.0.0.1 & 0.0.0.0 — Loopback vs. The Unspecified Address](../Documentation/localhost-127-0-0-1-vs-0-0-0-0.md) | Beginner · Verified: Source |
 | [Deliberately Vulnerable Systems & Practice Ranges — Turnkey, DIY & Logging](../Documentation/vulnerable-lab-targets.md) | Intermediate · Verified: Source |
 | [Identity & DNS Recovery](../IncidentResponse/Recovery/identity-and-dns-recovery.md) | Verified: Source |
 | [Incident Response Playbook (Enhanced)](../PlayBooks/BlueTeam_IncResp_Enhanced.md) | Advanced |
@@ -47,7 +47,7 @@ Exercises that pair an authorized action with the detection it should trigger.
 | Guide | Details |
 |---|---|
 | [GitHub Security Playbooks & DevSecOps Resources](../PlayBooks/GitHubPlaybooks.md) | Intermediate |
-| [Purple Team Detection Validation: Atomic Red Team, Sigma and Wazuh](../PlayBooks/purple-team-detection-validation.md) | `PlayBooks/` |
+| [Purple Team Detection Validation: Atomic Red Team, Sigma & Wazuh](../PlayBooks/purple-team-detection-validation.md) | `PlayBooks/` |
 | [Purple Team Playbook (Detailed)](../PlayBooks/PurpleTeam_Detailed.md) | Intermediate |
 | [Purple Team Playbook - Multi-Platform Scripts](../PlayBooks/PurpleTeam_Multi-Scrip.md) | Advanced |
 | [Purple Team Playbook (Simple)](../PlayBooks/PurpleTeam_Simple.md) | Beginner |
@@ -65,10 +65,10 @@ Scoped assessments, web and mobile testing, checklists and reporting.
 | [Web Application Security](../WebAppSecurity/README.md) | Section index: `WebAppSecurity/` |
 | [Deliberately Vulnerable Systems & Practice Ranges — Turnkey, DIY & Logging](../Documentation/vulnerable-lab-targets.md) | Intermediate · Verified: Source |
 | [SOP: Mobile Platform Penetration Testing](../Mobile/mobile_pentest_sop.md) | Intermediate |
-| [Client Assessment Findings: DefectDojo and Retesting Workflow](../PlayBooks/assessment-findings-lifecycle.md) | `PlayBooks/` |
+| [Client Assessment Findings: DefectDojo & Retesting Workflow](../PlayBooks/assessment-findings-lifecycle.md) | `PlayBooks/` |
 | [PNWC Staged Security Assessment: Integration Blueprint](../PlayBooks/assessment-service-integration-map.md) | `PlayBooks/` |
 | [HackRF RF Audit: Engagement Run Sheet](../PlayBooks/HackRFAuditPlayBook.md) | Intermediate · Verified: Source |
-| [WIRELESS & NETWORK SECURITY AUDIT PLAYBOOK](../PlayBooks/NetworkAuditPlayBook.md) | Intermediate |
+| [Wireless & Network Security Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md) | Intermediate |
 
 ## OSINT & Investigations
 
@@ -84,26 +84,26 @@ Embedded hardware, radio, wardriving and portable builds.
 
 | Guide | Details |
 |---|---|
-| [CAD & 3D Printing for Security Hardware](../CAD/README.md) | Section index: `CAD/` |
+| [CAD & 3D Printing For Security Hardware](../CAD/README.md) | Section index: `CAD/` |
 | [Field/OTG CybSec Audit Cyberdeck: Reference Edition](../Cyberdeck/README.md) | Section index: `Cyberdeck/` |
 | [Hardware Hacking](../HardwareHacking/README.md) | Section index: `HardwareHacking/` |
 | [Software Defined Radio (SDR), RF, NFC/RFID, Sub-GHz Security](../SDR/README.md) | Section index: `SDR/` |
 | [Space Security](../SpaceSecurity/README.md) | Section index: `SpaceSecurity/` |
 | [Wardriving & Wireless Surveying](../Wardriving/README.md) | Section index: `Wardriving/` |
 | [uConsole: Setup & Deployment Guides](../uConsole/README.md) | Section index: `uConsole/` |
-| [Strength & Reinforcement for Printed Enclosures](../CAD/Enclosure-Design/01-strength-and-reinforcement.md) | Verified: Source |
+| [Strength & Reinforcement For Printed Enclosures](../CAD/Enclosure-Design/01-strength-and-reinforcement.md) | Verified: Source |
 | [Fit & Function: Boards, Ports, Lids & Fasteners](../CAD/Enclosure-Design/02-fit-and-function.md) | Verified: Source |
 | [Simple Design, Easy Printing](../CAD/Enclosure-Design/03-simple-design-easy-printing.md) | Verified: Source |
 | [Edges, Feel & Handling](../CAD/Enclosure-Design/04-edges-feel-and-handling.md) | Verified: Source |
 | [Looks: Proportion, Seams & Finish](../CAD/Enclosure-Design/05-looks-proportion-and-finish.md) | Verified: Source |
 | [Enclosure & Case Design Reference](../CAD/Enclosure-Design/README.md) | Verified: Source |
 | [HackRF RF Audit: Engagement Run Sheet](../PlayBooks/HackRFAuditPlayBook.md) | Intermediate · Verified: Source |
-| [HACKRF RF SPECTRUM & WIRELESS SECURITY AUDIT PLAYBOOK](../SDR/hackrf.md) | Intermediate · Verified: Source |
+| [HackRF RF Spectrum & Wireless Security Audit Playbook](../SDR/hackrf.md) | Intermediate · Verified: Source |
 | [RFID & NFC Access Control Exploration & Card Engineering Guide](../SDR/rfid.md) | Intermediate |
 | [Software Defined Radio (SDR)](../SDR/sdr.md) | Beginner |
-| [SDR Hacking Advanced: Reversing and Exploiting Wireless Communications](../SDR/sdr_hacking.md) | Advanced |
+| [SDR Hacking Advanced: Reversing & Exploiting Wireless Communications](../SDR/sdr_hacking.md) | Advanced |
 | [SubGhz RF Exploration & Protocol Engineering Guide](../SDR/subghz.md) | Intermediate |
-| [Target Frequencies & Protocols (MASTER LIST)](../SDR/target_frequencies_protocols.md) | All Levels |
+| [Target Frequencies & Protocols (Master List)](../SDR/target_frequencies_protocols.md) | All Levels |
 
 ## Network Engineering
 
@@ -115,7 +115,7 @@ Device command references, architecture, cabling and troubleshooting.
 | [Network Architecture & Configuration Handbook](../Documentation/Network-Architecture/README.md) | Section index: `Documentation/Network-Architecture/` |
 | [Network Device CLI Reference & Cheat Sheets](../Documentation/Network-CLI/README.md) | Section index: `Documentation/Network-CLI/` |
 | [Networking & Network Engineering](../Networking/README.md) | Section index: `Networking/` |
-| [Localhost, 127.0.0.1 & 0.0.0.0 — Loopback vs. the Unspecified Address](../Documentation/localhost-127-0-0-1-vs-0-0-0-0.md) | Beginner · Verified: Source |
+| [Localhost, 127.0.0.1 & 0.0.0.0 — Loopback vs. The Unspecified Address](../Documentation/localhost-127-0-0-1-vs-0-0-0-0.md) | Beginner · Verified: Source |
 | [Corporate & Enterprise Networks — Architecture & Configuration Profiles](../Documentation/Network-Architecture/corporate.md) | Verified: Source |
 | [Large Networks — Architecture & Configuration Profiles](../Documentation/Network-Architecture/large.md) | Verified: Source |
 | [Medium Networks — Architecture & Configuration Profiles](../Documentation/Network-Architecture/medium.md) | Verified: Source |
@@ -132,7 +132,7 @@ Device command references, architecture, cabling and troubleshooting.
 | [Dell SmartFabric OS10 CLI](../Documentation/Network-CLI/dell-os10.md) | Verified: Source |
 | [Fortinet FortiGate — FortiOS CLI](../Documentation/Network-CLI/fortios.md) | Verified: Source |
 | [Juniper Junos OS — CLI Reference](../Documentation/Network-CLI/juniper-junos.md) | Verified: Source |
-| [Linux Networking — iproute2, nftables and Namespaces](../Documentation/Network-CLI/linux-networking.md) | Verified: Source |
+| [Linux Networking — iproute2, nftables & Namespaces](../Documentation/Network-CLI/linux-networking.md) | Verified: Source |
 | [MikroTik RouterOS v7 CLI Instructions & Reference](../Documentation/Network-CLI/mikrotik-routeros.md) | Verified: Source |
 | [OpenWrt CLI Instructions & Reference](../Documentation/Network-CLI/openwrt.md) | Verified: Source |
 | [Palo Alto Networks PAN-OS CLI](../Documentation/Network-CLI/palo-alto-pan-os.md) | Verified: Source |
@@ -142,9 +142,9 @@ Device command references, architecture, cabling and troubleshooting.
 | [SONiC CLI](../Documentation/Network-CLI/sonic.md) | Verified: Source |
 | [SonicWall SonicOS CLI](../Documentation/Network-CLI/sonicwall-sonicos.md) | Verified: Source |
 | [TP-Link Omada CLI](../Documentation/Network-CLI/tp-link-omada.md) | Verified: Source |
-| [VyOS — Routing and Firewall CLI](../Documentation/Network-CLI/vyos.md) | Verified: Source |
-| [Windows Networking — PowerShell and CMD](../Documentation/Network-CLI/windows-networking.md) | Verified: Source |
-| [WIRELESS & NETWORK SECURITY AUDIT PLAYBOOK](../PlayBooks/NetworkAuditPlayBook.md) | Intermediate |
+| [VyOS — Routing & Firewall CLI](../Documentation/Network-CLI/vyos.md) | Verified: Source |
+| [Windows Networking — PowerShell & CMD](../Documentation/Network-CLI/windows-networking.md) | Verified: Source |
+| [Wireless & Network Security Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md) | Intermediate |
 
 ## IT Operations & Homelab
 
@@ -172,10 +172,10 @@ Programming, data engineering, cryptography in practice and secure delivery.
 | [Programming For Security, IT Operations & Automation](../Programming/README.md) | Section index: `Programming/` |
 | [Web Application Security](../WebAppSecurity/README.md) | Section index: `WebAppSecurity/` |
 | [ARTEX Agent Architecture & How To Build The Same Patterns In Hermes](../AI/artex-agent-architecture.md) | Verified: Source |
-| [Docker Operations, Diagnostics and Hardening Cheat Sheet](../ContainerSecurity/docker-cli-operations-reference.md) | Verified: Source |
+| [Docker Operations, Diagnostics & Hardening Cheat Sheet](../ContainerSecurity/docker-cli-operations-reference.md) | Verified: Source |
 | [JN-25: The Japanese Navy's Enciphered Code](../Cryptography/Classical/jn-25.md) | Verified: Source |
 | [Military Ciphers & Codes: Enigma, Lorenz, PURPLE, SIGABA & More](../Cryptography/Classical/military-ciphers.md) | Verified: Source |
-| [Encrypted Drives, Removable Storage, and Key Protection](../Cryptography/encrypted-storage.md) | Verified: Source |
+| [Encrypted Drives, Removable Storage & Key Protection](../Cryptography/encrypted-storage.md) | Verified: Source |
 | [Data Engineering Fundamentals](../Data-Engineering/Phase1/data_engineering_fundamentals.md) | Verified: Lab |
 | [Data Quality & Schema Contracts](../Data-Engineering/Phase1/data_quality_schema_contracts.md) | Verified: Lab |
 | [SQL & Data Modeling](../Data-Engineering/Phase1/sql_data_modeling.md) | Verified: Lab |

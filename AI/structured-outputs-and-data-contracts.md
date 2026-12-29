@@ -1,10 +1,17 @@
-# Structured AI Outputs, JSON Schema & Workflow Contracts
+# 🤖 Structured AI Outputs, JSON Schema & Workflow Contracts
 
 _Last reviewed: 2026-11-24 · Platform-neutral; API-specific structured-output features may differ._
 
+**⚡ Jump to:** [7. Troubleshooting](#-7-troubleshooting)
+
+## 🎯 Purpose
+
+Validate AI output against a versioned data contract before it reaches scripts, tickets, databases or security actions.
+
 When AI output controls scripts, tickets, databases or security actions, plain prose is a dangerous integration boundary. Use a **validated, versioned data contract** to distinguish model suggestions from permitted instructions and verified outcomes.
 
-## 1. Output Format Versus Business Truth
+<a id="1-output-format-versus-business-truth"></a>
+## 🔀 1. Output Format Versus Business Truth
 
 ![Structured AI request passes independent JSON parsing, contract, factual context, caller authorization, actual write and post-action readback gates](../assets/diagrams/ai-structured-output-authorized-action-gates.svg)
 
@@ -22,7 +29,8 @@ When AI output controls scripts, tickets, databases or security actions, plain p
 
 **Schema compliance does not imply truth or authorization.** Even a strict provider schema cannot validate an undocumented client asset or a human approval.
 
-## 2. Design a Versioned Contract
+<a id="2-design-a-versioned-contract"></a>
+## 🏗️ 2. Design A Versioned Contract
 
 A bounded incident-triage draft:
 
@@ -71,7 +79,8 @@ This is a **general JSON Schema**, not a promise it is accepted unchanged by eve
 }
 ```
 
-## 3. Validate Before Any Action
+<a id="3-validate-before-any-action"></a>
+## ✅ 3. Validate Before Any Action
 
 1. Parse structured output using a strict parser (no executing generated code).
 2. Validate against the **expected version** of the schema.
@@ -113,7 +122,8 @@ def validate_draft(text, authorized_cases, source_catalog):
 
 The code above intentionally shows why **parsing and policy checks are separate**; deploy a full JSON Schema validator rather than treating the sample as complete validation.
 
-## 4. Schema Evolution & Compatibility
+<a id="4-schema-evolution--compatibility"></a>
+## 🗄️ 4. Schema Evolution & Compatibility
 
 | Change | Compatibility Concern | Recommended Practice |
 |---|---|---|
@@ -127,13 +137,15 @@ The code above intentionally shows why **parsing and policy checks are separate*
 
 For security outputs, include **source references and uncertainty fields** so consumers can distinguish a verified observation from a model inference.
 
-## 5. Tool Schemas Are Not Authorization Schemas
+<a id="5-tool-schemas-are-not-authorization-schemas"></a>
+## ⚠️ 5. Tool Schemas Are Not Authorization Schemas
 
 A tool might accept `{"recipient":"outside@example.invalid","message":"..."}` while the service must still reject sending if the recipient is unauthorized or no human approval exists. Never embed a general-purpose "approved": true flag that the model may set to grant itself permission.
 
 Use **typed intent → policy validation → approved execution → postcondition**. Tool descriptions from an MCP server are not trusted evidence of the server's hidden implementation.
 
-## 6. Contract Testing
+<a id="6-contract-testing"></a>
+## 🧪 6. Contract Testing
 
 Build fixtures covering:
 - Valid minimal and maximal objects.
@@ -147,7 +159,8 @@ Build fixtures covering:
 
 Each fixture should assert an explicit decision: accept draft, reject, require review or stop. Integrate tests into CI and audit any accepted changes to high-impact schemas.
 
-## 7. Troubleshooting
+<a id="7-troubleshooting"></a>
+## 🩹 7. Troubleshooting
 
 | Symptom | Diagnosis | Fix |
 |---|---|---|

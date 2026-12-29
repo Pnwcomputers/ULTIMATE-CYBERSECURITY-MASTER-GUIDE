@@ -1,17 +1,21 @@
-# Algorithmic Parallels To Cryptography, Encryption & Trust
-
-[Algorithm Index](./README.md) | [Compression, Hashing & Cryptography](./compression-hashing-and-crypto.md) | [Cryptography Reference](../Cryptography/algorithms.md)
+# 🔐 Algorithmic Parallels To Cryptography, Encryption & Trust
 
 > [!IMPORTANT]
 > **Learning guide, not a crypto design specification.** All diagrams and thought experiments are conceptual. Use established protocols and maintained libraries, do not write your own cipher or key-agreement protocol, and validate any algorithm against its actual threat model and current standards.
 
-## Purpose & Scope
+[Algorithm Index](./README.md) | [Compression, Hashing & Cryptography](./compression-hashing-and-crypto.md) | [Cryptography Reference](../Cryptography/algorithms.md)
+
+<a id="purpose--scope"></a>
+## 🎯 Purpose
 
 Cryptography uses the same foundations found in search, graph analysis, information theory, and systems design: mathematical operations, algorithms, data structures, cost models, complexity bounds, and assumptions about adversarial inputs. But **a fast or mathematically elegant algorithm is not necessarily secure**. This guide explains the connections without treating algorithms as interchangeable.
 
-**Goal:** explain why hashing and indexing sound related but protect different properties, how entropy and compression differ from secrecy, how TLS composes multiple algorithms, how certificate and software-supply-chain trust can be modeled as graphs, and why implementation timing can undermine sound cryptography.
+## 🏆 Goal
 
-## Navigation & Visual Reference
+Explain why hashing and indexing sound related but protect different properties, how entropy and compression differ from secrecy, how TLS composes multiple algorithms, how certificate and software-supply-chain trust can be modeled as graphs, and why implementation timing can undermine sound cryptography.
+
+<a id="navigation--visual-reference"></a>
+## 🖼️ Navigation & Visual Reference
 
 | Topic | Explore |
 |---|---|
@@ -28,7 +32,8 @@ Cryptography uses the same foundations found in search, graph analysis, informat
 
 *Conceptual decision diagram. Similar input-to-output transformations do not provide the same security property.*
 
-## 1. Hash Tables Versus Cryptographic Hash Functions
+<a id="1-hash-tables-versus-cryptographic-hash-functions"></a>
+## 🔐 1. Hash Tables Versus Cryptographic Hash Functions
 
 Both map input values into derived values, but their performance targets and security properties differ.
 
@@ -47,7 +52,8 @@ Both map input values into derived values, but their performance targets and sec
 
 Reference: [NIST FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final), [HMAC RFC 2104](https://www.rfc-editor.org/rfc/rfc2104).
 
-## 2. Compression Entropy Versus Cryptographic Entropy
+<a id="2-compression-entropy-versus-cryptographic-entropy"></a>
+## 🔐 2. Compression Entropy Versus Cryptographic Entropy
 
 **Shannon entropy** measures uncertainty about symbols under a specified probability distribution; it helps characterize how well data can be compressed. **Cryptographic unpredictability** concerns what an attacker can predict about secrets even with side information. The two concepts overlap mathematically but are **not identical security tests**.
 
@@ -59,7 +65,8 @@ Reference: [NIST FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final), 
 
 **Compression-length side channel:** If an attacker can influence some bytes compressed alongside a secret and observe output length, some protocols can leak information. Separating secrets from attacker-controlled data and disabling sensitive response compression where appropriate are design mitigations; TLS encryption alone does not hide ciphertext length. See [RFC 7457](https://www.rfc-editor.org/rfc/rfc7457.html) (TLS attack context) and [BREACH](https://breachattack.com/) (historical web compression attack).
 
-## 3. Network Graphs Versus Trust Graphs
+<a id="3-network-graphs-versus-trust-graphs"></a>
+## 🔀 3. Network Graphs Versus Trust Graphs
 
 Dijkstra and A* operate over graphs with specific edge weights and optimization goals. Trust systems can also be depicted as graphs, but **certificate path validation is not simply shortest-path routing**.
 
@@ -76,7 +83,8 @@ A PKI path has constraints (name validation, permitted usages, dates, policies, 
 
 References: [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html) on X.509 certification path validation, [NIST SSDF](https://csrc.nist.gov/Projects/ssdf) for secure software development. Related repository material: [Supply Chain Assessment](../ContainerSecurity/software-supply-chain-assessment.md) and [OSINT](../OSINT/README.md).
 
-## 4. Cryptography As A Multi-Algorithm Pipeline
+<a id="4-cryptography-as-a-multi-algorithm-pipeline"></a>
+## 🔐 4. Cryptography As A Multi-Algorithm Pipeline
 
 ![TLS 1.3 handshake and record-protection algorithm map](../assets/diagrams/algorithms-tls13-cryptographic-pipeline.svg)
 
@@ -97,7 +105,8 @@ The exact cryptographic messages and order are governed by the protocol; the num
 
 References: [TLS 1.3 RFC 8446](https://www.rfc-editor.org/rfc/rfc8446.html), [HKDF RFC 5869](https://www.rfc-editor.org/rfc/rfc5869.html), [Applied Cryptography](../Cryptography/applied-crypto.md).
 
-## 5. Search Hardness, Password Storage & Key Derivation
+<a id="5-search-hardness-password-storage--key-derivation"></a>
+## 🔑 5. Search Hardness, Password Storage & Key Derivation
 
 Binary search is efficient because data is **ordered**. Password guessing is not an ordinary binary search over sorted secrets. Password defenses need to make each *candidate verification* sufficiently costly and preferably memory-intensive under an appropriate threat model.
 
@@ -109,7 +118,8 @@ Binary search is efficient because data is **ordered**. Password guessing is not
 
 References: [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) and [Cryptography's Applied Guide](../Cryptography/applied-crypto.md).
 
-## 6. Correctness, Complexity & Side-Channel Security
+<a id="6-correctness-complexity--side-channel-security"></a>
+## 🛡️ 6. Correctness, Complexity & Side-Channel Security
 
 Computer science teaches runtime cost (Big-O), worst-case inputs, and optimization. Cryptography adds the question: **Does the amount of time or memory access depend on a secret?**
 
@@ -126,7 +136,8 @@ Computer science teaches runtime cost (Big-O), worst-case inputs, and optimizati
 
 Prefer well-maintained cryptography libraries and reviewed protocol implementations. See [Cryptography Reference](../Cryptography/algorithms.md) and [Applied Cryptography](../Cryptography/applied-crypto.md).
 
-## 7. Elliptic Curves, Number Theory & Post-Quantum Algorithms
+<a id="7-elliptic-curves-number-theory--post-quantum-algorithms"></a>
+## 🔐 7. Elliptic Curves, Number Theory & Post-Quantum Algorithms
 
 Modern public-key cryptography draws on **hard mathematical problems**, not merely “scrambling” characters:
 
@@ -143,7 +154,8 @@ A generic shortest-path, sorting or hashing algorithm is **not** a replacement f
 
 References: [NIST FIPS 203 (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final), [NIST FIPS 204 (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final), [NIST FIPS 205 (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final). Follow the dedicated [Cryptographic Algorithms Guide](../Cryptography/algorithms.md) for algorithm selection details.
 
-## 8. Integrity, Merkle Trees, Signed Updates & Forensics
+<a id="8-integrity-merkle-trees-signed-updates--forensics"></a>
+## 🆕 8. Integrity, Merkle Trees, Signed Updates & Forensics
 
 A Merkle tree is an algorithmic **tree data structure** whose internal nodes derive hashes from child nodes. It supports compact membership proofs against a trusted root, and can serve transparency logs and content-addressed systems. The root alone does **not** authenticate a publisher, supply a time stamp, or prove an observation was accurate.
 
@@ -160,13 +172,15 @@ A responsible evidence workflow separates:
 
 **Do not confuse a digest with evidence admissibility, authenticity, or chain of custody.** See [Digital Forensics](../IncidentResponse/Digital-Forensics/README.md) and [Data Engineering](../Data-Engineering/README.md).
 
-## 9. Threat Models For The Algorithm Layer
+<a id="9-threat-models-for-the-algorithm-layer"></a>
+## 🎯 9. Threat Models For The Algorithm Layer
 
 Consider algorithmic DoS (catastrophic regex backtracking, decompression bombs, quadratic parsing), nonce/key misuse, timing/cache side channels, malicious input normalization, poisoned graph edges and recommendation feedback loops. Apply bounds and validation, collect independent evidence, and test under synthetic adversarial inputs.
 
 For detection specifically, see [Pattern Matching & Anomaly Algorithms](./detection-and-recommendations.md) and the existing [Unified Network Visibility Architecture](../IncidentResponse/IDS%26IPS/unified-network-visibility-architecture.md). For network trust, see [Graphs & Routing](./graphs-and-routing.md).
 
-## Learning Exercises (No Custom Cryptography)
+<a id="learning-exercises-no-custom-cryptography"></a>
+## 🏋️ Learning Exercises (No Custom Cryptography)
 
 1. Compare identical bytes with `hashlib.sha256` and deliberately changed bytes; explain why both digest values require a trusted source before asserting authenticity.
 2. Draw a simple mock certificate chain and list **validation constraints** that would reject an otherwise connected path. Do not implement certificate path validation.
@@ -176,7 +190,8 @@ For detection specifically, see [Pattern Matching & Anomaly Algorithms](./detect
 
 These exercises are conceptual by design. Repeatable executable examples live in [Offline Algorithm Labs](./labs.md). Implementation guidance remains in [Applied Cryptography](../Cryptography/applied-crypto.md).
 
-## References & Further Reading
+<a id="references--further-reading"></a>
+## 📚 References & Further Reading
 
 | Standard / Guide | Focus |
 |---|---|
@@ -187,6 +202,14 @@ These exercises are conceptual by design. Repeatable executable examples live in
 | [NIST Post-Quantum Standards](https://www.nist.gov/pqcrypto) | PQC standards and migration |
 | [Algorithms: Compression, Hashing & Crypto](./compression-hashing-and-crypto.md) | Related algorithm families |
 | [Cryptography Index](../Cryptography/README.md) | Detailed cryptographic standards and practice |
+
+## 📎 See Also
+
+- [Compression, Hashing, Integrity & Cryptography](compression-hashing-and-crypto.md)
+- [Cryptographic Algorithm Reference](../Cryptography/algorithms.md)
+- [Pathfinding, Routing & Graph Algorithms](graphs-and-routing.md)
+- [Search, Sorting, Indexing & Information Retrieval](search-sorting-and-indexing.md)
+- [Detection, Streaming, Recommendation & Decision Algorithms](detection-and-recommendations.md)
 
 ---
 

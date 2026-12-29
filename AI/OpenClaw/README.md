@@ -247,7 +247,7 @@ If the provider is unavailable, follow the plugin installation steps for the ins
 
 Use the current [OpenClaw Ollama provider guide](https://docs.openclaw.ai/providers/ollama) and [Ollama documentation](https://docs.ollama.com/) for the installed versions. Set the service URL through the supported app/provider configuration, and verify reachability from the OpenClaw container's network namespace. Do not expose Ollama's API broadly: allow only the gateway host or required container network.
 
-### 3.3 Model access
+### 3.3 Model Access
 
 Use the provider's current model-discovery command and inspect the installed OpenClaw configuration schema before changing an allowlist or model reference. A model appearing in an upstream provider catalog does not prove that the installed app, account, plugin, or plan can use it.
 

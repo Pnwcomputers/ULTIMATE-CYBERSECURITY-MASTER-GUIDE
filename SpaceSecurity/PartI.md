@@ -1,4 +1,6 @@
-# 🌍 Part I: Foundations of Space Security
+# 🌍 Part I: Foundations Of Space Security
+
+*Last reviewed: 2026-11-20.*
 
 > [!CAUTION]
 > **Authorized use only.** Space and radio systems may support critical services.
@@ -6,25 +8,28 @@
 > authorizations. Never create interference or transmit toward operational spacecraft.
 > See [LEGAL.md](../LEGAL.md).
 
-*Last reviewed: 2026-11-20.*
-
 ## 🎯 Purpose
+
 Foundational overview of selected space-security topics: a common ground/space/user model, sourced historical cases, threat actor categories, attack surfaces, and security engineering principles.
 
 ## ⚙️ Function
+
 Covers: space system segment definitions and interdependencies, attack surface per segment, historical incidents (Cosmos 954, Galaxy 15, Viasat KA-SAT), threat actor profiles (nation-states, cyber criminals, hacktivists), COTS-driven risk changes, and space-specific security engineering considerations.
 
 ## 🏆 Goal
+
 Build the conceptual foundation needed to assess space-system properties and understand how mission-specific trust relationships and connectivity can carry risk across segments.
 
 ## 📋 When To Use
+
 - Starting point for space security: read before any of the other Parts
 - Threat modeling a space system: use the attack taxonomy and threat actor profiles here
 - Scoping a space security assessment: understand which segments are in scope and their interdependencies
 
-## Chapter 1: A Space Security Primer
+<a id="chapter-1-a-space-security-primer"></a>
+## 🛡️ Chapter 1: A Space Security Primer
 
-#### Space System Segments
+### Space System Segments
 
 Space systems are no longer the exclusive domain of nation-states. Commercial off-the-shelf (COTS) hardware, open-source software stacks, and accessible launch services have lowered barriers dramatically. The result is a diverse and rapidly expanding attack surface spanning orbital altitudes, radio frequencies, ground infrastructure, and end-user hardware.
 
@@ -36,7 +41,7 @@ Space systems are no longer the exclusive domain of nation-states. Commercial of
 
 The segments have distinct attack surfaces. Risk can cross between them where mission-specific trust, connectivity, and privileges create a path.
 
-#### Key Terminology
+### Key Terminology
 
 | Term | Definition |
 |------|-----------|
@@ -48,7 +53,7 @@ The segments have distinct attack surfaces. Risk can cross between them where mi
 | **FHSS / DSSS** | Frequency-Hopping / Direct-Sequence Spread Spectrum - RF modulation schemes |
 | **CCSDS** | Consultative Committee for Space Data Systems - a widely used family of space-data standards |
 
-#### Why Space Security Matters Now
+### Why Space Security Matters Now
 
 - Proliferated LEO constellations (including Starlink, OneWeb, and Amazon Leo, formerly Project Kuiper) provide connectivity and other services whose criticality depends on the user and mission
 - Military and government systems rely on commercial SATCOM for comms, ISR, and PNT
@@ -56,11 +61,10 @@ The segments have distinct attack surfaces. Risk can cross between them where mi
 - Nation-state actors (Russia, China, Iran, North Korea) actively develop ASAT and cyber capabilities targeting space systems
 - Long-lived spacecraft and ground systems may retain legacy design assumptions; age alone does not establish their security posture
 
----
+<a id="chapter-2-the-threat-landscape"></a>
+## 🎯 Chapter 2: The Threat Landscape
 
-### Chapter 2: The Threat Landscape
-
-#### Threat Actor Categories
+### Threat Actor Categories
 
 | Actor Type | Motivation | Capabilities | Examples |
 |------------|-----------|-------------|---------|
@@ -70,7 +74,7 @@ The segments have distinct attack surfaces. Risk can cross between them where mi
 | Researcher / red team | Disclosure, learning | Variable | DEFCON Aerospace Village CTFs |
 | Insider threat | Sabotage, espionage | High (privileged access) | Undetected until damage occurs |
 
-#### Attack Surface by Segment
+### Attack Surface By Segment
 
 **Ground Segment:**
 - Mission control systems, which may combine enterprise IT and operational technology
@@ -92,7 +96,7 @@ The segments have distinct attack surfaces. Risk can cross between them where mi
 - VSAT modems and network equipment
 - RF uplink/downlink paths
 
-#### Historical Incidents
+### Historical Incidents
 
 | Year | Incident | Segment | Impact |
 |------|---------|---------|--------|
@@ -103,7 +107,7 @@ The segments have distinct attack surfaces. Risk can cross between them where mi
 | 2022 | Viasat KA-SAT cyberattack (Russia attribution by EU and UK) [Viasat](https://www.viasat.com/perspectives/corporate/2022/ka-sat-network-cyber-attack-overview/) · [UK NCSC](https://www.ncsc.gov.uk/news/russia-behind-cyber-attack-with-europe-wide-impact-hour-before-ukraine-invasion) | Ground/User | Several thousand Ukraine customers and tens of thousands of other European users lost service; this was not a permanent bricking of all affected modems |
 | 2022–2023 | Starlink jamming/interference attempts reported in Ukraine [U.S. military lessons-learned study](https://media.defense.gov/2026/Jan/12/2003855345/-1/-1/0/20260112_NAGL-HACKETT_RUSSIA-UKRAINEWAR2023_ONLINE_FINAL.PDF) | User | Reported terminal and service disruptions; scope, attribution, and effects varied by event |
 
-#### Threat Modeling Space Systems
+### Threat Modeling Space Systems
 
 STRIDE adapted for space-specific contexts:
 
@@ -116,11 +120,11 @@ STRIDE adapted for space-specific contexts:
 | **Denial of Service** | RF jamming, uplink flooding, ground system ransomware |
 | **Elevation of Privilege** | A command interface accepts actions beyond the caller's authorized role |
 
----
+<a id="chapter-3-security-testing"></a>
+## 🧪 Chapter 3: Security Testing
 
-### Chapter 3: Security Testing
-
-#### ⚠️ Legal and Regulatory Considerations
+<a id="️-legal-and-regulatory-considerations"></a>
+### ⚠️ Legal & Regulatory Considerations
 
 Space security testing may involve several separate legal and regulatory regimes. Scope depends on the system, service, equipment, frequency, data and jurisdiction:
 
@@ -136,7 +140,7 @@ Space security testing may involve several separate legal and regulatory regimes
 
 *If any required gate is missing or unclear, do not transmit; use an approved receive-only or offline test path while authority is clarified.*
 
-#### Testing Methodology
+### Testing Methodology
 
 Space security assessments generally follow a segmented approach:
 
@@ -167,7 +171,7 @@ Space Segment (Research/Lab Context)
   └─> Hardware-in-the-loop testing
 ```
 
-#### Tools Overview
+### Tools Overview
 
 | Tool | Purpose | Notes |
 |------|---------|-------|
@@ -193,10 +197,9 @@ Space Segment (Research/Lab Context)
 
 **Maintained by**: [Pacific Northwest Computers](https://github.com/Pnwcomputers)
 
----
-
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [PartII.md](PartII.md) - Ground segment attacks: next after establishing foundations here
 - [README.md](README.md) - SpaceSecurity section index with regulatory and tool ecosystem overview
 - [../SDR/sdr.md](../SDR/sdr.md) - SDR fundamentals: the hardware and techniques used to interact with satellite RF links

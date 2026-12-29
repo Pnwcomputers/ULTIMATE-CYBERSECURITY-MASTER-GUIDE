@@ -1,15 +1,23 @@
-# ESP32 Marauder: Wardriving with GPS and WiGLE
-
-[Device Setup & Defensive Checkout](../Documentation/portable-device-checkouts.md#marauder-v8) · [SD Card Data & Resources](../Documentation/portable-device-sd-data.md)
-
-See [Circuit Design & Device Engineering](../HardwareHacking/CircuitDesign/README.md#community-projects-as-design-references) for the hardware design decisions behind community handhelds and a worked logger architecture.
+# 📡 ESP32 Marauder: Wardriving With GPS & WiGLE
 
 _Last reviewed: 2026-10-22_
+
+**⚡ Jump to:** [Troubleshooting](#-troubleshooting)
 
 > [!CAUTION]
 > **Authorized wireless observation only for this workflow.** Marauder has transmit-capable testing features (including disruptive modes) that are **not required** to make an AP inventory. Do not turn those on during a standard wardrive. See [LEGAL.md](../LEGAL.md).
 
-## Dedicated Survey Firmware Alternatives
+[Device Setup & Defensive Checkout](../Documentation/portable-device-checkouts.md#marauder-v8) · [SD Card Data & Resources](../Documentation/portable-device-sd-data.md)
+
+<a id="purpose-and-architecture"></a>
+## 🎯 Purpose
+
+Set up ESP32 Marauder for authorized wardriving, with GPS logging and WiGLE export.
+
+See [Circuit Design & Device Engineering](../HardwareHacking/CircuitDesign/README.md#community-projects-as-design-references) for the hardware design decisions behind community handhelds and a worked logger architecture.
+
+<a id="dedicated-survey-firmware-alternatives"></a>
+## 🔀 Dedicated Survey Firmware Alternatives
 
 Keep Marauder when its documented UI, Flipper integration or broader wireless
 functions meet the engagement. If selecting a dedicated collector, compare these
@@ -24,13 +32,14 @@ layouts can differ.
 
 **More detailed assessment labs:** [Standalone Marauder setup and six assessment labs](../Documentation/WiFiMarauder_Guide.md#dedicated-standalone-marauder-deployment-playbook) · [Flipper Zero companion setup and five labs](../Documentation/flipper_zero_guide.md#flipper-marauder-companion-deployment-labs) · [Biscuit ecosystem comparison](./biscuit.md#ecosystem-assessment-labs--deployment-examples). These are different controller/firmware and GPS/storage workflows, not interchangeable images.
 
-## Purpose and architecture
+## 🏗️ Architecture
 
 [ESP32 Marauder](https://github.com/justcallmekoko/ESP32Marauder) is firmware for supported ESP32 hardware. Features differ by **chip, board revision, display, serial build, connected GNSS and microSD**. Classic ESP32 boards do **not** universally support 5 GHz; ESP32-C5 builds on suitable boards can cover 2.4 and 5 GHz. The Flipper Zero can act as its controller with suitable external Marauder hardware and a compatible companion app.
 
 **Do not confuse Marauder with SigRoam:** on a Scout Lite, factory Marauder and dedicated SigRoam scanner firmware are alternate board images, and auto-upload after STOP is a SigRoam-specific workflow.
 
-## Hardware requirements
+<a id="hardware-requirements"></a>
+## 🔌 Hardware Requirements
 
 - Marauder-compatible ESP32 board; for Flipper use a physically compatible GPIO module and firmware build.
 - Compatible GNSS/GPS receiver **wired and configured for the exact board**. PINGEQUA Scout Lite integrates its own Quectel L86 GPS.
@@ -38,7 +47,8 @@ layouts can differ.
 - Power and antenna connections appropriate to the actual hardware.
 - For manual recovery, backup, correct bootloader connection and **board-specific** vendor flashing instructions.
 
-## Prepare and inspect
+<a id="prepare-and-inspect"></a>
+## 🚀 Prepare & Inspect
 
 1. Identify the exact hardware target and current Marauder build; preserve a backup of saved scans/settings.
 2. Read the [Marauder GPS Modification](https://github.com/justcallmekoko/ESP32Marauder/wiki/gps-modification) page for a generic board, or the [Scout Lite guide](https://github.com/pingequalab/scout-lite) for integrated GPS. Do **not** blindly copy GPS GPIO wiring from a different target.
@@ -46,7 +56,8 @@ layouts can differ.
 4. If using Flipper + Scout Lite, confirm the Flipper's serial log device is off when it competes for pins 13/14, and use the compatible Flipper Marauder companion.
 5. Confirm storage destination and test with a known AP you own.
 
-## Start a Wi-Fi AP wardrive
+<a id="start-a-wi-fi-ap-wardrive"></a>
+## 📡 Start A Wi-Fi AP Wardrive
 
 On current touchscreen Marauder targets, use **WiFi → Sniffers → Wardrive**. The official CLI documents:
 
@@ -67,7 +78,8 @@ Marauder writes GPS-tagged rows only when a valid fix is available; a display ma
 > [!NOTE]
 > In Marauder releases with geofence support (v1.17.0 onward), compatible GPS/SD targets can configure logging boundaries via **Device → Geofences**. A geofence filters logged positions and is not a guarantee of legal/physical boundaries or GNSS accuracy.
 
-## Uploading completed files
+<a id="uploading-completed-files"></a>
+## 🛰️ Uploading Completed Files
 
 The [official Direct Upload guide](https://github.com/justcallmekoko/ESP32Marauder/wiki/wardriving-direct-upload) documents the SD-root files:
 
@@ -81,7 +93,8 @@ Use a dedicated, revocable WiGLE token and (when applicable) a unique guest/uplo
 
 If a device is lost or retired, revoke its upload token, rotate any dedicated network password, and reset or destroy the storage under your media-handling policy. Keep credentials out of screenshots, shared logs, and repositories.
 
-## Acceptance tests
+<a id="acceptance-tests"></a>
+## ✅ Acceptance Tests
 
 - Board matches firmware build; device starts and GPS has a plausible outdoor fix.
 - Authorized test AP and (if hardware supports it) 5 GHz test AP are observed.
@@ -102,7 +115,8 @@ If a device is lost or retired, revoke its upload token, rotate any dedicated ne
 | No WiGLE upload | Service approval, Wi-Fi join, imported credentials, limits and response |
 | Flash failure | Exact target image/bootloader/USB port; **never** use a generic C5 binary without target compatibility |
 
-## Related firmware: choose deliberately
+<a id="related-firmware-choose-deliberately"></a>
+## 🔀 Related Firmware: Choose Deliberately
 
 [GhostESP](https://github.com/GhostESP-Revival/GhostESP) and [projectZero](https://github.com/C5Lab/projectZero) are separate ESP32 wireless-security firmware projects, **not Marauder extensions or drop-in images**. Compare their supported chipsets, boards, bootloaders, export formats and radio capabilities against this Marauder procedure before using either. Their active-testing capabilities belong only in a scoped, authorized wireless assessment, never in the passive wardriving workflow described above.
 

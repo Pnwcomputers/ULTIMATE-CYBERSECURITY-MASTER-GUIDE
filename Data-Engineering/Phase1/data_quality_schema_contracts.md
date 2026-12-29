@@ -1,7 +1,5 @@
 # ✅ Data Quality & Schema Contracts
 
-**Section index:** [Phase 1: Data Engineering Foundations](README.md)
-
 <div align="center">
 
 **Validation, nulls, duplicates, schema evolution, compatibility gates, quarantine, and producer/consumer expectations**
@@ -17,9 +15,11 @@
 
 </div>
 
----
-
 _Last reviewed: 2026-11-18. The validator and compatibility checker were executed against synthetic fixtures; see the [Verification Record](#verification-record) for limits._
+
+**⚡ Jump to:** [Quick Links & Related Guides](#-quick-links--related-guides)
+
+**Section index:** [Phase 1: Data Engineering Foundations](README.md)
 
 **Prerequisites:** [Data Engineering Fundamentals](./data_engineering_fundamentals.md) for quarantine and identity, and [ETL & ELT Pipeline Design](./etl_elt_pipeline_design.md) for where validation sits in a load.
 
@@ -47,6 +47,28 @@ Enable a practitioner to point at a file and say "this is what valid means", hav
 - Establishing what a data producer is accountable for.
 - Deciding whether a bad batch should fail the run or be quarantined.
 
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
+
+- [Audience & Prerequisites](#-audience--prerequisites)
+- [1. The Six Dimensions Of Quality](#-1-the-six-dimensions-of-quality)
+- [2. What A Contract Contains](#-2-what-a-contract-contains)
+- [3. Record-Level Validation](#-3-record-level-validation)
+- [4. Batch-Level Expectations](#-4-batch-level-expectations)
+- [5. Nulls](#️-5-nulls)
+- [6. Duplicates](#-6-duplicates)
+- [7. Lab: The Contract Validator](#-7-lab-the-contract-validator)
+- [8. Schema Evolution & Compatibility](#-8-schema-evolution--compatibility)
+- [9. Quarantine & Reject Handling](#-9-quarantine--reject-handling)
+- [10. Producer & Consumer Obligations](#-10-producer--consumer-obligations)
+- [11. Self-Check](#-11-self-check)
+- [Verification Record](#-verification-record)
+- [Contributing](#-contributing)
+- [Resources](#-resources)
+- [Quick Links & Related Guides](#-quick-links--related-guides)
+- [Guide Details](#-guide-details)
+- [See Also](#-see-also)
+
 ## 🧰 Audience & Prerequisites
 
 **Audience:** Practitioners responsible for a dataset that someone else depends on.
@@ -56,34 +78,8 @@ Enable a practitioner to point at a file and say "this is what valid means", hav
 > [!NOTE]
 > The contract format used here is deliberately minimal so the validation logic is fully visible. In production, prefer an established specification — the concepts transfer directly, and a standard format brings tooling and a registry with it.
 
----
-
-<a id="table-of-contents"></a>
-
-## 📑 Table Of Contents
-
-- [📐 1. The Six Dimensions of Quality](#1-the-six-dimensions-of-quality)
-- [📜 2. What a Contract Contains](#2-what-a-contract-contains)
-- [🔎 3. Record-Level Validation](#3-record-level-validation)
-- [📊 4. Batch-Level Expectations](#4-batch-level-expectations)
-- [🕳️ 5. Nulls](#5-nulls)
-- [👯 6. Duplicates](#6-duplicates)
-- [🧪 7. Lab: The Contract Validator](#7-lab-the-contract-validator)
-- [🔀 8. Schema Evolution and Compatibility](#8-schema-evolution-and-compatibility)
-- [🚧 9. Quarantine and Reject Handling](#9-quarantine-and-reject-handling)
-- [🤝 10. Producer and Consumer Obligations](#10-producer-and-consumer-obligations)
-- [🎓 11. Self-Check](#11-self-check)
-- [✅ Verification Record](#verification-record)
-- [🤝 Contributing](#contributing)
-- [📚 Resources](#resources)
-- [🔗 Quick Links & Related Guides](#see-also)
-- [📊 Guide Details](#guide-details)
-
----
-
 <a id="1-the-six-dimensions-of-quality"></a>
-
-## 📐 1. The Six Dimensions of Quality
+## 📐 1. The Six Dimensions Of Quality
 
 "Bad data" is not a diagnosis. These six dimensions turn it into one, and each maps to a check that can be automated.
 
@@ -101,11 +97,8 @@ A validation rule checks a declared expectation. Confirming accuracy usually req
 > [!TIP]
 > When a consumer reports "the data is wrong", ask which dimension. Check whether the data is stale or the consumer expects a different population of records before changing the transformation.
 
----
-
 <a id="2-what-a-contract-contains"></a>
-
-## 📜 2. What a Contract Contains
+## 📜 2. What A Contract Contains
 
 A schema says what the fields are. A **contract** adds the promises around them and the rules for changing them.
 
@@ -142,7 +135,8 @@ The contract used in the lab:
 }
 ```
 
-### 📘 Required and nullable are different properties
+<a id="-required-and-nullable-are-different-properties"></a>
+### 📘 Required & Nullable Are Different Properties
 
 This distinction causes more contract disputes than any other:
 
@@ -155,14 +149,11 @@ This distinction causes more contract disputes than any other:
 
 `cpu_pct` is `required: true, nullable: true` — the agent must always report the field, but `null` is the legitimate way to say "I could not measure this". That is deliberately different from omitting the field, which would mean the agent is an older version that does not know about it.
 
-### 📘 Keep the contract next to the code
+### 📘 Keep The Contract Next To The Code
 
 The contract belongs in version control, in the same repository as the pipeline, reviewed through the same process. A contract maintained in a wiki drifts from the code within weeks and then actively misleads. See the Git workflow section of [data_pipelines.md](../data_pipelines.md#5-manage-code-and-configuration-with-git).
 
----
-
 <a id="3-record-level-validation"></a>
-
 ## 🔎 3. Record-Level Validation
 
 Record-level checks examine one record in isolation and answer: is this record admissible?
@@ -179,7 +170,7 @@ Record-level checks examine one record in isolation and answer: is this record a
 | **Timestamp** | A time with no timezone offset (see [Python for Data Processing](./python_data_processing.md#6-timestamps-done-correctly)) |
 | **Unknown fields** | A producer-side addition the contract has not agreed to |
 
-### 📘 Collect every error, not the first
+### 📘 Collect Every Error, Not The First
 
 ```python
 def validate_record(contract: dict, record: dict) -> list[str]:
@@ -195,7 +186,7 @@ def validate_record(contract: dict, record: dict) -> list[str]:
 
 Returning a list rather than raising on the first problem matters operationally: a producer fixing rejects wants the complete defect list for a record, not to rediscover a new problem on each iteration.
 
-### 📘 Handling unknown fields
+### 📘 Handling Unknown Fields
 
 Three defensible policies, and the contract must state which applies:
 
@@ -207,10 +198,7 @@ Three defensible policies, and the contract must state which applies:
 
 The lab uses **strict**, which surfaces producer-side changes immediately. For a high-churn telemetry source, **capture** is usually better: the data is preserved, and a review of the catch-all column shows what the producer started sending.
 
----
-
 <a id="4-batch-level-expectations"></a>
-
 ## 📊 4. Batch-Level Expectations
 
 Some failures are invisible at record level. Every record can be individually valid while the batch as a whole is clearly wrong.
@@ -224,21 +212,18 @@ Some failures are invisible at record level. Every record can be individually va
 | **Freshness** | A source that has stopped producing |
 | **Distribution shift** | A category that vanished or a mean that moved sharply |
 
-### 📘 Why rates rather than counts
+### 📘 Why Rates Rather Than Counts
 
 A threshold of "fewer than 50 rejects" fails differently on a 100-row batch than on a 10-million-row batch. Rates are stable across volume. Keep absolute floors only where they genuinely apply — for example, a minimum expected row count that catches an empty extract.
 
-### 📘 Where the threshold comes from
+### 📘 Where The Threshold Comes From
 
 Do not invent thresholds. Measure the pipeline for a period, observe the normal rate, and set the limit above the observed range with margin. A threshold set below normal variation generates alerts that get muted, which is worse than having no threshold at all.
 
 > [!WARNING]
 > A batch expectation that fails must actually stop something. A check that logs a warning into a stream nobody reads is decorative. Decide per expectation: does a breach halt the load, quarantine the batch for review, or page someone? Write that decision into the contract.
 
----
-
 <a id="5-nulls"></a>
-
 ## 🕳️ 5. Nulls
 
 `null` is a legitimate value meaning *unknown*. The failure is never that nulls exist — it is that they are undifferentiated.
@@ -256,7 +241,7 @@ The third is the dangerous one, because it looks exactly like the first two. Two
 1. **Never substitute a default that is indistinguishable from a real value.** Writing `0` for an unmeasured CPU percentage corrupts every average computed afterwards, permanently and unrecoverably.
 2. **Record the reason alongside the value where it matters.** A `cpu_pct_status` column holding `measured` / `unavailable` / `not_applicable` costs one column and eliminates an entire class of ambiguity.
 
-### 📘 Monitor the rate, not the presence
+### 📘 Monitor The Rate, Not The Presence
 
 ```sql
 SELECT COUNT(*) AS rows,
@@ -268,10 +253,7 @@ WHERE checked_at >= date('now', '-1 day');
 
 A null rate that moves from 2% to 40% overnight is a real incident that no record-level check fires on — every one of those nulls is contractually valid. This is exactly what batch expectations exist to catch.
 
----
-
 <a id="6-duplicates"></a>
-
 ## 👯 6. Duplicates
 
 A duplicate is defined relative to the primary key in the contract. Until the key is declared, "duplicate" has no meaning.
@@ -282,11 +264,11 @@ A duplicate is defined relative to the primary key in the contract. Until the ke
 | **Key** | Same primary key, different attributes | A restatement, or a genuine key collision |
 | **Near** | Same entity, different representation | Casing, whitespace, or formatting differences |
 
-### 📘 Normalize before comparing
+### 📘 Normalize Before Comparing
 
 Near-duplicates are defeated at the transformation step, not the deduplication step. `"SN-1001"`, `"sn-1001 "`, and `"SN‑1001"` (with a non-breaking hyphen) are three distinct strings and one physical asset. Apply Unicode normalization, trimming, and case folding before the key is computed — the `normkey()` pattern from [Python for Data Processing](./python_data_processing.md#2-text-bytes-and-encoding).
 
-### 📘 Where to enforce uniqueness
+### 📘 Where To Enforce Uniqueness
 
 | Location | Mechanism | Strength |
 | --- | --- | --- |
@@ -299,13 +281,10 @@ The destination constraint is the only one that holds unconditionally. The batch
 > [!NOTE]
 > Key duplicates within a single batch are ambiguous by nature: two records claim the same identity with different attributes, and nothing in the data says which is correct. The defensible options are to reject both and alert, or to apply a documented tiebreaker such as "highest source timestamp wins". Silently keeping whichever arrived last is the option to avoid.
 
----
-
 <a id="7-lab-the-contract-validator"></a>
-
 ## 🧪 7. Lab: The Contract Validator
 
-### 🧪 Step 1: The batch
+### 🧪 Step 1: The Batch
 
 Save the contract from §2 as `contract_v1.json`, then create `batch.jsonl` with ten records containing a representative spread of defects:
 
@@ -324,7 +303,7 @@ Save the contract from §2 as `contract_v1.json`, then create `batch.jsonl` with
 
 Each defect is deliberate: a duplicate key, a serial failing the pattern, a site outside the enum, a timestamp without an offset, a CPU above the maximum, an unknown status, and a missing required field.
 
-### 🧪 Step 2: The validator
+### 🧪 Step 2: The Validator
 
 `validate.py`:
 
@@ -485,7 +464,7 @@ if __name__ == "__main__":
     sys.exit(main(sys.argv[1], sys.argv[2]))
 ```
 
-### 🧪 Step 3: Run it
+### 🧪 Step 3: Run It
 
 ```bash
 python3 validate.py contract_v1.json batch.jsonl; echo "exit=$?"
@@ -523,11 +502,9 @@ for l in open('quarantine.jsonl'):
     r = json.loads(l); print(r['line'], r['errors'])"
 ```
 
----
-
 <a id="8-schema-evolution-and-compatibility"></a>
-
-## 🔀 8. Schema Evolution and Compatibility
+<a id="-8-schema-evolution-and-compatibility"></a>
+## 🔀 8. Schema Evolution & Compatibility
 
 Schemas change. The question is whether a given change breaks the consumers that already exist.
 
@@ -540,7 +517,7 @@ Schemas change. The question is whether a given change breaks the consumers that
 
 These labels are directional and format-specific, not guarantees. Test both old-reader/new-data and new-reader/old-data paths with the actual serialization format, validation policy and deployed consumers.
 
-### 📘 Classifying a change
+### 📘 Classifying A Change
 
 | Change | Classification | Reason |
 | --- | --- | --- |
@@ -560,7 +537,7 @@ These labels are directional and format-specific, not guarantees. Test both old-
 > [!CAUTION]
 > Adding an enum value is the change most often misfiled as safe. It may parse at the wire level while still breaking consumers with an exhaustive `match`, a `CHECK` constraint, or a lookup table. Classify it by what consumers actually do, not by the storage type — and tell consumers before shipping it.
 
-### 📘 The compatibility checker
+### 📘 The Compatibility Checker
 
 `compat.py`:
 
@@ -664,7 +641,7 @@ INFO validate records=10 accepted=4 rejected=6 reject_rate=0.60 duplicate_rate=0
 > [!TIP]
 > Run `compat.py` in continuous integration on every pull request that touches a contract file, comparing the committed version against the previous one. A non-zero exit forces a human decision about coordination rather than allowing a breaking change to merge unnoticed.
 
-### 📘 The two-phase pattern for required fields
+### 📘 The Two-Phase Pattern For Required Fields
 
 Adding a genuinely required field without an outage always takes two releases:
 
@@ -673,15 +650,13 @@ Adding a genuinely required field without an outage always takes two releases:
 
 Attempting both in one step guarantees a window where valid production data fails validation.
 
----
-
 <a id="9-quarantine-and-reject-handling"></a>
-
-## 🚧 9. Quarantine and Reject Handling
+<a id="-9-quarantine-and-reject-handling"></a>
+## 🚧 9. Quarantine & Reject Handling
 
 A rejected record is evidence, not garbage. Quarantine gives it somewhere durable to live.
 
-### 📘 What a quarantine record must contain
+### 📘 What A Quarantine Record Must Contain
 
 | Field | Why |
 | --- | --- |
@@ -692,7 +667,7 @@ A rejected record is evidence, not garbage. Quarantine gives it somewhere durabl
 | Contract version | The same record may be valid under a different version |
 | Quarantine timestamp | Ageing and retention |
 
-### 📘 The lifecycle
+### 📘 The Lifecycle
 
 ```text
 reject ──► quarantine ──► triage ──► ┌─ fix upstream ──► replay ──► accepted
@@ -706,7 +681,7 @@ A quarantine that is written and never read is a disk-usage problem rather than 
 - **Give it an owner and a review cadence.** Unreviewed quarantine grows until someone deletes the directory.
 - **Set a retention period.** Quarantined records frequently contain the malformed personal or sensitive data that failed validation in the first place, and they inherit the same handling obligations as the source.
 
-### 📘 Reject versus fail the run
+### 📘 Reject Versus Fail The Run
 
 | Choose | When |
 | --- | --- |
@@ -718,15 +693,13 @@ The lab implements both: individual records are quarantined, and the run still e
 > [!CAUTION]
 > Never write quarantined records to a location with broader access than the source data. A reject file assembled from security logs or customer records carries the same classification as the original, and the fact that a record is malformed does not make it non-sensitive.
 
----
-
 <a id="10-producer-and-consumer-obligations"></a>
-
-## 🤝 10. Producer and Consumer Obligations
+<a id="-10-producer-and-consumer-obligations"></a>
+## 🤝 10. Producer & Consumer Obligations
 
 A contract is between parties. Most data quality incidents are a failure of one of these obligations rather than a coding error.
 
-### 📘 The producer owes
+### 📘 The Producer Owes
 
 | Obligation | Practical meaning |
 | --- | --- |
@@ -739,7 +712,7 @@ A contract is between parties. Most data quality incidents are a failure of one 
 
 The fourth obligation is the one most often broken and hardest to detect: repurposing an existing field passes every type, enum, and range check while making every historical value wrong. No automated check catches it. Only communication does.
 
-### 📘 The consumer owes
+### 📘 The Consumer Owes
 
 | Obligation | Practical meaning |
 | --- | --- |
@@ -752,7 +725,7 @@ The fourth obligation is the one most often broken and hardest to detect: repurp
 
 That last obligation matters more than it appears. When each consumer patches around the same upstream defect in its own way, the producer never learns it exists, and the consumers quietly diverge in what they report.
 
-### 📘 Minimal contract header
+### 📘 Minimal Contract Header
 
 ```json
 {
@@ -768,10 +741,7 @@ That last obligation matters more than it appears. When each consumer patches ar
 
 Listing consumers is the highest-value line in the file. It converts "who will this break?" from an unanswerable question into a list of people to notify.
 
----
-
 <a id="11-self-check"></a>
-
 ## 🎓 11. Self-Check
 
 1. Which of the six quality dimensions cannot be verified without a second source, and why?
@@ -785,10 +755,7 @@ Listing consumers is the highest-value line in the file. It converts "who will t
 9. What must a quarantine record contain beyond the original data, and why each element?
 10. Which producer obligation cannot be enforced by any automated check?
 
----
-
 <a id="verification-record"></a>
-
 ## ✅ Verification Record
 
 | Area | Verification performed | Limitation |
@@ -805,10 +772,7 @@ Listing consumers is the highest-value line in the file. It converts "who will t
 
 Local synthetic checks used Python 3.12.14 on Windows 11 with standard-library modules and an in-memory SQLite database. This identifies the verification environment; no live dataset, pipeline or production consumer was exercised.
 
----
-
 <a id="contributing"></a>
-
 ## 🤝 Contributing
 
 **Submission Guidelines:**
@@ -820,10 +784,7 @@ Local synthetic checks used Python 3.12.14 on Windows 11 with standard-library m
 5. Report the actual output observed, including exit statuses.
 6. Update the [section index](../README.md) when adding a guide.
 
----
-
 <a id="resources"></a>
-
 ## 📚 Resources
 
 | Area | Official References |
@@ -834,10 +795,7 @@ Local synthetic checks used Python 3.12.14 on Windows 11 with standard-library m
 | 🐍 Python | [json](https://docs.python.org/3/library/json.html) · [re](https://docs.python.org/3/library/re.html) · [collections.Counter](https://docs.python.org/3/library/collections.html#collections.Counter) |
 | 📄 Formats | [JSON Lines](https://jsonlines.org/) · [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339) |
 
----
-
 <a id="see-also"></a>
-
 ## 🔗 Quick Links & Related Guides
 
 - [🗄️ Data Engineering Section Index](../README.md)
@@ -849,10 +807,7 @@ Local synthetic checks used Python 3.12.14 on Windows 11 with standard-library m
 - [📊 Log Aggregation & Visibility](../../IncidentResponse/log_agg.md)
 - [📖 Repository Glossary](../../GLOSSARY.md)
 
----
-
 <a id="guide-details"></a>
-
 ## 📊 Guide Details
 
 | Item | Details |
@@ -881,6 +836,14 @@ Local synthetic checks used Python 3.12.14 on Windows 11 with standard-library m
 ⭐ **Star the repository if you find it useful!** ⭐
 
 </div>
+
+## 📎 See Also
+
+- [Data Engineering Fundamentals](data_engineering_fundamentals.md)
+- [ETL & ELT Pipeline Design](etl_elt_pipeline_design.md)
+- [Secure Data Pipelines & Security Automation](../data_pipelines.md)
+- [Python For Data Processing](python_data_processing.md)
+- [SQL & Data Modeling](sql_data_modeling.md)
 
 ---
 

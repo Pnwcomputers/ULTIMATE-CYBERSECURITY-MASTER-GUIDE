@@ -177,7 +177,7 @@ Experienced practitioner?
   └─> Select the relevant chapter for the authorized question
   └─> Review scope, target compatibility, safety controls and recovery before bench work
 
-### Choosing a Method
+### Choosing A Method
 
 ```mermaid
 flowchart TD
@@ -291,7 +291,7 @@ Fault injection intentionally perturbs a device. Results and equipment needs dep
 | **Body biasing** | Specialized device/process equipment | Not a general-purpose bench method; feasibility depends on target process and access |
 
 
-### Side-channel Analysis (Measurement-Based)
+### Side-Channel Analysis (Measurement-Based)
 
 Side-channel methods study physical or timing observations correlated with device behavior. Trace requirements are target- and test-dependent; the values below are not universal.
 
@@ -373,7 +373,7 @@ Select instruments by target voltage, signal bandwidth, probe loading, isolation
 | [**ChipWhisperer Software**](https://chipwhisperer.readthedocs.io/) | Side-channel and fault-injection tutorials | Follow current compatibility documentation |
 
 
-### Python Libraries For Side-channel Analysis
+### Python Libraries For Side-Channel Analysis
 
 | Library | Purpose | URL |
 |---------|---------|-----|

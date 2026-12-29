@@ -1,4 +1,4 @@
-# NetAlertX: Network Device Discovery, Inventory & Change Monitoring
+# 🚨 NetAlertX: Network Device Discovery, Inventory & Change Monitoring
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](./README.md)
@@ -6,10 +6,17 @@
 
 _Last source review: 2026-11-24. Official NetAlertX documentation was consulted; no container was installed, subnet scanned, or alert delivered._
 
+**⚡ Jump to:** [First-Run Checklist](#️-first-run-checklist)
+
 > [!CAUTION]
 > **Authorized networks only.** Device monitoring can reveal device ownership, routines and presence. Obtain permission, keep discovery scoped to assigned interfaces and VLANs, protect the dashboard and limit retention. "Device present" does **not** establish a person's location or identity. See [Legal Notice](../LEGAL.md).
 
-## Purpose & Position in the Security Stack
+<a id="purpose--position-in-the-security-stack"></a>
+## 🎯 Purpose
+
+Deploy NetAlertX to inventory network devices and alert on changes, alongside other monitoring tools.
+
+## 🏗️ Position In The Security Stack
 
 [NetAlertX](https://netalertx.com/) is a self-hosted **asset visibility, device-discovery and change-alerting** platform. It can use ARP, DHCP, SNMP/controller integrations, network scans and plugins to maintain historical device records and notify operators when devices appear, disappear or change. It is **not** a Wi-Fi frame sniffer, an EDR, an IPS, a vulnerability scanner replacement or a NAC enforcement point.
 
@@ -23,7 +30,8 @@ _Last source review: 2026-11-24. Official NetAlertX documentation was consulted;
 | Did a host's files/accounts change? | **Not its core role** | Wazuh FIM, endpoint logs & EDR |
 | Who or what is the device? | Candidate vendor/name, tags & evidence | Independent switch/DHCP/MDM/asset inventory |
 
-## Architecture: One VLAN vs Many
+<a id="architecture-one-vlan-vs-many"></a>
+## 🏗️ Architecture: One VLAN vs Many
 
 ![Conceptual NetAlertX visibility architecture showing local ARP discovery within an attached VLAN, read-only DHCP/controller/SNMP data for remote networks, separate RF and packet sensors, and reviewed alerts.](../assets/diagrams/netalertx-discovery-visibility-boundaries.svg)
 
@@ -33,7 +41,8 @@ _Last source review: 2026-11-24. Official NetAlertX documentation was consulted;
 
 Official guidance: [NetAlertX Remote Networks](https://docs.netalertx.com/REMOTE_NETWORKS/) & [Plugins](https://docs.netalertx.com/PLUGINS/).
 
-## Features & Data Sources
+<a id="features--data-sources"></a>
+## 🗄️ Features & Data Sources
 
 | Collector / Method | Typical Data | Network Requirements | Caveat |
 |---|---|---|---|
@@ -48,7 +57,8 @@ Official guidance: [NetAlertX Remote Networks](https://docs.netalertx.com/REMOTE
 
 **MAC randomization** can cause duplicate apparent identities and misleading arrival/departure events; moving between APs/VLANs, sleep schedules and DHCP renewal can have similar effects. Preserve uncertainty instead of profiling people.
 
-## Hardware, Placement & Deployment Choices
+<a id="hardware-placement--deployment-choices"></a>
+## 📦 Hardware, Placement & Deployment Choices
 
 | Platform | Suitability | Qualification |
 |---|---|---|
@@ -62,7 +72,8 @@ Official guidance: [NetAlertX Remote Networks](https://docs.netalertx.com/REMOTE
 
 NetAlertX is **not a packet TAP** and installing it on a Proxmox host does not automatically grant visibility into all clients behind an unmanaged switch. See [LAN TAPs & SPAN](./network-taps-and-packet-visibility.md).
 
-## Install & Harden With Official Docker Compose
+<a id="install--harden-with-official-docker-compose"></a>
+## 🛡️ Install & Harden With Official Docker Compose
 
 The upstream project maintains its [official Docker Compose example](https://github.com/netalertx/NetAlertX/blob/main/docker-compose.yml) and [Docker installation instructions](https://docs.netalertx.com/DOCKER_INSTALLATION/). Use the upstream Compose file as a reference, then review the exact release and its security notes before deployment. The commands below clone the moving default branch for inspection only; select a reviewed release tag and pin the container image by digest before deploying. Do not treat a `latest` tag as a version pin.
 
@@ -89,7 +100,8 @@ docker compose logs --tail=100
 
 The upstream application commonly uses HTTP port `20211` for the UI and `20212` for its GraphQL/API interface; **confirm current defaults in your pinned Compose release** and bind/filter access at the host firewall or management reverse proxy. Secure authentication, TLS termination where appropriate, backups, container update cadence and administrative MFA/SSO where supported should be in the deployment plan. Restrict exposed APIs and webhook receivers to management networks.
 
-## First-Run Checklist
+<a id="first-run-checklist"></a>
+## ☑️ First-Run Checklist
 
 1. Verify platform/CPU architecture, container image provenance, volume mapping and admin account.
 2. Define authorized `SCAN_SUBNETS` / plugin scope using current upstream settings; exclude customer/neighbor networks and dangerous embedded targets.
@@ -101,7 +113,8 @@ The upstream application commonly uses HTTP port `20211` for the UI and `20212` 
 8. Expand to other VLANs using read-only controller data or physically/logically deployed collectors, with documented coverage gaps.
 9. Generate a benign owned test-device arrival and departure, verify event timestamp, device classification and delivery.
 
-## Device Classification & Alert Triage
+<a id="device-classification--alert-triage"></a>
+## 🎓 Device Classification & Alert Triage
 
 | Condition | Suggested Priority | Verify Before Escalation |
 |---|---|---|
@@ -115,7 +128,8 @@ The upstream application commonly uses HTTP port `20211` for the UI and `20212` 
 
 A "new MAC" is not proof of unauthorized physical presence. Focus on network policy violations and authenticated device identity.
 
-## Alert Pipeline to Wazuh, Snort & nzyme
+<a id="alert-pipeline-to-wazuh-snort--nzyme"></a>
+## 🚨 Alert Pipeline To Wazuh, Snort & nzyme
 
 | Source | Event Type | How to Correlate |
 |---|---|---|
@@ -144,7 +158,8 @@ For **Wazuh 4.x compatible agent configurations**, a local monitored file may be
 
 Restrict file ownership, ensure a newline per event, enforce rotation and validate ingestion with `wazuh-logtest` **on a test manager**. Do not silently invent Wazuh rule IDs or assume a JSON event automatically generates a high-severity alert. Wazuh 5 prerelease agent/manager behavior should be reviewed independently from this 4.x example.
 
-## Wireshark & Network-Evidence Correlation
+<a id="wireshark--network-evidence-correlation"></a>
+## 🧾 Wireshark & Network-Evidence Correlation
 
 | Question | Display Filter | Additional Evidence |
 |---|---|---|
@@ -157,7 +172,8 @@ Restrict file ownership, ensure a newline per event, enforce rotation and valida
 
 **The packet must first reach the capture interface.** NetAlertX's ARP scan is not a promiscuous packet recorder; mirror/TAP traffic is separate. Match observations to [Wireshark Defensive Investigations](./wireshark-defensive-investigations.md) and [Network Segmentation](./network-segmentation-dmz-acl-vlan.md).
 
-## Common Failure Modes
+<a id="common-failure-modes"></a>
+## 🩹 Common Failure Modes
 
 | Symptom | Root Cause to Check |
 |---|---|

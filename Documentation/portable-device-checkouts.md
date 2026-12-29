@@ -1,8 +1,10 @@
-# Portable Security Device Field Checkouts
+# 🛡️ Portable Security Device Field Checkouts
 
 **Section index:** [Technical Documentation](README.md)
 
 [Main README](../README.md) · [Cyberdeck](../Cyberdeck/README.md) · [Firmware Catalog](device-firmware-list.md) · [SD Card Reference](portable-device-sd-data.md) · [Counter-Surveillance](counter-surveillance-wireless-threats.md)
+
+## 🎯 Purpose
 
 Use these procedures to qualify hardware, confirm its observation limits and generate repeatable evidence with known lab fixtures. Keep the device revision, firmware tag, storage destination and a known-good baseline together in the bench record.
 
@@ -20,7 +22,8 @@ flowchart TD
 
 When diagnosing a custom board, use the [circuit design bring-up sequence](../HardwareHacking/CircuitDesign/README.md#pcb-layout-fabrication--bring-up) to check power, reset and peripheral interfaces before swapping firmware.
 
-## OUI-Spy Unified Blue
+<a id="oui-spy-unified-blue"></a>
+## 📌 OUI-Spy Unified Blue
 
 **Bench setup.** Confirm the board revision and ESP32-S3 target against the upstream project. Unified Blue and the older standalone Detector have separate instructions. Use the upstream board-matched release or installer with a data cable, record the tag, and confirm the mode labels after boot. Its configuration/dashboard AP is a transmitter even when the selected observation mode listens passively. Keep management access on the bench and change the mode's default credentials where supported.
 
@@ -30,7 +33,8 @@ When diagnosing a custom board, use the [circuit design bring-up sequence](../Ha
 
 [OUI-Spy upstream and board resources](https://github.com/colonelpanichacks/oui-spy) · [Unified Blue source and mode documentation](https://github.com/colonelpanichacks/oui-spy-unified-blue) · [Legacy Detector](https://github.com/colonelpanichacks/ouispy-detector) · [Wireshark filter reference](wireshark-master-filters.md)
 
-## Marauder V8
+<a id="marauder-v8"></a>
+## 📌 Marauder V8
 
 **Identify and update.** The full-size V8 uses ESP32-C5, a 2.8-inch touchscreen, dual-band Wi-Fi, microSD and GPS. Record the installed version and back up the card before updating. Select the exact V8 target in the upstream installer and use its protected `_v8.bin` release. Upstream calls for a complete target installation when partition history is unknown. The Mini V3, legacy full-size boards and generic C5 boards have separate images.
 
@@ -40,7 +44,8 @@ When diagnosing a custom board, use the [circuit design bring-up sequence](../Ha
 
 [Official V8 wiki](https://github.com/justcallmekoko/ESP32Marauder/wiki/Marauder-v8) · [Supported targets](https://github.com/justcallmekoko/ESP32Marauder/wiki/supported-hardware) · [Upstream SD update](https://github.com/justcallmekoko/ESP32Marauder/wiki/sd-update) · [Repository Marauder guide](WiFiMarauder_Guide.md) · [Standalone survey guide](../Wardriving/esp32-marauder.md)
 
-## RaspyJack (Raspijack)
+<a id="raspyjack-raspijack"></a>
+## 📌 RaspyJack (Raspijack)
 
 **Choose the platform.** Upstream documents Raspberry Pi Zero 2 W, 3B+ and 4B configurations and a CardputerZero app. For a Pi build, confirm the required display and Ethernet arrangement against the upstream hardware table. Prefer a spare OS card and review the package, services and privileges before using the image. For CardputerZero, keep the vendor base OS and a separate test card. Record the app build independently of the OS version. RaspyJack also offers [Quartermaster](https://github.com/valleytechsolutions/Quartermaster) under **Payload → reconnaissance** and can build and install its package on first launch; treat that as a second app with its own version, logs and upload settings.
 
@@ -52,7 +57,8 @@ When diagnosing a custom board, use the [circuit design bring-up sequence](../Ha
 
 ![Signal Sleuth and Cerberus hardware roles and evidence paths](../assets/diagrams/463n7-device-data-paths.svg)
 
-## Signal Sleuth
+<a id="signal-sleuth"></a>
+## 📡 Signal Sleuth
 
 463N7's Signal Sleuth v1.1 is a revision of Joseph Hewitt's Wardriver. The v1.1 PCB parts list calls for two ESP32-DevKitC V4 boards with ESP32-WROOM-32U modules, a BW16 for 5 GHz, an ATGM336H GNSS module and an SPI microSD reader. The I²C display is optional. Check the actual kit revision and populated parts before using the v1.1 list.
 
@@ -63,7 +69,8 @@ When diagnosing a custom board, use the [circuit design bring-up sequence](../Ha
 
 [463N7 project](https://github.com/463N7/SignalSleuth) · [v1.1 parts list and case resources](https://463n7.io/products/signal-sleuth-pcb) · [Joseph Hewitt Rev3 source and linked wiki](https://github.com/JosephHewitt/wardriver_rev3/) · [SD storage and recovery](portable-device-sd-data.md)
 
-## Cerberus And Sentinel
+<a id="cerberus-and-sentinel"></a>
+## 📌 Cerberus And Sentinel
 
 The Cerberus Dev Board is the hardware. Its ESP32-S3 manages the touchscreen and storage, while the onboard ESP32-C5 provides wireless capability. Sentinel is 463N7's published firmware for the production board. The hardware reference describes optional add-ons separately and marks them as under test. Confirm each peripheral against the reference for your board.
 
@@ -74,7 +81,8 @@ The Cerberus Dev Board is the hardware. Its ESP32-S3 manages the touchscreen and
 
 [463N7 hardware and pinout reference](https://github.com/463N7/Cerberus-Dev-Board) · [Developer guide](https://463n7.github.io/Cerberus-Dev-Board/) · [Official Sentinel installer](https://463n7.github.io/Cerberus-Flasher/) · [Installer documentation and release history](https://github.com/463N7/Cerberus-Flasher) · [SD storage and recovery](portable-device-sd-data.md)
 
-## Other Listed Platforms
+<a id="other-listed-platforms"></a>
+## 🏗️ Other Listed Platforms
 
 | Platform | Repeatable bench test | Existing procedure and upstream reference |
 | --- | --- | --- |
@@ -87,6 +95,14 @@ The Cerberus Dev Board is the hardware. Its ESP32-S3 manages the touchscreen and
 | Hak5 USB devices and Raspberry Pi Pico | Confirm device revision and inspect a harmless local test file on a disposable workstation before deploying to a managed bench. | [Hardware Hacking index](../HardwareHacking/README.md) · [Hak5 documentation](https://docs.hak5.org/) · [Official Raspberry Pi Pico docs](https://www.raspberrypi.com/documentation/microcontrollers/) |
 
 The [SD card reference](portable-device-sd-data.md) maps which media or exports belong to each platform. Record any missing artifact as a failed or unverified checkout in the [Cyberdeck evidence workflow](../Cyberdeck/docs/EVIDENCE_AND_PRIVACY.md).
+
+## 📎 See Also
+
+- [Device-First Firmware List](device-firmware-list.md)
+- [Portable Device SD Card Data & Resources](portable-device-sd-data.md)
+- [Counter-Surveillance, Rogue Wireless Devices & Defensive Field Tactics](counter-surveillance-wireless-threats.md)
+- [Wireshark Master Filter List — Display, Capture & TShark](wireshark-master-filters.md)
+- [WiFi Marauder Guide](WiFiMarauder_Guide.md)
 
 ---
 

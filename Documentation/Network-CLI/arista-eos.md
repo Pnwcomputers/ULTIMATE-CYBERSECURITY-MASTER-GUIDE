@@ -1,4 +1,4 @@
-# Arista EOS CLI
+# ⌨️ Arista EOS CLI
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
@@ -6,14 +6,21 @@
 
 _Last reviewed: 2026-12-11_
 
-[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+**⚡ Jump to:** [Inspection Cheat Sheet](#️-inspection-cheat-sheet) · [Commands That Change State](#️-commands-that-change-state)
 
 > [!NOTE]
 > Documentation review of the online EOS 4.37.0F User Manual. Commands were read on the cited Arista pages and were not executed on switches. Feature availability depends on platform and release train.
 
+[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+
+## 🎯 Purpose
+
+Give inspection commands and a safe approach to configuration changes for Arista switches and routers running EOS.
+
 Scope: Arista switches and routers running EOS, and cEOS-lab or vEOS-lab images in a lab. CloudVision-managed devices take configuration from CloudVision; treat the CLI as an inspection tool there.
 
-## Inspection Cheat Sheet
+<a id="inspection-cheat-sheet"></a>
+## ⌨️ Inspection Cheat Sheet
 
 | Command | Purpose |
 |---|---|
@@ -49,7 +56,8 @@ Scope: Arista switches and routers running EOS, and cEOS-lab or vEOS-lab images 
 
 The Port Channels chapter documents `show port-channel dense` as the overview; `show port-channel summary` is not on that page.
 
-## Configuration Model & Change Control
+<a id="configuration-model--change-control"></a>
+## 🛡️ Configuration Model & Change Control
 
 `configure terminal` changes the running configuration immediately, as on Cisco IOS. `write` and `copy running-config startup-config` save it.
 
@@ -73,7 +81,8 @@ commit timer 00:05:00
 
 Uncommitted sessions are discarded on reboot and time out after 24 hours.
 
-## Commands That Change State
+<a id="commands-that-change-state"></a>
+## ⌨️ Commands That Change State
 
 > [!CAUTION]
 > None of these belongs in a read-only review.
@@ -87,26 +96,30 @@ Uncommitted sessions are discarded on reboot and time out after 24 hours.
 | `reload` | Restarts the system |
 | `bash` | Opens the Linux shell |
 
-## Backup & Rollback
+<a id="backup--rollback"></a>
+## ♻️ Backup & Rollback
 
 - `configure checkpoint save NAME` records the running configuration; `configure checkpoint restore NAME` returns to it. EOS keeps 20 checkpoints by default.
 - `copy running-config DESTINATION` exports a copy. Store it as sensitive.
 - To restore a known-good file, Arista recommends `configure replace`. `copy FILE running-config` appends to the running configuration and leaves existing lines in place.
 
-## Automation
+<a id="automation"></a>
+## 🤖 Automation
 
 - eAPI (JSON-RPC over HTTPS) is configured under `management api http-commands`. API management is disabled by default.
 - gNMI, NETCONF and RESTCONF are configured under their own `management api` modes.
 - Entering a `management api` mode changes the running configuration immediately; these are not group-change modes.
 - See [Python network automation](python-network-automation.md) for read-only collection patterns.
 
-## Pitfalls
+<a id="pitfalls"></a>
+## 🚫 Pitfalls
 
 - A session commit overwrites running-configuration changes made by anyone else since the session started. Check `show configuration sessions` and keep sessions short.
 - The manual states that `no commit timer` deletes the session.
 - On an MLAG pair, review both peers. `show mlag config-sanity` exists because one-sided changes are the usual cause of trouble.
 
-## Not Verified
+<a id="not-verified"></a>
+## ⚠️ Not Verified
 
 - `show running-config diffs`, `show session-config diffs` and `show port-channel summary` were not found on the pages read.
 - The `| json` output modifier appears in one example only; its availability per command was not checked.

@@ -1,21 +1,28 @@
-# 🦡 GreatFET One (with Add-On Boards)
+# 🦡 GreatFET One (With Add-On Boards)
+
+**⚡ Jump to:** [Step-by-Step Example: Setup, Connect & Use](#-step-by-step-example-setup-connect--use)
 
 ## 🎯 Purpose
+
 Extensible open-source hardware tool from Great Scott Gadgets for I2C/SPI bus scanning and manipulation, JTAG debugging, logic analysis, and advanced USB protocol reverse engineering - using Python scripting on the host.
 
 ## ⚙️ Function
+
 Python-based host toolchain (`greatfet` pip package) communicates with the GreatFET One board. Add-on boards (Neighbor boards) extend functionality. Primary commands: `greatfet_info` (device check), `greatfet_i2c -z` (I2C bus scan), `greatfet_i2c -a <addr> -r <bytes>` (read device registers).
 
 ## 🏆 Goal
+
 Programmatically interact with target hardware over I2C, SPI, JTAG, and USB from a Python script - enabling scripted, automated protocol reverse engineering without writing firmware.
 
 ## 📋 When To Use
+
 - Scanning an authorized I2C bus to identify addresses that acknowledge the scan
 - Scripting repeatable read/write sequences to a chip under test
 - USB protocol reverse engineering (using the GreatFET's Facedancer capability)
 - When Bus Pirate's interactive mode isn't enough and scripted automation is needed
 
 ## 📖 Description
+
 The GreatFET One is the next-generation GoodFET, designed by Great Scott Gadgets. It is an extensible, open-source hardware tool tailored for hardware hackers. With its add-on boards, it can be used for logic analysis, I2C/SPI manipulation, JTAG debugging, and advanced USB reverse engineering.
 
 ![Authorized GreatFET I2C inspection workflow](../assets/diagrams/greatfet-authorized-i2c-workflow.svg)
@@ -24,10 +31,13 @@ The GreatFET One is the next-generation GoodFET, designed by Great Scott Gadgets
 
 <a id="-reference-links"></a>
 ## 📚 References
+
 * **Product Link:** [GreatFET One (Great Scott Gadgets)](https://greatscottgadgets.com/greatfet/one/)
 * **Reference Material:** [GreatFET Wiki & Documentation](https://github.com/greatscottgadgets/greatfet/wiki)
 
-## 🚀 Step-by-Step Example: Setup, Connect, and Use
+<a id="-step-by-step-example-setup-connect-and-use"></a>
+## 🚀 Step-by-Step Example: Setup, Connect & Use
+
 **Scenario: Inspecting an authorized I2C target whose electrical requirements and datasheet are known.**
 
 ### 1. Setup
@@ -66,10 +76,9 @@ The GreatFET One is the next-generation GoodFET, designed by Great Scott Gadgets
    ```
   This captures text, not a raw binary dump, and the bytes read depend on the device's current protocol/state. Do not assume this is a memory dump or harmless on every device. See the [upstream CLI source](https://github.com/greatscottgadgets/greatfet/blob/main/host/greatfet/commands/greatfet_i2c.py) for supported options and behavior.
 
----
-
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - HardwareHacking section index: all tools and chapter guide
 - [BusPirate.md](BusPirate.md) - Similar multi-protocol tool; Bus Pirate is interactive, GreatFET is script-driven
 - [JTAGulator.md](JTAGulator.md) - Discovers pin assignments; GreatFET then interfaces via the identified JTAG/I2C pins

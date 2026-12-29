@@ -1,19 +1,25 @@
-# The Zodiac Killer Ciphers (1969–2020)
+# 🔐 The Zodiac Killer Ciphers (1969–2020)
 
 *Part of the [Cybersecurity Case Studies](./README.md) · [History of Cybersecurity & Landmark Investigations](./history-of-cybersecurity.md)*
-
-**Case type:** Criminal investigation; classical cryptography, crowdsourced cryptanalysis and evidence verification.
 
 **Source review:** December 10, 2026. The solvers' peer-reviewable paper, FBI statement coverage and contemporary and retrospective reporting were reviewed. No ciphertext was re-solved for this page.
 
 > [!NOTE]
 > The Zodiac murders remain an open investigation. This case study is about the ciphers and how they were broken, not about suspects. Plaintexts are summarized, not reproduced in full, out of respect for the victims and their families. For the cryptographic detail, see [How Z408 & Z340 Were Broken](../Cryptography/Classical/zodiac-ciphers.md).
 
-## Historical Context
+**Case type:** Criminal investigation; classical cryptography, crowdsourced cryptanalysis and evidence verification.
+
+## 🎯 Purpose
+
+Study the history of the Zodiac ciphers, how they were solved, and the security lessons they hold.
+
+<a id="historical-context"></a>
+## 🕰️ Historical Context
 
 Between December 1968 and October 1969, a killer who later called himself "Zodiac" attacked people in the San Francisco Bay Area. Investigators have linked five deaths to the case. In letters to Bay Area newspapers he sent four ciphers, claimed further killings and taunted police. The case has never been closed ([The Register](https://www.theregister.com/2024/04/04/zodiac_killer_code/), [A&E](https://www.aetv.com/real-crime/zodiac-killer-messages)).
 
-## Timeline
+<a id="timeline"></a>
+## 🕰️ Timeline
 
 | Date | Event |
 |---|---|
@@ -31,7 +37,8 @@ Between December 1968 and October 1969, a killer who later called himself "Zodia
 
 Sources: [Oranchak, Blake & Van Eycke (2024)](https://arxiv.org/abs/2403.17350) · [The Register (2020)](https://www.theregister.com/2020/12/12/zodiac_killers_cipher_solved/) · [Anchorage Daily News / Washington Post](https://www.adn.com/nation-world/2020/12/11/the-zodiac-killer-sent-a-cipher-51-years-ago-a-team-of-amateur-codebreakers-just-cracked-it/).
 
-## What Each Cipher Revealed
+<a id="what-each-cipher-revealed"></a>
+## 🔐 What Each Cipher Revealed
 
 | Cipher | Outcome | Investigative Value |
 |---|---|---|
@@ -40,7 +47,8 @@ Sources: [Oranchak, Blake & Van Eycke (2024)](https://arxiv.org/abs/2403.17350) 
 | Z13 | Unsolved; too short to verify any answer | Claimed solutions remain unconfirmed |
 | Z32 | Unsolved; tied to a map and a bomb threat | No confirmed solution |
 
-## Analysis
+<a id="analysis"></a>
+## 📊 Analysis
 
 ### The First Break Was Human
 
@@ -69,7 +77,8 @@ Over 51 years, "hundreds, if not thousands" of Z340 solutions were proposed. The
 
 The same standard is why claimed Z13 and Z32 solutions, such as a widely reported 2021 claim, are treated as unverified.
 
-## Security Lessons
+<a id="security-lessons"></a>
+## 🎓 Security Lessons
 
 ```mermaid
 flowchart TD
@@ -91,9 +100,20 @@ flowchart TD
 | Crowds can solve what individuals cannot | Bug bounty and coordinated disclosure programs |
 | Claims need verification against original evidence | Incident findings must be reproducible and tied to preserved evidence |
 
-## Offline Tabletop Exercise
+<a id="offline-tabletop-exercise"></a>
+## 🏋️ Offline Tabletop Exercise
 
 A team receives a short, symbol-based message that may relate to a threat. Decide: what you would preserve (originals, envelopes, scans), who may work on copies, how you would evaluate claimed solutions from the public, and what evidence would make you accept one. Write a short decision record. Use invented ciphertext only.
+
+<a id="sources--further-reading"></a>
+## 📚 Sources & Further Reading
+
+- Oranchak, Blake & Van Eycke, ["The Solution of the Zodiac Killer's 340-Character Cipher"](https://arxiv.org/abs/2403.17350), arXiv, 2024
+- [The Register: FBI confirms Z340 solved (December 2020)](https://www.theregister.com/2020/12/12/zodiac_killers_cipher_solved/) · [The Register: solvers' paper (April 2024)](https://www.theregister.com/2024/04/04/zodiac_killer_code/)
+- [Anchorage Daily News (Washington Post) on the solution and FBI statement](https://www.adn.com/nation-world/2020/12/11/the-zodiac-killer-sent-a-cipher-51-years-ago-a-team-of-amateur-codebreakers-just-cracked-it/)
+- [History.com: Craig P. Bauer, "The Zodiac Ciphers: What We Know"](https://www.history.com/news/the-zodiac-ciphers-what-we-know)
+- [Discover Magazine: how mathematicians cracked Z340](https://www.discovermagazine.com/how-mathematicians-cracked-the-zodiac-killers-cipher-43137)
+- Foxon, ["On the 32-Character Zodiac Cipher"](https://eprint.iacr.org/2023/982.pdf), IACR ePrint 2023/982
 
 <a id="related-guides--comparisons"></a>
 ## 📎 See Also
@@ -103,15 +123,6 @@ A team receives a short, symbol-based message that may relate to a threat. Decid
 - [Classical Cryptanalysis](../Cryptography/Classical/cryptanalysis.md)
 - [Stalking the Wily Hacker](./stalking-the-wily-hacker.md), on amateur persistence and evidence in an investigation
 - [Evidence & Chain of Custody template](../Templates/evidence-and-chain-of-custody.md)
-
-## Sources & Further Reading
-
-- Oranchak, Blake & Van Eycke, ["The Solution of the Zodiac Killer's 340-Character Cipher"](https://arxiv.org/abs/2403.17350), arXiv, 2024
-- [The Register: FBI confirms Z340 solved (December 2020)](https://www.theregister.com/2020/12/12/zodiac_killers_cipher_solved/) · [The Register: solvers' paper (April 2024)](https://www.theregister.com/2024/04/04/zodiac_killer_code/)
-- [Anchorage Daily News (Washington Post) on the solution and FBI statement](https://www.adn.com/nation-world/2020/12/11/the-zodiac-killer-sent-a-cipher-51-years-ago-a-team-of-amateur-codebreakers-just-cracked-it/)
-- [History.com: Craig P. Bauer, "The Zodiac Ciphers: What We Know"](https://www.history.com/news/the-zodiac-ciphers-what-we-know)
-- [Discover Magazine: how mathematicians cracked Z340](https://www.discovermagazine.com/how-mathematicians-cracked-the-zodiac-killers-cipher-43137)
-- Foxon, ["On the 32-Character Zodiac Cipher"](https://eprint.iacr.org/2023/982.pdf), IACR ePrint 2023/982
 
 ---
 

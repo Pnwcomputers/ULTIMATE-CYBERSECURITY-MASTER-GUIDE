@@ -1,4 +1,4 @@
-# Ransomware Response Playbook
+# 🦠 Ransomware Response Playbook
 
 *Part of [Playbooks](./README.md) · [Incident Response](../IncidentResponse/README.md) · [Master Guide](../README.md)*
 
@@ -12,7 +12,8 @@ _Last reviewed: 2026-12-10_
 
 A step-by-step response for a small or mid-sized organization from the first sign of encryption through recovery, linking to the repository's deeper recovery guides.
 
-## Phase Overview
+<a id="phase-overview"></a>
+## 🖼️ Phase Overview
 
 ```mermaid
 flowchart LR
@@ -29,7 +30,8 @@ flowchart LR
 
 *Original conceptual diagram. Phases overlap; notification clocks can start during step 1.*
 
-## 0. Prepare (Before Anything Happens)
+<a id="0-prepare-before-anything-happens"></a>
+## 🚀 0. Prepare (Before Anything Happens)
 
 | Item | Done? |
 |---|---|
@@ -40,7 +42,8 @@ flowchart LR
 | Known RTO/RPO for critical systems ([RPO/RTO validation](../IncidentResponse/Recovery/rpo-rto-validation.md)) | ☐ |
 | Tabletop exercise in the last 12 months ([exercises](../IncidentResponse/Recovery/exercises-tabletop-and-functional.md)) | ☐ |
 
-## 1. Detect & Triage (First 30 Minutes)
+<a id="1-detect--triage-first-30-minutes"></a>
+## 🚨 1. Detect & Triage (First 30 Minutes)
 
 | Signal | Example |
 |---|---|
@@ -51,7 +54,8 @@ flowchart LR
 
 Record the time of first detection; legal clocks often start at discovery.
 
-## 2. Contain
+<a id="2-contain"></a>
+## 🚨 2. Contain
 
 | Do | Don't |
 |---|---|
@@ -61,14 +65,16 @@ Record the time of first detection; legal clocks often start at discovery.
 | Block known malicious IPs and domains at the firewall | Don't wipe and rebuild before evidence is preserved |
 | Revoke VPN and remote-access sessions; check vendor remote tools | Don't talk to the attackers without counsel and the insurer |
 
-## 3. Scope & Preserve Evidence
+<a id="3-scope--preserve-evidence"></a>
+## 🔭 3. Scope & Preserve Evidence
 
 - Identify the ransomware family from the note or a sample (for example with [ID Ransomware](https://id-ransomware.malwarehunterteam.com/)). Check [No More Ransom](https://www.nomoreransom.org/) for a free decryptor.
 - Find the entry point: phishing, exposed RDP or VPN, an unpatched edge device, a stolen password or a compromised vendor.
 - Determine whether data was **stolen** as well as encrypted ("double extortion"). This decides most notification duties.
 - Preserve logs, memory images and disk images following [destructive-event evidence collection](../IncidentResponse/Recovery/destructive-event-evidence-collection.md) and the [chain-of-custody template](../Templates/evidence-and-chain-of-custody.md).
 
-## 4. Notify
+<a id="4-notify"></a>
+## 📘 4. Notify
 
 | Who | When / Notes |
 |---|---|
@@ -86,13 +92,15 @@ Record the time of first detection; legal clocks often start at discovery.
 
 The FBI does not encourage paying. Payment does not guarantee a working decryptor or deletion of stolen data, and it can fund further attacks. Paying a sanctioned person or group can violate U.S. sanctions law; see the Treasury OFAC advisory on ransomware payments. Decide with counsel, the insurer and law enforcement, and document the reasoning.
 
-## 5. Eradicate
+<a id="5-eradicate"></a>
+## 🚨 5. Eradicate
 
 - Remove persistence: scheduled tasks, services, new admin accounts, remote-access tools the attacker installed.
 - Reset **all** passwords, starting with admins, service accounts and the Kerberos `krbtgt` account (twice, with replication time between) if Active Directory was compromised.
 - Patch or close the entry point before reconnecting anything.
 
-## 6. Recover
+<a id="6-recover"></a>
+## ♻️ 6. Recover
 
 | Step | Guide |
 |---|---|
@@ -101,17 +109,10 @@ The FBI does not encourage paying. Payment does not guarantee a working decrypto
 | Scan restored data before returning it to users | — |
 | Watch closely for re-entry for at least 30 days | [SIEM](../IncidentResponse/SIEM/README.md) |
 
-## 7. Lessons Learned
+<a id="7-lessons-learned"></a>
+## 🎓 7. Lessons Learned
 
 Within two weeks of recovery: timeline, root cause, what worked, what didn't, and dated owners for each fix. Use the [incident timeline template](../Templates/incident-timeline.md). Feed fixes into the [Hardening section](../Hardening/README.md).
-
-<a id="related-guides"></a>
-## 📎 See Also
-
-- [Incident Response Recovery index](../IncidentResponse/Recovery/README.md)
-- [Legal, insurance & regulatory decision records](../IncidentResponse/Recovery/decision-records-legal-insurance-regulatory.md)
-- [Blue Team IR Playbook (Enhanced)](./BlueTeam_IncResp_Enhanced.md)
-- [WannaCry case study](../ENHANCED_MASTER_GUIDE.md#wannacry-breakdown) · [NotPetya](../ENHANCED_MASTER_GUIDE.md#notpetya-ransomware)
 
 <a id="sources"></a>
 ## 📚 References
@@ -120,6 +121,14 @@ Within two weeks of recovery: timeline, root cause, what worked, what didn't, an
 - [NIST SP 800-61 Rev. 3 (April 2025)](https://csrc.nist.gov/pubs/sp/800/61/r3/final)
 - [No More Ransom](https://www.nomoreransom.org/) · [FBI IC3](https://www.ic3.gov/)
 - [Paubox: CIRCIA final rule at OMB (October 2026)](https://www.paubox.com/blog/circia-final-rule-white-house-deadlines-set-scope-open)
+
+<a id="related-guides"></a>
+## 📎 See Also
+
+- [Incident Response Recovery index](../IncidentResponse/Recovery/README.md)
+- [Legal, insurance & regulatory decision records](../IncidentResponse/Recovery/decision-records-legal-insurance-regulatory.md)
+- [Blue Team IR Playbook (Enhanced)](./BlueTeam_IncResp_Enhanced.md)
+- [WannaCry case study](../ENHANCED_MASTER_GUIDE.md#wannacry-breakdown) · [NotPetya](../ENHANCED_MASTER_GUIDE.md#notpetya-ransomware)
 
 ---
 

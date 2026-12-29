@@ -1,4 +1,4 @@
-# Wi-Fi Adapters: Chipsets, Drivers, Monitor Mode & Compatibility
+# 📶 Wi-Fi Adapters: Chipsets, Drivers, Monitor Mode & Compatibility
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](README.md)
@@ -6,16 +6,20 @@
 
 _Reference research: 2026-11-24. This matrix is a **documentation-based comparison**, not a hands-on certification of every adapter and firmware revision._
 
+**⚡ Jump to:** [Troubleshooting & Constraints](#️-troubleshooting--constraints)
+
 > [!CAUTION]
 > **Authorized use only.** Passive capture, monitor mode, packet injection, WPS tests and channel operations have different effects and legal constraints. Do not transmit test frames outside an approved RF lab. Do not change the regulatory domain to evade local rules. See [Legal Notice](../LEGAL.md).
 
-## Purpose & Scope
+<a id="purpose--scope"></a>
+## 🎯 Purpose
 
 Select appropriate **802.11 Wi-Fi** interfaces for Linux/Kali, Raspberry Pi, NetHunter, a VM, Kismet or Wireshark. **Model branding is not a reliable proxy for chipset**: confirm the exact hardware revision, USB IDs, driver version, Linux kernel and capture behavior.
 
 This guide is separate from [Bluetooth/BLE & Radio Adapter Comparison](./bluetooth-radio-adapter-guide.md). **Ubertooth One, YARD Stick One and ATtiny are not replacements for an 802.11 Wi-Fi interface.**
 
-## Capabilities Explained
+<a id="capabilities-explained"></a>
+## 📖 Capabilities Explained
 
 | Capability | What It Means | What It Does Not Guarantee |
 |---|---|---|
@@ -45,7 +49,8 @@ flowchart TD
 
 *Qualification flow: a mode advertised by a driver is a starting point; local test results apply only to the recorded adapter, revision, kernel, driver and channel.*
 
-## Adapter Comparison Matrix
+<a id="adapter-comparison-matrix"></a>
+## 🔀 Adapter Comparison Matrix
 
 **Symbols:** **Candidate** means suitable for evaluation after a local test; **Conditional** means specific kernel/driver/firmware tests are required; **No** means not supported by the identified radio. These are not universal success guarantees.
 
@@ -63,7 +68,8 @@ flowchart TD
 
 **Important:** No "supports injection" field should be interpreted as permission to disrupt clients. Some modern `mt7921` adapter combinations support monitor mode yet fail particular injection tests. A dated, model+kernel+driver+test-method record is more reliable than a marketing claim. A recent distributor [ARM64 comparison](https://yupitek.com/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/) found that some 6E models did **not** pass its injection checks on its tested setup; results are not universal.
 
-## Usage & Platform Matrix
+<a id="usage--platform-matrix"></a>
+## 🔀 Usage & Platform Matrix
 
 | Platform | Client Connectivity | 802.11 Monitor / Injection | Special Considerations |
 |---|---|---|---|
@@ -76,7 +82,8 @@ flowchart TD
 | Proxmox VM | Through USB or PCI passthrough | Requires guest-visible real radio | Do not assume a virtual NIC can hop channels |
 | Cyberdeck/uConsole | Depends on USB/PCIe architecture | Confirm kernel, power & device visibility | Avoid taking down the sole management link |
 
-## Model & Driver Identification
+<a id="model--driver-identification"></a>
+## 🤖 Model & Driver Identification
 
 Check **before** installing community drivers or purchasing a specific revision:
 
@@ -92,7 +99,8 @@ lsmod | grep -E 'ath9k_htc|mt76|rtw88|rtw89|rt2800usb' || true
 
 The command `iw list` reports capability **advertised by the driver**, not proof of practical capture or injection. Pair it with a permitted test on **your own lab AP**; log a known beacon, channel, timestamp and capture quality. Do not copy random `curl | bash` driver installers. Prefer signed distribution packages, current kernel modules, vetted firmware and versioned source builds when truly necessary.
 
-## Recommended Evaluation Scenarios
+<a id="recommended-evaluation-scenarios"></a>
+## 💡 Recommended Evaluation Scenarios
 
 | Scenario | Strong First Candidate | Why | Caveat |
 |---|---|---|---|
@@ -107,7 +115,8 @@ No adapter can be identified as "best" without knowing host kernel, radio bands,
 
 **Band rules are distinct:** DFS requirements apply to specified 5 GHz U-NII channels, not as a generic label for all 5 GHz operation. 6 GHz has separate device-class and jurisdiction rules. In the United States, standard-power access points use Automated Frequency Coordination (AFC), while low-power indoor access points are restricted to indoor use; client operation depends on the associated access-point class. A radio's advertised band support does not authorize transmission. Check current local rules and host regulatory configuration before any active test. See the FCC's [6 GHz device-class summary](https://docs.fcc.gov/public/attachments/DA-24-1217A1_Rcd.pdf) and [DFS rule discussion for specified 5 GHz bands](https://docs.fcc.gov/public/attachments/FCC-03-110A3_Rcd.pdf).
 
-## Lab Qualification & Evidence Template
+<a id="lab-qualification--evidence-template"></a>
+## 🧾 Lab Qualification & Evidence Template
 
 | Field | Record |
 |---|---|
@@ -132,8 +141,8 @@ iw dev
 # Avoid airmon-ng check kill if it would interrupt your network or remote session.
 ```
 
-
-## Troubleshooting & Constraints
+<a id="troubleshooting--constraints"></a>
+## ⚠️ Troubleshooting & Constraints
 
 | Issue | Likely Cause | Safer Response |
 |---|---|---|
@@ -145,13 +154,15 @@ iw dev
 | VM shows `eth0` only | NAT/bridge virtual NIC | Use explicit USB/PCI passthrough |
 | Packet drops | USB power, CPU load, dense RF | Reduce scope, use powered hub and quantify losses |
 
-## SBC & Portable Firmware Compatibility
+<a id="sbc--portable-firmware-compatibility"></a>
+## 💾 SBC & Portable Firmware Compatibility
 
 USB Wi-Fi adapters can differ substantially across a Pi 4/5, uConsole CM4/CM5, Linux x86 VM and NetHunter: verify host USB access, chipset, kernel, firmware, power and driver. Basic connectivity does **not** prove monitor mode, injection or 6 GHz support. Flipper, M5StickC Plus2 and ESP32 firmware do **not** automatically support Linux USB Wi-Fi cards.
 
 Use the [SBC, Firmware & Add-On Matrix](./sbc-radio-addon-compatibility.md) for supported hosts, CC1101, nRF24, PN532/NFC, GPS/GNSS, HATs and firmware capabilities. See [LAN TAPs & SPAN](./network-taps-and-packet-visibility.md) for a distinct wired Ethernet capture path.
 
-## Official & Cross-Referenced Sources
+<a id="official--cross-referenced-sources"></a>
+## 📚 Official & Cross-Referenced Sources
 
 - [ALFA Linux support: MT7612U](https://docs.alfa.com.tw/Support/Linux/MT7612U/), [MT7610U](https://docs.alfa.com.tw/Support/Linux/MT7610U/) & [AR9271](https://docs.alfa.com.tw/Support/Linux/AR9271/)
 - [Linux Wireless documentation](https://wireless.docs.kernel.org/), [upstream Linux `rtw88_8812au` driver configuration](https://github.com/torvalds/linux/blob/master/drivers/net/wireless/realtek/rtw88/Kconfig), [Linux-compatible USB adapter list](https://github.com/morrownr/USB-WiFi) & [Kali NetHunter cards](https://www.kali.org/docs/nethunter/wireless-cards/)

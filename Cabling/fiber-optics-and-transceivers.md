@@ -1,4 +1,4 @@
-# Fiber Optics & Transceivers: OM/OS Types, Connectors, SFP Families & Loss Budgets
+# 💡 Fiber Optics & Transceivers: OM/OS Types, Connectors, SFP Families & Loss Budgets
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](./README.md)
@@ -6,14 +6,19 @@
 
 _Last reviewed: 2026-12-06_
 
-[Cabling Hub](./README.md) · [Copper Network Cabling](./copper-network-cabling.md) · [Power & Loss](./power-signal-loss-and-amplification.md) · [Installation Environments](./installation-environments.md)
-
 > [!WARNING]
 > **Eye safety.** Never look into a fiber end, connector or transceiver port, even if it seems dark. Many network lasers are invisible infrared. Use an inspection scope with the link disconnected, and cap every unused port and connector.
 
+[Cabling Hub](./README.md) · [Copper Network Cabling](./copper-network-cabling.md) · [Power & Loss](./power-signal-loss-and-amplification.md) · [Installation Environments](./installation-environments.md)
+
+## 🎯 Purpose
+
+Match fiber types, connectors and transceivers, and check that a link has enough light budget to work.
+
 Fiber carries light instead of electricity. It reaches much farther than copper, is immune to electrical interference, carries no current between buildings, and is hard to tap without being noticed on a monitored link. The trade-offs are care in handling, cleaning, and matching the fiber, connectors and transceivers exactly.
 
-## Single-Mode vs Multimode
+<a id="single-mode-vs-multimode"></a>
+## 🔀 Single-Mode vs Multimode
 
 ![Cross sections drawn to scale inside a common 125-micron cladding: single-mode OS2 with a 9-micron core, multimode OM2 to OM5 with a 50-micron core, and legacy OM1 with a 62.5-micron core, with standard jacket colors yellow, orange, aqua, optional violet for OM4, and lime green for OM5.](../assets/diagrams/cabling-fiber-types.svg)
 
@@ -33,7 +38,8 @@ Sources: [Leviton: recognizing multimode fiber by color](https://leviton.com/sup
 
 **Choosing:** inside one building and under a few hundred metres, OM4 is cheap and works with inexpensive SR optics. Between buildings, between floors on large sites, or wherever future speeds are uncertain, **OS2** is the safer long-term investment: single-mode optics have become inexpensive and the fiber supports far greater distance.
 
-## Connectors & Polish
+<a id="connectors--polish"></a>
+## 🔌 Connectors & Polish
 
 ![Outline drawings of common fiber connectors: LC duplex with a 1.25-millimeter ferrule and latch, SC with a 2.5-millimeter ferrule and push-pull body, ST with a bayonet twist lock, and MPO/MTP with a rectangular multi-fiber ferrule and alignment pins; beside them, UPC end faces with flat-domed polish in blue housings and APC end faces angled 8 degrees in green housings.](../assets/diagrams/cabling-fiber-connectors.svg)
 
@@ -51,7 +57,8 @@ Sources: [Leviton: recognizing multimode fiber by color](https://leviton.com/sup
 
 Duplex links need **transmit on one end to reach receive on the other**. Standard duplex patch cords are "A-to-B" (crossed), so a link built from panel and cords stays correct only if the whole path follows one polarity method. If a new link shows no light at either end, try swapping the duplex pair at one end before assuming a dead optic. MPO systems use defined polarity methods (A, B, C) and must match the trunk, cassettes and cords.
 
-## Transceiver Families
+<a id="transceiver-families"></a>
+## 🔌 Transceiver Families
 
 ![Transceiver form factors arranged by lanes and speed: SFP 1 Gb/s single lane, SFP+ 10 Gb/s, SFP28 25 Gb/s, SFP56 50 Gb/s, QSFP+ 4 lanes for 40 Gb/s, QSFP28 4 lanes for 100 Gb/s, QSFP56 4 lanes for 200 Gb/s, and QSFP-DD and OSFP with 8 lanes for 400 Gb/s and beyond; arrows show which smaller modules fit into larger cages.](../assets/diagrams/cabling-transceiver-families.svg)
 
@@ -93,7 +100,8 @@ Sources: [Corning: 40/100G multimode connectivity](https://www.corning.com/data-
 
 The two ends of a link must use the **same optic type** (an SR cannot talk to an LR). BiDi optics come in complementary "upstream/downstream" pairs.
 
-## DAC, AOC & Media Converters
+<a id="dac-aoc--media-converters"></a>
+## 🔌 DAC, AOC & Media Converters
 
 | Option | What It Is | Use It For |
 |---|---|---|
@@ -102,7 +110,8 @@ The two ends of a link must use the **same optic type** (an SR cannot talk to an
 | **Copper SFP (RJ45)** | SFP module with an RJ45 port | Connecting a fiber-only switch port to copper; check heat and supported speeds |
 | **Media converter** | Small box: RJ45 ↔ fiber | Extending a copper device over fiber, isolating a building, or bridging distance; needs local power |
 
-## Loss Budgets
+<a id="loss-budgets"></a>
+## 💰 Loss Budgets
 
 ![Duplex fiber transmitter at each end connects across to receiver at the other end. Loss sources are fiber, mated connector pairs, splices and design margin; compare both receive limits.](../assets/diagrams/cable-optical-budget.svg)
 
@@ -123,7 +132,8 @@ Sources: [Fiber Optic Association: loss estimation](https://www.thefoa.org/tech/
 
 **Single-mode overload:** long-reach optics (ER/ZR) on a short patch can deliver more light than the receiver tolerates. Use an attenuator of the right value, or the correct short-reach optic.
 
-## Handling, Cleaning & Testing
+<a id="handling-cleaning--testing"></a>
+## 🧪 Handling, Cleaning & Testing
 
 1. **Inspect, clean, inspect.** Dust on a 9 µm core is the most common cause of a "bad" fiber. Use a fiber inspection scope, a one-click cleaner or lint-free wipes with fiber-grade solvent, then inspect again.
 2. **Cap everything.** Dust caps on connectors and transceivers whenever they are unplugged.
@@ -131,7 +141,8 @@ Sources: [Fiber Optic Association: loss estimation](https://www.thefoa.org/tech/
 4. **Measure, don't guess.** A light source and power meter measure end-to-end loss (the acceptance test). An OTDR shows *where* events are (connectors, splices, breaks). Switch DOM/DDM readings (Tx/Rx dBm) are useful for trends, not acceptance.
 5. **Label both fibers and both ends** with panel, port and polarity.
 
-## Worked Fiber Acceptance Record
+<a id="worked-fiber-acceptance-record"></a>
+## ✅ Worked Fiber Acceptance Record
 
 Use this record to separate **cable acceptance** (does the installed path meet its loss limit?) from **service commissioning** (does the equipment operate at the intended rate?). This is a fictional example, not a universal limit or a real installation.
 
@@ -156,7 +167,8 @@ Use this record to separate **cable acceptance** (does the installed path meet i
 
 References: [FOA: cable-plant loss versus optical power budget](https://www.thefoa.org/tech/lossbudg.htm) · [FOA: fiber-optic testing](https://www.thefoa.org/tech/ref/basic/test.html) · [Installation labeling and documentation](./installation-environments.md#labeling--documentation-template).
 
-## Residential, Commercial & Server-Room Fiber
+<a id="residential-commercial--server-room-fiber"></a>
+## 🔌 Residential, Commercial & Server-Room Fiber
 
 | Setting | What You Meet |
 |---|---|

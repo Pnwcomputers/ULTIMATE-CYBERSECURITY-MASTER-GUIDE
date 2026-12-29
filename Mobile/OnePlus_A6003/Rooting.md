@@ -1,15 +1,19 @@
-# OnePlus 6 (A6003 / "enchilada")
+# 📱 OnePlus 6 (A6003 / "enchilada")
 
 ## 🎯 Purpose
+
 Root an OnePlus 6 A6003 ("enchilada") from stock OxygenOS to a rooted LineageOS 22.2 system with TWRP and Magisk - the exact prerequisite state for Kali NetHunter.
 
 ## ⚙️ Function
+
 Phased walkthrough: bootloader unlock, dtbo partition flash (OnePlus 6-specific requirement), LineageOS 22.2 install via Lineage Recovery sideload, TWRP install using the temporary-boot method, and Magisk root via boot image patching. Firmware prerequisites and all destructive steps are gated against current device-specific instructions. Includes exact fastboot/adb commands and safety notes for each phase.
 
 ## 🏆 Goal
+
 Reach: unlocked bootloader + TWRP as recovery + LineageOS 22.2 (Android 15) + Magisk root. That state is the starting point for the Kali NetHunter install guide.
 
 ## 📋 When To Use
+
 - Starting fresh from stock OxygenOS on an OnePlus 6 A6003
 - After a factory reset that reverts the device to a partially-set-up state
 - Preparing a new OnePlus 6 unit for NetHunter deployment
@@ -22,9 +26,8 @@ This is the prep guide that gets you to the exact state the NetHunter guide assu
 
 **Read the whole guide once before starting.** Every phase here wipes data at least once. Back up anything you care about (photos, app data via a cloud backup, etc.) before you begin - the very first step erases everything.
 
----
-
-## Phase and stop gates
+<a id="phase-and-stop-gates"></a>
+## 🔄 Phase & Stop Gates
 
 This map summarizes the destructive sequence for the NetHunter preparation target in this guide. Follow the current device-specific upstream instructions at each gate; the map does not replace their commands.
 
@@ -44,7 +47,8 @@ flowchart TD
     G -. Device/release not supported .-> X
 ```
 
-## Phase 0 - Before you start
+<a id="phase-0---before-you-start"></a>
+## ⚠️ Phase 0 - Before You Start
 
 - Charge to at least 50%.
 - On your PC, install the Android SDK Platform Tools (adb + fastboot): https://developer.android.com/studio/releases/platform-tools
@@ -52,9 +56,8 @@ flowchart TD
 - **Settings → System → Developer options**: enable **USB debugging**, **OEM unlocking**, and **Advanced reboot**.
 - Before updating OxygenOS or unlocking, verify the exact stock-firmware baseline required by the current [LineageOS enchilada installation guide](https://wiki.lineageos.org/devices/enchilada/install/). The guide specifies an Android 11-era firmware requirement. Do **not** install the latest OTA by default; stop if the installed version is unknown or does not match the guide.
 
----
-
-## Phase 1 - Unlock the bootloader
+<a id="phase-1---unlock-the-bootloader"></a>
+## 💾 Phase 1 - Unlock The Bootloader
 
 **This wipes all data on the phone.**
 
@@ -75,9 +78,8 @@ flowchart TD
 5. Use the volume keys to select **Yes** on the on-screen warning, then the power button to confirm.
 6. The phone wipes itself and reboots. Go back through initial setup, then re-enable Developer options → USB debugging (it resets every time the bootloader state changes).
 
----
-
-## Phase 2 - Flash the extra partition LineageOS needs (dtbo)
+<a id="phase-2---flash-the-extra-partition-lineageos-needs-dtbo"></a>
+## 🗄️ Phase 2 - Flash The Extra Partition LineageOS Needs (dtbo)
 
 The OnePlus 6/6T platform needs an extra `dtbo.img` flashed before a custom recovery will work correctly on it. Skipping this is one of the most common causes of "recovery won't boot" on this device.
 
@@ -92,9 +94,8 @@ The OnePlus 6/6T platform needs an extra `dtbo.img` flashed before a custom reco
    fastboot reboot bootloader
    ```
 
----
-
-## Phase 3 - Install LineageOS 22.2
+<a id="phase-3---install-lineageos-222"></a>
+## 📦 Phase 3 - Install LineageOS 22.2
 
 LineageOS's own install process uses its own recovery ("Lineage Recovery") rather than TWRP for the actual OS flash - the project explicitly warns other recoveries may not sideload the package correctly. So: use Lineage Recovery to get LineageOS installed, then swap in TWRP afterward (Phase 4) for your day-to-day custom recovery (which is also what you'll use later to flash NetHunter).
 
@@ -119,9 +120,8 @@ LineageOS's own install process uses its own recovery ("Lineage Recovery") rathe
 
 At this point you're running LineageOS 22.2, one of the bases currently listed for the OnePlus 6/6T NetHunter entry. Before installing NetHunter, select an archive whose live image metadata explicitly matches LineageOS 22.2; the index also lists LineageOS 19.1, so a device name alone is not enough. Your recovery is currently Lineage Recovery, not TWRP.
 
----
-
-## Phase 4 - Install TWRP (replacing Lineage Recovery)
+<a id="phase-4---install-twrp-replacing-lineage-recovery"></a>
+## ♻️ Phase 4 - Install TWRP (Replacing Lineage Recovery)
 
 TWRP's official [OnePlus 6 install guide](https://twrp.me/oneplus/oneplus6.html) documents this procedure for enchilada:
 
@@ -142,9 +142,8 @@ TWRP's official [OnePlus 6 install guide](https://twrp.me/oneplus/oneplus6.html)
 
 ⚠️ Don't `fastboot flash boot twrp.img` directly - TWRP's own docs warn that flashing (rather than temporarily booting first) can leave you needing to reflash a factory boot image to recover. Always `fastboot boot` first, then use the in-recovery "Flash Current TWRP" option.
 
----
-
-## Phase 5 - Root with Magisk
+<a id="phase-5---root-with-magisk"></a>
+## 🔄 Phase 5 - Root With Magisk
 
 Magisk's currently recommended method is patching the boot image directly (their custom-recovery flashable-zip method is deprecated). You need a copy of the **boot.img actually used by your installed LineageOS 22.2** - not the Lineage Recovery image from Phase 3.
 
@@ -164,9 +163,8 @@ Magisk's currently recommended method is patching the boot image directly (their
 
 Never reuse a patched image from another device or another phone of the "same model" - always patch on the exact device you're installing it to.
 
----
-
-## Verifying you're ready for NetHunter
+<a id="verifying-youre-ready-for-nethunter"></a>
+## ✅ Verifying You're Ready For NetHunter
 
 - **Settings → About phone** shows LineageOS 22.2 (Android 15).
 - Magisk app shows root granted, no errors.
@@ -188,6 +186,7 @@ That's the exact state the NetHunter install guide assumes - you're ready to mov
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [Kali_NetHunter.md](Kali_NetHunter.md) - NetHunter install guide - next step after completing this guide
 - [Nethunter_SOP.md](Nethunter_SOP.md) - Field SOPs for operating NetHunter during engagements
 - [../README.md](../README.md) - Mobile section index

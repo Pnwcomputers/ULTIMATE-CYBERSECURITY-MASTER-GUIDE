@@ -1,15 +1,18 @@
-# Persistence
+# ⚔️ Persistence
+
+**⚡ Jump to:** [Checklist](#️-checklist)
+
+## 🎯 Purpose
+
+A defensive inventory of Windows mechanisms that can make code re-execute after reboot, logon, or another trigger. It is host-level persistence (surviving a reboot or logoff), distinct from [Domain Persistence](./Domain-Persistence.md), which covers persistence at the AD/domain level.
+
 _Windows persistence techniques mapped to MITRE ATT&CK, covering registry, service, scheduled task, and application-based persistence mechanisms. Source: Pentest Laboratories._
 
-**Purpose:** A defensive inventory of Windows mechanisms that can make code re-execute after reboot, logon, or another trigger. It is host-level persistence (surviving a reboot or logoff), distinct from [Domain Persistence](./Domain-Persistence.md), which covers persistence at the AD/domain level.
- 
-**Function:** The techniques cluster into families based on *what* triggers re-execution: logon-time (Winlogon Helper, Registry Run Keys, PowerShell Profile, Screensaver), service-based (New/Modified Service - runs as the configured service account, often SYSTEM; Port Monitors - loaded by spoolsv.exe as SYSTEM; Time Providers - loaded by the Windows Time service as Local Service), event-driven (WMI Event Subscription - fires on arbitrary system conditions, not just boot/logon), and hijacking-based (DLL Search Order, COM Hijacking, Netsh Helper DLL, DLL Proxy Loading - abuse how Windows locates and loads code rather than registering a new autostart entry at all). Visibility varies by mechanism and telemetry; hijacking techniques can alter legitimate load paths and may require targeted checks.
- 
-**Goal:** Help defenders inventory relevant autostart locations and validate detection and recovery coverage. This list is not exhaustive; coverage depends on Windows versions, configuration, and telemetry. During a controlled exercise, simulate only the mechanisms necessary to answer a defined test question.
- 
-**When & how to use this:** During red-team work, use a lab or a specifically approved simulation, one mechanism at a time, with a documented rollback and cleanup verification. Do not plant multiple live mechanisms as the default test approach. During defensive/hunt work, use this as a structured sweep list - most EDR "autoruns"-style tooling covers the registry/service/scheduled-task items natively, but the hijacking-family items (DLL search order, COM hijacking) usually require manual or purpose-built hunting since they don't register in a conventional autostart location.
+## 📋 When To Use
 
----
+During red-team work, use a lab or a specifically approved simulation, one mechanism at a time, with a documented rollback and cleanup verification. Do not plant multiple live mechanisms as the default test approach. During defensive/hunt work, use this as a structured sweep list - most EDR "autoruns"-style tooling covers the registry/service/scheduled-task items natively, but the hijacking-family items (DLL search order, COM hijacking) usually require manual or purpose-built hunting since they don't register in a conventional autostart location.
+
+## ☑️ Checklist
 
 ![Persistence control validation workflow: define scope, simulate one approved mechanism, observe controls, then remove it and verify restoration](../assets/diagrams/authorized-persistence-validation.svg)
 
@@ -58,7 +61,20 @@ _Windows persistence techniques mapped to MITRE ATT&CK, covering registry, servi
 |PE-041   |[Visual Studio Code Extensions](https://pentestlab.blog/2024/03/04/persistence-visual-studio-code-extensions/)|N/A|
 |PE-042   |[Explorer](https://pentestlab.blog/2024/03/05/persistence-explorer/)|N/A|
 
----
+## ⚙️ Function
+
+The techniques cluster into families based on *what* triggers re-execution: logon-time (Winlogon Helper, Registry Run Keys, PowerShell Profile, Screensaver), service-based (New/Modified Service - runs as the configured service account, often SYSTEM; Port Monitors - loaded by spoolsv.exe as SYSTEM; Time Providers - loaded by the Windows Time service as Local Service), event-driven (WMI Event Subscription - fires on arbitrary system conditions, not just boot/logon), and hijacking-based (DLL Search Order, COM Hijacking, Netsh Helper DLL, DLL Proxy Loading - abuse how Windows locates and loads code rather than registering a new autostart entry at all). Visibility varies by mechanism and telemetry; hijacking techniques can alter legitimate load paths and may require targeted checks.
+
+## 🏆 Goal
+
+Help defenders inventory relevant autostart locations and validate detection and recovery coverage. This list is not exhaustive; coverage depends on Windows versions, configuration, and telemetry. During a controlled exercise, simulate only the mechanisms necessary to answer a defined test question.
+
+<a id="related-files"></a>
+## 📎 See Also
+
+- [README.md](README.md) - Checklists section index
+- [Living Off the Land - LOLBins, LOLBAs, LOLScripts](../Tradecraft/lolbins-lolbas.md)
+- [Telemetry Requirements & Blind Spots](../IncidentResponse/DetectionEngineering/telemetry-and-blind-spots.md)
 
 <div align="center">
 
@@ -81,11 +97,6 @@ _Windows persistence techniques mapped to MITRE ATT&CK, covering registry, servi
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
-<a id="related-files"></a>
-## 📎 See Also
-- [README.md](README.md) - Checklists section index
-- [Living Off the Land - LOLBins, LOLBAs, LOLScripts](../Tradecraft/lolbins-lolbas.md)
-- [Telemetry Requirements & Blind Spots](../IncidentResponse/DetectionEngineering/telemetry-and-blind-spots.md)
 
 ---
 

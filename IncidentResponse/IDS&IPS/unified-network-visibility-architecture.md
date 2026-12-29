@@ -1,4 +1,4 @@
-# Unified Network Visibility: Wazuh, Snort 3, nzyme, NetAlertX, Kismet & Wireshark
+# 🚨 Unified Network Visibility: Wazuh, Snort 3, nzyme, NetAlertX, Kismet & Wireshark
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](./readme.md)
@@ -11,7 +11,12 @@ _Reviewed: 2026-11-24. Reference architecture and synthetic test plan only. No d
 
 **Algorithm context:** [Detection, Streaming & Recommendation Algorithms](../../Algorithms/detection-and-recommendations.md) explains pattern matching, Aho–Corasick, windowing, EWMA, false-positive evaluation and corroboration. [Algorithmic Cryptography Parallels](../../Algorithms/cryptography-parallels.md) clarifies the difference between cryptographic telemetry integrity and the truthfulness of the logged event; TLS can also limit passive payload visibility.
 
-## Purpose & What Each Component Contributes
+<a id="purpose--what-each-component-contributes"></a>
+## 🎯 Purpose
+
+Combine Wazuh, Snort 3, nzyme and NetAlertX so that their evidence can be compared in one place.
+
+## 🧩 What Each Component Contributes
 
 A useful network defense stack combines **multiple kinds of evidence**. One tool cannot reliably identify every device, prove radio attack attribution and inspect every encrypted session.
 
@@ -25,7 +30,8 @@ A useful network defense stack combines **multiple kinds of evidence**. One tool
 | [Wireshark](../../Documentation/wireshark-defensive-investigations.md) | Detailed packet inspection and analyst corroboration | Captures from eligible sources | Filtering does not add packet coverage or decrypt TLS/DoH |
 | [LibreNMS / ntopng / NetBox](../../Documentation/network-device-discovery-comparison.md) | Health, flows or managed asset source of truth | SNMP/flow exporters/planned inventory | Different problems; not drop-in substitutes |
 
-## Reference Topology
+<a id="reference-topology"></a>
+## 🏗️ Reference Topology
 
 ![Authorized wireless receivers, wired capture points and approved device inventories contribute distinct evidence before correlation and analyst review](../../assets/diagrams/unified-visibility-evidence-sources.svg)
 
@@ -36,7 +42,8 @@ retain references to the original observations for later review.
 
 The diagram shows **logical data flow**, not a claim that any native integration has been preconfigured. A host-network NetAlertX container does not turn a Proxmox guest into a mirrored packet sensor. Access to radio captures or raw packets still requires its own receiving hardware/source.
 
-## Small Homelab Implementation Profile
+<a id="small-homelab-implementation-profile"></a>
+## 👥 Small Homelab Implementation Profile
 
 | Component | Practical Lab Candidate | Security Gate |
 |---|---|---|
@@ -49,7 +56,8 @@ The diagram shows **logical data flow**, not a claim that any native integration
 | Wazuh | Pinned stable manager/indexer/dashboard plus approved agents | Ingest auth/TLS, rule tests, storage and dashboard access |
 | Analyst | Wireshark + source records + time normalization | Evidence hash, privacy redactions and triage notes |
 
-## Data Normalization Without False Attribution
+<a id="data-normalization-without-false-attribution"></a>
+## 🗄️ Data Normalization Without False Attribution
 
 Use a single **synthetic** event schema for integration tests, and preserve the raw upstream event separately.
 
@@ -67,7 +75,8 @@ Do not join an nzyme BSSID to a NetAlertX client MAC and announce "same device" 
 | NetAlertX change | Device key, subnet/VLAN, plugin/source, old/new state | DHCP/switch NAC and MAC privacy behavior |
 | Wazuh endpoint | Agent ID, rule ID, original event, host time, severity | Endpoint inventory and independent host logs |
 
-## Integration Verification Sequence
+<a id="integration-verification-sequence"></a>
+## ✅ Integration Verification Sequence
 
 1. **Deploy separately:** Validate health/version, data source, clock, storage and access policy for each component before integrations.
 2. **Confirm actual visibility:** Send benign owned ICMP/DNS/HTTPS flows; verify the TAP/SPAN/endpoint capture sees appropriate directions. For wireless, receive owned beacons with correct channel and antenna.
@@ -78,7 +87,8 @@ Do not join an nzyme BSSID to a NetAlertX client MAC and announce "same device" 
 7. **Create harmless incident exercise:** A controlled new lab device appears while its endpoint performs a benign SSH login and DNS query. Analysts should see corresponding inventory/endpoint/network events **without** auto-blocking or misattributing radio traffic.
 8. **Restore:** Stop any temporary capture, remove synthetic data under retention policy and document cleanup.
 
-## Threat Scenarios, Response & Blind Spots
+<a id="threat-scenarios-response--blind-spots"></a>
+## 🚨 Threat Scenarios, Response & Blind Spots
 
 | Scenario | Sensors | Likely False Positives | Sensible Control |
 |---|---|---|---|
@@ -89,7 +99,8 @@ Do not join an nzyme BSSID to a NetAlertX client MAC and announce "same device" 
 | Suspicious BLE device | Kismet BLE, dedicated sniffer | Legitimate beacon, rotating address | Secure pairing, inventory and minimum retained identifiers |
 | VLAN escape suspicion | Switch config/ACL logs, endpoint capture | Port mis-tagging, mirror strips tags | Untagged/tagged audits and positive/negative tests |
 
-## Important Non-Goals
+<a id="important-non-goals"></a>
+## 🗺️ Important Non-Goals
 
 - Do not have WIDS "fight back" by sending deauthentication, jamming or spoofed management frames.
 - Do not claim NetAlertX tracks a person because a device name or MAC changed.
@@ -97,7 +108,8 @@ Do not join an nzyme BSSID to a NetAlertX client MAC and announce "same device" 
 - Do not equate DNSSEC with encryption or DoH with authenticated signed DNS data.
 - Do not use automatic active response before explicit tuning, reversible change control and known false-positive handling.
 
-## References & Cross-Links
+<a id="references--cross-links"></a>
+## 📚 References & Cross-Links
 
 - [NetAlertX Device Discovery](../../Documentation/netalertx-device-discovery-monitoring.md)
 - [nzyme WIDS](./nzyme_wids.md) & [nzyme→Wazuh](./nzyme-wazuh-integration.md)

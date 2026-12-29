@@ -7,20 +7,25 @@
 > operator and regulatory authorization where applicable. See [LEGAL.md](../LEGAL.md).
 
 ## 🎯 Purpose
+
 Reference appendices for the Space Security guide - covering industry overview (commercial, defense, NewSpace), regulatory and standards bodies (NIST SP 800-53, CCSDS, ITU), career paths in space security, and further reading resources.
 
 ## ⚙️ Function
+
 Contains tabular industry overview (sector/key players/security relevance), regulatory bodies and applicable standards, space security career paths (ground segment security engineer, satellite systems pentester, RF security researcher), and curated resource lists.
 
 ## 🏆 Goal
+
 Provide the background context, standards references, and resource pointers that complement the operational content in Parts I-IV - useful for scoping assessments, understanding regulatory constraints, and professional development.
 
 ## 📋 When To Use
+
 - Identifying which standards and rules may apply to a space mission; applicability depends on its jurisdiction, contract, service, and adopted baseline
 - Career reference: understanding the space security job landscape
 - Further reading for any space security topic covered in Parts I-IV
 
-## Industry Overview
+<a id="industry-overview"></a>
+## 🖼️ Industry Overview
 
 | Sector | Typical system context | Security assessment considerations |
 |--------|------------------------|-------------------------------------|
@@ -32,7 +37,8 @@ Provide the background context, standards references, and resource pointers that
 
 *This is an illustrative sector map, not a ranking of vendors or a claim that any listed organization has a particular weakness.*
 
-### Regulatory and Standards Bodies
+<a id="regulatory-and-standards-bodies"></a>
+### Regulatory & Standards Bodies
 
 | Organization | Role and applicability |
 |-------------|-----------------------|
@@ -43,8 +49,6 @@ Provide the background context, standards references, and resource pointers that
 | **CCSDS** | Space-data standards and security recommendations; applicability depends on the mission profile and adopted standards. |
 | **CISA** | U.S. critical-infrastructure cybersecurity guidance and coordination where relevant. |
 | **DoD / NSA** | Requirements and cryptographic guidance where required by the applicable U.S. government mission or contract. |
-
----
 
 ## 🔧 Appendix B: Space Systems
 
@@ -89,7 +93,7 @@ Specifications below identify representative model variants. Frequency coverage 
 
 ### ⚠️ Security & Legal Disclaimer
 
-#### 🔴 CRITICAL: Authorized Use Only
+#### 🔴 Critical: Authorized Use Only
 
 > [!CAUTION]
 > These materials are for authorized assessment, education, and defensive research.
@@ -132,7 +136,8 @@ USERS SHOULD UNDERSTAND:
 
 ### 📚 Resources
 
-#### Spacecraft Architecture and Link-Security References
+<a id="spacecraft-architecture-and-link-security-references"></a>
+#### Spacecraft Architecture & Link-Security References
 
 - [NASA Small Spacecraft Technology State of the Art: Platforms](https://www.nasa.gov/smallsat-institute/sst-soa/platforms/) - spacecraft platform and bus concepts; architectures vary by mission.
 - [NASA Small Spacecraft Avionics](https://www.nasa.gov/smallsat-institute/sst-soa/small-spacecraft-avionics/) - command, data handling, and subsystem interface patterns.
@@ -140,7 +145,8 @@ USERS SHOULD UNDERSTAND:
 - [CCSDS 355.0-B-2, Space Data Link Security Protocol](https://ccsds.org/Pubs/355x0b2.pdf) - standardized authentication and confidentiality services for supported space data links.
 - [CCSDS 727.0-B-5, CCSDS File Delivery Protocol](https://ccsds.org/Pubs/727x0b5e1.pdf) - states CFDP itself has no security mechanisms and requires the underlying stack to supply needed protection.
 
-#### Standards and Guidance
+<a id="standards-and-guidance"></a>
+#### Standards & Guidance
 
 - CCSDS 350.0-G-3: *The Application of Security to CCSDS Protocols*
 - CCSDS 351.0-M-1: *Security Architecture for Space Data Systems*
@@ -149,7 +155,8 @@ USERS SHOULD UNDERSTAND:
 - CISA: *Space Systems Critical Infrastructure Security and Resilience*
 - Aerospace Corporation: *Defending Space Systems from Cyber Threats*
 
-#### Research and Presentations
+<a id="research-and-presentations"></a>
+#### Research & Presentations
 
 - IOActive: *SATCOM Security* (2014, 2018 revisit)
 - DEF CON Aerospace Village proceedings (annual)
@@ -163,7 +170,11 @@ USERS SHOULD UNDERSTAND:
 - [Space-Track.org](https://www.space-track.org/) - TLE orbital element data
 - [AMSAT](https://www.amsat.org/) - Amateur satellite frequencies and protocols
 
----
+## 📎 See Also
+
+- [Part II: The Ground Segment](PartII.md)
+- [Part IV: The User Segment](PartIV.md)
+- [Part I: Foundations Of Space Security](PartI.md)
 
 <div align="center">
 

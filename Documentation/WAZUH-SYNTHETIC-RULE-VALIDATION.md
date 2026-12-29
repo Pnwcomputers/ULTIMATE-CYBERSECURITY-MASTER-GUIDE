@@ -1,4 +1,4 @@
-# Wazuh Synthetic Rule Validation & Recovery
+# ✅ Wazuh Synthetic Rule Validation & Recovery
 
 _Reviewed: November 11, 2026. **Expected values below are not observed Wazuh results.**_
 
@@ -21,7 +21,8 @@ The [new offline rule regression test](../tools/tests/test_wazuh_rule_contracts.
 
 *Conceptual validation sequence. [Wazuh logtest](https://documentation.wazuh.com/current/user-manual/ruleset/testing.html) evaluates submitted samples with the manager's rules and decoders. An enrolled canary exercise separately verifies delivery and alert visibility. Record both positive and benign-negative outcomes.*
 
-## Offline Preflight
+<a id="offline-preflight"></a>
+## 🚀 Offline Preflight
 
 ~~~bash
 python3 -B -m unittest discover -s tools/tests -v
@@ -32,7 +33,8 @@ python3 -B -m unittest discover -s 'IncidentResponse/HoneyPot/lab' -p 'test_*.py
 
 Expected: the tests pass on the commit being reviewed. A test passing here does not establish that Wazuh recognizes the rules.
 
-## Real Wazuh Manager Test: Authorized Isolated Lab Only
+<a id="real-wazuh-manager-test-authorized-isolated-lab-only"></a>
+## ⚠️ Real Wazuh Manager Test: Authorized Isolated Lab Only
 
 1. Record written authorization, Wazuh release, host OS/kernel, installed ruleset revision, exact repository commit and SHA-256 of each test XML file. Ensure IDs 100300–100354 and 100400–100423 do not collide with local rules.
 2. Snapshot the canary VM and back up its current local rules. Do **not** overwrite production rules. Inspect and copy only the reviewed custom files into the lab manager's `/var/ossec/etc/rules/` according to the [Wazuh custom rules instructions](https://documentation.wazuh.com/current/user-manual/ruleset/rules/custom.html).
@@ -41,7 +43,8 @@ Expected: the tests pass on the commit being reviewed. A test passing here does 
 5. Only in an approved change window, perform any restart/reload required by the actual installed Wazuh version. Send a synthetic JSONL event from an enrolled canary agent and verify ingestion, timestamp, source, actual manager rule ID, final dashboard alert, and absence of the equivalent alert for the benign fixture.
 6. On any unexpected high-severity match, parse failure or lost telemetry, restore the backed-up files and VM snapshot. Confirm normal ingestion and log the rollback/cleanup completion.
 
-## Synthetic Logtest Inputs
+<a id="synthetic-logtest-inputs"></a>
+## 🧪 Synthetic Logtest Inputs
 
 Each line is an **independent** test event, not an array, and all identifiers are synthetic:
 
@@ -71,7 +74,8 @@ Each line is an **independent** test event, not an array, and all identifiers ar
 
 **Observed results: Not tested.** Wazuh may reject the rule configuration or select a different final rule, so these expectations are explicitly not a claim of actual manager outcomes. Document any discrepancy instead of fabricating an alert.
 
-## Private Evidence Template
+<a id="private-evidence-template"></a>
+## 🧾 Private Evidence Template
 
 | Field | Status To Enter |
 |---|---|

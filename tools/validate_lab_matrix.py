@@ -71,7 +71,7 @@ def read_json(path):
 
 
 def procedure_rows(text):
-    heading = "## Initial Procedure Inventory\n"
+    heading = "## 🔄 Initial Procedure Inventory\n"
     require(text.count(heading) == 1, "Expected one Initial Procedure Inventory section")
     section = text.split(heading, 1)[1].split("\n## ", 1)[0]
     rows = []

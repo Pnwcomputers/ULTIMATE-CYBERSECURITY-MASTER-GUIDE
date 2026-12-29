@@ -1,4 +1,4 @@
-# RF, Antenna & Coaxial Cabling: Coax Types, Connectors, Loss & Matching
+# 📡 RF, Antenna & Coaxial Cabling: Coax Types, Connectors, Loss & Matching
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](./README.md)
@@ -6,14 +6,21 @@
 
 _Last reviewed: 2026-12-06_
 
-[Cabling Hub](./README.md) · [Power, Signal Loss & Amplification](./power-signal-loss-and-amplification.md) · [NanoVNA Bench Guide](../SDR/nanovna/README.md) · [SDR](../SDR/sdr.md)
+**⚡ Jump to:** [Troubleshooting Checklist](#️-troubleshooting-checklist)
 
 > [!CAUTION]
 > **Transmit legally and safely.** Receiving is generally unrestricted, but transmitting, adding amplifiers or changing antennas on licensed or certified equipment is regulated. Follow your license and local rules, and never transmit into an open or badly mismatched feedline. See [LEGAL.md](../LEGAL.md).
 
+[Cabling Hub](./README.md) · [Power, Signal Loss & Amplification](./power-signal-loss-and-amplification.md) · [NanoVNA Bench Guide](../SDR/nanovna/README.md) · [SDR](../SDR/sdr.md)
+
+## 🎯 Purpose
+
+Choose coax and connectors that match in impedance and keep loss low between the radio and the antenna.
+
 Radio cabling is about getting the most signal between the antenna and the radio. The two numbers that matter are **loss in dB at your frequency** and **impedance match**. Length in feet only matters because of the loss it adds.
 
-## Coax Anatomy
+<a id="coax-anatomy"></a>
+## 🏗️ Coax Anatomy
 
 ![Cross section of coaxial cable from center outward: center conductor, dielectric insulator, foil and braid shield, and outer jacket. Beside it, a bar chart of approximate loss per 100 feet near 2.4 gigahertz for common cables: LMR-400 about 6.8 dB, LMR-240 about 12.9 dB, LMR-195 about 19 dB, RG-58 about 24 dB, RG-174 about 38 dB, LMR-100A about 40 dB and RG-316 about 45 dB.](../assets/diagrams/cabling-coax-anatomy.svg)
 
@@ -23,7 +30,8 @@ Radio cabling is about getting the most signal between the antenna and the radio
 - **Velocity factor** (typically 0.66–0.85) is how fast the signal travels relative to light. It matters for phased arrays and stub filters, not for ordinary feedlines.
 - **Bend radius, crush and water** change impedance and loss. Water in the braid ruins outdoor cable over time.
 
-## 50-Ohm vs 75-Ohm Impedance
+<a id="50-ohm-vs-75-ohm-impedance"></a>
+## 🔀 50-Ohm vs 75-Ohm Impedance
 
 | Impedance | Used For | Common Cables | Common Connectors |
 |---|---|---|---|
@@ -32,7 +40,8 @@ Radio cabling is about getting the most signal between the antenna and the radio
 
 A 75 Ω TV cable on a 50 Ω radio causes a mismatch (about 1.5:1 VSWR, around 0.2 dB extra loss). That is tolerable for receive-only experiments but poor practice for transmit. Many 50 Ω and 75 Ω BNC and N connectors look nearly identical but have different center-pin sizes; forcing a 50 Ω N male into a 75 Ω N female can damage it.
 
-## Cable Types & Loss
+<a id="cable-types--loss"></a>
+## 🔌 Cable Types & Loss
 
 Loss in dB per 100 ft (divide by 10 for 10 ft). Values are typical figures from the manufacturers' data sheets at 25 °C. Different makers' "RG-58" or "RG-174" vary, so always use your actual cable's data sheet.
 
@@ -52,7 +61,8 @@ Sources: Times Microwave data sheets for [LMR-400](https://www.fairviewmicrowave
 
 **What this means on a real job:** a 2.4 GHz access point with a 20 ft run of LMR-400 loses about 1.4 dB. The same 20 ft of RG-174 loses about 7.6 dB, which is more than 80% of the power gone before the antenna. At 5.8 GHz, even good cable eats signal quickly: mount the radio near the antenna and run Ethernet (with PoE) to it instead of running coax.
 
-## RF Connectors
+<a id="rf-connectors"></a>
+## 📡 RF Connectors
 
 ![Side-profile drawings of common RF connectors with their typical uses: N-type threaded for outdoor and infrastructure, SMA with an inner pin on the male plug, RP-SMA with the pin moved to the female jack, TNC threaded BNC, BNC bayonet, F-type for 75-ohm TV, UHF PL-259 for HF radio, MCX and MMCX snap-on, and the tiny U.FL/MHF1 and smaller MHF4 board connectors.](../assets/diagrams/cabling-rf-connector-gallery.svg)
 
@@ -97,7 +107,8 @@ Sources: Times Microwave data sheets for [LMR-400](https://www.fairviewmicrowave
 - Tiny pigtails (1.13 mm micro-coax) are lossy per metre; keep them short and transition to thicker cable at a bulkhead.
 - **Torque SMA connectors** to the manufacturer's spec (finger-tight plus a small turn with a torque wrench). Over-tightening deforms the center pin.
 
-## Matching: VSWR, Return Loss & Mismatch Loss
+<a id="matching-vswr-return-loss--mismatch-loss"></a>
+## 📡 Matching: VSWR, Return Loss & Mismatch Loss
 
 | VSWR | Reflection Coefficient | Return Loss | Power Reflected | Mismatch Loss |
 |---|---|---|---|---|
@@ -110,7 +121,8 @@ Sources: Times Microwave data sheets for [LMR-400](https://www.fairviewmicrowave
 
 Computed from Γ = (VSWR − 1)/(VSWR + 1), return loss = −20·log₁₀(Γ), mismatch loss = −10·log₁₀(1 − Γ²). Below about 2:1, feedline loss usually matters more than mismatch. A long lossy cable can make a bad antenna *look* well matched at the radio, because the reflection is attenuated twice on its way back. Measure at the antenna end when you can; the [NanoVNA antenna testing guide](../SDR/nanovna/04-antenna-testing.md) shows how.
 
-## Common Radio Systems & Their Cabling
+<a id="common-radio-systems--their-cabling"></a>
+## 📡 Common Radio Systems & Their Cabling
 
 | System | Typical Cabling | Watch Out For |
 |---|---|---|
@@ -123,7 +135,8 @@ Computed from Γ = (VSWR − 1)/(VSWR + 1), return loss = −20·log₁₀(Γ), 
 | Amateur HF/VHF | PL-259/SO-239 or N, RG-213/LMR-400 | Power ratings, SWR, lightning protection |
 | Wireless assessment kit | RP-SMA/SMA jumpers, panel and Yagi antennas | Adapter sprawl; label every pigtail with its connector gender |
 
-## Outdoor Runs: Weatherproofing, Grounding & Lightning
+<a id="outdoor-runs-weatherproofing-grounding--lightning"></a>
+## 🔋 Outdoor Runs: Weatherproofing, Grounding & Lightning
 
 1. **Drip loop** below each outdoor connector so water runs off before reaching it.
 2. **Seal connectors** with self-amalgamating (rubber) tape covered by UV-rated electrical tape, or with manufacturer boots.
@@ -131,7 +144,8 @@ Computed from Γ = (VSWR − 1)/(VSWR + 1), return loss = −20·log₁₀(Γ), 
 4. **Use outdoor-rated cable** (UV-resistant jacket, often "-DB" direct-burial/water-blocked versions of LMR).
 5. **Avoid power lines.** Install masts where a falling antenna cannot reach overhead lines.
 
-## Troubleshooting Checklist
+<a id="troubleshooting-checklist"></a>
+## ☑️ Troubleshooting Checklist
 
 | Symptom | Check |
 |---|---|

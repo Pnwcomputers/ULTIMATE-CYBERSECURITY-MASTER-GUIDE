@@ -1,9 +1,8 @@
 # 🪟 Windows Security Workstation: Bare Metal & VM Toolkit
 
-**Development reference:** [CLI & Development Environments](../Programming/development-environment.md).
-
-
 _Last reviewed: 2026-12-04_
+
+**⚡ Jump to:** [The Split At A Glance](#-the-split-at-a-glance)
 
 > [!CAUTION]
 > **Authorized use only.** The techniques below are for authorized security
@@ -12,10 +11,14 @@ _Last reviewed: 2026-12-04_
 > jurisdiction and circumstances. Obtain written authorization and stay within
 > scope. See [LEGAL.md](../LEGAL.md).
 
+**Development reference:** [CLI & Development Environments](../Programming/development-environment.md).
+
 ## 🎯 Purpose
+
 Split a Windows security toolkit between the bare-metal host and virtual machines (VMs), and install each half with a winget script whose package IDs were checked against the winget community source.
 
 ## ⚙️ Function
+
 Explains which tools belong on the host and which belong in a VM, then documents two installers:
 
 | Script | Runs On |
@@ -24,18 +27,19 @@ Explains which tools belong on the host and which belong in a VM, then documents
 | [install-windows-vm-toolkit.ps1](../Scripts/PowerShell/install-windows-vm-toolkit.ps1) | A Windows VM used for testing, analysis & evidence |
 
 ## 🏆 Goal
+
 A daily-driver host that stays clean with Microsoft Defender fully on, plus disposable VMs that hold hostile content, client data and offensive tooling and can be rolled back or destroyed per engagement.
 
 ## 📋 When To Use
+
 - Building or rebuilding a Windows technician or assessment laptop
 - Standardizing tool installs across a team
 - Deciding where a new tool should live
 
 **Prerequisites:** [Lab Setup & Maintenance](./HomeLab_Setup.md) for hypervisor choice and network isolation. Terms such as WSL, NIC and DFIR are defined in the [Glossary](../GLOSSARY.md).
 
----
-
-## The Split At A Glance
+<a id="the-split-at-a-glance"></a>
+## ⚡ The Split At A Glance
 
 ![A three-step tool placement workflow: keep trusted work on the host, isolate sensitive or untrusted work in a dedicated guest, and control exports.](../assets/diagrams/windows-workstation-tool-placement.svg)
 
@@ -59,8 +63,6 @@ A daily-driver host that stays clean with Microsoft Defender fully on, plus disp
 
 > [!WARNING]
 > Windows 11 Home has no Hyper-V Manager. WSL2 still works there; use VMware Workstation Pro or VirtualBox for full VMs.
-
----
 
 ## 🖥️ Bare Metal (Host)
 
@@ -118,8 +120,6 @@ powershell -ExecutionPolicy Bypass -File .\Scripts\PowerShell\install-windows-ho
    ```
 
 4. Run HardeningKitty against the host and fix the findings you accept.
-
----
 
 ## 🧪 Virtual Machines
 
@@ -191,9 +191,8 @@ powershell -ExecutionPolicy Bypass -File .\install-windows-vm-toolkit.ps1 -Group
 4. Use bridged networking only when scanning an authorized lab or client subnet; NAT hides the VM behind the host.
 5. Apply Windows and tool updates to the base image, not to engagement clones.
 
----
-
-## How The Scripts Work
+<a id="how-the-scripts-work"></a>
+## 💻 How The Scripts Work
 
 - Each package installs from the winget community source with an exact ID. winget checks the installer's SHA-256 hash from its manifest before running it.
 - Packages that are already installed are skipped. `-ListOnly` reports what would change and needs no administrator rights.

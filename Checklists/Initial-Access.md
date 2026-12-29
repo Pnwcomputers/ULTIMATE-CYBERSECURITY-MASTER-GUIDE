@@ -1,13 +1,26 @@
-# Initial Access
+# 🔑 Initial Access
+
 _Defensive review of initial-access techniques and user-deception paths, mapped to MITRE ATT&CK where applicable. Source: Pentest Laboratories._
 
-**Purpose:** This short checklist describes a Windows Search URI (`search-ms:`) pattern that may be abused to make a remote location or attacker-controlled file listing appear in Windows Search. Invoking the URI opens or queries Windows Search; it does not, by itself, execute a file. Code execution depends on later user interaction, the selected file and its handler, system policy, and applicable security updates.
- 
-**Function:** A crafted URI may open Windows Search with a specified query or search scope, potentially including a remote location. This can support user deception or expose a remote file listing. Review the actual URI, resulting search window, remote access prompts, downloaded file, and user action separately. See Microsoft's [Windows Search protocol documentation](https://learn.microsoft.com/en-us/windows/win32/shell/search-protocol).
- 
-**Goal:** Help defenders assess email/web filtering, URI handling, remote-file policy, and user reporting. A controlled simulation should use a harmless, owner-approved destination and should measure the URI launch and user decision separately from any file handling.
- 
-**When & how to use this:** Use as a defensive review or a narrowly scoped, harmless awareness simulation. Do not use a remote payload or claim that opening the URI alone establishes code execution. The blue-team companion below covers investigation and evidence preservation.
+**⚡ Jump to:** [Checklist](#️-checklist)
+
+## 🎯 Purpose
+
+This short checklist describes a Windows Search URI (`search-ms:`) pattern that may be abused to make a remote location or attacker-controlled file listing appear in Windows Search. Invoking the URI opens or queries Windows Search; it does not, by itself, execute a file. Code execution depends on later user interaction, the selected file and its handler, system policy, and applicable security updates.
+
+## 📋 When To Use
+
+Use as a defensive review or a narrowly scoped, harmless awareness simulation. Do not use a remote payload or claim that opening the URI alone establishes code execution. The blue-team companion below covers investigation and evidence preservation.
+
+## ☑️ Checklist
+
+|Code     |Technique               |Mitre     |
+|---------|------------------------|----------|
+|IA-001   |[search-ms URI Handler](https://pentestlab.blog/2024/01/02/initial-access-search-ms-uri-handler/)|N/A|
+
+## ⚙️ Function
+
+A crafted URI may open Windows Search with a specified query or search scope, potentially including a remote location. This can support user deception or expose a remote file listing. Review the actual URI, resulting search window, remote access prompts, downloaded file, and user action separately. See Microsoft's [Windows Search protocol documentation](https://learn.microsoft.com/en-us/windows/win32/shell/search-protocol).
 
 ```mermaid
 flowchart LR
@@ -19,15 +32,20 @@ flowchart LR
     F --> G[Review endpoint and network telemetry]
 ```
 
-#### 🔵 Blue-team companion (investigating access after the fact): [PlayBooks/unauth_access.md](../PlayBooks/unauth_access.md)
+## 🏆 Goal
 
----
+Help defenders assess email/web filtering, URI handling, remote-file policy, and user reporting. A controlled simulation should use a harmless, owner-approved destination and should measure the URI launch and user decision separately from any file handling.
 
-|Code     |Technique               |Mitre     |
-|---------|------------------------|----------|
-|IA-001   |[search-ms URI Handler](https://pentestlab.blog/2024/01/02/initial-access-search-ms-uri-handler/)|N/A|
+<a id="related-files"></a>
+## 📎 See Also
 
----
+<a id="-blue-team-companion-investigating-access-after-the-fact-playbooksunauth_accessmd"></a>
+
+**🔵 Blue-team companion (investigating access after the fact):** [PlayBooks/unauth_access.md](../PlayBooks/unauth_access.md)
+
+- [README.md](README.md) - Checklists section index
+- [Zphisher: Phishing Framework Analysis, Detection & Safe Awareness Labs](../Tradecraft/zphisher-threat-analysis.md)
+- [THC Hydra: Authentication Security & Controlled Credential Auditing](../Tradecraft/hydra-guide.md)
 
 <div align="center">
 
@@ -50,11 +68,6 @@ flowchart LR
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
-<a id="related-files"></a>
-## 📎 See Also
-- [README.md](README.md) - Checklists section index
-- [Zphisher: Phishing Framework Analysis, Detection & Safe Awareness Labs](../Tradecraft/zphisher-threat-analysis.md)
-- [THC Hydra: Authentication Security & Controlled Credential Auditing](../Tradecraft/hydra-guide.md)
 
 ---
 

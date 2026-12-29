@@ -1,17 +1,25 @@
-# SBCs, Portable Security Devices, Firmware & Radio Add-On Compatibility
+# 🛡️ SBCs, Portable Security Devices, Firmware & Radio Add-On Compatibility
 
 _Reviewed: 2026-11-21. This is a reference and preflight guide, **not** a promise that untested board/firmware combinations are plug-and-play._
+
+**⚡ Jump to:** [Reproducible Preflight & Troubleshooting](#-reproducible-preflight--troubleshooting)
 
 > [!CAUTION]
 > **Authorized RF labs and safe wiring only.** Verify each board's electrical voltage, GPIO pin mapping, current budget, antenna/frequency rating and firmware build before connecting modules. Radio transmissions, active authentication tests and capture of third-party data require separate approval. Do not power or hot-plug unverified SPI/I²C modules. See [Legal Notice](../LEGAL.md).
 
-## What Counts as an SBC, Radio Adapter or Portable Controller?
+## 🎯 Purpose
+
+Show which boards, firmware and radio add-ons work together.
+
+<a id="what-counts-as-an-sbc-radio-adapter-or-portable-controller"></a>
+## 🛡️ What Counts As An SBC, Radio Adapter Or Portable Controller?
 
 A **single-board computer (SBC)** commonly runs Linux, with a USB host controller, filesystems, network services and package management. A **microcontroller board** (ESP32, M5StickC, ATtiny) runs board-specific firmware and does not automatically load a Linux USB Wi-Fi driver. The **Flipper Zero** is its own handheld platform; an ESP32 add-on has its **own firmware**. A device with a 2.4 GHz antenna does not automatically support Wi-Fi, Bluetooth sniffing and NRF24 protocols.
 
 **Status legend:** **Native** = built into exact listed board; **Conditional** = external adapter/module + correct driver, firmware, cabling, power or build; **Custom** = source changes/wiring/driver needed; **No** = no reasonable direct support; **Untested** = not verified by this guide. **Native does not mean every operation is available.**
 
-## Linux SBC & Host Comparison
+<a id="linux-sbc--host-comparison"></a>
+## 🔀 Linux SBC & Host Comparison
 
 | Host / Project | Linux & Driver Model | Wi-Fi Capture Adapter | BLE RF Sniffer | GPIO Add-Ons | Setup Complexity |
 |---|---|---|---|---|---|
@@ -26,7 +34,7 @@ A **single-board computer (SBC)** commonly runs Linux, with a USB host controlle
 
 **Raspberry Pi 5 power reminder:** the official 5 V/5 A power arrangement allows a larger downstream USB current budget than a 5 V/3 A arrangement, which restricts peripheral current. Multiple ALFA USB adapters, SDRs, NVMe storage and BLE sniffers can overload a small supply. Verify current official [power guidance](https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/computers/raspberry-pi/power-supplies.adoc), use a **powered USB hub** where appropriate, and never assume USB passthrough avoids physical power limits.
 
-### Wi-Fi USB Adapter Compatibility Is a Host+Chipset+Kernel Property
+### Wi-Fi USB Adapter Compatibility Is A Host+Chipset+Kernel Property
 
 | Wi-Fi Adapter / Chipset | Pi 4/5 | uConsole CM4/CM5 | x86 Kali / Proxmox VM | ESP32 / Flipper Standalone | Capability Caution |
 |---|---|---|---|---|---|
@@ -39,7 +47,8 @@ A **single-board computer (SBC)** commonly runs Linux, with a USB host controlle
 
 **Plug-and-play rule:** standard Wi-Fi connectivity may work with an in-kernel driver, but **monitor mode, packet injection, full 5/6 GHz capture, external antennas, firmware blobs and ARM64 support always need independent qualification**. See the detailed [Wi-Fi Adapter Selection Guide](./wifi-adapter-selection-guide.md). A VM's bridged/NAT `eth0` does not expose wireless management frames: pass through the **physical** USB radio.
 
-## Handhelds, MCU Boards & Firmware Compatibility
+<a id="handhelds-mcu-boards--firmware-compatibility"></a>
+## 💾 Handhelds, MCU Boards & Firmware Compatibility
 
 | Device | Built-In Radio / Interface | Applicable Firmware & Field Role | External Wi-Fi USB NIC? | Module Add-On Notes |
 |---|---|---|---|---|
@@ -55,7 +64,8 @@ A **single-board computer (SBC)** commonly runs Linux, with a USB host controlle
 
 **Not interchangeable:** Flipper firmware vs an attached ESP32's Marauder image; Bruce vs GhostESP target binaries; M5StickC Plus2 (original ESP32) vs ESP32-S3; C5 vs C6 board packages. A board may expose a menu for CC1101 or NFC but **lack the physical module or usable pins**. Review [Device-First Firmware List](./device-firmware-list.md), [Bruce's feature matrix](https://github.com/BruceDevices/firmware#supported-devices) and [Marauder supported hardware](https://github.com/justcallmekoko/ESP32Marauder/wiki/Supported-Hardware).
 
-## Add-On Modules & HATs: Abilities & Integration
+<a id="add-on-modules--hats-abilities--integration"></a>
+## 💻 Add-On Modules & HATs: Abilities & Integration
 
 | Module / Example | Interface & Power | What It Does | Likely Hosts | PnP? / Major Caveat |
 |---|---|---|---|---|
@@ -88,7 +98,8 @@ A **single-board computer (SBC)** commonly runs Linux, with a USB host controlle
 5. Install only trusted driver modules / package releases; keep a full rollback/snapshot of kernel and board configuration.
 6. Record exact GPIO mapping and a photo/diagram **for that board**; never reuse a Flipper CC1101 map on a Cardputer or M5StickC.
 
-## Firmware-to-Capability Matrix
+<a id="firmware-to-capability-matrix"></a>
+## 🔀 Firmware-to-Capability Matrix
 
 | Firmware / Software | Required Host | Wi-Fi Role | Bluetooth / BLE Role | CC1101 / NFC / GNSS |
 |---|---|---|---|---|
@@ -105,7 +116,8 @@ A **single-board computer (SBC)** commonly runs Linux, with a USB host controlle
 
 **"Plug-and-play" claim must apply to a particular function.** Example: an AWUS036ACM may connect normally as a Linux Wi-Fi interface while still requiring capture-mode verification; an nRF52840 dongle only becomes a BLE protocol sniffer after the right firmware and host software.
 
-## Recommended Build Profiles
+<a id="recommended-build-profiles"></a>
+## 👥 Recommended Build Profiles
 
 | Profile | Host & Radio | Accessory Set | Good For | Gate Before Deployment |
 |---|---|---|---|---|
@@ -116,7 +128,8 @@ A **single-board computer (SBC)** commonly runs Linux, with a USB host controlle
 | **NFC lab** | Pi/ESP32 + PN532 | Owned test tags, proper logic level | Inventory supported tag types and reader responses | Protocol & antenna capability match |
 | **Multi-radio home lab** | Pi 5 or x86 host | Powered USB hub, multiple receive radios, GNSS | Correlated Wi-Fi, BLE and SDR observations | Separate source coverage and storage/privacy limits |
 
-## Reproducible Preflight & Troubleshooting
+<a id="reproducible-preflight--troubleshooting"></a>
+## 🩹 Reproducible Preflight & Troubleshooting
 
 On a Linux SBC, run **read-only** environment checks first:
 

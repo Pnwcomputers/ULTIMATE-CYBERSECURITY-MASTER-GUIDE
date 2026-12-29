@@ -1,14 +1,16 @@
-# 💪 Strength & Reinforcement for Printed Enclosures
+# 💪 Strength & Reinforcement For Printed Enclosures
+
+*Part of the [Enclosure & Case Design Reference](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
 _Last reviewed: 2026-12-27_
 
-*Part of the [Enclosure & Case Design Reference](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+**Evidence status:** source-reviewed; stiffness figures marked *our arithmetic* are beam theory, not measurements.
+
+**⚡ Jump to:** [Troubleshooting](#-troubleshooting)
 
 **Navigate:** [Section Index](./README.md) · **Strength** · [Fit & Function](./02-fit-and-function.md) · [Easy Printing](./03-simple-design-easy-printing.md) · [Edges & Feel](./04-edges-feel-and-handling.md) · [Looks](./05-looks-proportion-and-finish.md) · [Checklist](./06-design-checklist.md) · [Library](./07-reference-library.md)
 
 **Prerequisites:** [Walls, Lines & Layers](../OpenSCAD/05-design-for-printing.md#walls-lines--layers) and [Orientation & Strength](../OpenSCAD/05-design-for-printing.md#orientation--strength).
-
-**Evidence status:** source-reviewed; stiffness figures marked *our arithmetic* are beam theory, not measurements.
 
 ## 🎯 Purpose
 
@@ -16,18 +18,18 @@ Make a case stronger by changing its shape before you make it heavier. This page
 
 ## 📑 Table Of Contents
 
-1. [Work in This Order](#work-in-this-order)
-2. [Layers Decide How It Breaks](#layers-decide-how-it-breaks)
-3. [Walls Before Infill](#walls-before-infill)
-4. [Ribs for Flat Panels](#ribs-for-flat-panels)
-5. [Gussets, Fillets & Feet](#gussets-fillets--feet)
-6. [Screw Posts & Bosses](#screw-posts--bosses)
-7. [Stiffen the Open Edge](#stiffen-the-open-edge)
-8. [Troubleshooting](#-troubleshooting)
+- [Work In This Order](#-work-in-this-order)
+- [Layers Decide How It Breaks](#-layers-decide-how-it-breaks)
+- [Walls Before Infill](#️-walls-before-infill)
+- [Ribs For Flat Panels](#️-ribs-for-flat-panels)
+- [Gussets, Fillets & Feet](#️-gussets-fillets--feet)
+- [Screw Posts & Bosses](#️-screw-posts--bosses)
+- [Stiffen The Open Edge](#️-stiffen-the-open-edge)
+- [Troubleshooting](#-troubleshooting)
+- [See Also](#-see-also)
 
----
-
-## Work in This Order
+<a id="work-in-this-order"></a>
+## 🔄 Work In This Order
 
 | Step | Change | Why It Comes Here |
 |---|---|---|
@@ -41,9 +43,8 @@ Make a case stronger by changing its shape before you make it heavier. This page
 
 The order is *judgment*, from cheapest change to most expensive.
 
----
-
-## Layers Decide How It Breaks
+<a id="layers-decide-how-it-breaks"></a>
+## 🔄 Layers Decide How It Breaks
 
 Printed parts are weaker between layers than along them. How much weaker depends on the material and on the type of load. Bambu Lab publishes both directions for the same filament:
 
@@ -62,9 +63,8 @@ Sources: [PLA Basic](https://wiki.bambulab.com/filament-acc/abs-asa-pc/bambu_pla
 - The same tray is weakest where a wall meets the floor and where a tall post meets the floor. Reinforce those two places first.
 - A clip that must bend across layers belongs on a different part or in a different pose. See [Snap Fits](../OpenSCAD/05-design-for-printing.md#snap-fits).
 
----
-
-## Walls Before Infill
+<a id="walls-before-infill"></a>
+## 🖨️ Walls Before Infill
 
 A slicer draws walls from both faces inward. At a 0.45 mm line width, a 1.8 mm wall with two or more wall loops is four lines side by side, which is solid plastic. **There is no room for infill, so changing the infill percentage does nothing to that wall** (*our arithmetic*). Most small cases are made almost entirely of walls like this.
 
@@ -90,7 +90,8 @@ Stiffness of a flat panel rises with the cube of its thickness (*our arithmetic*
 
 ![Four reinforcement features in side view: a rib on a panel, a gusset between a wall and a floor, an inside fillet, and a cone-shaped foot on a screw post](./images/reinforcement-features.svg)
 
-## Ribs for Flat Panels
+<a id="ribs-for-flat-panels"></a>
+## 🖨️ Ribs For Flat Panels
 
 A rib works because it moves plastic away from the middle of the panel. The lid of the [starter enclosure](./examples/starter-enclosure/README.md) is 1.6 mm thick with ribs 1.35 mm wide and 2 mm tall, 17.5 mm apart:
 
@@ -117,9 +118,8 @@ A rib works because it moves plastic away from the middle of the panel. The lid 
 - Large flat floors also lift off the bed as they cool. Protolabs Network recommends [ribs and rounded corners on big flat areas](https://www.hubs.com/knowledge-base/key-design-considerations-3d-printing/) to spread that stress.
 - On an inside face printed upward, ribs need no support. On a face printed downward they would, so choose the pose first.
 
----
-
-## Gussets, Fillets & Feet
+<a id="gussets-fillets--feet"></a>
+## 🖨️ Gussets, Fillets & Feet
 
 | Feature | Use It Where | Starting Size | Source |
 |---|---|---|---|
@@ -139,9 +139,8 @@ module post(d, h, foot = 1.5) {
 post(d = 7.8, h = 5);
 ```
 
----
-
-## Screw Posts & Bosses
+<a id="screw-posts--bosses"></a>
+## 🖨️ Screw Posts & Bosses
 
 A post fails in one of two ways: it splits along its length because the wall around the hole is thin, or it snaps off at the floor. Thickness fixes the first and a foot fixes the second.
 
@@ -157,17 +156,14 @@ A post fails in one of two ways: it splits along its length because the wall aro
 - Tie a tall post to the nearest wall with a gusset, or let two posts share a rib.
 - Let the screw pull parts **together** on a flat shoulder. A post that ends 0.3 mm short of the lid bends the lid every time you tighten it.
 
----
-
-## Stiffen the Open Edge
+<a id="stiffen-the-open-edge"></a>
+## 🖨️ Stiffen The Open Edge
 
 An open tray is a floppy shape. Its long walls bow in and out until something ties the top edge.
 
 - **A tongue on the lid** that sits inside the rim ties both walls together when closed. The starter lid does this with a 1.35 mm tongue, 2 mm deep.
 - **A thicker rim** or a small 45° flange stiffens the tray before the lid goes on.
 - **Curved plans beat straight ones.** A long flat side is the weakest face of a box, so add a rib, a shallow bow or a row of vents with solid strips between them (*judgment*).
-
----
 
 ## 🩹 Troubleshooting
 

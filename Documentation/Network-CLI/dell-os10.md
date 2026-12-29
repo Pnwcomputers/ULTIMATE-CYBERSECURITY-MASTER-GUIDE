@@ -1,4 +1,4 @@
-# Dell SmartFabric OS10 CLI
+# ⌨️ Dell SmartFabric OS10 CLI
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
@@ -6,14 +6,21 @@
 
 _Last reviewed: 2026-12-11_
 
-[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+**⚡ Jump to:** [Inspection Cheat Sheet](#️-inspection-cheat-sheet) · [Commands That Change State](#️-commands-that-change-state)
 
 > [!NOTE]
 > Documentation review of the SmartFabric OS10 10.6.1 User Guide. Commands were read on the cited Dell pages and were not executed on switches. Earlier 10.5.x guides were not compared. Confirm the installed release, platform and your privilege level before relying on any command.
 
+[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+
+## 🎯 Purpose
+
+Give inspection commands and a safe approach to configuration changes for Dell switches running SmartFabric OS10.
+
 Scope: Dell PowerSwitch data-center switches running SmartFabric OS10. Enterprise SONiC on Dell hardware is a different operating system; see [SONiC](sonic.md).
 
-## Inspection Cheat Sheet
+<a id="inspection-cheat-sheet"></a>
+## ⌨️ Inspection Cheat Sheet
 
 All commands run in EXEC mode and only display state.
 
@@ -49,7 +56,8 @@ All commands run in EXEC mode and only display state.
 
 The 10.6.1 guide documents `show spanning-tree` only with a qualifier (`active`, `vlan`, `interface`, `mst`, `msti`).
 
-## Configuration Model & Change Control
+<a id="configuration-model--change-control"></a>
+## 🛡️ Configuration Model & Change Control
 
 OS10 has two behaviors, and it matters which one a session is in.
 
@@ -74,7 +82,8 @@ do commit
 
 Use `discard` instead of `do commit` to abandon the change. The guide documents no commit timer or automatic rollback, so keep console or out-of-band access for changes that could cut management reachability.
 
-## Commands That Change State
+<a id="commands-that-change-state"></a>
+## ⌨️ Commands That Change State
 
 > [!CAUTION]
 > None of these belongs in a read-only review. Each needs an approved change window and a tested way back.
@@ -88,20 +97,23 @@ Use `discard` instead of `do commit` to abandon the change. The guide documents 
 | `system bash` | Opens a Linux shell underneath the CLI |
 | `rest api restconf` | Enables the RESTCONF service, which is off by default |
 
-## Backup & Rollback
+<a id="backup--rollback"></a>
+## ♻️ Backup & Rollback
 
 - Copy the startup configuration to a remote server, or to the local `config:` or `home:` directories, before a change.
 - To restore, copy the file to the startup configuration and reload. The restored file does not take effect until the reboot.
 - A non-default switch-port profile is not restored with the startup file; it has to be configured, saved and reloaded separately.
 - Inside a transaction, `discard` is the only undo. There is no checkpoint command in the 10.6.1 guide.
 
-## Automation
+<a id="automation"></a>
+## 🤖 Automation
 
 - RESTCONF (RFC 8040) over HTTPS on port 443 with PAM authentication. It is disabled by default and handles one request at a time.
 - `cli mode rest-translate` prints the RESTCONF request that corresponds to a CLI command, which helps when building an API call from a known command.
 - The guide includes an Ansible chapter. Keep collection read-only by default; see [Python network automation](python-network-automation.md) and the offline [netkit toolkit](toolkit/README.md).
 
-## Pitfalls
+<a id="pitfalls"></a>
+## 🚫 Pitfalls
 
 - `start transaction` applies to one session, but every transaction session shares one candidate configuration. A `commit` from any session applies everything in it, including another administrator's unfinished work.
 - If a transaction session ends without a commit, its changes stay in the candidate. Check `show candidate-configuration` before starting.
@@ -109,7 +121,8 @@ Use `discard` instead of `do commit` to abandon the change. The guide documents 
 - The SSH server is enabled by default. Restrict it to the management network.
 - Dell advises `image download`, not `copy`, for OS10 images.
 
-## Not Verified
+<a id="not-verified"></a>
+## ⚠️ Not Verified
 
 - A bare `show spanning-tree` and any `show interface counters` form were not found in the pages read.
 - Differences in 10.5.6 and 10.6.0 were not checked.

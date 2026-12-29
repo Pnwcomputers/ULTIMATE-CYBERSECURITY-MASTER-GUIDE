@@ -1,7 +1,5 @@
 # 📻 SubGhz RF Exploration & Protocol Engineering Guide
 
-**Section index:** [Software Defined Radio (SDR), RF, NFC/RFID, Sub-GHz Security](README.md)
-
 <div align="center">
 
 **Manual for multi-band signal capture, protocol reversing, and hardware security testing below 1 GHz and across the 2.4 GHz ISM bands**
@@ -15,22 +13,11 @@
 
 </div>
 
----
+**⚡ Jump to:** [4. Hardware Specific Operations & Flowcharts](#-4-hardware-specific-operations--flowcharts) · [7. Troubleshooting: Clipping & Signal Distortion](#-7-troubleshooting-clipping--signal-distortion) · [Quick Links](#-quick-links)
+
+**Section index:** [Software Defined Radio (SDR), RF, NFC/RFID, Sub-GHz Security](README.md)
 
 **Receive-only reference:** [rtl_433 passive telemetry](rtl433-passive-telemetry-lab.md) provides bounded, legal observation and synthetic SIEM events, not signal replay or transmission.
-
-## Firmware Choices & Radio Boundaries
-
-Select the radio frontend before selecting firmware. A controller firmware
-cannot supply a missing band, modulation or IQ-sampling path. Use the dedicated
-guide to establish a receiver baseline before any separately authorized transmit test.
-
-| Resource | Role & Compatibility Boundary |
-|---|---|
-| [Evil Crow RF V2](./evil-crow-rf-v2.md) | Dual CC1101 plus NRF24L01 protocol tool; default and custom firmware need independent build/asset checks. |
-| [Bruce](../Documentation/bruce_firmware.md) | External CC1101/NRF module workflow; verify board wiring and actual module. |
-| [ESP32 Bit Pirate](../HardwareHacking/esp32-bit-pirate.md) | Multi-protocol S3 bench platform; RF modes require documented external hardware. |
-| [HackRF / Mayhem](./hackrf.md#section-9-portapack--mayhem-field-workflow) | Separate half-duplex SDR/IQ ecosystem, not an ESP32 image or CC1101 replacement. |
 
 ## 🎯 Purpose
 
@@ -51,35 +38,49 @@ Serve as the practical, repeatable reference for authorized RF security testing 
 - Reverse engineering a fixed-code vs. rolling-code protocol during an authorized assessment
 - Documenting a reproducible capture session for a hardware security audit
 
----
-
 ## 📑 Table Of Contents
 
-- [Educational Foundations](#-1-educational-foundations)
-- [Core Principles of Sub-GHz RF](#-2-core-principles-of-sub-ghz-rf)
-- [Core Sub-GHz Protocol Concepts](#-3-core-sub-ghz-protocol-concepts)
-- [Hardware Specific Operations & Flowcharts](#-4-hardware-specific-operations--flowcharts)
-- [GNU Radio Flowgraph Guide (HackRF)](#️-5-entry-level-gnu-radio-flowgraph-guide-hackrf)
-- [Dedicated Hardware Chips: CC1101 vs. nRF24L01+](#-6-dedicated-hardware-chips-cc1101-vs-nrf24l01)
-- [Troubleshooting: Clipping & Signal Distortion](#-7-troubleshooting-clipping--signal-distortion)
-- [Post-Processing Pipeline](#-8-post-processing-pipeline)
-- [Master Device & Protocol Reference Matrix](#️-9-master-device--protocol-reference-matrix)
-- [Protocol Profiles Dictionary](#-10-protocol-profiles-dictionary)
-- [Laboratory Protocol Logging Template](#-11-laboratory-protocol-logging-template)
-- [Example Project: Safe Garage Door Analysis](#-12-example-project-safe-garage-door-analysis)
-- [⚠️ CRITICAL Security & Legal Warning](#️-critical-security--legal-warning)
+- [Critical Warning](#️-critical-warning)
+- [Firmware Choices & Radio Boundaries](#️-firmware-choices--radio-boundaries)
+- [1. Educational Foundations](#-1-educational-foundations)
+- [2. Core Principles Of Sub-GHz RF](#-2-core-principles-of-sub-ghz-rf)
+- [3. Core Sub-GHz Protocol Concepts](#-3-core-sub-ghz-protocol-concepts)
+- [4. Hardware Specific Operations & Flowcharts](#-4-hardware-specific-operations--flowcharts)
+- [5. Entry-Level GNU Radio Flowgraph Guide (HackRF)](#️-5-entry-level-gnu-radio-flowgraph-guide-hackrf)
+- [6. Dedicated Hardware Chips: CC1101 vs. nRF24L01+](#-6-dedicated-hardware-chips-cc1101-vs-nrf24l01)
+- [7. Troubleshooting: Clipping & Signal Distortion](#-7-troubleshooting-clipping--signal-distortion)
+- [8. Post-Processing Pipeline](#-8-post-processing-pipeline)
+- [9. Master Device & Protocol Reference Matrix](#️-9-master-device--protocol-reference-matrix)
+- [10. Protocol Profiles Dictionary](#-10-protocol-profiles-dictionary)
+- [11. Laboratory Protocol Logging Template](#-11-laboratory-protocol-logging-template)
+- [12. Example Project: Safe Garage Door Analysis](#-12-example-project-safe-garage-door-analysis)
+- [Critical Security & Legal Warning](#️-critical-security--legal-warning)
 - [Resources](#-resources)
+- [Quick Links](#-quick-links)
+- [Repository Statistics](#-repository-statistics)
+- [See Also](#-see-also)
 
----
-
-### 🔴 CRITICAL WARNING
+<a id="-critical-warning"></a>
+## ⚠️ Critical Warning
 
 Work within explicit scope. Radio transmission, credential interactions and
 private communications require applicable operating authority and permission.
 Receive-only analysis does not automatically authorize collection of every signal.
 See [operating boundaries](#️-critical-security--legal-warning) and [LEGAL.md](../LEGAL.md).
 
----
+<a id="firmware-choices--radio-boundaries"></a>
+## ⚠️ Firmware Choices & Radio Boundaries
+
+Select the radio frontend before selecting firmware. A controller firmware
+cannot supply a missing band, modulation or IQ-sampling path. Use the dedicated
+guide to establish a receiver baseline before any separately authorized transmit test.
+
+| Resource | Role & Compatibility Boundary |
+|---|---|
+| [Evil Crow RF V2](./evil-crow-rf-v2.md) | Dual CC1101 plus NRF24L01 protocol tool; default and custom firmware need independent build/asset checks. |
+| [Bruce](../Documentation/bruce_firmware.md) | External CC1101/NRF module workflow; verify board wiring and actual module. |
+| [ESP32 Bit Pirate](../HardwareHacking/esp32-bit-pirate.md) | Multi-protocol S3 bench platform; RF modes require documented external hardware. |
+| [HackRF / Mayhem](./hackrf.md#section-9-portapack--mayhem-field-workflow) | Separate half-duplex SDR/IQ ecosystem, not an ESP32 image or CC1101 replacement. |
 
 ## 🎓 1. Educational Foundations
 
@@ -107,9 +108,7 @@ Sub-GHz means frequencies below 1 GHz; this guide focuses on selected short-rang
 
 RF energy can extend beyond a physical boundary. Reception depends on the receiver, antenna, propagation, and waveform; receiving energy is distinct from decoding or decrypting content. A broadcast is not automatically public data or authorization to collect it. Review protocol authentication, key handling, and receiver policy as well as the radio link.
 
----
-
-## 📡 2. Core Principles of Sub-GHz RF
+## 📡 2. Core Principles Of Sub-GHz RF
 
 ![Idealized OOK envelope and binary FSK frequency states show two different symbol-carrying properties](../assets/diagrams/subghz-ook-vs-fsk.svg)
 
@@ -119,8 +118,6 @@ RF energy can extend beyond a physical boundary. Reception depends on the receiv
 - **Power budget:** Battery life depends on duty cycle, radio configuration, retries, and the rest of the device. Sub-GHz operation is not inherently lower-energy for every application.
 - **Modulation:** OOK changes carrier presence; FSK changes carrier frequency. Symbol encoding and packet structure are additional layers.
 - **Security:** Static and stateful messages are useful comparison models, not an exhaustive taxonomy. Authentication, freshness checks, key provisioning, and implementation determine what a receiver accepts.
-
----
 
 ## 🧩 3. Core Sub-GHz Protocol Concepts
 
@@ -141,8 +138,6 @@ Rolling-code protocols use cryptographic algorithms to secure transmissions. Eve
 ### Proprietary Broadcast Protocols (e.g., Somfy RTS)
 
 Many industrial and consumer ecosystems deploy customized or proprietary wireless frameworks. A proprietary protocol can combine familiar modulation with custom framing and state. A checksum helps detect data errors but is not sender authentication. Infer field meanings from controlled comparisons and product documentation rather than branding or pulse shape alone.
-
----
 
 ## 🔨 4. Hardware Specific Operations & Flowcharts
 
@@ -253,8 +248,6 @@ Sources: [HackRF tools](https://hackrf.readthedocs.io/en/latest/hackrf_tools.htm
 
 **Related compact RF guide:** [M5StickC Plus2 / HackStarterPack](../HardwareHacking/m5stickc-plus2-hackstarterpack.md).
 
----
-
 ## 🛠️ 5. Entry-Level GNU Radio Flowgraph Guide (HackRF)
 
 ![An RF frontend produces IQ samples that are preserved with metadata, processed on a working copy and interpreted as candidate fields](../assets/diagrams/subghz-iq-to-evidence.svg)
@@ -281,7 +274,7 @@ Options and Variable blocks configure the flowgraph; they are not sample-stream 
    - `File`: Choose a path (e.g., `/home/user/desktop/capture.iq`).
    - Choose buffering for measured host/storage throughput. Unbuffered mode does not guarantee complete or instantly durable writes. With the **Complex** input type, record 32-bit floating-point I and Q values per sample. HackRF's command-line capture instead writes signed 8-bit I and Q values.
 
-### Running the Procedure
+### Running The Procedure
 
 - Press the **Play** icon in GRC to start execution.
 - Press your target transmitter button. You will see a spike appear in the QT GUI Sink.
@@ -322,8 +315,6 @@ When building custom lab sniffers or low-power embedded modules, these physical 
 | **Primary Lab Target** | Smart home sensors, key fobs, garage doors | Wireless mice/keyboards, cheap drones, RC toys |
 | **Data Throughput** | Up to 600 kbps | Up to 2 Mbps |
 
----
-
 ## 🧯 7. Troubleshooting: Clipping & Signal Distortion
 
 ![Synthetic smooth and flattened amplitude traces illustrate clipping-related information loss](../assets/diagrams/subghz-capture-quality.svg)
@@ -349,8 +340,6 @@ When capturing raw IQ data, check quality before demodulation. The checks below 
 - **The Symptom:** Signals appear mirrored or distorted, and parsing tools fail to calculate consistent data pulse widths.
 - **The Cause:** Your sample rate is lower than the actual bandwidth of the target signal.
 - **The Fix:** Choose rate and anti-alias filtering for the occupied bandwidth and frontend. HackRF discourages hardware rates below 8 MS/s; a filtered working copy can be decimated afterward. Mirrored features can also reflect IQ imbalance or import errors, so investigate rather than diagnose aliasing from appearance alone.
-
----
 
 ## 💻 8. Post-Processing Pipeline
 
@@ -409,8 +398,6 @@ Choose processing from the actual data representation. IQ samples, demodulated p
 
 3. **Review:** For supported input formats and enabled protocol decoders, the utility may produce decoded fields. No output can mean incompatible import settings or an unsupported protocol; it is not proof of no signal. Record the input rate and format. See [upstream setup guidance](https://github.com/merbanan/rtl_433/blob/master/docs/STARTING.md).
 
----
-
 ## 🗂️ 9. Master Device & Protocol Reference Matrix
 
 Use these as **candidate families**, not identification from frequency alone.
@@ -430,8 +417,6 @@ manufacturer documentation before assigning a protocol name.
 | Z-Wave device | Regional Z-Wave product / generation | Supported channel plan and security mode; do not infer either from a generic band label. |
 | 2.4 GHz peripheral or RC device | Vendor packet protocol, possibly Nordic-compatible | Matching radio and packet settings; not automatically Wi-Fi, BLE or nRF24. |
 
----
-
 ## 📖 10. Protocol Profiles Dictionary
 
 - **Princeton / Holtek-style fixed code:** Legacy pulse-coded implementations can repeat static message content. Device-specific symbol encodings and receiver acceptance still require confirmation.
@@ -447,8 +432,6 @@ manufacturer documentation before assigning a protocol name.
 - **Nordic Enhanced ShockBurst:** Nordic documents [hardware-implemented ESB on the legacy nRF24L series](https://github.com/nrfconnect/sdk-nrf/blob/main/doc/nrf/protocols/esb/index.rst). Compatible frequency alone does not provide packet interoperability or encryption.
 
 For supported telemetry examples, inspect the [rtl_433 decoder implementations](https://github.com/merbanan/rtl_433/tree/master/src/devices) rather than treating a product-category label as a decoded result.
-
----
 
 ## 📝 11. Laboratory Protocol Logging Template
 
@@ -504,8 +487,6 @@ masked elements, or if pulse widths remained identical across sequential
 transmission instances.]
 ````
 
----
-
 ## 🚪 12. Example Project: Safe Garage Door Analysis
 
 This is a **receive-only comparison exercise** using an explicitly authorized test
@@ -523,24 +504,23 @@ opener replay procedure. Do not assume a shielding bag provides adequate isolati
 - [ ] Select a compatible receive path and antenna for the documented band.
 - [ ] Observe a controlled event and a baseline; distinguish signal presence from a confirmed decoder result.
 
-### Phase 3: Capturing the Transmission
+### Phase 3: Capturing The Transmission
 
 - [ ] Preserve original recordings and settings, including format and sample rate.
 - [ ] Collect several labeled events without replaying them. Inspect quality before comparing frames.
 - [ ] Record modulation as a hypothesis until supported by demodulation and timing evidence.
 
-### Phase 4: Analysis and Security Validation
+<a id="phase-4-analysis-and-security-validation"></a>
+### Phase 4: Analysis & Security Validation
 
 - [ ] Align complete frames and identify repeated versus changing regions.
 - [ ] Identical strings do not prove indefinite replay acceptance; different strings do not prove rolling-code cryptography.
 - [ ] Report observations, uncertainty and documentation matches. Acceptance testing requires a separately scoped disposable receiver setup and product-specific recovery planning.
 - [ ] Do not claim that replaying an expired packet necessarily desynchronizes every receiver; synchronization behavior is implementation-specific.
 
----
+## ⚠️ Critical Security & Legal Warning
 
-## ⚠️ CRITICAL Security & Legal Warning
-
-### 🔴 FEDERAL REGULATORY WARNING
+### 🔴 Federal Regulatory Warning
 
 Use the [repository legal notice](../LEGAL.md) and the rules for the actual
 jurisdiction and equipment. Device ownership is not RF operating authority.
@@ -578,8 +558,6 @@ They do not certify capture quality, isolation, regulatory compliance or receive
 security. Record actual hardware, firmware, settings and observations for any lab
 result.
 
----
-
 ## 📚 Resources
 
 **Review scope — November 17, 2026:** Five original static vector figures and the surrounding guide were reviewed against upstream documentation. Incorrect continuous CC1101 coverage, HackRF rate/gain guidance, sample-format claims, generic firmware CLI instructions, guaranteed replay inferences and blanket licensing/penalty statements were corrected or replaced with bounded guidance. No radio, receiver acceptance, isolation, or firmware workflow was reproduced on hardware.
@@ -603,8 +581,6 @@ result.
 - **Inspectrum**: [github.com/miek/inspectrum](https://github.com/miek/inspectrum)
 - **Bruce Firmware**: [github.com/pr3y/Bruce](https://github.com/pr3y/Bruce)
 
----
-
 ## 🔗 Quick Links
 
 ### Internal Links
@@ -615,8 +591,6 @@ result.
 - [🔧 Hardware Hacking](../HardwareHacking/README.md)
 - [🛰️ Space Security](../SpaceSecurity/README.md)
 - [📚 Documentation](../Documentation/README.md)
-
----
 
 ## 📊 Repository Statistics
 
@@ -642,8 +616,6 @@ result.
 **Repository**: [ULTIMATE CYBERSECURITY MASTER GUIDE](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE)
 
 **Maintained by**: [Pacific Northwest Computers](https://github.com/Pnwcomputers)
-
----
 
 <a id="related-files"></a>
 ## 📎 See Also

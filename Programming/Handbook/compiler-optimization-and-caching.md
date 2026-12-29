@@ -1,10 +1,15 @@
-# Compiler Optimization & Build Caching
+# 🛠️ Compiler Optimization & Build Caching
 
 _Last source review: 2026-12-08. Commands are lab examples; measure on your target._
 
 [Handbook](README.md) · [Code intelligence](code-intelligence-and-builds.md) · [Release engineering](release-engineering.md) · [Project playbooks](project-playbooks.md)
 
-## Choose the optimization target
+## 🎯 Purpose
+
+Measure what compiler optimization and caching change, with small labs.
+
+<a id="choose-the-optimization-target"></a>
+## 🔀 Choose The Optimization Target
 
 Compile time, runtime latency, throughput, memory and binary size are different objectives. Optimize against a measured bottleneck and preserve correctness, hardening, debugging and supported CPU compatibility.
 
@@ -22,7 +27,8 @@ Compile time, runtime latency, throughput, memory and binary size are different 
 
 Do not add -ffast-math, -Ofast or native CPU instructions indiscriminately. Floating-point semantics, compiler behavior and supported instruction sets matter; use the compiler documentation for the exact version. Do not remove stack protection, bounds checks, sanitizer coverage or signature verification to improve a benchmark.
 
-## Lab 1: compare GCC optimization levels
+<a id="lab-1-compare-gcc-optimization-levels"></a>
+## 🧪 Lab 1: Compare GCC Optimization Levels
 
 In a disposable Linux workspace with GCC installed, save this synthetic example as demo.c:
 
@@ -54,7 +60,8 @@ done
 
 All builds should print 499999500000 and return zero. This is a correctness/size demonstration, NOT a reliable runtime benchmark: the compiler may simplify the constant computation. For runtime measurements use representative externally supplied data, enough work to exceed timer resolution, repeat runs and check identical expected results. Record median, spread, input digest and hardware state.
 
-## Lab 2: LTO and PGO
+<a id="lab-2-lto-and-pgo"></a>
+## 🧪 Lab 2: LTO & PGO
 
 For GCC, using the same demo as a mechanics demonstration:
 
@@ -69,7 +76,8 @@ gcc -O2 -fprofile-use demo.c -o demo-pgo
 
 Keep profile-generation and profile-use output paths, build inputs and relevant options compatible. Treat missing/mismatched profile diagnostics as a failure. For a real project use representative inputs, preserve a separate validation set, test rare error paths, and compare against the non-PGO baseline. Clang uses a different instrumentation/merge flow; follow its documented options instead of mixing formats.
 
-## Lab 3: cold vs warm compiler cache
+<a id="lab-3-cold-vs-warm-compiler-cache"></a>
+## 🧪 Lab 3: Cold vs Warm Compiler Cache
 
 For a trusted existing CMake project with CMake, Ninja and ccache installed, use a dedicated new cache directory and build directory:
 
@@ -98,11 +106,13 @@ Run in a disposable checkout; clean removes generated build outputs. The second 
 
 Separate trusted release caches from untrusted PR caches; never cache secrets, signing keys or customer data. Verify a clean cache-free build and avoid restoring an executable as if it were a trusted release artifact. Remote caches require access control, integrity and retention policies.
 
-## Language and embedded notes
+<a id="language-and-embedded-notes"></a>
+## 📝 Language & Embedded Notes
 
 Rust: compare dev and release profiles, inspect Cargo profile options such as lto and codegen-units; use cargo test --release for optimized behavior when relevant. Go: inspect go build and go test caches with documented tools; measure PGO using representative CPU profiles. Python: profile first; interpreter optimizations, native extensions and packaging are separate issues. ESP-IDF: use idf.py size and target tests; measure heap, stack, flash, throughput and mount latency. Do not blindly reuse host GCC flags on ESP32 targets.
 
-## Record results
+<a id="record-results"></a>
+## 🗄️ Record Results
 
 Record commit, toolchain, OS/CPU, flags, cache state, jobs, input and digest, compile/link time, binary size, runtime and tests. Repeat cold and warm runs separately. Adopt only changes that meet acceptance and compatibility gates.
 
@@ -114,6 +124,14 @@ Record commit, toolchain, OS/CPU, flags, cache state, jobs, input and digest, co
 [CLI setup](../development-environment.md) · [Testing](../testing-and-delivery.md) · [Rust](../Rust/README.md) · [Circuit design](../../HardwareHacking/CircuitDesign/README.md) · [Supply chain](../../ContainerSecurity/software-supply-chain-assessment.md)
 
 **Lab verification (2026-12-08):** GCC 14.2.0 on Linux: all four optimization variants and LTO/PGO examples compiled, printed the expected sum, and exited successfully. Profile-use also passed with missing-profile warnings treated as errors. No runtime speedup is claimed. ccache was unavailable; the cache experiment was not run.
+
+## 📎 See Also
+
+- [Code Intelligence, Git Recovery & Build Efficiency](code-intelligence-and-builds.md)
+- [Automated Release Engineering & Software Distribution](release-engineering.md)
+- [Applied Engineering Playbooks: Security, IT Automation, Firmware & Repositories](project-playbooks.md)
+- [CLI & Reproducible Development Environments](../development-environment.md)
+- [Debugging, Testing, Secure Delivery & Maintenance](../testing-and-delivery.md)
 
 ---
 

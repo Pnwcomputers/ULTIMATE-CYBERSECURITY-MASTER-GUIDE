@@ -1,4 +1,4 @@
-# Physical Network Infrastructure & Structured Cabling
+# 🌐 Physical Network Infrastructure & Structured Cabling
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
@@ -8,14 +8,20 @@ _Reviewed: 2026-12-15. Conceptual elevations and installation planning examples;
 
 [Architecture handbook](./README.md) · [Cabling hub](../../Cabling/README.md) · [WAN/5G & HA](../redundant-network-architecture.md) · [Downloadable worksheets](./deployment-templates.md)
 
-## Design Before Installation
+## 🎯 Purpose
+
+Plan racks, patch panels, cabling, fiber and power for a network installation.
+
+<a id="design-before-installation"></a>
+## 📦 Design Before Installation
 
 Start with the floor plan, telecom demarcation, equipment locations, outlet count, application throughput, RF survey, available power, cooling, security requirements and recovery objectives. Produce three distinct drawings: physical cable/port paths, logical VLAN/routing/security paths, and power/failure domains. A logically redundant topology can still share a conduit, rack, UPS, building or utility service.
 
 > [!CAUTION]
 > Qualified personnel must approve structural support, rack anchoring, electrical circuits, grounding/bonding, firestopping, pathway ratings and code compliance. Follow manufacturer mounting, lifting, airflow, bend-radius and safety instructions. Do not work on energized electrical equipment, stare into optical connectors, climb towers or improvise grounding. Obtain authorization and a change window for live infrastructure.
 
-## Rack Layouts & Equipment Placement
+<a id="rack-layouts--equipment-placement"></a>
+## 🔌 Rack Layouts & Equipment Placement
 
 ![Illustrative front elevations of 12U and 24U network racks with labeled patch panels, switches, cable managers, shelves, growth space and UPS units near the bottom](../../assets/diagrams/network-rack-elevations.svg)
 
@@ -30,7 +36,8 @@ A rack unit (U) is 1.75 inches (44.45 mm) high; rack width does not establish us
 
 Mount heavy equipment low when compatible with manufacturer and rack instructions. Reserve space for patching and service access. Confirm airflow direction across devices, use blanking where appropriate to the cooling design, secure shelf-mounted equipment and keep cables away from fans. Record rack ID, top and bottom U, depth, weight and power feeds in the inventory. Do not assume unused U-space can support additional power or cooling load.
 
-## Patch Panels, Copper Drops & Cable Management
+<a id="patch-panels-copper-drops--cable-management"></a>
+## 🔌 Patch Panels, Copper Drops & Cable Management
 
 ![Two labeled structured copper paths from switch through patch cord, patch panel, permanent cable, jack and endpoint, including a PoE AP trunk](../../assets/diagrams/network-copper-patching.svg)
 
@@ -53,7 +60,8 @@ A passive patch panel terminates permanent runs; the switch provides forwarding,
 | Strain relief and bend radius | Prevent damaged copper pairs and optical attenuation |
 | Locked closets and panels | Restrict unauthorized physical access; monitor and log access where appropriate |
 
-## Fiber Backbone, MDF & IDF
+<a id="fiber-backbone-mdf--idf"></a>
+## 🌐 Fiber Backbone, MDF & IDF
 
 ![Two distinct optical routes from core switches in a main distribution frame to separate termination panels and local switches in two intermediate distribution frames](../../assets/diagrams/network-fiber-backbone.svg)
 
@@ -69,7 +77,8 @@ Inspection with suitable safe fiber tools, cleaning when needed and reinspection
 
 Dual uplinks require supported aggregation, spanning tree or routed links. Verify paths separately; a dual-homed single access switch remains a local failure domain. See [fiber optics & transceivers](../../Cabling/fiber-optics-and-transceivers.md) and [large network profiles](./large.md).
 
-## UPS, PDU & Power Domains
+<a id="ups-pdu--power-domains"></a>
+## 🔋 UPS, PDU & Power Domains
 
 ![Independent approved circuits feed separate UPS and power distribution units for dual-power-supply equipment; single-power equipment uses only one path](../../assets/diagrams/network-rack-power.svg)
 
@@ -88,7 +97,8 @@ A 25% planning reserve gives 337.5 W, before actual startup, power-factor, outle
 
 For a redundant pair, calculate load after one path fails. Do not daisy-chain UPS or PDUs unless explicitly approved by manufacturers and qualified electrical design. Coordinate generator transfer, shutdown signaling and staged recovery. Include both WAN modems and all switches/APs needed for critical traffic; powering the firewall alone cannot sustain internet access.
 
-## Physical Acceptance & As-Built Handoff
+<a id="physical-acceptance--as-built-handoff"></a>
+## ✅ Physical Acceptance & As-Built Handoff
 
 | Item | Required Evidence |
 |---|---|
@@ -102,7 +112,8 @@ For a redundant pair, calculate load after one path fails. Do not daisy-chain UP
 
 Retain sanitized diagrams and inventories; keep real cable routes, credentials, management addresses, carrier details and critical infrastructure layouts in restricted systems. Use the [deployment templates](./deployment-templates.md) to record evidence.
 
-## References & Further Reading
+<a id="references--further-reading"></a>
+## 📚 References & Further Reading
 
 - [Cisco Campus LAN/WLAN design](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html)
 - [Fluke Networks fiber inspection & certification](https://www.flukenetworks.com/edocs/white-paper-standard-compliant-certification-amp-best-practices)
@@ -110,6 +121,14 @@ Retain sanitized diagrams and inventories; keep real cable routes, credentials, 
 - [Installation environments](../../Cabling/installation-environments.md)
 - [Power, signal loss & amplification](../../Cabling/power-signal-loss-and-amplification.md)
 - [Network configuration workbook](./configuration-workbook.md)
+
+## 📎 See Also
+
+- [Redundant Network Architecture, WAN Failover & 5G Backup](../redundant-network-architecture.md)
+- [Network Deployment Templates & Documentation Pack](deployment-templates.md)
+- [Copper Network Cabling: Categories, Pinouts, Shielding & PoE](../../Cabling/copper-network-cabling.md)
+- [Fiber Optics & Transceivers: OM/OS Types, Connectors, SFP Families & Loss Budgets](../../Cabling/fiber-optics-and-transceivers.md)
+- [Large Networks — Architecture & Configuration Profiles](large.md)
 
 ---
 

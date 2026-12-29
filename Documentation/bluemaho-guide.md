@@ -1,17 +1,25 @@
-# BlueMaho: Legacy Bluetooth Toolkit, Source Review & Modern Alternatives
+# 🕰️ BlueMaho: Legacy Bluetooth Toolkit, Source Review & Modern Alternatives
 
 _Reference review: 2026-11-21. No legacy code was executed or devices tested._
+
+**⚡ Jump to:** [Legacy Software Risk Checklist](#️-legacy-software-risk-checklist) · [Safe Research Procedure](#️-safe-research-procedure)
 
 > [!CAUTION]
 > **Authorized use only.** BlueMaho includes historical Bluetooth reconnaissance and attack functionality. Do not run unknown or obsolete code on a trusted workstation, transmit probes at third-party devices, or assume old exploit checks are valid for modern Bluetooth stacks. See [Legal Notice](../LEGAL.md).
 
-## What BlueMaho Is
+## 🎯 Purpose
+
+Explain what the historical BlueMaho toolkit was, why it is not suited to current work, and what to use instead.
+
+<a id="what-bluemaho-is"></a>
+## 📌 What BlueMaho Is
 
 [BlueMaho](https://github.com/zenware/bluemaho) is a **historical Bluetooth security toolkit**, not a current broadly supported Bluetooth driver. Legacy versions combine discovery/information-gathering and older Bluetooth attack or vulnerability tests. Its source and old dependency descriptions must be reviewed before use.
 
 Use this page for historical research, defensive telemetry and comparison to currently maintained solutions. It is intentionally **not** a turnkey installation-and-attack recipe.
 
-## Features & Current Interpretation
+<a id="features--current-interpretation"></a>
+## 📌 Features & Current Interpretation
 
 | Historical Capability | Modern Interpretation | Safer Tool / Workflow |
 |---|---|---|
@@ -21,7 +29,8 @@ Use this page for historical research, defensive telemetry and comparison to cur
 | GUI-based device management | Legacy UI/dependency stack | Current supported tools or custom test fixtures |
 | Exploit/DoS modules | Potentially disruptive or obsolete | Read source offline; do not run against live devices |
 
-## Legacy Software Risk Checklist
+<a id="legacy-software-risk-checklist"></a>
+## ☑️ Legacy Software Risk Checklist
 
 | Risk | What to Verify |
 |---|---|
@@ -32,7 +41,8 @@ Use this page for historical research, defensive telemetry and comparison to cur
 | Source integrity | Repository provenance, dependency hashes, no automated updater |
 | Data handling | MAC addresses and discovery logs are potentially personal data |
 
-## Safe Research Procedure
+<a id="safe-research-procedure"></a>
+## ⚠️ Safe Research Procedure
 
 1. Read source and its README **offline**, using a disposable VM with no Bluetooth passthrough.
 2. Inspect import/dependency lists, command execution, network operations and any code that modifies adapter identity.
@@ -51,7 +61,8 @@ btmon --help
 
 These commands operate on the installed modern utilities, **not** BlueMaho. An absent legacy command does not indicate a defective adapter.
 
-## Choosing Replacement Tools
+<a id="choosing-replacement-tools"></a>
+## 🛠️ Choosing Replacement Tools
 
 | Need | Prefer |
 |---|---|

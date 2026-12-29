@@ -1,12 +1,19 @@
-# Copyable Developer Productivity Templates
+# 📝 Copyable Developer Productivity Templates
+
+**⚡ Jump to:** [Release Checklist](#️-release-checklist)
 
 **Advanced handbook:** [Reusable AI skills & instructions](reusable-ai-development-skills.md) · [Automated release engineering](release-engineering.md).
 
 [Handbook](README.md) · [Playbooks](project-playbooks.md) · [AI operating model](ai-development-operating-model.md) · [Script templates](../templates/README.md)
 
+## 🎯 Purpose
+
+Provide templates for issues, decisions, agent instructions, handoffs and releases.
+
 Copy into a project and replace placeholders. These are examples, not active GitHub configuration or executable skills.
 
-## Issue / task specification
+<a id="issue--task-specification"></a>
+## 💻 Issue / Task Specification
 
 ~~~markdown
 ## Outcome
@@ -26,7 +33,8 @@ Commands, fixtures, expected results.
 Limitations, approvals, fallback.
 ~~~
 
-## Architecture decision record
+<a id="architecture-decision-record"></a>
+## 🏗️ Architecture Decision Record
 
 ~~~markdown
 # ADR: [decision]
@@ -39,7 +47,8 @@ Validation: [test or measurement]
 Revisit when: [trigger]
 ~~~
 
-## Agent instruction / reusable skill specification
+<a id="agent-instruction--reusable-skill-specification"></a>
+## 🤖 Agent Instruction / Reusable Skill Specification
 
 ~~~text
 Name: focused-change-review
@@ -57,7 +66,8 @@ Output: findings by severity, file references, actual checks, next step.
 
 Adapt to the current client's skill/instruction specification; this is not an installable skill.
 
-## Task handoff
+<a id="task-handoff"></a>
+## 📝 Task Handoff
 
 ~~~markdown
 # Handoff
@@ -72,7 +82,8 @@ Next smallest task:
 Required approval:
 ~~~
 
-## Release checklist
+<a id="release-checklist"></a>
+## ☑️ Release Checklist
 
 - [ ] Criteria met and linked to evidence.
 - [ ] Correct platform/toolchain and dependency versions recorded.
@@ -84,7 +95,8 @@ Required approval:
 - [ ] Release approved; recovery limits documented.
 - [ ] Post-release smoke test and monitoring owner identified.
 
-## Benchmark record
+<a id="benchmark-record"></a>
+## 🛠️ Benchmark Record
 
 ~~~text
 Task / fixture:
@@ -101,6 +113,14 @@ Conclusion and limitations:
 ~~~
 
 [Development workflow](../development-workflow.md) · [Testing and delivery](../testing-and-delivery.md) · [AI acceptance criteria](../../AI/milestones-and-acceptance-criteria.md) · [AI reliability](../../AI/agent-reliability-and-recovery.md)
+
+## 📎 See Also
+
+- [Reusable AI Skills, Prompts & Project Instructions](reusable-ai-development-skills.md)
+- [Automated Release Engineering & Software Distribution](release-engineering.md)
+- [Applied Engineering Playbooks: Security, IT Automation, Firmware & Repositories](project-playbooks.md)
+- [AI Development Operating Model](ai-development-operating-model.md)
+- [Efficient Development, Testing & Release Workflow](../development-workflow.md)
 
 ---
 

@@ -1,10 +1,13 @@
-# M5StickC Plus2 — HackStarterPack lab integration
+# 🧪 M5StickC Plus2 — HackStarterPack Lab Integration
 
 *Original PNWC reference, reviewed November 3, 2026. Navigate: [Hardware Hacking](README.md) · [Main guide](../README.md) · [source register](../Documentation/upstream-security-projects-register.md).*
 
+## 🎯 Purpose
+
 The [HackStarterPack-M5StickCPlus2](https://github.com/flxppr/HackStarterPack-M5StickCPlus2) gathers IR signal files, Sub-GHz samples, BLE/USB keyboard scripts, captive-portal templates and tutorials. It is a **collection of untrusted references**, not a firmware release or a preapproved set of penetration-testing payloads. This guide integrates the useful concepts with the existing PNWC chapters **without copying third-party scripts, radio files or brand assets**.
 
-## Choose Firmware For The Exact Board
+<a id="choose-firmware-for-the-exact-board"></a>
+## 🔀 Choose Firmware For The Exact Board
 
 | Resource | Role & Compatibility Boundary |
 |---|---|
@@ -14,14 +17,16 @@ The [HackStarterPack-M5StickCPlus2](https://github.com/flxppr/HackStarterPack-M5
 | [ESP32 Bit Pirate](./esp32-bit-pirate.md) | Requires a supported ESP32-S3 board; the original ESP32-based StickC Plus2 is not an S3 target. |
 | [Pico-Ducky](./pico-ducky-lab.md) | Separate Pico USB HID lab, useful when a dedicated native USB device is required. |
 
-## Firmware Catalog & Installers
+<a id="firmware-catalog--installers"></a>
+## 📦 Firmware Catalog & Installers
 
 | Resource | Description |
 |---|---|
 | [ESP32 & Related Firmware Catalog](../Documentation/esp32-security-firmware-catalog.md) | Primary upstream projects, supported targets, use-cases & dated activity notes |
 | [Firmware Web Flashers](../Documentation/firmware-web-flashers.md) | Dedicated installers plus a separate multi-device/multi-firmware reference |
 
-## Confirm exact hardware and firmware
+<a id="confirm-exact-hardware-and-firmware"></a>
+## 💾 Confirm Exact Hardware & Firmware
 
 [M5Stack's StickC-Plus2 specification](https://docs.m5stack.com/en/core/StickC-Plus2) identifies SKU **K016-P2**, ESP32-PICO-V3-02, a built-in **IR transmitter**, 2.4 GHz Wi-Fi, USB-C and exposed GPIO. The Plus2 is **not** the original StickC Plus, M5Cardputer or ESP32-S3. It has **no onboard CC1101, NRF24, GPS, or native USB HID peripheral**. Feature menus and radio compatibility depend on installed firmware.
 
@@ -39,7 +44,8 @@ With Bruce firmware, use the [official CC1101 module guide](https://wiki.bruce.c
 
 ![Side-by-side comparison of the Bruce Legacy SPI and Shared SPI CC1101 pin assignments. GDO0/MISO alternatives vary by board; verify the exact Plus2 revision and firmware profile before connecting or powering the module.](./images/m5stick-cc1101-spi-profiles.svg)
 
-## Source map and adoption decisions
+<a id="source-map-and-adoption-decisions"></a>
+## ⚙️ Source Map & Adoption Decisions
 
 | Source folder | Use in this guide | Constraints |
 | --- | --- | --- |
@@ -51,7 +57,8 @@ With Bruce firmware, use the [official CC1101 module guide](https://wiki.bruce.c
 
 **Provenance:** The IR folder credits *veroleone/M5-IR*, Sub-GHz credits *samallx*, and portal material includes work by other authors. No root LICENSE file appeared in the upstream root reviewed on November 3. A GitHub link does not grant rights to redistribute. Retain links/attribution and assess individual licenses before any file import.
 
-## Repeatable, non-disruptive lab exercises
+<a id="repeatable-non-disruptive-lab-exercises"></a>
+## 🏋️ Repeatable, Non-Disruptive Lab Exercises
 
 1. **Scope and setup:** identify owned test devices, written authorization and stop contact; use the [client assessment blueprint](../PlayBooks/assessment-service-integration-map.md). Record Plus2 board revision, Bruce/other firmware version, accessory model, power and wiring, screenshots and expected cleanup.
 2. **Infrared:** choose a noncritical TV/IR receiver you own. Send a harmless command (volume adjustment) using an understood IR format. Record result and physical distance. The Plus2 includes an emitter, not a proven IR capture receiver.
@@ -60,13 +67,22 @@ With Bruce firmware, use the [official CC1101 module guide](https://wiki.bruce.c
 5. **Captive portal:** use an isolated lab AP and an original, plainly labeled *PNWC Training Portal* with informed consent and a dummy acknowledgment button. No password fields, tokens, private identifiers, copied vendor marks or unsuspecting users.
 6. **Defensive review:** observe *normal* connect/disconnect traffic using the [Kismet/Wazuh wireless lab](../IncidentResponse/IDS%26IPS/kismet-wazuh-wireless-lab.md) or [Wireshark deauth guide](../Documentation/wifi-deauthentication-detection.md). Use synthetic/offline captures for malicious flood scenarios, not real disruption.
 
-## Risks, evidence and verification boundaries
+<a id="risks-evidence-and-verification-boundaries"></a>
+## ⚠️ Risks, Evidence & Verification Boundaries
 
 The source includes disruptive keyboard loops, BLE spam, intentional GUI crashes, phishing themes, Wi-Fi deauthentication and radio jamming topics. **None are imported or authorized for client use.** In the US, radio jamming is generally unlawful even with customer permission. A described capability is **not** proof that a board, accessory, specific firmware version or source file was bench-tested.
 
 For each lab record: **authorization ID · owned target · board/firmware · addon revision · pinout source · upstream artifact URL/hash · expected outcome · observed result · defensive logs · cleanup**.
 
 **Related guides:** [Bruce](../Documentation/bruce_firmware.md) · [Evil-M5 / Cardputer (different board)](../Documentation/evil_m5.md) · [SDR](../SDR/README.md) · [Wardriving](../Wardriving/README.md) · [USB HID](../Scripts/Ducky/README.md) · [Device-first firmware references](../firmware-hardware-compatibility.md) · [Legal](../LEGAL.md).
+
+## 📎 See Also
+
+- [Security Project Source Register & Integration Coverage](../Documentation/upstream-security-projects-register.md)
+- [Bruce Firmware: A Multi-Radio Offensive Platform For ESP32 Hardware](../Documentation/bruce_firmware.md)
+- [NEMO Firmware: M5Stack Setup & Observation Lab](../Documentation/nemo-firmware.md)
+- [The M5Cardputer & Evil-M5Project](../Documentation/evil_m5.md)
+- [ESP32 Bit Pirate: Protocol Bench Setup](esp32-bit-pirate.md)
 
 ---
 

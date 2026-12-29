@@ -4,36 +4,26 @@
 [Networking Hub](../Networking/README.md) · [Parent Section](README.md)
 <!-- /networking-navigation -->
 
+**⚡ Jump to:** [Wireless Assessment Quick Reference](#-wireless-assessment-quick-reference) · [5. Repeatable End-to-End Lab Procedure](#-5-repeatable-end-to-end-lab-procedure)
+
 **Section index:** [Technical Documentation](README.md)
 
 [Device Setup & Defensive Checkout](./portable-device-checkouts.md#oui-spy-unified-blue) · [SD Card Data & Resources](./portable-device-sd-data.md)
 
-## Firmware Selection For The Lab
-
-Choose the firmware by the required observation and its evidence output before
-introducing controlled activity. Use owned APs/beacons and confirm any scan or
-management interface that transmits; none of these names guarantees passive operation.
-
-| Resource | Role & Compatibility Boundary |
-|---|---|
-| [GhostESP Revival](./ghostesp-revival.md) | Wi-Fi/BLE observation and target-dependent capture; preserve originals before conversion. |
-| [C5 Wardriver](../Wardriving/esp32-c5-wardriver.md) | GPS/SD survey sessions; distinguish scanning Nodes from the Core logger. |
-| [Piglet](../Wardriving/piglet.md) | Local survey and mesh workflows; review boot, home-return and live upload settings. |
-| [NEMO](./nemo-firmware.md) | Compact M5Stack lab; verify board-specific SD and USB functions. |
-| [BLE Capture / Sniffle](./ble-capture-sniffle.md) | Independent owned-beacon BLE packet evidence; ESP device discovery is not equivalent. |
-| [LAB5 C5 Monster / JanOS](#lab5-c5-monster--projectzero-janos-field-assessment) | Independent ESP32-C5 radio, Cardputer/Tab5/Flipper clients, SD and WebUI validation, eight labs. |
-| [Evil-M5](./evil_m5.md#evil-m5-firmware-qualification--authorized-deployment-labs) | Separate M5Stack firmware with board-specific SD and eight qualification labs; not JanOS. |
-
 ## 🎯 Purpose
+
 Provide an authorized wireless assessment reference for portable Wi-Fi/BLE and Sub-GHz tools, including Pwnagotchi, ESP32 Marauder-compatible hardware, OUI-SPY/Unified Blue, LAB5 C5, and Flipper/CC1101 workflows, with MikroTik and Linux workstation evidence handling.
 
 ## ⚙️ Function
+
 Distinguish tool roles, mode-specific radio behavior, observation vantage points, capture outputs, platform compatibility, and evidence preservation. The named platforms do not share one firmware or guarantee passive operation.
 
 ## 🏆 Goal
+
 Create a repeatable wireless-testing workflow in which every action is scoped, every capture has a known observation point, and every conclusion is supported by evidence from the correct network or radio layer.
 
 ## 📋 When To Use
+
 - Building an isolated wireless-security lab
 - Comparing portable microcontroller tools with full Linux-based workflows
 - Testing Wi-Fi management-frame protections and client behavior
@@ -76,9 +66,43 @@ Portable devices can handle specialized collection and testing tasks in a compac
 
 > **Important:** Use these tools only on networks, radios, and devices that you own or are explicitly authorized to test. Isolate the lab, define the scope, use the minimum transmit power necessary, and stop immediately if testing affects anything outside the authorized environment.
 
----
+## 📑 Table Of Contents
 
-## Wireless Assessment Quick Reference
+- [Firmware Selection For The Lab](#-firmware-selection-for-the-lab)
+- [Wireless Assessment Quick Reference](#-wireless-assessment-quick-reference)
+- [Microcontroller Wireless Assessment Reference Guide](#️-microcontroller-wireless-assessment-reference-guide)
+- [1. Automated Wi-Fi Discovery & Collection: Pwnagotchi](#-1-automated-wi-fi-discovery--collection-pwnagotchi)
+- [2. Active Wi-Fi Testing: ESP32 Marauder & Related Platforms](#-2-active-wi-fi-testing-esp32-marauder--related-platforms)
+- [3. Sub-GHz Exploration: Flipper Zero & CC1101 Radios](#-3-sub-ghz-exploration-flipper-zero--cc1101-radios)
+- [4. Using MikroTik As The Observation Point](#-4-using-mikrotik-as-the-observation-point)
+- [5. Repeatable End-to-End Lab Procedure](#-5-repeatable-end-to-end-lab-procedure)
+- [6. Exporting Pwnagotchi PCAP Files](#-6-exporting-pwnagotchi-pcap-files)
+- [7. Suggested Test Record](#-7-suggested-test-record)
+- [OUI-SPY Unified Blue — Authorized Detection Labs](#️-oui-spy-unified-blue--authorized-detection-labs)
+- [LAB5 C5 Monster & projectZero JanOS Field Assessment](#-lab5-c5-monster--projectzero-janos-field-assessment)
+- [8. Defensive Takeaways](#️-8-defensive-takeaways)
+- [Security & Ethical Considerations](#️-security--ethical-considerations)
+- [See Also](#-see-also)
+
+<a id="firmware-selection-for-the-lab"></a>
+## 🧪 Firmware Selection For The Lab
+
+Choose the firmware by the required observation and its evidence output before
+introducing controlled activity. Use owned APs/beacons and confirm any scan or
+management interface that transmits; none of these names guarantees passive operation.
+
+| Resource | Role & Compatibility Boundary |
+|---|---|
+| [GhostESP Revival](./ghostesp-revival.md) | Wi-Fi/BLE observation and target-dependent capture; preserve originals before conversion. |
+| [C5 Wardriver](../Wardriving/esp32-c5-wardriver.md) | GPS/SD survey sessions; distinguish scanning Nodes from the Core logger. |
+| [Piglet](../Wardriving/piglet.md) | Local survey and mesh workflows; review boot, home-return and live upload settings. |
+| [NEMO](./nemo-firmware.md) | Compact M5Stack lab; verify board-specific SD and USB functions. |
+| [BLE Capture / Sniffle](./ble-capture-sniffle.md) | Independent owned-beacon BLE packet evidence; ESP device discovery is not equivalent. |
+| [LAB5 C5 Monster / JanOS](#lab5-c5-monster--projectzero-janos-field-assessment) | Independent ESP32-C5 radio, Cardputer/Tab5/Flipper clients, SD and WebUI validation, eight labs. |
+| [Evil-M5](./evil_m5.md#evil-m5-firmware-qualification--authorized-deployment-labs) | Separate M5Stack firmware with board-specific SD and eight qualification labs; not JanOS. |
+
+<a id="wireless-assessment-quick-reference"></a>
+## ⚡ Wireless Assessment Quick Reference
 
 | Stage | Recommended Tool | Primary Role | Typical Output |
 | :--- | :--- | :--- | :--- |
@@ -88,13 +112,13 @@ Portable devices can handle specialized collection and testing tasks in a compac
 | Network-side observation | [MikroTik RouterOS Device](https://a.co/d/0gQ8joO6) | Router/interface capture, logs, client state, and network-response monitoring | PCAP files, RouterOS logs, and interface statistics |
 | Detailed analysis and reporting | [Linux](https://www.linux.org/) workstation | [Wireshark](https://www.wireshark.org/) analysis, timeline correlation, capture preservation, and reporting | Findings, screenshots, notes, and final report |
 
----
-
-## Microcontroller Wireless Assessment Reference Guide
+<a id="microcontroller-wireless-assessment-reference-guide"></a>
+## 🛡️ Microcontroller Wireless Assessment Reference Guide
 
 Use the portable tools to create controlled activity, MikroTik and an independent monitor-mode sensor to observe the results, and the Linux workstation to preserve and analyze the evidence. Run only one controlled test at a time so each behavior can be tied to a specific action and timestamp.
 
-## 1. Automated Wi-Fi Discovery and Collection: Pwnagotchi
+<a id="1-automated-wi-fi-discovery-and-collection-pwnagotchi"></a>
+## 🤖 1. Automated Wi-Fi Discovery & Collection: Pwnagotchi
 
 The Pwnagotchi is an automated Wi-Fi auditing platform commonly built around a Raspberry Pi Zero W and powered by Bettercap. It uses an A2C reinforcement-learning model to adjust its channel-hopping and collection behavior based on the surrounding wireless environment.
 
@@ -128,9 +152,8 @@ For this reason, **Pwnagotchi should not automatically be described as passive**
 - WPA3-SAE does not use the same WPA/WPA2 four-way-handshake auditing workflow.
 - Hardware support, plugins, and paths can vary between Pwnagotchi images and community-maintained releases.
 
----
-
-## 2. Active Wi-Fi Testing: ESP32 Marauder and Related Platforms
+<a id="2-active-wi-fi-testing-esp32-marauder-and-related-platforms"></a>
+## 🧪 2. Active Wi-Fi Testing: ESP32 Marauder & Related Platforms
 
 ESP32 Marauder is a portable Wi-Fi and Bluetooth assessment firmware with capabilities that vary by ESP32 model, board design, firmware release, and build configuration. It can run on supported standalone ESP32 hardware and on certain ESP32-based accessories designed to work with the Flipper Zero.
 
@@ -172,9 +195,8 @@ Useful defensive questions include:
 
 > **Captive Portal Safety:** Use lab-only accounts and synthetic credentials. Never collect or retain real passwords. Document participant consent, data handling, and deletion procedures before an awareness exercise.
 
----
-
-## 3. Sub-GHz Exploration: Flipper Zero and CC1101 Radios
+<a id="3-sub-ghz-exploration-flipper-zero-and-cc1101-radios"></a>
+## 📡 3. Sub-GHz Exploration: Flipper Zero & CC1101 Radios
 
 The Flipper Zero includes a Sub-GHz transceiver based on the CC1101. It can also use supported external CC1101 modules, which may provide different antennas, front-end characteristics, or physical placement options.
 
@@ -201,9 +223,8 @@ Signal replay should be limited to owned, isolated, and explicitly authorized st
 - Receiving a signal does not mean transmission is legal on that frequency.
 - Flipper Zero is not a substitute for a calibrated spectrum analyzer or software-defined radio when precise RF measurements are required.
 
----
-
-## 4. Using MikroTik as the Observation Point
+<a id="4-using-mikrotik-as-the-observation-point"></a>
+## 🔄 4. Using MikroTik As The Observation Point
 
 The MikroTik router can serve as a central source of network-side evidence. RouterOS can provide packet captures, wireless registration information, interface counters, logs, client state, DHCP activity, firewall events, and traffic behavior before, during, and after each controlled test.
 
@@ -219,18 +240,18 @@ To examine raw 802.11 management frames, use one of the following where supporte
 
 The precise MikroTik capability depends on the router model, radio chipset, RouterOS version, wireless package, and selected interface. Confirm that the resulting PCAP contains radiotap or 802.11 headers before treating it as an over-the-air capture.
 
----
+<a id="5-repeatable-end-to-end-lab-procedure"></a>
+## 🧪 5. Repeatable End-to-End Lab Procedure
 
-## 5. Repeatable End-to-End Lab Procedure
-
-### 5.1 Define and Isolate the Scope
+<a id="51-define-and-isolate-the-scope"></a>
+### 5.1 Define & Isolate The Scope
 
 - Record the authorized SSIDs, BSSIDs, client MAC addresses, channels, frequencies, and physical test area.
 - Exclude neighboring networks and unrelated devices.
 - Use a dedicated lab SSID, synthetic accounts, and non-production clients.
 - Disable automatic test behavior that cannot be constrained to the approved targets.
 
-### 5.2 Capture a Baseline
+### 5.2 Capture A Baseline
 
 Before transmitting test traffic:
 
@@ -249,7 +270,8 @@ Use one device and one test condition at a time. Keep the duration short and rec
 - Transmit power and antenna, when known.
 - Expected behavior and actual behavior.
 
-### 5.4 Stop and Preserve Evidence
+<a id="54-stop-and-preserve-evidence"></a>
+### 5.4 Stop & Preserve Evidence
 
 - Stop all transmitting tools.
 - Stop the packet captures.
@@ -257,7 +279,8 @@ Use one device and one test condition at a time. Keep the duration short and rec
 - Preserve an untouched original of each capture.
 - Calculate file hashes if the captures will support a formal report.
 
-### 5.5 Analyze and Correlate
+<a id="55-analyze-and-correlate"></a>
+### 5.5 Analyze & Correlate
 
 Useful Wireshark display filters for a raw 802.11 capture include:
 
@@ -280,13 +303,12 @@ Correlate the timestamps across:
 - The access point's association or security logs.
 - The test client's operating-system logs.
 
----
-
-## 6. Exporting Pwnagotchi PCAP Files
+<a id="6-exporting-pwnagotchi-pcap-files"></a>
+## 📌 6. Exporting Pwnagotchi PCAP Files
 
 Pwnagotchi commonly stores captures in `/root/handshakes/`. The exact path, account name, IP address, and permissions can differ between images, so verify them on the device before relying on the following example.
 
-### 6.1 Connect over USB
+### 6.1 Connect Over USB
 
 1. Connect the Raspberry Pi's **USB data port** to the workstation with a data-capable cable.
 2. Configure the new host network interface as `10.0.0.1/24` if the image uses the traditional Pwnagotchi USB-network configuration.
@@ -299,7 +321,7 @@ ssh pi@10.0.0.2
 
 Change any default password during initial setup and prefer SSH key authentication.
 
-### 6.2 Verify the Capture Directory
+### 6.2 Verify The Capture Directory
 
 From the Pwnagotchi shell:
 
@@ -309,7 +331,7 @@ sudo find /root/handshakes -maxdepth 1 -type f -printf '%f\n'
 
 If the directory is different, locate the configured handshake directory and substitute that path in the remaining commands.
 
-### 6.3 Create a Transfer Archive
+### 6.3 Create A Transfer Archive
 
 From the Linux, macOS, or Windows workstation, create a temporary archive in the Pwnagotchi user's home directory:
 
@@ -340,7 +362,8 @@ This cleanup command does **not** delete the original files in `/root/handshakes
 
 > **Windows Note:** Current versions of OpenSSH provide `ssh` and `scp`, and current Windows releases commonly include `tar`. WinSCP or another SFTP client can also be used after the files are staged somewhere the configured user can read.
 
-### 6.4 Preserve and Review the Captures
+<a id="64-preserve-and-review-the-captures"></a>
+### 6.4 Preserve & Review The Captures
 
 - Keep the exported archive as the untouched source copy.
 - Extract a separate working copy for Wireshark analysis.
@@ -348,9 +371,8 @@ This cleanup command does **not** delete the original files in `/root/handshakes
 - Remove any accidental out-of-scope captures.
 - Perform password-strength testing only against credentials and networks included in the written scope.
 
----
-
-## 7. Suggested Test Record
+<a id="7-suggested-test-record"></a>
+## 🧪 7. Suggested Test Record
 
 Use a consistent record for every lab run:
 
@@ -372,9 +394,8 @@ Relevant timestamps:
 Mitigation or follow-up:
 ```
 
----
-
-## OUI-SPY Unified Blue — Authorized Detection Labs
+<a id="oui-spy-unified-blue--authorized-detection-labs"></a>
+## ⚠️ OUI-SPY Unified Blue — Authorized Detection Labs
 
 **Where this belongs:** OUI-SPY is a specialized **defensive/observation** ESP32 platform and detection family, not a variant of Marauder, Bruce, Biscuit, or Raspberry Pi RaspyJack. Its primary references are [OUI-SPY project](https://github.com/colonelpanichacks/oui-spy) and [Unified Blue firmware](https://github.com/colonelpanichacks/oui-spy-unified-blue). Device names, firmware modes and AP credentials change with builds; verify the installed revision. The current Unified Blue upstream describes six numbered modes, including Detector, Foxhunter, Flock-You WiFi, PCAP, Sky Spy and BLE Sniff.
 
@@ -470,7 +491,8 @@ sha256sum /path/to/authorized-lab.pcap
 
 **Report:** board revision, firmware build, active mode, selector/AP state, scoped beacon/AP ID, source type, timestamp, signal limitations, matched signature and method, independent corroboration, file hash if any, false-positive notes, retention and remediation. Keep identifiers of bystanders out of shared reports.
 
-## LAB5 C5 Monster & projectZero JanOS Field Assessment
+<a id="lab5-c5-monster--projectzero-janos-field-assessment"></a>
+## 📌 LAB5 C5 Monster & projectZero JanOS Field Assessment
 
 _Source-checked November 11, 2026 against the [LAB5 / C5Lab project list](https://github.com/C5Lab), [projectZero upstream](https://github.com/C5Lab/projectZero), [projectZero wiki](https://github.com/C5Lab/projectZero/wiki), [M5MonsterC5 Cardputer ADV](https://github.com/C5Lab/M5MonsterC5-CardputerADV) and [M5MonsterC5 Tab5](https://github.com/C5Lab/M5MonsterC5-Tab5). This is a repeatable **lab procedure**, not a claim that the hardware was physically tested._
 
@@ -616,7 +638,8 @@ Choose a **single** operator UI for one assessment and document it, rather than 
 
 **Primary resources:** [LAB5 organization](https://github.com/C5Lab) · [projectZero / JanOS](https://github.com/C5Lab/projectZero) · [projectZero wiki](https://github.com/C5Lab/projectZero/wiki) · [JanOS + FAP flashers](https://c5lab.github.io/projectZero/) · [Cardputer ADV companion](https://github.com/C5Lab/M5MonsterC5-CardputerADV) · [Tab5 companion](https://github.com/C5Lab/M5MonsterC5-Tab5) · [Mate WebClient](https://github.com/C5Lab/Mate) · [Evil-M5](./evil_m5.md).
 
-## 8. Defensive Takeaways
+<a id="8-defensive-takeaways"></a>
+## 🛡️ 8. Defensive Takeaways
 
 This workflow is most useful when each portable device has a clearly defined role:
 
@@ -629,9 +652,8 @@ This workflow is most useful when each portable device has a clearly defined rol
 
 The goal is not simply to generate wireless activity. The goal is to create a repeatable experiment in which every action has a timestamp, every capture has a known vantage point, and every conclusion is supported by evidence from the correct layer.
 
----
-
-## Security and Ethical Considerations ⚠️
+<a id="security-and-ethical-considerations-️"></a>
+## ⚠️ Security & Ethical Considerations
 
 **IMPORTANT**: These tools are for **authorized security testing only**. Deauthentication, beacon flooding, captive-portal testing, and Sub-GHz transmission can disrupt nearby systems or violate laws and regulations. Always:
 
@@ -651,8 +673,6 @@ The goal is not simply to generate wireless activity. The goal is to create a re
 - Testing networks, radios, and devices you own
 - Controlled employee-awareness exercises with informed approval
 - Educational labs and CTF environments designed for wireless testing
-
----
 
 <a id="related-resources"></a>
 <a id="related-files-in-this-repo"></a>

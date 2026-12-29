@@ -278,7 +278,8 @@ This directory contains **comprehensive security checklists, assessment template
 3. **Gather proportionate evidence:** Prefer configuration review and benign validation. Record source, time, environment, expected impact, and uncertainty; collect only what the engagement requires.
 4. **Escalate safely:** Stop if scope is unclear, an unexpected impact occurs, or sensitive data is encountered. Use the agreed contact and incident process.
 5. **Report and close:** Separate verified findings from leads, explain limitations, recommend owner-approved remediation, and retain or dispose of evidence under the engagement terms. Retest only when authorized.
-### For Red Team and Adversary Simulation Teams
+<a id="for-red-team-and-adversary-simulation-teams"></a>
+### For Red Team & Adversary Simulation Teams
 
 1. **Agree on objectives and rules:** Confirm the written authorization, exact scope, permitted simulations, time window, safety limits, notification path, and cleanup responsibilities.
 2. **Choose proportionate scenarios:** Map objectives to relevant behaviors and expected defensive evidence. Prefer synthetic fixtures or benign emulation when they can answer the question with less risk.
@@ -334,7 +335,8 @@ These security checklists contain attack techniques and methodologies for:
 
 ### Legal Requirements For Security Testing
 
-#### Authorization and Rules of Engagement
+<a id="authorization-and-rules-of-engagement"></a>
+#### Authorization & Rules Of Engagement
 
 For active security testing, obtain approval in a form accepted by the system owner and consistent with applicable law, contracts, and organizational policy. NIST describes rules of engagement as the constraints and guidelines established before a test. The points below are planning prompts, not a universal legal checklist or a substitute for counsel.
 
@@ -413,7 +415,7 @@ the applicable law and consequences depend on the jurisdiction and conduct.
 
 ---
 
-### Technique-specific Warnings
+### Technique-Specific Warnings
 
 #### Credential Dumping & Theft
 

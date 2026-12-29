@@ -1,4 +1,4 @@
-# Spanning Tree Troubleshooting Playbook
+# 🩹 Spanning Tree Troubleshooting Playbook
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,14 +6,19 @@
 
 _Last reviewed: 2026-12-11_
 
-[Playbook index](README.md) · [Network CLI library](../README.md) · [Protocol library](../protocols/README.md) · [Field cheat sheet](../cheat-sheet.md)
-
-Use this for a suspected Layer 2 loop (broadcast storm, MAC addresses flapping between ports, switches at high CPU), for a port that blocks unexpectedly, or for brief outages every time a device is plugged in.
+**⚡ Jump to:** [Decision Path](#-decision-path) · [Step By Step](#-step-by-step) · [Commands By Platform](#️-commands-by-platform)
 
 > [!NOTE]
 > Every command in the tables displays state. Nothing here was executed on production devices. During an active storm the first priority is to stop it; see "During a Loop" below.
 
-## Decision Path
+[Playbook index](README.md) · [Network CLI library](../README.md) · [Protocol library](../protocols/README.md) · [Field cheat sheet](../cheat-sheet.md)
+
+## 🎯 Purpose
+
+Use this for a suspected Layer 2 loop (broadcast storm, MAC addresses flapping between ports, switches at high CPU), for a port that blocks unexpectedly, or for brief outages every time a device is plugged in.
+
+<a id="decision-path"></a>
+## 🔀 Decision Path
 
 ```text
 Is there a storm right now? (interfaces saturated, MACs flapping, management slow)
@@ -28,7 +33,8 @@ Is there a storm right now? (interfaces saturated, MACs flapping, management slo
                              no  -> spanning tree is healthy; look elsewhere
 ```
 
-## Step by Step
+<a id="step-by-step"></a>
+## 🔄 Step By Step
 
 1. **Identify the root bridge** from any switch, and check it against the design. Every switch should name the same root for a given VLAN or instance.
 2. **Read port roles and states** on the switches at each end of every redundant link: root, designated, alternate or backup; forwarding or discarding.
@@ -36,7 +42,8 @@ Is there a storm right now? (interfaces saturated, MACs flapping, management slo
 4. **Count topology changes** and find where the most recent one came from. A port that generates them constantly is usually a host port not configured as an edge port.
 5. **Look for filtered BPDUs.** A link where neither end blocks and neither sees a neighbor's BPDUs is a loop waiting for a cable.
 
-## During a Loop
+<a id="during-a-loop"></a>
+## 💻 During A Loop
 
 > [!CAUTION]
 > These are emergency actions and they are changes. Take them under your incident process, with console access, and record each one.
@@ -46,7 +53,8 @@ Is there a storm right now? (interfaces saturated, MACs flapping, management slo
 3. Wait for the storm to subside and management access to return before collecting state.
 4. Do not reboot switches as a fix: the loop returns when they come back, and logs are lost.
 
-## Commands by Platform
+<a id="commands-by-platform"></a>
+## ⌨️ Commands By Platform
 
 | Platform | Spanning-Tree State | Supporting Evidence |
 |---|---|---|
@@ -63,7 +71,8 @@ Is there a storm right now? (interfaces saturated, MACs flapping, management slo
 
 A Linux bridge has spanning tree **off** by default, and Proxmox VE bridges are normally created that way. Two bridge ports that reach the same upstream switch without a bond form a loop the host will not prevent.
 
-## Reading the Evidence
+<a id="reading-the-evidence"></a>
+## 🧾 Reading The Evidence
 
 | Observation | Likely Cause | Next |
 |---|---|---|
@@ -77,7 +86,8 @@ A Linux bridge has spanning tree **off** by default, and Proxmox VE bridges are 
 | Short outage across a VLAN after any link change | Classic STP timers (30 to 50 seconds) in use | Confirm RSTP or MSTP is running on every switch in the path |
 | MSTP switches each claim to be root | Region name, revision or VLAN mapping differs | Compare the MST configuration digest |
 
-## In a Capture
+<a id="in-a-capture"></a>
+## 🌐 In A Capture
 
 Capture on the redundant link itself. See [Spanning tree](../protocols/stp.md).
 
@@ -89,7 +99,8 @@ Capture on the redundant link itself. See [Spanning tree](../protocols/stp.md).
 | `stp.version == 0` | Classic STP speakers that force neighbors to fall back |
 | `eth.dst.ig == 1` | Broadcast and multicast frames; an extreme rate confirms a storm |
 
-## Changes That Need Approval
+<a id="changes-that-need-approval"></a>
+## 🆕 Changes That Need Approval
 
 - Bridge priority, port cost, mode, edge-port, BPDU guard, root guard or loop guard configuration.
 - Shutting or re-enabling a link outside an incident.

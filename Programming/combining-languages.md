@@ -1,4 +1,4 @@
-# Combining Languages: Patterns, Compatibility & Pitfalls
+# 🔗 Combining Languages: Patterns, Compatibility & Pitfalls
 
 _Last reviewed: 2026-12-06_
 
@@ -6,13 +6,18 @@ _Last reviewed: 2026-12-06_
 
 **Prerequisites:** [Languages Compared](./languages-compared.md); comfort running commands in a terminal.
 
+## 🎯 Purpose
+
+Show how to combine shells, scripting languages, compiled tools and databases without fragile hand-offs.
+
 Most useful automation mixes languages: a shell starts things, Python or PowerShell does the thinking, a compiled tool does the heavy lifting, and a database or SIEM stores the result. Languages rarely talk to each other directly. They agree on a **boundary**, such as a file, a stream of JSON, an exit code or an HTTP API.
 
 ![Six ways programs in different languages exchange work, from loosest to tightest coupling: files on disk, pipes carrying JSON Lines, a child process with an argument list and exit code, a network API, an embedded scripting engine inside a host application, and a foreign function interface calling a native library in the same process.](../assets/diagrams/programming-interop-patterns.svg)
 
 *Prefer the loosest coupling that does the job. Each step to the right trades safety and portability for speed or convenience.*
 
-## Integration Patterns
+<a id="integration-patterns"></a>
+## 💻 Integration Patterns
 
 | Pattern | How It Works | Use It When | Example In This Repository |
 |---|---|---|---|
@@ -33,7 +38,8 @@ Every tool in [`programs/`](./complete-programs.md) follows the same contract, w
 4. **UTF-8 text, LF line endings, UTC timestamps in ISO 8601.**
 5. **No secrets on the command line**: use a file with tight permissions or an environment variable read by the program.
 
-## Working Examples
+<a id="working-examples"></a>
+## 🧪 Working Examples
 
 All of these were run against this repository's programs. Start in `Programming/programs/`.
 
@@ -128,7 +134,8 @@ PY
 
 Quoting the heredoc marker (`'PY'`) stops Bash from expanding `$` inside the Python code. Pass data as arguments (`"$logfile"`), never by pasting it into the code text.
 
-## Compatible & Incompatible Combinations
+<a id="compatible--incompatible-combinations"></a>
+## 💻 Compatible & Incompatible Combinations
 
 | Combination | Status | What Goes Wrong | Fix |
 |---|---|---|---|
@@ -148,7 +155,8 @@ Quoting the heredoc marker (`'PY'`) stops Bash from expanding `$` inside the Pyt
 | Locale-formatted numbers | ⚠️ Wrong values | `1.234,5` vs `1,234.5` | Exchange numbers as plain JSON numbers, not formatted text |
 | Secrets passed as arguments | ❌ Leaks | Visible in `ps`, shell history, logs | Read from a protected file, a secrets manager or an environment variable |
 
-## Choosing The Boundary
+<a id="choosing-the-boundary"></a>
+## ⚠️ Choosing The Boundary
 
 | Question | If Yes | If No |
 |---|---|---|

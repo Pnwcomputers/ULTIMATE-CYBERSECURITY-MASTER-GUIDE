@@ -1,4 +1,8 @@
-# Ethical CTF, research and professional assessment training pathways
+# 🎓 Ethical CTF, Research & Professional Assessment Training Pathways
+
+## 🎯 Purpose
+
+Point readers to legal training labs, and give one report format for each exercise.
 
 _2026-11-03 · [PlayBooks](README.md) · [Main guide](../README.md)._
 
@@ -13,7 +17,8 @@ The following education paths are drawn from [Awesome-Hacking](https://github.co
 | Isolated systems lab | [h4cker lab resources](https://github.com/The-Art-of-Hacking/h4cker/tree/master/build-your-own-lab), [Vulhub](https://github.com/vulhub/vulhub), [Metasploitable3](https://github.com/rapid7/metasploitable3) | Segmented virtual network, snapshots, mock reports, restoration |
 | AI model assessment | [OWASP LLM Top 10](https://genai.owasp.org/llm-top-10/), [Promptfoo](https://github.com/promptfoo/promptfoo), [PyRIT](https://github.com/Azure/PyRIT) | Repeatable guardrail, leakage and prompt-injection testing on authorized apps |
 
-## Standard report for each exercise
+<a id="standard-report-for-each-exercise"></a>
+## 🏋️ Standard Report For Each Exercise
 
 1. Record legal right to run the test, scope, challenge version and expected behavior.
 2. Isolate test VM/network; snapshot, disable public access to intentionally vulnerable systems and use dummy identities.

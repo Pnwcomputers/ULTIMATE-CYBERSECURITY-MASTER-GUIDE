@@ -1,11 +1,16 @@
-# nzyme + Wazuh: Wireless Detection and Alert Integration
+# 🚨 nzyme + Wazuh: Wireless Detection & Alert Integration
 
 _Last reviewed: 2026-11-24 · Companion to the [Kismet + Wazuh lab](./kismet-wazuh-wireless-lab.md)_
 
 > [!CAUTION]
 > Authorized, receive-only wireless monitoring only. Do not generate deauthentication traffic, collect credentials, or automatically retaliate. The following is a reproducible **lab template**, not a deployed service.
 
-## Why nzyme belongs in this lab
+## 🎯 Purpose
+
+Send nzyme wireless alerts to Wazuh, and check that they arrive.
+
+<a id="why-nzyme-belongs-in-this-lab"></a>
+## 🧪 Why nzyme Belongs In This Lab
 
 [nzyme](https://www.nzyme.org/) has built-in deauthentication/disassociation **Disconnection Activity** and per-monitored-network threshold detection. It can also alert on unexpected BSSIDs, RF fingerprints, channels, security suites, and signal-track anomalies. The [existing nzyme deployment guide](./nzyme_wids.md) already covers node installation on Proxmox, Raspberry Pi taps, chipsets/drivers and band configuration; keep that guide intact and use this one for centralized **Wazuh alert ingestion**.
 
@@ -17,7 +22,8 @@ _Last reviewed: 2026-11-24 · Companion to the [Kismet + Wazuh lab](./kismet-waz
 | Feed to Wazuh | Readonly REST collector | Webhook JSON (provided) or syslog | Custom XML rules and dashboard |
 | Caveat | Alert throttling / channel gaps | Alert grouping, re-trigger delay, one-shot action | No native 802.11 RF capture from Ethernet |
 
-## 1. Baseline native nzyme detection
+<a id="1-baseline-native-nzyme-detection"></a>
+## 🚨 1. Baseline Native nzyme Detection
 
 1. Verify that nzyme-node and taps are healthy and observing your authorized APs on their actual channels and bands.
 2. Open **WiFi → Monitoring** and configure a monitored network for your own SSID. Verify expected BSSIDs, fingerprints, channels and security suites against your controller; do not automatically approve unknown BSSIDs.
@@ -27,7 +33,8 @@ _Last reviewed: 2026-11-24 · Companion to the [Kismet + Wazuh lab](./kismet-waz
 
 Official references: [network monitoring and thresholds](https://docs.nzyme.org/wifi/monitoring/network-monitoring/) and [Disconnection Activity](https://docs.nzyme.org/wifi/disconnection-activity/).
 
-## 2. Event transport: choose Webhook or Syslog
+<a id="2-event-transport-choose-webhook-or-syslog"></a>
+## 🤖 2. Event Transport: Choose Webhook Or Syslog
 
 The maintained nzyme [Action Types documentation](https://docs.nzyme.org/configuration/alerting/action_types/) supports:
 
@@ -55,7 +62,8 @@ Example documented detection payload:
 
 *Conceptual paths only. Webhook/syslog delivery is not retried by nzyme, and no alert proves a device identity or attack by itself.*
 
-## 3. Install a localhost-only webhook receiver
+<a id="3-install-a-localhost-only-webhook-receiver"></a>
+## 📦 3. Install A Localhost-Only Webhook Receiver
 
 This example requires a Linux Wazuh agent on the same host, with its standard `wazuh` system account and group. **nzyme-node, the receiver and the agent must also share the host network namespace**; the example does not work unchanged if nzyme-node runs in a bridged container, because that container's `127.0.0.1` is not the host loopback. The included Python code uses only the standard library, listens on **127.0.0.1:8787/nzyme**, verifies a 32+ character Bearer token, limits JSON to 16 KiB and appends normalized events to **/var/log/nzyme-wazuh/events.jsonl** before replying with HTTP 204. Its systemd unit runs as `wazuh:wazuh`; the JSONL file is created mode `0640` in a `0750` directory so the local agent can read it without making the event log world-readable.
 
@@ -104,7 +112,8 @@ Subscriptions: chosen Wi-Fi/network detection events
 
 **Loopback only:** This URL works only when nzyme and the receiver share the same network namespace on the same host. With a bridged container, container loopback is separate; design a private authenticated path for that deployment rather than copying this URL. For cross-host deployments use a trusted, authenticated HTTPS proxy and scoped firewall rules; never expose this plaintext receiver directly or disable certificate verification.
 
-## 4. Configure the Wazuh agent and manager
+<a id="4-configure-the-wazuh-agent-and-manager"></a>
+## ⚙️ 4. Configure The Wazuh Agent & Manager
 
 On the **nzyme-node host's Wazuh agent**, add inside the existing ossec_config root of /var/ossec/etc/ossec.conf:
 
@@ -155,7 +164,8 @@ sudo tail -n 10 /var/log/nzyme-wazuh/events.jsonl
 
 Check the **wids.event** values, set the appropriate exact entries in NZ_DISCONNECT_TYPES or NZ_ROGUE_TYPES, and restart the receiver. Old JSONL entries are **not retroactively reclassified**.
 
-## 5. Unit tests, synthetic events and Wazuh validation
+<a id="5-unit-tests-synthetic-events-and-wazuh-validation"></a>
+## ✅ 5. Unit Tests, Synthetic Events & Wazuh Validation
 
 Run locally from the repository root:
 
@@ -170,7 +180,8 @@ The [synthetic nzyme events](./nzyme-wazuh/synthetic-events.jsonl) include the a
 
 On the manager, feed normalized sample JSON lines through **wazuh-logtest**, verify rule IDs 100351/100352 as appropriate, and confirm actual end-to-end indexed data from the agent before enabling dashboard alerts. An owned AP administrative reboot may not raise nzyme alarms if counts remain below threshold, and that is not a failed test.
 
-## 6. Dashboard and correlation alongside Kismet
+<a id="6-dashboard-and-correlation-alongside-kismet"></a>
+## 🔌 6. Dashboard & Correlation Alongside Kismet
 
 In Wazuh Dashboard use the existing **wireless_wids** rule group for both sources. Create or extend panels:
 
@@ -189,7 +200,8 @@ Response sequence: nzyme alert → nzyme Disconnection Activity and network-moni
 
 **Deception correlation:** [Wazuh honeypot event guide](../HoneyPot/wazuh-honeypot-integration.md) provides complementary OpenCanary/Cowrie signals. An nzyme monitoring alert and a decoy session in the same timeframe still require AP/controller/endpoint corroboration.
 
-## References and reciprocal links
+<a id="references-and-reciprocal-links"></a>
+## 📚 References & Reciprocal Links
 
 - [nzyme network monitoring / threshold configuration](https://docs.nzyme.org/wifi/monitoring/network-monitoring/)
 - [nzyme Disconnection Activity](https://docs.nzyme.org/wifi/disconnection-activity/)

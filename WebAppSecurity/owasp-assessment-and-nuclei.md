@@ -1,4 +1,4 @@
-# OWASP Standards, Test Cases and Nuclei Template Review
+# 🧪 OWASP Standards, Test Cases & Nuclei Template Review
 
 _Last reviewed: 2026-11-29 (OWASP release status rechecked; no target scanning performed)_
 
@@ -11,7 +11,12 @@ _Last reviewed: 2026-11-29 (OWASP release status rechecked; no target scanning p
 **Prerequisites:** [Web application methodology](methodology.md) ·
 [OWASP Top 10](owasp-top-10.md) · [Network audit playbook](../PlayBooks/NetworkAuditPlayBook.md).
 
-## Distinguish requirements from test methods
+## 🎯 Purpose
+
+Combine OWASP requirements, test cases and reviewed Nuclei templates in one controlled assessment.
+
+<a id="distinguish-requirements-from-test-methods"></a>
+## 🧪 Distinguish Requirements From Test Methods
 
 | Source | How PNWC should use it | Evidence to retain |
 | --- | --- | --- |
@@ -26,7 +31,8 @@ stable reference. OWASP lists WSTG v4.2 as the current versioned release while
 v5.0 remains in development; pin a versioned test case or commit rather than
 calling the moving development content the latest released WSTG.
 
-## Engagement workflow
+<a id="engagement-workflow"></a>
+## 🔄 Engagement Workflow
 
 1. Record application, environment, API hostnames, test accounts, sensitive paths,
    allowed methods, contact/escalation and data handling.
@@ -49,7 +55,8 @@ calling the moving development content the latest released WSTG.
 
 *Original conceptual workflow. ASVS requirement IDs, WSTG test cases and reviewed Nuclei templates serve different roles; a template match alone is not a confirmed finding.*
 
-## Example reporting matrix
+<a id="example-reporting-matrix"></a>
+## 🧪 Example Reporting Matrix
 
 | Asset and test | Requirement / test reference | Evidence | Status |
 | --- | --- | --- | --- |
@@ -60,7 +67,8 @@ calling the moving development content the latest released WSTG.
 Do **not** invent a requirement identifier in a customer report. Link the
 actual versioned item from the official ASVS release or official WSTG URL.
 
-## Nuclei triage, rather than uncontrolled template execution
+<a id="nuclei-triage-rather-than-uncontrolled-template-execution"></a>
+## 🚨 Nuclei Triage, Rather Than Uncontrolled Template Execution
 
 The [Nuclei template directory](https://github.com/projectdiscovery/nuclei-templates)
 is community maintained. Template metadata and matchers are not proof of a
@@ -72,7 +80,8 @@ independently and map to [NVD/KEV references](../Documentation/security-public-a
 **Suggested deliverables:** requirements/test mapping sheet, evidence inventory,
 exception register, risk-ranked findings, remediation owner and retest date.
 
-## Sources and navigation
+<a id="sources-and-navigation"></a>
+## 📚 Sources & Navigation
 
 - [OWASP ASVS 5.0.0](https://asvs.owasp.org/) ([repository](https://github.com/OWASP/ASVS); CC BY-SA 4.0).
 - [OWASP WSTG](https://github.com/OWASP/wstg) ([official testing guide](https://owasp.org/www-project-web-security-testing-guide/); CC BY-SA 4.0).
@@ -83,6 +92,14 @@ exception register, risk-ranked findings, remediation owner and retest date.
 
 The content here is original guidance and citation, not a wholesale
 republication of CC BY-SA standard text or community scanning templates.
+
+## 📎 See Also
+
+- [Web Application Penetration Testing Methodology](methodology.md)
+- [OWASP Top 10 - Deep Dive](owasp-top-10.md)
+- [Wireless & Network Security Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md)
+- [OWASP Cheat Sheet Series - Integrated Reference](owasp-cheat-sheet-series.md)
+- [Client Assessment Findings: DefectDojo & Retesting Workflow](../PlayBooks/assessment-findings-lifecycle.md)
 
 ---
 

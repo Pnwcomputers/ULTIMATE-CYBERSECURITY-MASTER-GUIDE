@@ -1,4 +1,4 @@
-# Repository Verification & Content Completeness Protocol
+# ✅ Repository Verification & Content Completeness Protocol
 
 _Review initiated: 2026-11-11 · Baseline commit: `c94db6b4cbea0068aeff61ee49f0ff4aff9109a4` · Scope: process and sampled findings, **not** a certification of all files._
 
@@ -8,7 +8,6 @@ _Review initiated: 2026-11-11 · Baseline commit: `c94db6b4cbea0068aeff61ee49f0f
 Keep technical explanations, source links, code samples, and client-facing procedures correct as tools, threats, hardware revisions, and operating systems change. Do not equate a successful lint run with a working deployment or a verified security claim.
 
 **Use this protocol when adding, editing, reviewing, or running any guide or script.** Read [STYLE_GUIDE.md](../../STYLE_GUIDE.md), [LEGAL.md](../../LEGAL.md), and the relevant section index first.
-
 
 ![Whole-repository audit evidence gates from complete inventory and static checks through source verification, lab evidence and reviewed publication](../../assets/diagrams/repository-evidence-gates.svg)
 
@@ -30,7 +29,8 @@ python3 -B tools/audit_visual_coverage.py --format json --output /tmp/visual-cov
 
 This **does not** verify embedded commands, hardware limits, live links, external source integrity, figure semantics, software versions or production configuration. Keep a separate cited source check and an authorized execution record for each claim that needs that level of confidence.
 
-## Evidence & Confidence Labels
+<a id="evidence--confidence-labels"></a>
+## 🧾 Evidence & Confidence Labels
 
 | Status | Meaning | Evidence required |
 |---|---|---|
@@ -44,7 +44,8 @@ This **does not** verify embedded commands, hardware limits, live links, externa
 
 A test result proves only the behaviors it actually exercises. Versions, timestamps, and scope must accompany "tested" badges; do not copy stale review dates onto new material.
 
-## Current Snapshot & Automated Gate Limits
+<a id="current-snapshot--automated-gate-limits"></a>
+## ⚠️ Current Snapshot & Automated Gate Limits
 
 As of the baseline commit: **857 tracked paths**, including **361 Markdown**, **161 Python**, **95 shell**, and **12 PowerShell** files; **10 GitHub Actions workflows**. These are measured inventory values, **not** evergreen badges. The root index maintains a separately labeled historical snapshot.
 
@@ -80,7 +81,8 @@ separators and keeps its conservative inline-code treatment; it is not a complet
 Markdown renderer or a verdict that a blank is defective. No template path or
 historical example is blanket-excluded by this table check.
 
-## Editorial Inventory & Fact Review Coverage
+<a id="editorial-inventory--fact-review-coverage"></a>
+## 🖼️ Editorial Inventory & Fact Review Coverage
 
 Run the existing freshness worker with its machine-readable output:
 
@@ -92,7 +94,8 @@ The inventory accounts for tracked Markdown, distinguishes explicit review marke
 
 For each material claim: record the path, heading or line, exact claim, authoritative source and relevant version/date, correction or confirmation, and independent evidence class. Prioritize installation, privileged/destructive operations, security boundaries, crypto, firmware/electrical limits, legal obligations, and version-sensitive tool claims. Then review general explanations, references and archived material. Retain unresolved or blocked findings; do not change review metadata until its stated scope is actually checked.
 
-## Required Review Sequence
+<a id="required-review-sequence"></a>
+## 🖼️ Required Review Sequence
 
 1. **Inventory:** identify the canonical guide, related indexes, executable assets, and references. Check that the path and exact capitalization exist.
 2. **Completeness:** look for empty cells, missing context, unexpanded abbreviations, TODO/FIXME/TBD, fake URLs, `YOUR_*`, `EXAMPLE_*`, snippets with `pass`, and fenced samples that are only pseudocode. An example IP, domain, credential, API key, or field intended for substitution is not a broken link or incomplete tutorial *if it is explicitly labeled and its replacement is described*. Never fabricate a live key, address, test output, or source to make a template look complete.
@@ -104,7 +107,8 @@ For each material claim: record the path, heading or line, exact claim, authorit
 8. **Navigation & presentation:** apply the project's heading conventions (title case, `&` where appropriate), table indexes, consistent return links, correct GitHub fragments, useful cross-links, and a single canonical deep treatment per topic.
 9. **Closeout:** run applicable CI checks and manual smoke tests, note exceptions, compare diffs, and record a changelog/PR explaining which files were actually reviewed and what remains unverified.
 
-## Placeholder Disposition
+<a id="placeholder-disposition"></a>
+## ♻️ Placeholder Disposition
 
 | Example | Classification | Action |
 |---|---|---|
@@ -117,7 +121,8 @@ For each material claim: record the path, heading or line, exact claim, authorit
 
 Avoid global replacement of examples: the repo includes wordlists, security-test fixtures and intentionally vulnerable practice material that should not be silently modified.
 
-## Vulnerability Intelligence & Source Hierarchy
+<a id="vulnerability-intelligence--source-hierarchy"></a>
+## 🎯 Vulnerability Intelligence & Source Hierarchy
 
 For CVEs: confirm identity and CNA/vendor advisories, check [NVD CVE 2.0 documentation](https://nvd.nist.gov/developers/vulnerabilities), query the [CISA KEV catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) for independently confirmed exploitation, and follow [FIRST CVSS v4.0](https://www.first.org/cvss/v4.0/) for v4 vectors. CVSS v3.1 and v4 are distinct metrics; preserve the actual published version/vector and never manufacture absent scores. KEV absence **does not** prove absence of exploitation; EPSS probability is not evidence of observed exploitation. Prioritize with exposure, asset criticality, compensating controls and vendor fixes, not a fixed "all Critical = 24 hours" rule.
 
@@ -125,7 +130,8 @@ For ATT&CK or threat reports: provide technique ID, technique version or access 
 
 For hardware/firmware: cite the precise board revision, chip, tool build and flash/reset method; RF transmission may require additional legal permissions. For OSINT: preserve query time, URL, rate limits, ToS constraints, registration vs geolocation distinctions, and evidence errors.
 
-## Audit Register For This Pass
+<a id="audit-register-for-this-pass"></a>
+## 📜 Audit Register For This Pass
 
 | ID | Finding | Source | Disposition |
 |---|---|---|---|
@@ -144,7 +150,8 @@ For hardware/firmware: cite the precise board revision, chip, tool build and fla
 | NOV11-13 | Legacy Python syntax in archived examples | `Scripts/GO/` | 21 files failed modern AST parse in this intentionally historical collection; tracked separately from maintained code checks |
 | NOV11-14 | Current main ruleset lacks required PR reviews and required status checks | GitHub ruleset [Protect main branch](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/rules/10087669), checked November 11, 2026 | **OPEN owner setting:** edit main ruleset to require PRs and named checks; avoid code-owner approval that would deadlock solo maintenance |
 
-## Minimum PR Review Record
+<a id="minimum-pr-review-record"></a>
+## 🗄️ Minimum PR Review Record
 
 Copy this into a PR description and **complete it with actual evidence**:
 
@@ -159,6 +166,11 @@ Copy this into a PR description and **complete it with actual evidence**:
 | Hardware & production | Tested or explicitly blocked |
 | Privacy/authorization | Scope and secret redaction confirmed |
 | Outstanding risks | Open issues with concrete next steps |
+
+## 📎 See Also
+
+- [Ultimate Cybersecurity Master Guide - Style & Maintenance Guide](../../STYLE_GUIDE.md)
+- [Maintainer Process](README.md)
 
 ---
 

@@ -1,6 +1,6 @@
-<a id="top"></a>
+# 📻 10 — Antenna Types & Special Cases
 
-# 📻 10 — Antenna Types and Special Cases
+<a id="top"></a>
 
 <div align="center">
 
@@ -14,53 +14,17 @@
 
 </div>
 
----
-
 [← NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 ## 🎯 Purpose
 
 Explain antenna designs and installations that require additional measurement context.
 
-## ⚙️ Function
-
-Cover handhelds, receive-only and active antennas, 75-ohm systems, mobile and multiband designs.
-
-## 🏆 Goal
-
-Choose a procedure appropriate to the complete antenna system being measured.
-
-## 📋 When To Use
-
-- Working with end-fed, trapped, multiband, or broadband antennas.
-- Interpreting a handheld, active antenna, or DC continuity result.
-
----
-
-## 📑 Table Of Contents
-
-- [10.1 — Handheld antennas and rubber ducks](#101--handheld-antennas-and-rubber-ducks)
-- [10.2 — Telescoping whips and higher-order modes](#102--telescoping-whips-and-higher-order-modes)
-- [10.3 — Receive-only and SDR antennas](#103--receive-only-and-sdr-antennas)
-- [10.4 — Active antennas and mast-head amplifiers](#104--active-antennas-and-mast-head-amplifiers)
-- [10.5 — 75-ohm antennas on a 50-ohm instrument](#105--75-ohm-antennas-on-a-50-ohm-instrument)
-- [10.6 — Mobile antennas: the three-frequency test](#106--mobile-antennas-the-three-frequency-test)
-- [10.7 — Dual-band mobile whips](#107--dual-band-mobile-whips)
-- [10.8 — End-fed half-wave antennas](#108--end-fed-half-wave-antennas)
-- [10.9 — Random wire antennas and 9:1 ununs](#109--random-wire-antennas-and-91-ununs)
-- [10.10 — Fan dipoles and trapped antennas](#1010--fan-dipoles-and-trapped-antennas)
-- [10.11 — Yagis: what SWR does not tell you](#1011--yagis-what-swr-does-not-tell-you)
-- [10.12 — Discones and other broadband receiving antennas](#1012--discones-and-other-broadband-receiving-antennas)
-- [10.13 — The DC continuity trap](#1013--the-dc-continuity-trap)
-
----
-
 The procedures in [04](04-antenna-testing.md) and [05](05-antenna-tuning.md)
 assume a simple radiator you can measure and trim. Plenty of real antennas
 aren't that. This file covers the ones where the standard method needs
 modifying — or where following it blindly produces a confident wrong answer.
 
-**Jump to:**
 [Handhelds & rubber ducks](#101--handheld-antennas-and-rubber-ducks) ·
 [Telescoping whips](#102--telescoping-whips-and-higher-order-modes) ·
 [Receive-only & SDR](#103--receive-only-and-sdr-antennas) ·
@@ -75,9 +39,38 @@ modifying — or where following it blindly produces a confident wrong answer.
 [Discones](#1012--discones-and-other-broadband-receiving-antennas) ·
 [DC continuity](#1013--the-dc-continuity-trap)
 
----
+## ⚙️ Function
 
-## 10.1 — Handheld antennas and rubber ducks
+Cover handhelds, receive-only and active antennas, 75-ohm systems, mobile and multiband designs.
+
+## 🏆 Goal
+
+Choose a procedure appropriate to the complete antenna system being measured.
+
+## 📋 When To Use
+
+- Working with end-fed, trapped, multiband, or broadband antennas.
+- Interpreting a handheld, active antenna, or DC continuity result.
+
+## 📑 Table Of Contents
+
+- [10.1 — Handheld Antennas & Rubber Ducks](#-101--handheld-antennas--rubber-ducks)
+- [10.2 — Telescoping Whips & Higher-Order Modes](#-102--telescoping-whips--higher-order-modes)
+- [10.3 — Receive-Only & SDR Antennas](#-103--receive-only--sdr-antennas)
+- [10.4 — Active Antennas & Mast-Head Amplifiers](#-104--active-antennas--mast-head-amplifiers)
+- [10.5 — 75-ohm Antennas On A 50-ohm Instrument](#-105--75-ohm-antennas-on-a-50-ohm-instrument)
+- [10.6 — Mobile Antennas: The Three-Frequency Test](#-106--mobile-antennas-the-three-frequency-test)
+- [10.7 — Dual-Band Mobile Whips](#-107--dual-band-mobile-whips)
+- [10.8 — End-Fed Half-Wave Antennas](#-108--end-fed-half-wave-antennas)
+- [10.9 — Random Wire Antennas & 9:1 Ununs](#-109--random-wire-antennas--91-ununs)
+- [10.10 — Fan Dipoles & Trapped Antennas](#-1010--fan-dipoles--trapped-antennas)
+- [10.11 — Yagis: What SWR Does Not Tell You](#️-1011--yagis-what-swr-does-not-tell-you)
+- [10.12 — Discones & Other Broadband Receiving Antennas](#-1012--discones--other-broadband-receiving-antennas)
+- [10.13 — The DC Continuity Trap](#-1013--the-dc-continuity-trap)
+- [See Also](#-see-also)
+
+<a id="101--handheld-antennas-and-rubber-ducks"></a>
+## 📡 10.1 — Handheld Antennas & Rubber Ducks
 
 **The problem:** a handheld antenna uses the radio's chassis — and often the
 operator's hand and body — as its counterpoise. Screw one directly onto a
@@ -109,9 +102,8 @@ final performance on the intended radio.
 > antenna system. Record that. Do not report the resulting SWR as a property of
 > the bare antenna — that is how spec sheets end up lying.
 
----
-
-## 10.2 — Telescoping whips and higher-order modes
+<a id="102--telescoping-whips-and-higher-order-modes"></a>
+## 📡 10.2 — Telescoping Whips & Higher-Order Modes
 
 A telescoping whip is the easiest thing in the world to tune — no cutting, just
 slide and watch a tracking marker — with one trap.
@@ -136,9 +128,8 @@ beautiful 1.1:1 match on a mode that radiates in the wrong direction.
 4. Tune the mode you actually want.
 5. Mark the final extension so it can be reset in the field.
 
----
-
-## 10.3 — Receive-only and SDR antennas
+<a id="103--receive-only-and-sdr-antennas"></a>
+## 📡 10.3 — Receive-Only & SDR Antennas
 
 Relevant to ADS-B, scanners, weather satellites, and general SDR work.
 
@@ -170,9 +161,8 @@ look when step 4 disappoints.
 > broadcast is far more often **front-end overload** than antenna mismatch.
 > Sweep the filter/LNA chain on S21 before touching the antenna.
 
----
-
-## 10.4 — Active antennas and mast-head amplifiers
+<a id="104--active-antennas-and-mast-head-amplifiers"></a>
+## 📡 10.4 — Active Antennas & Mast-Head Amplifiers
 
 **Identify the power arrangement before connecting anything.**
 
@@ -192,9 +182,8 @@ DC will destroy the NanoVNA's bridge.
 - To measure the actual radiator you must get behind the amplifier, which
   usually means disassembly.
 
----
-
-## 10.5 — 75-ohm antennas on a 50-ohm instrument
+<a id="105--75-ohm-antennas-on-a-50-ohm-instrument"></a>
+## 📡 10.5 — 75-ohm Antennas On A 50-ohm Instrument
 
 Broadcast TV, some receive-only installations, satellite and CATV hardware are
 75 Ω systems. The standard NanoVNA calibration workflow uses a **50 Ω
@@ -232,9 +221,8 @@ Comparison for ideal resistive loads at the calibration plane:
 | 90 Ω | 1.80:1 | 1.20:1 |
 | 50 Ω | 1.00:1 | 1.50:1 |
 
----
-
-## 10.6 — Mobile antennas: the three-frequency test
+<a id="106--mobile-antennas-the-three-frequency-test"></a>
+## 🧪 10.6 — Mobile Antennas: The Three-Frequency Test
 
 Mobile installs get measured at the radio end, on the vehicle, in operating
 condition: **doors and hatch closed, vehicle on the ground, antenna in its real
@@ -274,9 +262,8 @@ Mag mounts: the RF return path includes capacitive coupling through the magnet's
 insulating pad to the vehicle body. A DC continuity test across that does **not**
 describe the RF path. See §10.13.
 
----
-
-## 10.7 — Dual-band mobile whips
+<a id="107--dual-band-mobile-whips"></a>
+## 📡 10.7 — Dual-Band Mobile Whips
 
 The two bands interact. One adjustment will frequently improve one and degrade
 the other.
@@ -297,9 +284,8 @@ chasing it will make both bands worse.
 If one band is simply not reachable without wrecking the other, that is a real
 finding. Report it rather than grinding at it.
 
----
-
-## 10.8 — End-fed half-wave antennas
+<a id="108--end-fed-half-wave-antennas"></a>
+## 📡 10.8 — End-Fed Half-Wave Antennas
 
 Measure on the **50 Ω input of the intended transformer**, with its specified
 counterpoise and choke arrangement installed. Measuring the bare wire tells you
@@ -331,9 +317,8 @@ matching problems.
 The counterpoise and coax shield are part of this antenna system. If moving the
 coax shifts the trace noticeably, fix that dependence before judging wire length.
 
----
-
-## 10.9 — Random wire antennas and 9:1 ununs
+<a id="109--random-wire-antennas-and-91-ununs"></a>
+## 📡 10.9 — Random Wire Antennas & 9:1 Ununs
 
 **A 9:1 unun does not make a random wire a resonant 50 Ω antenna.** It
 transforms a high, wildly frequency-dependent impedance down to something a
@@ -356,9 +341,8 @@ Avoid wire lengths near a half-wave (or multiple) at an intended operating
 frequency — the impedance there goes very high and matching becomes difficult
 and lossy.
 
----
-
-## 10.10 — Fan dipoles and trapped antennas
+<a id="1010--fan-dipoles-and-trapped-antennas"></a>
+## 📡 10.10 — Fan Dipoles & Trapped Antennas
 
 **Elements and traps interact.** This is the defining property of these antennas
 and the reason a simple length formula does not apply.
@@ -389,9 +373,8 @@ You can check a trap in isolation: sweep it as a two-port (S21) notch and
 confirm the notch falls at the design frequency. A trap that has taken on water
 or lost a capacitor will show a shifted or absent notch.
 
----
-
-## 10.11 — Yagis: what SWR does not tell you
+<a id="1011--yagis-what-swr-does-not-tell-you"></a>
+## ⚠️ 10.11 — Yagis: What SWR Does Not Tell You
 
 **Input SWR reports the driven element and its matching structure. Nothing
 else.**
@@ -419,9 +402,8 @@ but you cannot infer their correctness from the match.
 > will trade away the gain and front-to-back ratio you built the Yagi for, in
 > exchange for a number that was never measuring them.
 
----
-
-## 10.12 — Discones and other broadband receiving antennas
+<a id="1012--discones-and-other-broadband-receiving-antennas"></a>
+## 📡 10.12 — Discones & Other Broadband Receiving Antennas
 
 A discone is designed for broad frequency coverage, not deep resonance. **Do not
 expect one sharp dip**, and do not treat its absence as a fault.
@@ -438,9 +420,8 @@ performance.
 The low-frequency limit is set by the cone dimensions. Below it, the match
 degrades rapidly — that is normal and is where the antenna simply stops working.
 
----
-
-## 10.13 — The DC continuity trap
+<a id="1013--the-dc-continuity-trap"></a>
+## 📡 10.13 — The DC Continuity Trap
 
 A multimeter across an antenna feedline is a useful test for **finding a broken
 conductor**. It is close to useless for deciding whether an antenna is good.
@@ -473,6 +454,14 @@ the antenna works.
 [↑ Back to Top](#top) · [NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 </div>
+
+## 📎 See Also
+
+- [04 — Antenna Testing & Diagnostics](04-antenna-testing.md)
+- [05 — Antenna Tuning & Matching](05-antenna-tuning.md)
+- [06 — Cables, Filters & Other Measurements](06-cables-filters-other-uses.md)
+- [09 — Worked Tuning Examples By Band](09-worked-examples-by-band.md)
+- [11 — Field Worksheet & Practice Exercises](11-worksheet-and-exercises.md)
 
 ---
 

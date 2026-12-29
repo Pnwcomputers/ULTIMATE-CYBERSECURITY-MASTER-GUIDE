@@ -1,19 +1,25 @@
 # 🟢 Graylog SIEM Deployment Guide
 
-**Section index:** [SIEM Deployment Guides](README.md)
+**⚡ Jump to:** [Part 13: Troubleshooting](#-part-13-troubleshooting) · [Quick Reference](#-quick-reference)
 
 > **Historical lab configuration — not a current production deployment recipe (Winlogbeat field and TLS guidance reviewed November 24, 2026; the Compose deployment remains unvalidated).** The Docker example below uses Graylog 5.2 and OpenSearch 2.12.0. Compatibility, vendor support status, images, credentials, and plugin configuration have **not** been revalidated for current releases. Consult the [official Graylog documentation](https://go2docs.graylog.org/) and vendor release/support matrix before adopting or upgrading. The example exposes port 9000 over plaintext HTTP; only use this on an isolated, trusted test network. For a real deployment, terminate HTTPS with a trusted reverse proxy (or supported native TLS), tightly restrict management access, and never forward port 9000 to the public internet. Internal HTTP service-to-service URLs in the isolated Docker network are not public external links.
 
+**Section index:** [SIEM Deployment Guides](README.md)
+
 ## 🎯 Purpose
+
 Graylog SIEM deployment guide - covering installation, input configuration, stream processing, alerting, dashboards, and log management for a self-hosted open-source SIEM alternative.
 
 ## ⚙️ Function
+
 Covers: Graylog server and MongoDB/OpenSearch setup, GELF/Syslog/Beats input configuration, stream routing and processing pipelines, alert conditions and notifications, Graylog dashboards, index rotation/retention, and content pack installation.
 
 ## 🏆 Goal
+
 Deploy Graylog as a centralized log management and alerting platform for security operations, with stream-based routing that separates security-relevant logs from operational noise.
 
 ## 📋 When To Use
+
 - Building a self-hosted SIEM that's lighter-weight than the full ELK stack
 - Centralizing syslog from network devices, Linux servers, and Windows Beats
 - Setting up alert-based detection for specific log patterns
@@ -23,7 +29,26 @@ Deploy Graylog as a centralized log management and alerting platform for securit
 
 This guide covers deploying Graylog using Docker and configuring it to receive logs from various sources.
 
----
+## 📑 Table Of Contents
+
+- [Why Graylog?](#-why-graylog)
+- [Prerequisites](#-prerequisites)
+- [Part 1: Server Preparation](#️-part-1-server-preparation)
+- [Part 2: Docker Compose Deployment](#-part-2-docker-compose-deployment)
+- [Part 3: Firewall Configuration](#-part-3-firewall-configuration)
+- [Part 4: Configure Data Inputs](#-part-4-configure-data-inputs)
+- [Part 5: Streams & Pipelines](#-part-5-streams--pipelines)
+- [Part 6: Windows Agent Deployment (Winlogbeat)](#️-part-6-windows-agent-deployment-winlogbeat)
+- [Part 7: Linux Agent Deployment](#-part-7-linux-agent-deployment)
+- [Part 8: Searching In Graylog](#-part-8-searching-in-graylog)
+- [Part 9: Dashboards](#-part-9-dashboards)
+- [Part 10: Alerting](#-part-10-alerting)
+- [Part 11: Index Management](#-part-11-index-management)
+- [Part 12: Security Hardening](#-part-12-security-hardening)
+- [Part 13: Troubleshooting](#-part-13-troubleshooting)
+- [Part 14: Additional Resources](#-part-14-additional-resources)
+- [Quick Reference](#-quick-reference)
+- [See Also](#-see-also)
 
 ## 🎯 Why Graylog?
 
@@ -52,8 +77,6 @@ This guide covers deploying Graylog using Docker and configuring it to receive l
 *Source: Graylog's [Spring 2026 feature list](https://graylog.org/wp-content/uploads/2026/05/Graylog_Feature_List_Spring2026.pdf) (the former "Operations" edition is now Graylog Enterprise). Editions and features change; check Graylog's current feature list and pricing before choosing.*
 
 > **For homelab/learning:** Graylog Open is excellent and free.
-
----
 
 ## 🧰 Prerequisites
 
@@ -92,8 +115,6 @@ The **historical Graylog 5.2 example** in this page uses the following three log
 | 12201/udp | Graylog | GELF UDP input |
 | 9200 | OpenSearch | Search engine (internal) |
 | 27017 | MongoDB | Database (internal) |
-
----
 
 ## 🛠️ Part 1: Server Preparation
 
@@ -141,11 +162,10 @@ mkdir -p ~/graylog/data/{mongodb,opensearch,graylog}
 cd ~/graylog
 ```
 
----
-
 ## 🚀 Part 2: Docker Compose Deployment
 
-### Step 2.1: Generate Password Secret and Hash
+<a id="step-21-generate-password-secret-and-hash"></a>
+### Step 2.1: Generate Password Secret & Hash
 
 Graylog requires a `password_secret` (for encryption) and a `root_password_sha2` (admin password hash).
 
@@ -280,7 +300,7 @@ services:
       - .env
 ```
 
-### Step 2.4: Start the Stack
+### Step 2.4: Start The Stack
 
 ```bash
 # Start all services
@@ -303,8 +323,6 @@ http://<SERVER-IP>:9000
 **Default Credentials:**
 - Username: `admin`
 - Password: The password you hashed in Step 2.1
-
----
 
 ## 🔥 Part 3: Firewall Configuration
 
@@ -331,8 +349,6 @@ sudo firewall-cmd --permanent --add-port=12201/tcp
 sudo firewall-cmd --permanent --add-port=12201/udp
 sudo firewall-cmd --reload
 ```
-
----
 
 ## 📥 Part 4: Configure Data Inputs
 
@@ -390,15 +406,14 @@ GELF (Graylog Extended Log Format) supports structured logging:
 
 After creating inputs, they should show as "RUNNING" with a green indicator.
 
----
-
-## 🌊 Part 5: Streams and Pipelines
+<a id="-part-5-streams-and-pipelines"></a>
+## 🌊 Part 5: Streams & Pipelines
 
 ### Understanding Streams
 
 Streams route messages based on rules. Think of them as filters that categorize incoming logs.
 
-### Create a Windows Events Stream
+### Create A Windows Events Stream
 
 1. Navigate to **Streams**
 2. Click **Create Stream**
@@ -429,7 +444,7 @@ Streams route messages based on rules. Think of them as filters that categorize 
 
 Pipelines process and enrich messages.
 
-#### Step 5.1: Create a Pipeline
+#### Step 5.1: Create A Pipeline
 
 1. Navigate to **System → Pipelines**
 2. Click **Manage rules** → **Create Rule**
@@ -466,8 +481,6 @@ then
 end
 ```
 
----
-
 ## 🖥️ Part 6: Windows Agent Deployment (Winlogbeat)
 
 ### Step 6.1: Install Winlogbeat
@@ -482,7 +495,7 @@ Expand-Archive -Path "$env:TEMP\winlogbeat.zip" -DestinationPath "C:\Program Fil
 Rename-Item "C:\Program Files\winlogbeat-$version-windows-x86_64" "C:\Program Files\Winlogbeat"
 ```
 
-### Step 6.2: Configure Winlogbeat for Graylog
+### Step 6.2: Configure Winlogbeat For Graylog
 
 Edit `C:\Program Files\Winlogbeat\winlogbeat.yml`:
 
@@ -518,7 +531,8 @@ logging.files:
   keepfiles: 7
 ```
 
-### Step 6.3: Install and Start Service
+<a id="step-63-install-and-start-service"></a>
+### Step 6.3: Install & Start Service
 
 ```powershell
 cd "C:\Program Files\Winlogbeat"
@@ -532,8 +546,6 @@ cd "C:\Program Files\Winlogbeat"
 # Start service
 Start-Service winlogbeat
 ```
-
----
 
 ## 🐧 Part 7: Linux Agent Deployment
 
@@ -621,9 +633,7 @@ services:
         tag: "webapp"
 ```
 
----
-
-## 🔍 Part 8: Searching in Graylog
+## 🔍 Part 8: Searching In Graylog
 
 ### Basic Search Syntax
 
@@ -698,11 +708,9 @@ winlog_event_id:1 AND (winlog_event_data_Image:*cmd.exe OR winlog_event_data_Ima
 3. Name your search
 4. Access from **Search → Saved Searches**
 
----
-
 ## 📊 Part 9: Dashboards
 
-### Create a Dashboard
+### Create A Dashboard
 
 1. Navigate to **Dashboards**
 2. Click **Create new dashboard**
@@ -755,11 +763,9 @@ winlog_event_id:1 AND (winlog_event_data_Image:*cmd.exe OR winlog_event_data_Ima
 
 Graylog Content Packs can provide pre-built dashboards. Check **System → Content Packs** for available options.
 
----
-
 ## 🚨 Part 10: Alerting
 
-### Create an Alert
+### Create An Alert
 
 1. Navigate to **Alerts → Event Definitions**
 2. Click **Create Event Definition**
@@ -818,8 +824,6 @@ Add fields to include in the alert.
 3. Select **Slack Notification**
 4. Configure webhook URL and channel
 
----
-
 ## 💾 Part 11: Index Management
 
 ### Configure Index Sets
@@ -856,8 +860,6 @@ Add fields to include in the alert.
 1. Navigate to **System → Indices**
 2. View index status (green/yellow/red)
 3. Check index size and document count
-
----
 
 ## 🔐 Part 12: Security Hardening
 
@@ -914,8 +916,6 @@ the certificate chain and hostname.
    - **Security Analyst:** Read access to security streams
    - **Admin:** Full access
    - **Auditor:** Read-only to all
-
----
 
 ## ❗ Part 13: Troubleshooting
 
@@ -975,8 +975,6 @@ docker compose logs -f graylog | grep -i "received"
 3. Use more specific queries
 4. Consider upgrading hardware
 
----
-
 ## 📚 Part 14: Additional Resources
 
 ### Documentation
@@ -997,8 +995,6 @@ Content Packs bundle inputs, extractors, streams, and dashboards:
 
 - [Graylog Community](https://community.graylog.org/)
 - [Graylog Slack](https://community.graylog.org/)
-
----
 
 <a id="️-quick-reference"></a>
 ## ⚡ Quick Reference
@@ -1067,6 +1063,7 @@ curl --user admin "http://localhost:9000/api/system/overview"   # prompts for th
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [../README.md](../README.md) - IncidentResponse section index
 - [elk_stack.md](elk_stack.md) - ELK Stack SIEM alternative
 - [wazuh.md](wazuh.md) - Wazuh for endpoint detection that feeds Graylog

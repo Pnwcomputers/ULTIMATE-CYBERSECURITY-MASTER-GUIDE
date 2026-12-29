@@ -1,4 +1,4 @@
-# Languages Compared: Importance, Abilities & Where Each One Fits
+# 🔀 Languages Compared: Importance, Abilities & Where Each One Fits
 
 _Last reviewed: 2026-12-06_
 
@@ -6,13 +6,18 @@ _Last reviewed: 2026-12-06_
 
 **Prerequisites:** basic command-line use ([CLI field reference](../Documentation/devhints-cli-field-reference.md)).
 
+## 🎯 Purpose
+
+Help readers choose a language by where it runs, what it does well and what already exists for it.
+
 A language is a tool with a runtime, a distribution story and a community of existing code. For security and IT work, the deciding questions are usually *where will this run*, *who will maintain it*, and *what already exists in that language*, not which language is "best".
 
 ![Decision flow for choosing a language: if the job is gluing existing commands on Linux use Bash; on Windows use PowerShell; if it parses, transforms or calls APIs use Python; if it must ship as one binary to many machines use Go; if it parses hostile input at scale or needs memory safety guarantees use Rust; if it must call a native library or kernel interface use C; queries over logs belong in the SIEM's query language.](../assets/diagrams/programming-language-choice.svg)
 
 *A starting point, not a rule. Team skills and existing code often outweigh the "ideal" choice.*
 
-## The Short Version
+<a id="the-short-version"></a>
+## 🆕 The Short Version
 
 | Language | Runs Where | Best At | Weak At | Ships As |
 |---|---|---|---|---|
@@ -27,7 +32,8 @@ A language is a tool with a runtime, a distribution story and a community of exi
 | **SIEM query languages** (SPL, KQL, ES\|QL, etc.) | Inside the SIEM | Hunting and alerting over collected logs | Anything outside that product | Saved searches and rules |
 | **awk / sed / jq** | Unix-like systems (jq installable anywhere) | One-line transforms of text columns (awk/sed) and JSON (jq) | Quoted CSV, multi-step logic | Inline in a shell pipeline |
 
-## Which Two Languages First
+<a id="which-two-languages-first"></a>
+## 🔀 Which Two Languages First
 
 | Your Daily Environment | Glue Language | General-Purpose Language | Third, When Needed |
 |---|---|---|---|
@@ -39,7 +45,8 @@ A language is a tool with a runtime, a distribution story and a community of exi
 
 Python appears in every row because it is the common language of security tooling, data handling and API work. A shell language appears in every row because you will always be on a box that has one.
 
-## Language Profiles
+<a id="language-profiles"></a>
+## 👥 Language Profiles
 
 ### Bash And POSIX Shell
 
@@ -120,7 +127,8 @@ Python appears in every row because it is the common language of security toolin
 | **VBA / JScript / VBScript** | Office macros, old Windows scripts | Malware-analysis context; Microsoft is deprecating VBScript |
 | **MicroPython / Arduino C++** | ESP32 and microcontroller boards | Small sensors, badges and hardware implants in labs |
 
-## Ability Matrix
+<a id="ability-matrix"></a>
+## 🔀 Ability Matrix
 
 Ratings are relative and assume typical use, not theoretical limits.
 

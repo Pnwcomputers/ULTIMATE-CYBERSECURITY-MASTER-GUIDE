@@ -1,4 +1,4 @@
-# History of Cybersecurity & Landmark Investigations
+# 🕰️ History Of Cybersecurity & Landmark Investigations
 
 *Part of the [Cybersecurity Case Studies](./README.md) · [Master Guide](../README.md)*
 
@@ -6,7 +6,12 @@
 
 **Comparative reading:** [Stealing the Network — foundational books & incidents](./Stealing-the-Network/foundational-reading-and-incidents.md) distinguishes fictional scenarios from documented incident evidence and modern control testing.
 
-## Chronological Learning Path
+## 🎯 Purpose
+
+Give a chronological route through the case studies and show how defensive priorities changed over time.
+
+<a id="chronological-learning-path"></a>
+## 🕰️ Chronological Learning Path
 
 | Period | Case | Core Lesson |
 |---|---|---|
@@ -24,7 +29,8 @@ The time periods overlap. The order is a teaching route, not a claim that one ev
 
 For the people behind these and related events, from 1970s phone phreaks to the researchers who shaped coordinated disclosure, see [Notable Hackers, Phreakers & Security Researchers](./notable-hackers-and-researchers.md).
 
-## Evolving Defensive Priorities
+<a id="evolving-defensive-priorities"></a>
+## 🛡️ Evolving Defensive Priorities
 
 ```mermaid
 flowchart TD
@@ -38,7 +44,8 @@ flowchart TD
 
 *Original conceptual learning diagram. These capabilities reinforce one another; they did not arise in a strictly linear sequence.*
 
-## Compare Across Cases
+<a id="compare-across-cases"></a>
+## 🔀 Compare Across Cases
 
 | Question | Read Together |
 |---|---|
@@ -48,7 +55,8 @@ flowchart TD
 | Why does authentication need more than one control? | [Mitnick](./kevin-mitnick-investigation.md) and [RSA](./rsa-securid-breach-2011.md) |
 | Why is a patch not proof of recovery? | [Solar Sunrise](./solar-sunrise-1998.md) and [Operation Aurora](./operation-aurora-2009-2010.md) |
 
-## Use The Collection
+<a id="use-the-collection"></a>
+## 🔄 Use The Collection
 
 For each study, record the event date, source publication date, what is directly documented, what is inferred, what is uncertain, the trust boundary involved, and the modern control you would validate. Distinguish allegations from judicial findings, historical vendor claims from independent research, and source network location from actor identity.
 

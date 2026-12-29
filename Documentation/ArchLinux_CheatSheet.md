@@ -1,20 +1,18 @@
-# 🐧 Arch Linux Command Cheat Sheet and Reference
+# 🐧 Arch Linux Command Cheat Sheet & Reference
 
 **Reference index and audit status:** [Reviewed cheat sheets and references](../Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md).
+
+**⚡ Jump to:** [Arch/Manjaro Quick Reference:](#-archmanjaro-quick-reference)
 
 > [!IMPORTANT]
 > **Reviewed October 31, 2026.** This is a quick reference, not a safe-to-run installation script. Review package changes, back up important data, check [Arch News](https://archlinux.org/news/) and the [Arch system-maintenance guidance](https://wiki.archlinux.org/title/System_maintenance). **Partial upgrades are unsupported** on Arch. For Manjaro, prefer Manjaro-specific repository/keyring instructions where they differ. See also [Debian/Ubuntu reference](./LinuxCheatSheet.md), [security and networking references](./references.md) and the [Wireshark capture reference](./wireshark.md).
 
 ## 🎯 Purpose
+
 Quick reference for common Linux system administration, networking, security auditing, and hardware interface commands — Arch/Manjaro/EndeavourOS focused, using pacman, AUR helpers, and Arch-native tooling throughout.
 
-## ⚙️ Function
-Organized by domain: SSH/permissions, package management, diagnostics/system info, storage/filesystem, network configuration/scanning, service management, samba, application removal, stress testing, fresh install one-liners, AUR/package building, hardware hacking toolkit, Arch daily workflow, and OSINT. Each command includes its purpose and a plain-English explanation.
-
-## 🏆 Goal
-Serve as a field reference for security professionals and system administrators to quickly find the right command for Arch/Manjaro systems without needing to search the ArchWiki — structured identically to [LinuxCheatSheet.md](LinuxCheatSheet.md) for easy side-by-side comparison.
-
 ## 📋 When To Use
+
 - Day-to-day system administration on Arch, Manjaro, EndeavourOS, or BlackArch
 - Quickly finding the right networking or security command during an engagement
 - Hardware interface work (USB, serial, JTAG) requiring specific Linux commands
@@ -22,9 +20,16 @@ Serve as a field reference for security professionals and system administrators 
 
 This document serves as a quick reference for common system administration, networking, security auditing, and hardware hacking commands on **Arch/Manjaro-based systems**. It mirrors the structure of [LinuxCheatSheet.md](LinuxCheatSheet.md) section-for-section, replacing all `apt`/Debian commands with their `pacman`/AUR equivalents.
 
----
+## 📑 Table Of Contents
 
-## Arch/Manjaro Quick Reference:
+- [Arch/Manjaro Quick Reference:](#-archmanjaro-quick-reference)
+- [Arch/Manjaro Reference Guide:](#-archmanjaro-reference-guide)
+- [Function](#️-function)
+- [Goal](#-goal)
+- [See Also](#-see-also)
+
+<a id="archmanjaro-quick-reference"></a>
+## ⚡ Arch/Manjaro Quick Reference:
 
 [Arch Linux](https://archlinux.org/) replaces `apt` with [`pacman`](https://wiki.archlinux.org/title/Pacman) (official repos) and AUR helpers like [`yay`](https://aur.archlinux.org/packages/yay) or [`paru`](https://github.com/Morganamilo/paru) for community packages. Manjaro also ships [`pamac`](https://github.com/manjaro/pamac) as a GUI/CLI frontend with built-in AUR support. The [Arch User Repository (AUR)](https://aur.archlinux.org/) is Arch's killer feature — virtually any Linux software can be compiled and installed directly from community-maintained build scripts.
 
@@ -37,13 +42,13 @@ This document serves as a quick reference for common system administration, netw
 | `sudo pacman -Sc` | **Clean Old Cache** | Removes cached packages for packages no longer installed. Keeps cache for installed packages. |
 | `yay -S <pkg>` | **Install from AUR** | Builds and installs a community package from the Arch User Repository. |
 
----
-
-## Arch/Manjaro Reference Guide:
+<a id="archmanjaro-reference-guide"></a>
+## 📚 Arch/Manjaro Reference Guide:
 
 Arch uses a **rolling release** model — packages are always up-to-date rather than pinned to a release cycle. The [ArchWiki](https://wiki.archlinux.org/) is the best documentation resource in Linux. For BlackArch-specific setup (repo overlay, tool categories, keyring), see [blackarch.md](blackarch.md). For deep pacman/AUR/makepkg reference, see [ArchLinux_CheatSheet.md](ArchLinux_CheatSheet.md).
 
-### 1. SSH and File Permissions
+<a id="1-ssh-and-file-permissions"></a>
+### 1. SSH & File Permissions
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -87,7 +92,8 @@ Arch uses a **rolling release** model — packages are always up-to-date rather 
 
 ---
 
-### 3. Diagnostics and System Info
+<a id="3-diagnostics-and-system-info"></a>
+### 3. Diagnostics & System Info
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -107,7 +113,8 @@ Arch uses a **rolling release** model — packages are always up-to-date rather 
 
 ---
 
-### 4. Storage and File System Management
+<a id="4-storage-and-file-system-management"></a>
+### 4. Storage & File System Management
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -130,7 +137,8 @@ sudo mkfs.exfat /dev/sdb1
 
 ---
 
-### 5. Network Configuration and Scanning
+<a id="5-network-configuration-and-scanning"></a>
+### 5. Network Configuration & Scanning
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -179,7 +187,8 @@ sudo make dkms_install
 
 ---
 
-### 7. System Services and Control
+<a id="7-system-services-and-control"></a>
+### 7. System Services & Control
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -226,14 +235,14 @@ sudo systemctl enable --now smb nmb
 | `sudo pacman -Rns <pkg>` | **Remove Package Cleanly** | Removes the package, its config files, and orphaned dependencies. Standard removal command. |
 | `pacman -Qdt  # review first; remove confirmed orphans by package name` | **Remove All Orphans** | Removes all packages that are no longer required by anything. |
 
-
 **When a package conflict blocks an update:** inspect the exact conflicting path with `pacman -Qo`, review the package ownership and transaction log, and use the distribution’s documented recovery procedure. Remove a package only after confirming the impact and dependency plan; do not bypass dependency checks with `-Rdd` as a routine fix.
 
 > **Tip:** Only remove packages you actually have installed. Run `pacman -Q <pkg>` first to check.
 
 ---
 
-### 10. System Stress and Temperature Monitoring
+<a id="10-system-stress-and-temperature-monitoring"></a>
+### 10. System Stress & Temperature Monitoring
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -313,7 +322,7 @@ stm32flash
 sudo usermod -aG uucp,wireshark $USER   # Arch has no plugdev group; uucp = serial devices
 ```
 
-#### 11.3 Python Tools via pipx (Arch)
+#### 11.3 Python Tools Via pipx (Arch)
 
 These tools are not in official repos or are too outdated there. Install in user space:
 
@@ -378,7 +387,8 @@ sudo pacman -U ./package-version-architecture.pkg.tar.zst
 
 ---
 
-### 12. AUR and Package Building
+<a id="12-aur-and-package-building"></a>
+### 12. AUR & Package Building
 
 The Arch User Repository contains user-submitted build scripts. These are not official repository packages and are not thoroughly vetted; inspect the PKGBUILD and all accompanying files before building.
 
@@ -446,7 +456,8 @@ package() {
 }
 ```
 
-#### 12.4 pacman Cache and Mirror Management
+<a id="124-pacman-cache-and-mirror-management"></a>
+#### 12.4 pacman Cache & Mirror Management
 
 ```bash
 # Install paccache (pacman-contrib)
@@ -752,7 +763,7 @@ recon-ng
 
 ---
 
-#### 15.6 OSINT Tool Installation on Arch (Quick Setup)
+#### 15.6 OSINT Tool Installation On Arch (Quick Setup)
 
 **pacman/AUR installs:**
 ```bash
@@ -836,7 +847,8 @@ go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
 
 ---
 
-### Security and Ethical Considerations ⚠️
+<a id="security-and-ethical-considerations-️"></a>
+### Security & Ethical Considerations ⚠️
 
 **IMPORTANT**: These tools are for **authorized security testing only**. Unauthorized access to networks is illegal. Always:
 - Get written permission before testing
@@ -864,6 +876,22 @@ go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
 - [../Scripts/pnwc_install_tools.sh](../Scripts/pnwc_install_tools.sh) - Automated cybersecurity tool installer for Arch/Manjaro (pacman/BlackArch repo)
 
 *Last Updated: 07-09-2026*
+
+## ⚙️ Function
+
+Organized by domain: SSH/permissions, package management, diagnostics/system info, storage/filesystem, network configuration/scanning, service management, samba, application removal, stress testing, fresh install one-liners, AUR/package building, hardware hacking toolkit, Arch daily workflow, and OSINT. Each command includes its purpose and a plain-English explanation.
+
+## 🏆 Goal
+
+Serve as a field reference for security professionals and system administrators to quickly find the right command for Arch/Manjaro systems without needing to search the ArchWiki — structured identically to [LinuxCheatSheet.md](LinuxCheatSheet.md) for easy side-by-side comparison.
+
+## 📎 See Also
+
+- [Linux Command Cheat Sheet & Reference _(Debian Based)_](LinuxCheatSheet.md)
+- [Security & Networking Reference Guide](references.md)
+- [Wireshark Advanced Capture & Protocol Reference](wireshark.md)
+- [BlackArch Linux Reference](blackarch.md)
+- [OSINT (Open Source Intelligence) Basic/General Guide](../OSINT/OSINT_GUIDE.md)
 
 ---
 

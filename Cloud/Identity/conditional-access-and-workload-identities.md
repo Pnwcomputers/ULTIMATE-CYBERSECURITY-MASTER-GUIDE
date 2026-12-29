@@ -22,8 +22,6 @@ Access decisions that depend on more than a password, and pipelines that authent
 - Removing stored cloud keys from CI/CD systems
 - Reviewing an existing OIDC trust that might accept tokens from repositories you do not own
 
----
-
 ## 🟦 Microsoft Entra Conditional Access
 
 - **Licensing:** Conditional Access needs Microsoft Entra ID P1 (or Microsoft 365 Business Premium). Risk-based policies need P2 (ID Protection) ([overview](https://learn.microsoft.com/entra/identity/conditional-access/overview)).

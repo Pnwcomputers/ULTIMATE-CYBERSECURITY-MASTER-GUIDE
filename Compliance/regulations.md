@@ -9,37 +9,39 @@ _Reviewed: 2026-11-20 against primary legal and agency sources; not legal advice
 > [section notice](README.md#️-important-notice).
 
 ## 🎯 Purpose
+
 A practitioner's orientation to the major data-protection regulations - who they
 apply to, what they require, and their breach-notification duties.
 
 ## ⚙️ Function
+
 Covers GDPR (EU/EEA), HIPAA (US healthcare), and CCPA/CPRA (California), plus the
 common thread of breach notification, at the level a security practitioner needs
 to know when they apply and what controls they drive.
 
 ## 🏆 Goal
+
 Let a reader recognize which regulation applies to a given system or dataset and
 what security obligations follow - then route to counsel for specifics.
 
 ## 📋 When To Use
+
 - Determining whether a regulation applies to a system or dataset
 - Understanding the security controls a regulation implies
 - Preparing breach-notification readiness
 
----
-
 ## 📑 Table Of Contents
 
-- [GDPR (EU/EEA)](#gdpr-eueea)
-- [HIPAA (US Healthcare)](#hipaa-us-healthcare)
-- [CCPA / CPRA (California)](#ccpa--cpra-california)
-- [Breach Notification (Common Thread)](#breach-notification-common-thread)
-- [What This Means for Security](#what-this-means-for-security)
+- [GDPR (EU/EEA)](#️-gdpr-eueea)
+- [HIPAA (US Healthcare)](#️-hipaa-us-healthcare)
+- [CCPA / CPRA (California)](#️-ccpa--cpra-california)
+- [Breach Notification (Common Thread)](#-breach-notification-common-thread)
+- [What This Means For Security](#️-what-this-means-for-security)
 - [Resources](#-resources)
+- [See Also](#-see-also)
 
----
-
-## GDPR (EU/EEA)
+<a id="gdpr-eueea"></a>
+## ⚖️ GDPR (EU/EEA)
 
 The EU **General Data Protection Regulation** (GDPR) governs processing of personal data within its territorial scope.
 
@@ -63,9 +65,8 @@ The EU **General Data Protection Regulation** (GDPR) governs processing of perso
   statutory maxima, not automatic fines; the supervisory authority considers the
   factors in Article 83(2).
 
----
-
-## HIPAA (US Healthcare)
+<a id="hipaa-us-healthcare"></a>
+## ⚖️ HIPAA (US Healthcare)
 
 The US **Health Insurance Portability and Accountability Act** - protects health
 information.
@@ -83,9 +84,8 @@ information.
   vary by affected population and recipient.
 - **Penalties:** tiered civil penalties per violation, up to substantial annual caps.
 
----
-
-## CCPA / CPRA (California)
+<a id="ccpa--cpra-california"></a>
+## ⚖️ CCPA / CPRA (California)
 
 The **California Consumer Privacy Act**, amended and strengthened by the **California
 Privacy Rights Act (CPRA)**.
@@ -117,9 +117,8 @@ flowchart LR
 - **Note:** many other US states have since enacted comparable laws - check the
   specific state(s) where your users reside.
 
----
-
-## Breach Notification (Common Thread)
+<a id="breach-notification-common-thread"></a>
+## 🚨 Breach Notification (Common Thread)
 
 Many privacy and breach-notification laws require timely notice after a covered breach; triggers, thresholds, recipients, and exceptions differ by law:
 
@@ -150,9 +149,8 @@ discovery, and state laws set their own triggers. Preserve a timeline of discove
 or awareness, data types, affected people, risk findings, notices, and the
 rationale for each decision. See [IncidentResponse](../IncidentResponse/README.md).
 
----
-
-## What This Means for Security
+<a id="what-this-means-for-security"></a>
+## 🛡️ What This Means For Security
 
 Regulations rarely prescribe specific technology, but consistently drive the same
 controls:
@@ -171,8 +169,6 @@ Implement these once (see the technical sections of this repo) and map them to e
 applicable regulation and framework - see
 [Control Mapping](README.md#-control-mapping-do-it-once-satisfy-many).
 
----
-
 ## 📚 Resources
 
 - [GDPR - official text (EUR-Lex)](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
@@ -181,10 +177,9 @@ applicable regulation and framework - see
 - [California Privacy Protection Agency regulations](https://cppa.ca.gov/regulations/)
 - [CPPA 2025 CCPA updates](https://cppa.ca.gov/regulations/ccpa_updates)
 
----
-
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Compliance & GRC section index
 - [frameworks.md](frameworks.md) - security control frameworks
 - [../IncidentResponse/README.md](../IncidentResponse/README.md) - detection & response that breach-notification duties require

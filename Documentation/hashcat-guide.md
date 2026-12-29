@@ -1,11 +1,14 @@
-# Hashcat: Offline Password Auditing & Recovery
+# 🔑 Hashcat: Offline Password Auditing & Recovery
 
 _Reference review: 2026-11-21. Examples use generated synthetic test data; no GPU benchmark or real account audit was performed._
+
+**⚡ Jump to:** [Defenses & Troubleshooting](#-defenses--troubleshooting)
 
 > [!CAUTION]
 > **Authorized use only.** Work with deliberately generated test hashes or data explicitly approved for offline audit. Recovered passwords, potfiles and captured hashes are sensitive; keep them out of Git, tickets and shared screenshots. See [Legal Notice](../LEGAL.md).
 
-## Purpose & Scope
+<a id="purpose--scope"></a>
+## 🎯 Purpose
 
 [Hashcat](https://hashcat.net/hashcat/) tests candidate passwords against specified offline hashes using supported CPU/GPU compute backends. It does not reverse a cryptographic hash or guarantee recovery. The correct algorithm, serialization, salt and work factor matter more than a generic speed claim.
 
@@ -15,8 +18,8 @@ This is the **canonical general Hashcat guide**. For WPA/WPA2-PBKDF2 PMKID/EAPOL
 
 *Conceptual workflow: keep testing offline, use only approved material, and avoid exposing recovered plaintext or potfiles.*
 
-
-## Setup & Device Verification
+<a id="setup--device-verification"></a>
+## ✅ Setup & Device Verification
 
 Obtain Hashcat from the [upstream releases](https://hashcat.net/hashcat/) or a maintained package. Verify the executable, drivers and compute backend before using any real material.
 
@@ -28,7 +31,8 @@ hashcat -I        # List detected compute devices; no cracking job
 
 If a backend is missing, inspect GPU/CPU driver packages, supported compute runtimes and device permissions. A device listed in the OS is not necessarily a usable Hashcat backend.
 
-## Hash Types & Modes
+<a id="hash-types--modes"></a>
+## 🔐 Hash Types & Modes
 
 | Example | Hashcat Mode or Concept | Security Interpretation |
 |---|---|---|
@@ -40,7 +44,8 @@ If a backend is missing, inspect GPU/CPU driver packages, supported compute runt
 
 **Do not identify a hash format by character count alone.** Salts, encodings, application-specific prefixes and iteration counts alter how it is parsed. Consult [example hashes](https://hashcat.net/wiki/doku.php?id=example_hashes) for the installed release.
 
-## Reproducible Synthetic Test
+<a id="reproducible-synthetic-test"></a>
+## 🧪 Reproducible Synthetic Test
 
 The following creates an invented SHA-256 digest and a three-entry wordlist entirely on your workstation:
 
@@ -59,7 +64,8 @@ hashcat -m 1400 -a 0 sample.sha256 test-words.txt --session=pnwc-lab
 
 Here `-a 0` is straight dictionary mode. Recovery demonstrates a match to a deliberately weak test candidate **not** the safety of SHA-256 password storage. A previous potfile result can make subsequent attempts appear instantaneous.
 
-## Candidate Strategies
+<a id="candidate-strategies"></a>
+## 📌 Candidate Strategies
 
 | Strategy | Description | Limit |
 |---|---|---|
@@ -71,7 +77,8 @@ Here `-a 0` is straight dictionary mode. Recovery demonstrates a match to a deli
 
 For a mask with an alphabet of size `A` and length `L`, the naive search space is `A^L`. For example, eight decimal digits require 100,000,000 candidates; **that is not a recovery-time estimate**.
 
-## Handling Results & Potfiles
+<a id="handling-results--potfiles"></a>
+## 📊 Handling Results & Potfiles
 
 | Record | Guidance |
 |---|---|
@@ -84,7 +91,8 @@ For a mask with an alphabet of size `A` and length `L`, the naive search space i
 
 **Exhausted** means the selected candidate space was tested; it does not prove a password cannot be recovered. **Cracked** proves a specific match under the tested settings, not that login MFA was bypassed.
 
-## Defenses & Troubleshooting
+<a id="defenses--troubleshooting"></a>
+## 🩹 Defenses & Troubleshooting
 
 Use strong unique passwords or passkeys, throttling/MFA for online attacks and **Argon2id** (or other modern, properly configured password KDF) with unique random salts for password storage. See [OWASP Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
 

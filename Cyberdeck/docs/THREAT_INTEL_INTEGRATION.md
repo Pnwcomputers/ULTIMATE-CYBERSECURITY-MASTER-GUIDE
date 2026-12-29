@@ -1,9 +1,9 @@
-# Threat-Intel API Integration Pattern
-
-[Cyberdeck Home](../README.md) · [Orchestrated Runs](ORCHESTRATED_RUNS.md) · [Updates & Operations](UPDATES_AND_OPERATIONS.md) · [Evidence & Privacy](EVIDENCE_AND_PRIVACY.md) · [Implementation Roadmap](IMPLEMENTATION_ROADMAP.md)
+# 🎯 Threat-Intel API Integration Pattern
 
 > [!NOTE]
 > This is a **design reference**, not a released tool. It describes how a private cyberdeck build can call third-party threat-intelligence services safely. No application code, keys or live configuration are published here. Provider details were checked against each provider's public documentation in December 2026 where reachable (✓). Rows marked ⚠ relied on secondary references for at least one operation. Re-verify every provider against its current documentation before you depend on it.
+
+[Cyberdeck Home](../README.md) · [Orchestrated Runs](ORCHESTRATED_RUNS.md) · [Updates & Operations](UPDATES_AND_OPERATIONS.md) · [Evidence & Privacy](EVIDENCE_AND_PRIVACY.md) · [Implementation Roadmap](IMPLEMENTATION_ROADMAP.md)
 
 <a id="purpose"></a>
 ## 🎯 Purpose
@@ -12,7 +12,8 @@ Field and remote assessments benefit from quick context about an IP, domain, URL
 
 **Principle:** lookups go to the *provider's* API, never to a client asset. Results are **unconfirmed context**, never findings.
 
-## Recommended Architecture
+<a id="recommended-architecture"></a>
+## 🏗️ Recommended Architecture
 
 | Component | Responsibility |
 | --- | --- |
@@ -25,7 +26,8 @@ Field and remote assessments benefit from quick context about an IP, domain, URL
 | Exports | Table, JSON, Markdown and self-contained HTML (escape all provider-supplied text) |
 | Case binding (optional) | Writes the export into the engagement folder with a SHA-256 and a journal entry, labeled as third-party context |
 
-## Guardrails to Build In
+<a id="guardrails-to-build-in"></a>
+## 🛠️ Guardrails To Build In
 
 | Guardrail | Why |
 | --- | --- |
@@ -42,7 +44,8 @@ Field and remote assessments benefit from quick context about an IP, domain, URL
 > [!WARNING]
 > **Never commit the key file.** Name it so an existing ignore rule covers it (for example `config/local*.json`), and confirm with `git check-ignore -v <file>` before adding keys. A private repository reduces exposure but does not remove it: every clone, connected app and CI runner with repository access can read committed secrets, and they remain in history after deletion. If keys were committed, move them to the ignored file, stop tracking the old one, and rotate anything paid or password-based.
 
-## Provider Catalog
+<a id="provider-catalog"></a>
+## 🗂️ Provider Catalog
 
 `*` = personal-data lookup (opt-in only). Keys: whether the service needs an account key for the listed lookups.
 
@@ -106,7 +109,8 @@ Field and remote assessments benefit from quick context about an IP, domain, URL
 - **DNS-list services** (Project Honey Pot http:BL, Abusix) put the key inside the DNS query name. The query goes to whatever resolver the host uses, so use a trusted resolver.
 - **NVD** keyword search of an identified product plus version (for example `OpenSSH 8.2p1`) returns *possible* CVEs; version strings from service banners are often inexact.
 
-## Acceptance Checks
+<a id="acceptance-checks"></a>
+## ✅ Acceptance Checks
 
 Add these to the [acceptance matrix](ACCEPTANCE_TESTS.md):
 
@@ -117,6 +121,14 @@ Add these to the [acceptance matrix](ACCEPTANCE_TESTS.md):
 | Private-address refusal | Lookup of an RFC 1918 address is rejected before any network call |
 | Personal-data gate | Breach/identity providers are skipped unless explicitly enabled |
 | Submission gate | Upload without both confirmations is refused; the audit log records the attempt without the key |
+
+## 📎 See Also
+
+- [One-Click Orchestrated Runs & Result-Driven Pivots](ORCHESTRATED_RUNS.md)
+- [Updates, Launchers & Headless Operation](UPDATES_AND_OPERATIONS.md)
+- [Evidence, Privacy & Integrity](EVIDENCE_AND_PRIVACY.md)
+- [Public Reference To Private Implementation](IMPLEMENTATION_ROADMAP.md)
+- [Acceptance & Qualification Matrix](ACCEPTANCE_TESTS.md)
 
 ---
 

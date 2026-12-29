@@ -1,4 +1,4 @@
-# Automotive & CAN Bus Security
+# 🚗 Automotive & CAN Bus Security
 
 *Part of [Hardware Hacking](./README.md) · [Master Guide](../README.md)*
 
@@ -12,7 +12,8 @@ _Last reviewed: 2026-12-10_
 
 Explain how in-vehicle networks work, why they are vulnerable, what regulations now require of manufacturers, and how to learn safely with a simulator.
 
-## How A Car's Network Is Built
+<a id="how-a-cars-network-is-built"></a>
+## 🌐 How A Car's Network Is Built
 
 Modern vehicles contain dozens of electronic control units (ECUs) for the engine, brakes, airbags, body, infotainment and more. They talk over buses:
 
@@ -26,7 +27,8 @@ Modern vehicles contain dozens of electronic control units (ECUs) for the engine
 
 Because CAN lacks message authentication, a device that reaches the bus can impersonate an ECU ([recent analysis, arXiv](https://arxiv.org/pdf/2611.20293)).
 
-## Attack Surfaces
+<a id="attack-surfaces"></a>
+## ⚔️ Attack Surfaces
 
 ```mermaid
 flowchart LR
@@ -44,7 +46,8 @@ flowchart LR
 | "CAN injection" thefts (reported 2023) | Thieves pulled a headlight connector to reach CAN wiring and injected fake "key is present" messages with a cheap device | Physical access to *any* wire on the bus can be enough |
 | Tesla Model S key fob (2018) | Weak proprietary fob cryptography | See the [case study](../CaseStudies/hardware/tesla-model-s-key-fob-2018.md) |
 
-## Regulations & Standards
+<a id="regulations--standards"></a>
+## ⚖️ Regulations & Standards
 
 | Item | What It Requires |
 |---|---|
@@ -54,7 +57,8 @@ flowchart LR
 | **U.S. Commerce/BIS connected-vehicle rule** (effective March 17, 2025) | Prohibits connectivity and automated-driving **software** with a China or Russia nexus from model year 2027, and connectivity **hardware** from model year 2030; manufacturers file Declarations of Conformity ([BIS](https://www.bis.gov/connected-vehicles), [DLA Piper](https://www.dlapiper.com/en/insights/publications/2026/04/connected-vehicles-rule-takes-effect)) |
 | NHTSA Cybersecurity Best Practices (U.S.) | Voluntary guidance for manufacturers |
 
-## Learn Safely: Simulated CAN On Linux
+<a id="learn-safely-simulated-can-on-linux"></a>
+## 🧪 Learn Safely: Simulated CAN On Linux
 
 You can practice with no car at all using Linux's virtual CAN interface and a simulator such as ICSim (Instrument Cluster Simulator).
 
@@ -78,7 +82,8 @@ cansend vcan0 123#DEADBEEF00000000
 
 On a real vehicle, start with **read-only** logging through the OBD-II port with a supported adapter (for example a CANable/CANtact-style USB interface with SocketCAN), with the engine off, and never transmit without a plan, authorization and a safe environment.
 
-## Defenses Manufacturers Use
+<a id="defenses-manufacturers-use"></a>
+## 🛡️ Defenses Manufacturers Use
 
 | Defense | Purpose |
 |---|---|
@@ -88,6 +93,13 @@ On a real vehicle, start with **read-only** logging through the OBD-II port with
 | Signed firmware and secure boot on ECUs | Blocks malicious reflashing |
 | Secure OTA updates (R156) | Patch fleets quickly |
 
+<a id="sources"></a>
+## 📚 References
+
+- [UN Regulation No. 155 (EUR-Lex)](https://eur-lex.europa.eu/eli/reg/2025/5/oj) · [INCIBE-CERT guide to R155 & R156 (2024)](https://www.incibe.es/sites/default/files/2024-06/INCIBE-CERT_VEHICLES_CYBERSECURITY_REGULATIONS_2024_GUIDE_v1.0_0.pdf) · [CNR comparative analysis of R155 and ISO/SAE 21434](https://iris.cnr.it/bitstream/20.500.14243/418225/1/prod_474034-doc_193290.pdf)
+- [BIS: Connected Vehicles rule](https://www.bis.gov/connected-vehicles) · [DLA Piper: software provisions effective March 2026](https://www.dlapiper.com/en/insights/publications/2026/04/connected-vehicles-rule-takes-effect)
+- [Linux kernel SocketCAN documentation](https://docs.kernel.org/networking/can.html)
+
 <a id="related-guides"></a>
 ## 📎 See Also
 
@@ -95,13 +107,6 @@ On a real vehicle, start with **read-only** logging through the OBD-II port with
 - [SDR Security](../SDR/README.md) (key fobs and RF)
 - [Tesla Model S key-fob case study](../CaseStudies/hardware/tesla-model-s-key-fob-2018.md)
 - [Medical Device Security](./medical-device-security.md)
-
-<a id="sources"></a>
-## 📚 References
-
-- [UN Regulation No. 155 (EUR-Lex)](https://eur-lex.europa.eu/eli/reg/2025/5/oj) · [INCIBE-CERT guide to R155 & R156 (2024)](https://www.incibe.es/sites/default/files/2024-06/INCIBE-CERT_VEHICLES_CYBERSECURITY_REGULATIONS_2024_GUIDE_v1.0_0.pdf) · [CNR comparative analysis of R155 and ISO/SAE 21434](https://iris.cnr.it/bitstream/20.500.14243/418225/1/prod_474034-doc_193290.pdf)
-- [BIS: Connected Vehicles rule](https://www.bis.gov/connected-vehicles) · [DLA Piper: software provisions effective March 2026](https://www.dlapiper.com/en/insights/publications/2026/04/connected-vehicles-rule-takes-effect)
-- [Linux kernel SocketCAN documentation](https://docs.kernel.org/networking/can.html)
 
 ---
 

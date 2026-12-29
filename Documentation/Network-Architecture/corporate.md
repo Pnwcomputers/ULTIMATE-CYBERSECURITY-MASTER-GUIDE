@@ -1,4 +1,4 @@
-# Corporate & Enterprise Networks — Architecture & Configuration Profiles
+# 🏢 Corporate & Enterprise Networks — Architecture & Configuration Profiles
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
@@ -6,18 +6,23 @@
 
 _Reviewed: 2026-12-15. Design references reviewed; examples are illustrative and not executed on hardware._
 
-[Architecture handbook](./README.md) · [WAN/5G & HA](../redundant-network-architecture.md) · [Segmentation](../network-segmentation-dmz-acl-vlan.md)
-
-Organization-wide design patterns for distributed, regulated or business-critical services. Corporate networks can be small; these patterns describe requirements rather than headcount. The four examples are representative, not a measured popularity ranking. Adapt addressing, port counts, performance and support to your actual site.
-
 > [!CAUTION]
 > Use an approved change window, local recovery access, known-good backups and staged tests. The diagrams show logical connectivity, not exact ports or guaranteed failure coverage. Never connect parallel Ethernet links without compatible loop prevention or aggregation.
+
+[Architecture handbook](./README.md) · [WAN/5G & HA](../redundant-network-architecture.md) · [Segmentation](../network-segmentation-dmz-acl-vlan.md)
+
+## 🎯 Purpose
+
+Compare network designs for distributed, regulated or business-critical organizations.
+
+Organization-wide design patterns for distributed, regulated or business-critical services. Corporate networks can be small; these patterns describe requirements rather than headcount. The four examples are representative, not a measured popularity ranking. Adapt addressing, port counts, performance and support to your actual site.
 
 ![Four corporate & enterprise networks topology examples: Global Hybrid Cloud, Mission-Critical HA / 2N, Zero-Trust Enterprise, Retail / Franchise Fleet](../../assets/diagrams/network-architecture-corporate.svg)
 
 The accompanying text is authoritative for trust boundaries, supported mechanisms and failure behavior. Blue lines are logical connectivity; the zero-trust panel also uses dashed logical policy relationships. An edge is not permission to communicate.
 
-## 1. Global Hybrid Cloud
+<a id="1-global-hybrid-cloud"></a>
+## ☁️ 1. Global Hybrid Cloud
 
 **Where & why:** Multinational organizations with regional offices, on-prem data centers, SaaS and cloud workloads.
 
@@ -29,7 +34,8 @@ The accompanying text is authoritative for trust boundaries, supported mechanism
 
 **Acceptance & failure checks:** Test regional gateway loss, DNS and identity outages, cross-cloud/branch routing, approved access and cloud recovery separately.
 
-## 2. Mission-Critical HA / 2N
+<a id="2-mission-critical-ha--2n"></a>
+## 📌 2. Mission-Critical HA / 2N
 
 **Where & why:** Critical business services in finance, healthcare, utilities and government; availability driven by workload requirements.
 
@@ -41,7 +47,8 @@ The accompanying text is authoritative for trust boundaries, supported mechanism
 
 **Acceptance & failure checks:** Test one component at a time; measure service SLO, restoration, state continuity, data recovery and common-mode risks. Test combined faults only with authorization and recovery plan.
 
-## 3. Zero-Trust Enterprise
+<a id="3-zero-trust-enterprise"></a>
+## 📌 3. Zero-Trust Enterprise
 
 **Where & why:** Organizations needing identity-centric access, regulated data or hybrid work; a security architecture rather than a physical topology.
 
@@ -53,7 +60,8 @@ The accompanying text is authoritative for trust boundaries, supported mechanism
 
 **Acceptance & failure checks:** Test revoked identities, unmanaged devices, least privilege, resource isolation, audit records and documented break-glass access; do not equate VLAN deployment with zero trust.
 
-## 4. Retail / Franchise Fleet
+<a id="4-retail--franchise-fleet"></a>
+## 💼 4. Retail / Franchise Fleet
 
 **Where & why:** Distributed stores, hotels and restaurants; repeatable branch template and central management.
 
@@ -65,7 +73,8 @@ The accompanying text is authoritative for trust boundaries, supported mechanism
 
 **Acceptance & failure checks:** Test new-store enrollment, config drift/rollback, payment service continuity, guest/POS isolation, central management outage and carrier data consumption.
 
-## Deployment Sequence
+<a id="deployment-sequence"></a>
+## 📦 Deployment Sequence
 
 1. Inventory endpoints, applications, dependencies, existing addresses and cabling; agree on uptime, throughput and security goals.
 2. Draw physical and logical layouts separately. Record VLANs/subnets, gateway location, trunks, route advertisements, trust boundaries, WAN handoffs and power domains.
@@ -74,11 +83,19 @@ The accompanying text is authoritative for trust boundaries, supported mechanism
 5. Apply least-privilege routing/firewall policy, deploy wireless authentication and guest isolation, then test representative clients and prohibited flows. Introduce redundancy only after baseline connectivity passes.
 6. Measure application availability, failover, failback and recovery against agreed targets. Save sanitized as-built diagrams, config versions and evidence; revert on policy bypass, outage or loss of management.
 
-## Platform & Design References
+<a id="platform--design-references"></a>
+## 📝 Platform & Design References
 
 [NIST zero trust](https://csrc.nist.gov/pubs/sp/800/207/final) · [Microsoft Azure hub-spoke](https://learn.microsoft.com/en-us/azure/networking/design-guide/hub-spoke) · [Cisco campus design](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html) · [Meraki SD-WAN](https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Architectures_and_Best_Practices/Cisco_Meraki_Best_Practice_Design/Meraki_SD-WAN)
 
 For model-specific deployment and commands see [multivendor CLI](../Network-CLI/README.md), [WAN failover & 5G guide](../redundant-network-architecture.md), [cabling](../../Cabling/README.md), [network monitoring](../network-device-discovery-comparison.md) and [network audit playbook](../../PlayBooks/NetworkAuditPlayBook.md). No device configuration or performance is claimed tested here.
+
+## 📎 See Also
+
+- [Small Networks — Architecture & Configuration Profiles](small.md)
+- [Medium Networks — Architecture & Configuration Profiles](medium.md)
+- [Large Networks — Architecture & Configuration Profiles](large.md)
+- [Network Configuration Design Workbook](configuration-workbook.md)
 
 ---
 

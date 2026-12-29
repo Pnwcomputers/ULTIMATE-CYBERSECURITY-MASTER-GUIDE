@@ -162,7 +162,7 @@ Keep experiments on test VLANs with clear ownership, explicit routing/firewall r
 ### 1. Plan Hardware Capacity
 Size the host from the guests and tools you actually plan to run. Estimate peak memory, CPU, and storage use, leave capacity for the host and monitoring stack, then verify with a representative workload. A two-VM exercise and a multi-VM directory-services/SIEM lab have very different needs; fixed RAM or storage numbers are not a capacity guarantee.
 
-### 2. Choose a Supported Hypervisor
+### 2. Choose A Supported Hypervisor
 * **Bare-metal examples:** Proxmox VE and other currently supported Type-1 platforms.
 * **Hosted examples:** VMware Workstation Pro and VirtualBox.
 * Check the selected release's lifecycle, hardware compatibility, and licensing before installation. Use an internal virtual network with no physical uplink for vulnerable targets, and verify all adapters and routes.

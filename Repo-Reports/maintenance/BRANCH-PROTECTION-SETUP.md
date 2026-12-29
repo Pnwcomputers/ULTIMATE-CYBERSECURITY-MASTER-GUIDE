@@ -1,14 +1,20 @@
-# Protected Main Ruleset: Admin Setup & Verification
-
-**Section index:** [Technical Documentation](../../Documentation/README.md)
+# ✅ Protected Main Ruleset: Admin Setup & Verification
 
 _Configuration review: November 11, 2026 · Repository: `Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE` · [Existing ruleset](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/rules/10087669)._
 
-## Verified Gap
+**Section index:** [Technical Documentation](../../Documentation/README.md)
+
+## 🎯 Purpose
+
+Show a repository admin how to protect the main branch, and how to confirm it worked.
+
+<a id="verified-gap"></a>
+## ✅ Verified Gap
 
 GitHub's live ruleset API reports an active `Protect main branch` ruleset targeting `refs/heads/main` with **deletion**, **non-fast-forward**, **required linear history**, **creation** and **update** restrictions. It **does not** have a required pull-request rule or named required-status-check rules. Its bypass list includes repository roles, integrations and deploy keys; those exemptions must be reviewed before treating the branch as fully gated. The app connection available for this audit can read rulesets but **cannot administer them**; a Markdown PR cannot activate these protections.
 
-## Apply In GitHub With Repository Admin Permissions
+<a id="apply-in-github-with-repository-admin-permissions"></a>
+## 🔑 Apply In GitHub With Repository Admin Permissions
 
 1. Open [Settings → Rules → Rulesets → Protect main branch](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/rules/10087669). Confirm it is the repository ruleset, active, and targets only `main`; check other matching rulesets/legacy branch protection too.
 2. **Preserve** deletion prevention, non-fast-forward, and linear-history restrictions unless there is a separately reviewed reason to change them. Inspect **Restrict updates**, **Restrict creations**, and each bypass actor: a broad "Always" bypass means PR/CI requirements do not necessarily stop that actor. Replace broad bypasses with the smallest recovery-authorized set as operationally possible.
@@ -28,7 +34,8 @@ GitHub's live ruleset API reports an active `Protect main branch` ruleset target
 5. If the platform exposes **Block force pushes**, **Require conversation resolution**, or **Restrict bypass to pull requests**, evaluate those along with the existing protection, documenting the actual selection. For solo maintenance, maintain a narrowly authorized, documented emergency recovery actor rather than granting all roles unconditional bypass.
 6. Save, then verify by deliberately introducing a harmless failing Markdown/fixture change **in a disposable test PR**: the merge must be blocked for non-bypass roles. Do **not** merge the failing test. Correct it and confirm a green run becomes mergeable. Record ruleset snapshot date, the test PR URL, failed/pass contexts and whether the acting identity was eligible to bypass.
 
-## Why This Cannot Be Closed By A Documentation PR
+<a id="why-this-cannot-be-closed-by-a-documentation-pr"></a>
+## ⚠️ Why This Cannot Be Closed By A Documentation PR
 
 Rule settings live in GitHub's repository security administration, not in versioned README, CODEOWNERS or a workflow. The connected GitHub tool can update source files and inspect the ruleset but does not offer an authorized ruleset PUT/PATCH. Until an administrator changes the settings and the safe negative test proves enforcement, [issue #186](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/issues/186) must remain open.
 

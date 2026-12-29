@@ -1,14 +1,16 @@
 # 🧩 Simple Design, Easy Printing
 
+*Part of the [Enclosure & Case Design Reference](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
 _Last reviewed: 2026-12-27_
 
-*Part of the [Enclosure & Case Design Reference](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+**Evidence status:** source-reviewed. Printer figures come from the makers; the design advice is checked on the starter enclosure in software only.
+
+**⚡ Jump to:** [Troubleshooting](#-troubleshooting)
 
 **Navigate:** [Section Index](./README.md) · [Strength](./01-strength-and-reinforcement.md) · [Fit & Function](./02-fit-and-function.md) · **Easy Printing** · [Edges & Feel](./04-edges-feel-and-handling.md) · [Looks](./05-looks-proportion-and-finish.md) · [Checklist](./06-design-checklist.md) · [Library](./07-reference-library.md)
 
 **Prerequisites:** [Overhangs, Bridges & Supports](../OpenSCAD/05-design-for-printing.md#overhangs-bridges--supports).
-
-**Evidence status:** source-reviewed. Printer figures come from the makers; the design advice is checked on the starter enclosure in software only.
 
 ## 🎯 Purpose
 
@@ -16,18 +18,18 @@ Fewer parts, no supports, no surprises. A simple case prints more reliably, is e
 
 ## 📑 Table Of Contents
 
-1. [Take Things Out First](#take-things-out-first)
-2. [Avoid Supports by Design](#avoid-supports-by-design)
-3. [Where to Split the Case](#where-to-split-the-case)
-4. [Keep It Flat on the Bed](#keep-it-flat-on-the-bed)
-5. [Two Worked Printer Profiles](#two-worked-printer-profiles)
-6. [Choosing the Material](#choosing-the-material)
-7. [Print the Risky Bit First](#print-the-risky-bit-first)
-8. [Troubleshooting](#-troubleshooting)
+- [Take Things Out First](#-take-things-out-first)
+- [Avoid Supports By Design](#-avoid-supports-by-design)
+- [Where To Split The Case](#️-where-to-split-the-case)
+- [Keep It Flat On The Bed](#️-keep-it-flat-on-the-bed)
+- [Two Worked Printer Profiles](#-two-worked-printer-profiles)
+- [Choosing The Material](#-choosing-the-material)
+- [Print The Risky Bit First](#-print-the-risky-bit-first)
+- [Troubleshooting](#-troubleshooting)
+- [See Also](#-see-also)
 
----
-
-## Take Things Out First
+<a id="take-things-out-first"></a>
+## 🚀 Take Things Out First
 
 Go through the design and ask these questions before you add anything. They are *judgment*, in the spirit of Dieter Rams' tenth principle, [as little design as possible](https://www.vitsoe.com/us/about/good-design).
 
@@ -43,9 +45,8 @@ Go through the design and ask these questions before you add anything. They are 
 > [!TIP]
 > **Two printed parts is a good default** for a small case: a tray and a lid. Add a third only when it saves supports, adds color or is meant to be replaced.
 
----
-
-## Avoid Supports by Design
+<a id="avoid-supports-by-design"></a>
+## 🚫 Avoid Supports By Design
 
 ![The starter enclosure's base, lid and gauge in print position: tray with its floor down, lid with its outside face down](./images/starter-print-pose.png)
 
@@ -67,9 +68,8 @@ Go through the design and ask these questions before you add anything. They are 
 
 **Bridges:** Protolabs Network says spans [under 5 mm avoid visible sag and marks](https://www.hubs.com/knowledge-base/how-design-parts-fdm-3d-printing/), while the [OpenSCAD guide](../OpenSCAD/05-design-for-printing.md#overhangs-bridges--supports) allows up to about 20 mm. The first is about looks and the second about surviving. The starter enclosure sets its own limit at 10 mm.
 
----
-
-## Where to Split the Case
+<a id="where-to-split-the-case"></a>
+## 🖨️ Where To Split The Case
 
 A split is not only an assembly choice. It decides print pose, strength and looks at the same time.
 
@@ -83,18 +83,16 @@ A split is not only an assembly choice. It decides print pose, strength and look
 
 Commercial enclosure makers use the same trick: an [off-center split leaves one large flat area for connectors](https://www.okwenclosures.com/en/technical_data/how_to_specify_enclosures.html). For how the seam should *look*, see [Split Lines](./05-looks-proportion-and-finish.md#split-lines).
 
----
-
-## Keep It Flat on the Bed
+<a id="keep-it-flat-on-the-bed"></a>
+## 🖨️ Keep It Flat On The Bed
 
 - **Round the plan corners.** Sharp corners on big flat parts are where lifting starts. Protolabs Network advises [avoiding large flat surfaces and adding rounded corners or ribs](https://www.hubs.com/knowledge-base/key-design-considerations-3d-printing/).
 - **Chamfer the bed edge.** The first layer spreads and leaves a sharp lip called elephant's foot. Bambu Studio has an [elephant foot compensation setting](https://wiki.bambulab.com/en/software/bambu-studio/parameter/elephant-foot); a 0.4 to 0.6 mm chamfer in the model works on every printer.
 - **Put the best face on the bed.** It copies the plate's texture. A supported face comes out [rough](https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135).
 - **Avoid tall thin walls.** If a wall is tall enough to wobble, add a rib or a curve.
 
----
-
-## Two Worked Printer Profiles
+<a id="two-worked-printer-profiles"></a>
+## 👥 Two Worked Printer Profiles
 
 One enclosed, multi-material printer and one open-frame printer cover most hobby setups. The same model should print on both.
 
@@ -122,9 +120,8 @@ The build volume comes from a university makerspace page, the other X1 Carbon fi
 - **Loosen fits if the gauge says so.** Creality states [±0.1 mm precision](https://store.creality.com/blogs/all/cr-series-3d-printers-parameter-comparison). Two parts can each be off, so print the gauge on the machine that will print the case.
 - **Design for less stringing.** A Bowden tube puts more distance between the drive and the nozzle, so avoid rows of thin separate pins (*judgment*).
 
----
-
-## Choosing the Material
+<a id="choosing-the-material"></a>
+## 🔀 Choosing The Material
 
 The main table is in [Materials for Field Gear](../OpenSCAD/05-design-for-printing.md#materials-for-field-gear). For a case, three questions usually settle it:
 
@@ -140,9 +137,8 @@ The main table is in [Materials for Field Gear](../OpenSCAD/05-design-for-printi
 > [!CAUTION]
 > ABS and ASA give off strong fumes. Print them in an enclosed machine with ventilation.
 
----
-
-## Print the Risky Bit First
+<a id="print-the-risky-bit-first"></a>
+## 🎯 Print The Risky Bit First
 
 A full case can take hours. The parts that go wrong are usually a port, one insert and a corner of the lid.
 
@@ -150,8 +146,6 @@ A full case can take hours. The parts that go wrong are usually a port, one inse
 2. Print it in the **final** material on the **final** printer.
 3. Change the parameter, not the model, and note why next to it.
 4. Print the whole case.
-
----
 
 ## 🩹 Troubleshooting
 

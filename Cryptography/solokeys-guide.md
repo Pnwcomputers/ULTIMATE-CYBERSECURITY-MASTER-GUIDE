@@ -1,10 +1,15 @@
-# SoloKeys and Solo 2: FIDO2, Passkeys, and Multi-Protocol Keys
+# 🔑 SoloKeys & Solo 2: FIDO2, Passkeys & Multi-Protocol Keys
 
 _Last reviewed: 2026-11-20 (official documentation reviewed; device firmware not tested)_
 
 **Prerequisites:** [Hardware Security Keys and FIDO2](./security-keys-passkeys.md) · [Applied Cryptography](./applied-crypto.md)
 
-## What SoloKeys are (and are not)
+## 🎯 Purpose
+
+Explain what SoloKeys can do, and how to register and check one on a test account.
+
+<a id="what-solokeys-are-and-are-not"></a>
+## 🔑 What SoloKeys Are (and Are Not)
 
 For the browser–relying-party–authenticator trust boundaries, see the [FIDO2/WebAuthn visual walkthrough](./security-keys-passkeys.md#what-is-a-security-key) and its [authentication diagram](../assets/fido2-passkey-authentication-flow.svg).
 
@@ -12,7 +17,7 @@ For the browser–relying-party–authenticator trust boundaries, see the [FIDO2
 
 The [Solo 2 upstream project](https://github.com/solokeys/solo2) documents **FIDO2/WebAuthn**, and separate application support for **OATH (TOTP/HOTP), PIV, and OpenPGP**. Specific capabilities, host software and support depend on model and firmware. Do not equate the availability of an app in source code with certification or successful operation on every shipping device.
 
-### Solo 2 model/security choice
+### Solo 2 Model/Security Choice
 
 | Model | Firmware/security properties | Suggested context |
 |---|---|---|
@@ -21,7 +26,8 @@ The [Solo 2 upstream project](https://github.com/solokeys/solo2) documents **FID
 
 A hacked/unlocked variant may still perform legitimate FIDO authentication, but it **must not be represented** as providing the same firmware-integrity guarantees as the Secure version.
 
-### Model and firmware trust boundary
+<a id="model-and-firmware-trust-boundary"></a>
+### Model & Firmware Trust Boundary
 
 ```mermaid
 flowchart TD
@@ -36,7 +42,8 @@ flowchart TD
 
 *Conceptual model comparison based on the [Solo 2 upstream documentation](https://github.com/solokeys/solo2); it does not test a key or certify the firmware currently installed.*
 
-## First-time registration on a test account
+<a id="first-time-registration-on-a-test-account"></a>
+## 🧪 First-Time Registration On A Test Account
 
 1. Confirm the **exact device model**, vendor purchase channel, connector and NFC compatibility.
 2. Read the [Solo 2 guide](https://solokeys.com/pages/solo-2-guide) and [firmware security notes](https://github.com/solokeys/solo2/blob/main/SECURITY.md).
@@ -50,7 +57,8 @@ flowchart TD
 > [!CAUTION]
 > Do not reset, reflash or replace firmware on a key holding production credentials without confirming **every affected account** has working alternate access. A reset can invalidate registrations; backup keys are enrolled with each service, not made by copying the FIDO private key.
 
-## Linux lab verification (non-destructive)
+<a id="linux-lab-verification-non-destructive"></a>
+## ✅ Linux Lab Verification (Non-Destructive)
 
 ```bash
 # Debian/Ubuntu, where approved to install lab tooling:
@@ -73,7 +81,8 @@ gpg --card-status
 
 This requires GnuPG and the relevant supported OpenPGP application; a failure does not necessarily mean FIDO2 is broken. Do not initialize or erase a card merely to test presence.
 
-## FIDO vs OpenPGP, PIV, OATH and SSH
+<a id="fido-vs-openpgp-piv-oath-and-ssh"></a>
+## 🔀 FIDO vs OpenPGP, PIV, OATH & SSH
 
 | Function | Concept | Important boundary |
 |---|---|---|
@@ -84,7 +93,7 @@ This requires GnuPG and the relevant supported OpenPGP application; a failure do
 | **PIV (supported variants)** | Certificate/smart-card authentication and crypto operations | Requires separate PKI, PIN and certificate management |
 | **OpenSSH FIDO integration** | OpenSSH supports hardware-backed FIDO security-key SSH identities on compatible devices | Support depends on OpenSSH/libfido2, firmware and policy; plan backup SSH access |
 
-### Optional SSH lab concept
+### Optional SSH Lab Concept
 
 On a compatible OpenSSH + FIDO host, a test key can be created using:
 
@@ -95,7 +104,8 @@ ssh-keygen -t ed25519-sk -C "lab-fido2-auth"
 
 Not all firmware/platform combinations support this algorithm. Follow the prompts, **do not overwrite an existing identity**, and validate backup access before making an SSH server key-only. Do not equate SSH hardware-key enrollment with FIDO website enrollment.
 
-## Updating and lifecycle management
+<a id="updating-and-lifecycle-management"></a>
+## 🔄 Updating & Lifecycle Management
 
 - Review the upstream [Solo 2 releases and source](https://github.com/solokeys/solo2) for currently supported firmware and tooling.
 - Verify model and the documented update pathway before any firmware operation. **Secure** and **Hacker** models have different firmware-trust assumptions.
@@ -103,7 +113,8 @@ Not all firmware/platform combinations support this algorithm. Follow the prompt
 - Maintain a device inventory (physical identifier, owner, service enrollment, issue/return date).
 - On loss, revoke the missing authenticator from every enrolled service, review sign-in logs, and register a replacement.
 
-## Failure and recovery drills
+<a id="failure-and-recovery-drills"></a>
+## 🏋️ Failure & Recovery Drills
 
 - [ ] Register daily key and independent backup key on the test service
 - [ ] Verify each key separately on an unrelated clean browser session

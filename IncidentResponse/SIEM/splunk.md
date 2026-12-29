@@ -1,17 +1,23 @@
 # 🔷 Splunk SIEM Deployment Guide
 
+**⚡ Jump to:** [Part 12: Troubleshooting](#-part-12-troubleshooting) · [Quick Reference](#-quick-reference)
+
 **Section index:** [SIEM Deployment Guides](README.md)
 
 ## 🎯 Purpose
+
 Splunk SIEM deployment guide - covering installation, index configuration, Universal Forwarder deployment, SPL search queries, dashboards, and detection rule development for Splunk Free (500MB/day) and Enterprise.
 
 ## ⚙️ Function
+
 Covers: Splunk indexer/search head installation, Universal Forwarder setup for Windows/Linux, index and sourcetype configuration, SPL query writing (stats, eval, transaction, lookup), Splunk Security Essentials app, saved searches, alerts, and BOSS of the SOC training data.
 
 ## 🏆 Goal
+
 Deploy Splunk as a SIEM for security monitoring, with Universal Forwarders on endpoints feeding centralized log analysis and SPL-based detection rules.
 
 ## 📋 When To Use
+
 - Setting up Splunk for a homelab SOC or security training environment
 - Writing SPL queries to hunt for specific attacker behaviors
 - Building Splunk dashboards for security operations
@@ -21,7 +27,26 @@ Deploy Splunk as a SIEM for security monitoring, with Universal Forwarders on en
 
 This guide covers deploying Splunk Enterprise, configuring inputs, installing the Universal Forwarder on endpoints, and setting up security monitoring.
 
----
+## 📑 Table Of Contents
+
+- [Splunk Editions Comparison](#-splunk-editions-comparison)
+- [Prerequisites](#-prerequisites)
+- [Part 1: Server Preparation](#️-part-1-server-preparation)
+- [Part 2: Splunk Enterprise Installation](#-part-2-splunk-enterprise-installation)
+- [Part 3: Firewall Configuration](#-part-3-firewall-configuration)
+- [Part 4: Configure Data Inputs](#-part-4-configure-data-inputs)
+- [Part 5: Create Indexes](#-part-5-create-indexes)
+- [Part 6: Windows Universal Forwarder Deployment](#️-part-6-windows-universal-forwarder-deployment)
+- [Part 7: Linux Universal Forwarder Deployment](#-part-7-linux-universal-forwarder-deployment)
+- [Part 8: Essential Splunk Apps](#-part-8-essential-splunk-apps)
+- [Part 9: Splunk Search (SPL) Basics](#-part-9-splunk-search-spl-basics)
+- [Part 10: Alerting (Enterprise Only)](#-part-10-alerting-enterprise-only)
+- [Part 11: Data Retention Management](#-part-11-data-retention-management)
+- [Part 12: Troubleshooting](#-part-12-troubleshooting)
+- [Part 13: Security Hardening](#️-part-13-security-hardening)
+- [Part 14: Additional Resources](#-part-14-additional-resources)
+- [Quick Reference](#-quick-reference)
+- [See Also](#-see-also)
 
 ## 🎯 Splunk Editions Comparison
 
@@ -36,8 +61,6 @@ This guide covers deploying Splunk Enterprise, configuring inputs, installing th
 | Support | Community | Trial | Licensed |
 
 > **Licensing caution:** The Free license lacks scheduled alerting and authentication controls required for many SOC scenarios, so do not present it as a production monitoring solution. Test the current edition's restrictions before relying on alerts or multi-user access.
-
----
 
 ## 🧰 Prerequisites
 
@@ -64,8 +87,6 @@ This guide covers deploying Splunk Enterprise, configuring inputs, installing th
 
 Create a free Splunk account at [splunk.com](https://www.splunk.com/) to download software.
 
----
-
 ## 🛠️ Part 1: Server Preparation
 
 ### Step 1.1: Update System
@@ -74,7 +95,8 @@ Create a free Splunk account at [splunk.com](https://www.splunk.com/) to downloa
 sudo apt update && sudo apt upgrade -y
 ```
 
-### Step 1.2: Configure System Limits and Transparent Huge Pages
+<a id="step-12-configure-system-limits-and-transparent-huge-pages"></a>
+### Step 1.2: Configure System Limits & Transparent Huge Pages
 
 For the systemd-managed `Splunkd` service created in Step 2.5, configure
 limits on the service itself. PAM's `/etc/security/limits.conf` does not set
@@ -149,7 +171,6 @@ cat /sys/kernel/mm/transparent_hugepage/defrag
 Review Splunk's [system requirements](https://help.splunk.com/en?resourceId=Splunk_Installation_Systemrequirements)
 for systemd resource limits and its [THP performance guidance](https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.0/known-issues-for-this-release/transparent-huge-memory-pages-and-splunk-performance).
 
-
 ### Step 1.3: Create Splunk User
 
 ```bash
@@ -160,8 +181,6 @@ sudo useradd -m -s /bin/bash splunk
 sudo mkdir -p /opt/splunk
 sudo chown splunk:splunk /opt/splunk
 ```
-
----
 
 ## 🚀 Part 2: Splunk Enterprise Installation
 
@@ -200,7 +219,8 @@ sudo rpm -i /tmp/splunk-*.rpm
 sudo chown -R splunk:splunk /opt/splunk
 ```
 
-#### Step 2.4: Initial Start and Configuration
+<a id="step-24-initial-start-and-configuration"></a>
+#### Step 2.4: Initial Start & Configuration
 
 ```bash
 # Start Splunk and accept license
@@ -281,8 +301,6 @@ On the **Docker host only**, open `http://127.0.0.1:8000` for this isolated lab.
 
 This demonstration binds all listed host ports to loopback. If you need real forwarders, syslog or HEC clients, design **separate** limited ingress with source-IP restrictions, TLS, explicit credentials and data-retention controls before changing any bind addresses.
 
----
-
 ## 🔥 Part 3: Firewall Configuration
 
 **Default: no inbound rules are needed for the localhost-only Docker example.** Do not apply blanket allow rules to TCP 8000/8089/9997/8088 or UDP 514. Publishing Docker ports on all interfaces can bypass assumptions about host firewalls.
@@ -298,15 +316,13 @@ sudo ufw status numbered
 
 For firewalld, use an appropriate source-restricted zone or rich rule instead of broad `--add-port` on the public zone. Splunk Web (8000) and management (8089) should normally stay on a restricted administration path; HEC (8088) requires authenticated HTTPS and explicit clients, and syslog (514) needs its own trusted-source and encryption plan. Do not assume firewall changes alone override Docker-published port behavior.
 
----
-
 ## 📥 Part 4: Configure Data Inputs
 
 ![Splunk log data flow from endpoint Universal Forwarders to receiving/indexing and a separate or combined search/alert tier, with readback evidence checks](../../assets/diagrams/splunk-forwarder-indexer-search-head-data-flow.svg)
 
 *Conceptual Splunk Enterprise data path.* [Splunk's Universal Forwarder guide](https://help.splunk.com/en/splunk-cloud-platform/forward-and-process-data/ingest-actions/process-data-with-forwarders/the-universal-forwarder) confirms that a Universal Forwarder does **not** index or search events. [Splunk's distributed indexer guide](https://help.splunk.com/en/splunk-enterprise/administer/manage-indexers-and-indexer-clusters/10.4/indexing-overview/indexers-in-a-distributed-deployment) distinguishes index storage/search execution from search-head coordination; a single-node lab may combine roles. Validate forwarding, parsing, indexing, searching and alerting independently.
 
-### Step 4.1: Enable Receiving (for Forwarders)
+### Step 4.1: Enable Receiving (For Forwarders)
 
 1. Navigate to **Settings → Forwarding and receiving**
 2. Click **Configure receiving**
@@ -370,8 +386,6 @@ HEC allows applications to send data via HTTP/HTTPS.
 8. Click **Next** → Select indexes → **Review** → **Submit**
 9. Copy the generated token
 
----
-
 ## 📊 Part 5: Create Indexes
 
 Organize your data with dedicated indexes.
@@ -418,13 +432,12 @@ sudo -u splunk /opt/splunk/bin/splunk add index sysmon
 For details, see Splunk's [index creation guide](https://help.splunk.com/en/data-management/manage-splunk-enterprise-indexers/10.6/manage-indexes/create-custom-indexes)
 and [CLI authentication reference](https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.2/administer-splunk-enterprise-with-the-command-line-interface-cli/get-help-with-the-cli).
 
----
-
 ## 🖥️ Part 6: Windows Universal Forwarder Deployment
 
 The Splunk Universal Forwarder (UF) is a lightweight agent that ships logs to Splunk.
 
-### Step 6.1: Download and Verify the Universal Forwarder
+<a id="step-61-download-and-verify-the-universal-forwarder"></a>
+### Step 6.1: Download & Verify The Universal Forwarder
 
 Download the current Windows MSI from Splunk's
 [Universal Forwarder download page](https://www.splunk.com/en_us/download/universal-forwarder.html).
@@ -441,7 +454,8 @@ Get-FileHash -LiteralPath $ufMsi -Algorithm SHA512
 
 Stop if the hash does not match Splunk's published value for that exact package.
 
-### Step 6.2: Install and Configure
+<a id="step-62-install-and-configure"></a>
+### Step 6.2: Install & Configure
 
 For an interactive install, run the verified MSI and follow the setup wizard.
 Create a unique forwarder administrator credential and configure the approved
@@ -537,11 +551,10 @@ Restart-Service SplunkForwarder
 Get-Service SplunkForwarder
 ```
 
----
-
 ## 🐧 Part 7: Linux Universal Forwarder Deployment
 
-### Step 7.1: Download and Install
+<a id="step-71-download-and-install"></a>
+### Step 7.1: Download & Install
 
 Get the current package URL from [splunk.com/download/universal-forwarder](https://www.splunk.com/en_us/download/universal-forwarder.html) - the 9.2.0 URLs previously here are dead (Splunk purges old release binaries).
 
@@ -583,7 +596,7 @@ sudo /opt/splunkforwarder/bin/splunk add monitor /var/log/auth.log -index linux 
 sudo /opt/splunkforwarder/bin/splunk add monitor /var/log/audit/audit.log -index linux -sourcetype linux_audit
 ```
 
-### Step 7.3: Configure via Files
+### Step 7.3: Configure Via Files
 
 Create `/opt/splunkforwarder/etc/system/local/inputs.conf`:
 
@@ -637,11 +650,9 @@ sudo systemctl start SplunkForwarder
 sudo systemctl status SplunkForwarder
 ```
 
----
-
 ## 🔎 Part 8: Essential Splunk Apps
 
-### Install Apps from Splunkbase
+### Install Apps From Splunkbase
 
 1. Navigate to **Apps → Find More Apps**
 2. Search for the app
@@ -659,7 +670,7 @@ sudo systemctl status SplunkForwarder
 | **MITRE ATT&CK App** | Map detections to ATT&CK | [Splunkbase](https://splunkbase.splunk.com/app/4617) |
 | **SA-Investigator** | Investigation workspace | [Splunkbase](https://splunkbase.splunk.com/app/3749) |
 
-### Install via CLI
+### Install Via CLI
 
 Download the app package from Splunkbase first. When the CLI requires
 authentication, omit `-auth` and enter credentials at the prompt; do not put a
@@ -669,8 +680,6 @@ password in the command, a script, or shell history.
 sudo -u splunk /opt/splunk/bin/splunk install app /path/to/app.tgz
 sudo systemctl restart Splunkd
 ```
-
----
 
 ## 📊 Part 9: Splunk Search (SPL) Basics
 
@@ -704,7 +713,7 @@ index=windows source="WinEventLog:Security" EventCode=4625
 | head 20
 ```
 
-#### Successful Logins from Unusual Locations
+#### Successful Logins From Unusual Locations
 
 ```spl
 index=windows source="WinEventLog:Security" EventCode=4624 Logon_Type=10
@@ -728,7 +737,7 @@ index=sysmon EventCode=1 Image="*powershell.exe"
 | table _time, Computer, User, CommandLine
 ```
 
-#### Network Connections to External IPs
+#### Network Connections To External IPs
 
 ```spl
 index=sysmon EventCode=3 
@@ -760,7 +769,7 @@ index=sysmon EventCode=13 TargetObject="*CurrentVersion\\Run*"
 
 ### Dashboard Searches
 
-#### Top Talkers by Event Count
+#### Top Talkers By Event Count
 
 ```spl
 index=* earliest=-24h
@@ -785,11 +794,9 @@ index=windows source="WinEventLog:Security" (EventCode=4624 OR EventCode=4625)
 | sort -count
 ```
 
----
-
 ## 🚨 Part 10: Alerting (Enterprise Only)
 
-### Create a Basic Alert
+### Create A Basic Alert
 
 1. Run a search that returns results you want to alert on
 2. Click **Save As → Alert**
@@ -825,8 +832,6 @@ index=sysmon EventCode=1
 **Schedule:** Real-time
 
 **Trigger:** When number of results > 0
-
----
 
 ## 🔄 Part 11: Data Retention Management
 
@@ -868,8 +873,6 @@ frozenTimePeriodInSecs = 7776000
 | stats sum(sizeOnDiskMB) as "Size (MB)" by index
 | sort -"Size (MB)"
 ```
-
----
 
 ## ❗ Part 12: Troubleshooting
 
@@ -918,7 +921,7 @@ tail -f /opt/splunkforwarder/var/log/splunk/splunkd.log
 Get-Content "C:\Program Files\SplunkUniversalForwarder\var\log\splunk\splunkd.log" -Tail 50
 ```
 
-### No Data in Search
+### No Data In Search
 
 1. **Verify time range:** Adjust the time picker
 2. **Check index:** Ensure you're searching the correct index
@@ -939,8 +942,6 @@ index=_internal source=*license_usage.log type=Usage
 - Filter unnecessary events at the forwarder level
 - Reduce log verbosity on sources
 - Upgrade to Enterprise Trial/License
-
----
 
 ## 🛡️ Part 13: Security Hardening
 
@@ -986,7 +987,7 @@ for the selected release.
 3. Upload IdP metadata
 4. Configure attribute mapping
 
-### Review the Audit Trail
+### Review The Audit Trail
 
 Splunk Enterprise records audit events in the `_audit` index and in
 `$SPLUNK_HOME/var/log/splunk/audit.log`. The `privateKey` and `publicKey`
@@ -1007,8 +1008,6 @@ to your organization's logging policy. See Splunk's
 [auditing activities guide](https://help.splunk.com/en/splunk-enterprise/administer/manage-users-and-security/10.6/audit-activity-in-splunk-enterprise/auditing-activities-in-a-splunk-platform-instance)
 and [audit.conf reference](https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/audit.conf).
 
----
-
 ## 📚 Part 14: Additional Resources
 
 ### Documentation
@@ -1028,8 +1027,6 @@ and [audit.conf reference](https://help.splunk.com/en/splunk-enterprise/administ
 - [Splunk Security Content](https://github.com/splunk/security_content)
 - [Sigma Rules](https://github.com/SigmaHQ/sigma) (convertible to SPL)
 - [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team)
-
----
 
 <a id="️-quick-reference"></a>
 ## ⚡ Quick Reference
@@ -1087,6 +1084,7 @@ and [audit.conf reference](https://help.splunk.com/en/splunk-enterprise/administ
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [../README.md](../README.md) - IncidentResponse section index
 - [elk_stack.md](elk_stack.md) - Open-source ELK Stack alternative
 - [graylog.md](graylog.md) - Lighter-weight SIEM alternative

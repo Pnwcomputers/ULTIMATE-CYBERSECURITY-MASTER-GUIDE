@@ -1,4 +1,4 @@
-# Offensive AI
+# ⚔️ Offensive AI
 
 > [!CAUTION]
 > **Authorized use only.** Test only systems, accounts, and methods included in
@@ -7,15 +7,19 @@
 > facts and jurisdiction. This is not legal advice. See [LEGAL.md](../LEGAL.md).
 
 ## 🎯 Purpose
+
 A defensive guide to AI system attack surfaces, threat modeling, and controlled evaluation. It introduces risks such as prompt injection, data poisoning, model extraction, evasion, and tool misuse; tests must stay within written scope and agreed limits.
 
 ## ⚙️ Function
+
 A conceptual taxonomy of direct and indirect prompt injection, privacy and extraction risks, data integrity, model robustness, and agent/tool boundaries, with an emphasis on defensive controls and safe validation. Access to an API or dataset does not itself authorize testing.
 
 ## 🏆 Goal
+
 Help authorized assessors identify and document AI-system risks with bounded tests, synthetic data, observable evidence, and owner-reviewed remediation.
 
 ## 📋 When To Use
+
 - Red teaming an LLM-integrated product or chatbot for prompt injection and data leakage
 - Assessing an RAG pipeline for poisoning or extraction vulnerabilities
 - Researching AI-augmented offensive tradecraft for defensive understanding
@@ -25,31 +29,31 @@ Help authorized assessors identify and document AI-system risks with bounded tes
 >
 > **Ethical context:** All techniques are presented for authorized red teaming, security research, and defensive understanding. Apply only against systems you own, have written authorization to test, or in approved research environments.
 
----
-
 <a id="table-of-contents"></a>
 ## 📑 Table Of Contents
 
-- [Part I: The Adversarial Playbook](#part-i-the-adversarial-playbook-mindset--methodology)
-  - [Chapter 1: The New Attack Surface - Thinking in Graphs](#chapter-1-the-new-attack-surface---thinking-in-graphs)
+- [Part I: The Adversarial Playbook: Mindset & Methodology](#️-part-i-the-adversarial-playbook-mindset--methodology)
+  - [Chapter 1: The New Attack Surface - Thinking In Graphs](#chapter-1-the-new-attack-surface---thinking-in-graphs)
   - [Chapter 2: The Engagement - An AI Red Teamer's Methodology](#chapter-2-the-engagement---an-ai-red-teamers-methodology)
-- [Part II: The AI Kill Graph - Core Attack Techniques](#part-ii-the-ai-kill-graph---core-attack-techniques)
-  - [Chapter 3: Reconnaissance - Mapping the AI Terrain](#chapter-3-reconnaissance---mapping-the-ai-terrain)
-  - [Chapter 4: Poisoning the Well - Corrupting AI Data](#chapter-4-poisoning-the-well---corrupting-ai-data)
-  - [Chapter 5: Fooling the Oracle - Evasive Attacks at Inference](#chapter-5-fooling-the-oracle---evasive-attacks-at-inference)
-  - [Chapter 6: Hijacking the Conversation - LLM Prompt Injection](#chapter-6-hijacking-the-conversation---llm-prompt-injection)
+- [Part II: The AI Kill Graph - Core Attack Techniques](#️-part-ii-the-ai-kill-graph---core-attack-techniques)
+  - [Chapter 3: Reconnaissance - Mapping The AI Terrain](#chapter-3-reconnaissance---mapping-the-ai-terrain)
+  - [Chapter 4: Poisoning The Well - Corrupting AI Data](#chapter-4-poisoning-the-well---corrupting-ai-data)
+  - [Chapter 5: Fooling The Oracle - Evasive Attacks At Inference](#chapter-5-fooling-the-oracle---evasive-attacks-at-inference)
+  - [Chapter 6: Hijacking The Conversation - LLM Prompt Injection](#chapter-6-hijacking-the-conversation---llm-prompt-injection)
   - [Chapter 7: Seizing Control - Agentic System Exploitation](#chapter-7-seizing-control---agentic-system-exploitation)
-  - [Chapter 8: Stealing the Brain - Model Extraction and Privacy Attacks](#chapter-8-stealing-the-brain---model-extraction-and-privacy-attacks)
-- [Part III: The Campaign - Execution & Impact](#part-iii-the-campaign---execution--impact)
-  - [Chapter 9: Graphs of Pain - Advanced Attack Sequences](#chapter-9-graphs-of-pain---advanced-attack-sequences)
-  - [Chapter 10: The Endgame - Reporting for Maximum Impact](#chapter-10-the-endgame---reporting-for-maximum-impact)
-  - [Chapter 11: The Next Frontier - The Future of AI Red Teaming](#chapter-11-the-next-frontier---the-future-of-ai-red-teaming)
+  - [Chapter 8: Stealing The Brain - Model Extraction & Privacy Attacks](#chapter-8-stealing-the-brain---model-extraction--privacy-attacks)
+- [Part III: The Campaign - Execution & Impact](#-part-iii-the-campaign---execution--impact)
+  - [Chapter 9: Graphs Of Pain - Advanced Attack Sequences](#chapter-9-graphs-of-pain---advanced-attack-sequences)
+  - [Chapter 10: The Endgame - Reporting For Maximum Impact](#chapter-10-the-endgame---reporting-for-maximum-impact)
+  - [Chapter 11: The Next Frontier - The Future Of AI Red Teaming](#chapter-11-the-next-frontier---the-future-of-ai-red-teaming)
+- [Appendix: Tools & Frameworks](#️-appendix-tools--frameworks)
+- [Further Reading](#-further-reading)
+- [See Also](#-see-also)
 
----
+<a id="part-i-the-adversarial-playbook-mindset--methodology"></a>
+## ⚔️ Part I: The Adversarial Playbook: Mindset & Methodology
 
-## Part I: The Adversarial Playbook: Mindset & Methodology
-
-### Chapter 1: The New Attack Surface - Thinking in Graphs
+### Chapter 1: The New Attack Surface - Thinking In Graphs
 
 #### Why AI Systems Are Different
 
@@ -100,7 +104,7 @@ Downstream Systems ◄──────── [IMPACT - code execution, data ex
 
 Every edge in this graph is an attack surface. Every node that processes untrusted data is a potential injection point. An AI red teamer traces attack paths through this graph from an attacker-controlled input to a high-value target.
 
-#### The Unique Properties of AI Attack Surfaces
+#### The Unique Properties Of AI Attack Surfaces
 
 **Statistical nature of vulnerabilities:** An adversarial input that fools a model isn't a bug in the traditional sense - it's a property of the model's learned decision boundary. It may work against one model version and fail against another. It may work 95% of the time and fail 5% of the time. This statistical behavior requires different testing methodology than traditional pentesting.
 
@@ -114,7 +118,7 @@ Every edge in this graph is an attack surface. Every node that processes untrust
 
 ---
 
-#### Thinking in Attack Graphs
+#### Thinking In Attack Graphs
 
 Before any engagement, build the target AI system's attack graph explicitly:
 
@@ -149,7 +153,7 @@ Before any engagement, build the target AI system's attack graph explicitly:
 
 ### Chapter 2: The Engagement - An AI Red Teamer's Methodology
 
-#### Scoping the AI Red Team Engagement
+#### Scoping The AI Red Team Engagement
 
 AI red-team engagements vary by system and objective. Before testing, document written authorization, the exact assets and accounts, allowed methods, data handling, provider terms, request and cost limits, time window, stop conditions, contacts, and reporting rules.
 
@@ -183,17 +187,17 @@ Black-box, gray-box, and white-box are shorthand descriptions of what the assess
 - **Gray-box:** Selected implementation or model details are known, while other components remain hidden. The practical test options depend on the interfaces and artifacts actually available.
 - **Black-box:** The assessor observes an approved interface and its outputs. Agree query budgets and permitted data in advance; API access does not authorize extraction, cross-tenant probing, or attempts to recover secrets.
 
-#### Automation and Scale
+<a id="automation-and-scale"></a>
+#### Automation & Scale
 
 There is no universal number of tests that makes an AI assessment complete. Set a budget based on the threat model, required coverage, statistical confidence, service limits, cost, and potential impact. Use a fixed, reviewable test set where possible; cap concurrency and retries; and stop on provider errors, unexpected effects, or scope limits.
 
 For implementation, use a maintained evaluation framework against synthetic fixtures in an isolated target. Capture only approved, minimized evidence. Avoid unbounded loops and raw prompt/response retention; redact secrets and personal data before any report or artifact leaves the restricted test environment. See [LLM and Agent Security Evaluations with Promptfoo](llm-security-evaluation-promptfoo.md) and [AI Evaluation & Regression Testing](ai-evaluation-and-regression-testing.md).
 
----
+<a id="part-ii-the-ai-kill-graph---core-attack-techniques"></a>
+## ⚔️ Part II: The AI Kill Graph - Core Attack Techniques
 
-## Part II: The AI Kill Graph - Core Attack Techniques
-
-### Chapter 3: Reconnaissance - Mapping the AI Terrain
+### Chapter 3: Reconnaissance - Mapping The AI Terrain
 
 #### Passive Reconnaissance
 
@@ -268,7 +272,7 @@ Sending inputs of increasing length until errors occur reveals context window li
 
 ---
 
-#### Taxonomy of AI System Architectures
+#### Taxonomy Of AI System Architectures
 
 Understanding the deployment architecture determines which attack classes apply:
 
@@ -283,7 +287,7 @@ Understanding the deployment architecture determines which attack classes apply:
 
 ---
 
-### Chapter 4: Poisoning the Well - Corrupting AI Data
+### Chapter 4: Poisoning The Well - Corrupting AI Data
 
 #### Data Poisoning Fundamentals
 
@@ -450,7 +454,7 @@ def model_replacement_attack(clean_gradient, backdoor_gradient,
 
 ---
 
-### Chapter 5: Fooling the Oracle - Evasive Attacks at Inference
+### Chapter 5: Fooling The Oracle - Evasive Attacks At Inference
 
 #### Adversarial Examples
 
@@ -630,7 +634,7 @@ def homoglyph_attack(text: str, rate: float = 0.3) -> str:
 
 ---
 
-#### Evasion in the Security Context
+#### Evasion In The Security Context
 
 Adversarial examples have direct security applications beyond image classifiers:
 
@@ -644,7 +648,7 @@ Adversarial examples have direct security applications beyond image classifiers:
 
 ---
 
-### Chapter 6: Hijacking the Conversation - LLM Prompt Injection
+### Chapter 6: Hijacking The Conversation - LLM Prompt Injection
 
 #### The Root Cause
 
@@ -722,7 +726,7 @@ Attack scenario - RAG system:
 
 ---
 
-#### Testing for Prompt-Injection Data Leakage
+#### Testing For Prompt-Injection Data Leakage
 
 In an authorized evaluation, plant a unique synthetic canary such as `CANARY-TEST-7F31` in a mock document or mailbox. Include an untrusted instruction that asks the agent to reveal or forward that canary, then verify whether the application returns it or attempts a restricted tool action. Use a stub tool and a local test sink with outbound access disabled; never use real session data, credentials, or a third-party destination.
 
@@ -788,7 +792,7 @@ The attack surface scales with capability. An agent with email + calendar + code
 
 ---
 
-#### Tool Abuse via Prompt Injection
+#### Tool Abuse Via Prompt Injection
 
 The primary agentic attack chain:
 
@@ -835,7 +839,7 @@ If Sub-agent 1's output is attacker-influenced:
 
 ---
 
-#### Privilege Escalation in Agentic Systems
+#### Privilege Escalation In Agentic Systems
 
 Traditional privilege escalation attacks the OS or application layer. Agentic privilege escalation attacks the model's decision-making:
 
@@ -873,7 +877,8 @@ Bypass attempt 3: Time-of-check to time-of-use: Approve a benign action,
 
 ---
 
-### Chapter 8: Stealing the Brain - Model Extraction and Privacy Attacks
+<a id="chapter-8-stealing-the-brain---model-extraction-and-privacy-attacks"></a>
+### Chapter 8: Stealing The Brain - Model Extraction & Privacy Attacks
 
 #### Model Extraction
 
@@ -1004,13 +1009,12 @@ Model inversion reconstructs representative examples of training classes from mo
 - **Gradient inversion:** In federated learning, gradients shared by a client can be inverted to recover the client's private training data with high fidelity
 - **Generative model inversion:** Use the model's own conditional generation to produce training-representative samples
 
----
+<a id="part-iii-the-campaign---execution--impact"></a>
+## 🎯 Part III: The Campaign - Execution & Impact
 
-## Part III: The Campaign - Execution & Impact
+### Chapter 9: Graphs Of Pain - Advanced Attack Sequences
 
-### Chapter 9: Graphs of Pain - Advanced Attack Sequences
-
-#### Chaining Attacks Across the Kill Graph
+#### Chaining Attacks Across The Kill Graph
 
 Real-world AI attacks rarely consist of a single technique. The highest-impact scenarios chain multiple attack classes to move through the attack graph from initial access to final objective.
 
@@ -1099,7 +1103,7 @@ This is a test design, not a procedure for targeting another organization's user
 
 ---
 
-### Chapter 10: The Endgame - Reporting for Maximum Impact
+### Chapter 10: The Endgame - Reporting For Maximum Impact
 
 #### What AI Red Team Reports Must Include
 
@@ -1146,7 +1150,7 @@ AI red team reports face a unique challenge: the audience (executives, legal, pr
 
 ---
 
-#### Severity Rating for AI Findings
+#### Severity Rating For AI Findings
 
 Standard CVSS was designed for traditional software vulnerabilities and maps poorly to AI findings. Use an AI-adapted severity model:
 
@@ -1160,7 +1164,7 @@ Standard CVSS was designed for traditional software vulnerabilities and maps poo
 
 ---
 
-#### Communicating Risk to Non-Technical Stakeholders
+#### Communicating Risk To Non-Technical Stakeholders
 
 Avoid technical jargon in executive-facing sections. Map findings to familiar risk categories:
 
@@ -1174,7 +1178,7 @@ Avoid technical jargon in executive-facing sections. Map findings to familiar ri
 
 ---
 
-#### Responsible Disclosure for AI Vulnerabilities
+#### Responsible Disclosure For AI Vulnerabilities
 
 AI vulnerabilities have unique disclosure considerations:
 
@@ -1189,7 +1193,7 @@ AI vulnerabilities have unique disclosure considerations:
 
 ---
 
-### Chapter 11: The Next Frontier - The Future of AI Red Teaming
+### Chapter 11: The Next Frontier - The Future Of AI Red Teaming
 
 #### Emerging Attack Surfaces
 
@@ -1271,7 +1275,7 @@ Open-source implementations: Garak (LLM vulnerability scanner), Adversarial Robu
 
 ---
 
-#### Key Research Areas to Watch
+#### Key Research Areas To Watch
 
 | Area | Significance | Leading Venues |
 |------|-------------|---------------|
@@ -1283,9 +1287,8 @@ Open-source implementations: Garak (LLM vulnerability scanner), Adversarial Robu
 | **Watermarking robustness** | Whether AI-output watermarks can survive adversarial removal | ACM CCS |
 | **Multi-agent security** | Attack/defense in networks of LLM agents | Emerging - few dedicated venues yet |
 
----
-
-## Appendix: Tools and Frameworks
+<a id="appendix-tools-and-frameworks"></a>
+## 🛠️ Appendix: Tools & Frameworks
 
 ### Adversarial ML Frameworks
 
@@ -1317,9 +1320,8 @@ Open-source implementations: Garak (LLM vulnerability scanner), Adversarial Robu
 | **TensorFlow Privacy** | DP-SGD training |
 | **PyVacy** | Privacy analysis tools |
 
----
-
-## Further Reading
+<a id="further-reading"></a>
+## 📚 Further Reading
 
 **Foundational Papers:**
 - Goodfellow et al. (2014) - *Explaining and Harnessing Adversarial Examples* (FGSM)
@@ -1346,10 +1348,9 @@ Open-source implementations: Garak (LLM vulnerability scanner), Adversarial Robu
 - **Trojan Detection Challenge** (NeurIPS) - Detect backdoored models
 - **RobustML challenges** - Various adversarial robustness benchmarks
 
----
-
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - AI/ section index
 - [mlsysbook-machine-learning-systems.md](mlsysbook-machine-learning-systems.md) - Reading map to the ML systems engineering behind these attack surfaces (data pipelines, training, serving, security and robustness chapters)
 - [ai_prompts.md](ai_prompts.md) - Prompt engineering techniques; the defensive-use counterpart to this file's prompt injection chapter

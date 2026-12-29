@@ -1,20 +1,47 @@
-# CVELookup AgentFlow
+# 🎯 CVELookup AgentFlow
 
 _Reviewed: 2026-11-24 for source quality and risk-model accuracy. The documented AgentFlow has **not** been run against live NVD, CISA, or vendor APIs in this review._
 
+**⚡ Jump to:** [Reproducible Source Lookup (Outside The AgentFlow)](#-reproducible-source-lookup-outside-the-agentflow) · [Troubleshooting](#-troubleshooting) · [Evidence Path At A Glance](#-evidence-path-at-a-glance)
+
 ## 🎯 Purpose
+
 AnythingLLM AgentFlow for CVE research and analysis - retrieves a matching NVD CVE API 2.0 record, then drafts a structured triage summary. Product applicability, CVSS interpretation, PoC availability, exploitation, and patch status require separately verified sources.
 
 ## ⚙️ Function
+
 The flow below requests NVD CVE API 2.0 JSON, then asks an LLM to draft analysis and remediation. It does **not** independently query CVE.org, ExploitDB, vendor advisories, or CISA KEV. Those sources require separate lookups and provenance checks. A generated statement about patches, applicability, or active exploitation is **unverified** until an analyst checks an authoritative source.
 
 ## 🏆 Goal
+
 Rapidly contextualize a CVE during engagement scoping, vulnerability scanning triage, or threat intelligence research without manually navigating multiple databases.
 
 ## 📋 When To Use
+
 Triaging scanner output during a vulnerability assessment; researching a CVE found in a target's environment; building remediation priority recommendations. **Do not use an LLM-only flow as evidence of an affected product, available patch, or active exploitation.** The flow sends `system_context` and retrieved CVE data to the configured LLM. Minimize context; omit hostnames, IP addresses, customer identifiers, credentials, and sensitive log excerpts unless the chosen model/provider is approved for that data classification.
 
-## Evidence & Verification Gate
+## 📑 Table Of Contents
+
+- [Evidence & Verification Gate](#-evidence--verification-gate)
+- [Flow Information](#-flow-information)
+- [Flow Variables](#️-flow-variables)
+- [Flow Blocks](#-flow-blocks)
+- [Reproducible Source Lookup (Outside The AgentFlow)](#-reproducible-source-lookup-outside-the-agentflow)
+- [Usage Instructions](#-usage-instructions)
+- [Integration With Other Flows](#-integration-with-other-flows)
+- [Example Inputs & Outputs](#-example-inputs--outputs)
+- [Notes & Considerations](#-notes--considerations)
+- [Optimization Tips](#-optimization-tips)
+- [Troubleshooting](#-troubleshooting)
+- [Alternative Data Sources](#-alternative-data-sources)
+- [Post-Flow Actions](#-post-flow-actions)
+- [Real-World Use Cases](#-real-world-use-cases)
+- [Version History](#️-version-history)
+- [Evidence Path At A Glance](#-evidence-path-at-a-glance)
+- [See Also](#-see-also)
+
+<a id="evidence--verification-gate"></a>
+## 🧾 Evidence & Verification Gate
 
 | Question | Authoritative check | Reporting requirement |
 |---|---|---|
@@ -27,8 +54,8 @@ Triaging scanner output during a vulnerability assessment; researching a CVE fou
 
 Use [Repository Verification Protocol](../../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) for unknown-data handling and proof levels.
 
-
-## Flow Information
+<a id="flow-information"></a>
+## 🔄 Flow Information
 
 **Name:** `CVELookup`
 
@@ -39,9 +66,8 @@ Takes a CVE ID and minimized system context, retrieves an NVD API 2.0 record, an
 
 **Purpose:** CVE intelligence and remediation planning
 
----
-
-## Flow Variables
+<a id="flow-variables"></a>
+## ⚙️ Flow Variables
 
 Define these variables in the "Flow Variables" section:
 
@@ -53,9 +79,8 @@ Define these variables in the "Flow Variables" section:
 | `analysis` | (empty) | CVE analysis results |
 | `remediation_plan` | (empty) | Remediation steps |
 
----
-
-## Flow Blocks
+<a id="flow-blocks"></a>
+## 🔄 Flow Blocks
 
 ### Block 1: API Call - NVD CVE API 2.0
 
@@ -295,9 +320,8 @@ Format as actionable remediation plan suitable for change management request.
 **Configuration:**
 - Flow will end here and return results
 
----
-
-## Reproducible Source Lookup (Outside The AgentFlow)
+<a id="reproducible-source-lookup-outside-the-agentflow"></a>
+## 🤖 Reproducible Source Lookup (Outside The AgentFlow)
 
 The API block can be unavailable, rate-limited, or return no matching record. Use the documented NVD **2.0** JSON API as a machine-readable reference and independently compare CNA/vendor information. This command is an **example**, not a previously observed live result. It requires Bash, `curl`, and `jq`, and still depends on provider availability and rate limits.
 
@@ -316,9 +340,8 @@ For claims of real exploitation, consult the live [CISA KEV catalog](https://www
 
 **Deadline caution:** The relative timelines and severity-triggered actions in Block 3 are examples only. Set the real remediation deadline through confirmed exploitation, exposure, asset criticality, maintenance constraints, contractual obligations and applicable policy. A fixed "Critical = within 24 hours" is not a universal regulatory rule or safe substitute for triage.
 
----
-
-## Usage Instructions
+<a id="usage-instructions"></a>
+## 🔄 Usage Instructions
 
 ### Basic Usage
 
@@ -353,9 +376,8 @@ customer communications, cannot patch Office until next maintenance window (2 we
 - Verification procedures
 - Timeline recommendations
 
----
-
-## Integration with Other Flows
+<a id="integration-with-other-flows"></a>
+## 🔄 Integration With Other Flows
 
 **Typical Workflow:**
 
@@ -377,9 +399,8 @@ Analyst verifies vendor build, configuration, exposure, and patch advisory
 VulnReportGenerator: Draft report with source links and uncertainty
 ```
 
----
-
-## Example Inputs and Outputs
+<a id="example-inputs-and-outputs"></a>
+## 🧪 Example Inputs & Outputs
 
 ### Example 1: Log4Shell
 
@@ -432,11 +453,11 @@ Compensating Controls (since patching not possible):
 Timeline: Owner-set under the applicable vulnerability-management policy after verifying exposure and compensating controls
 ```
 
----
+<a id="notes-and-considerations"></a>
+## 📝 Notes & Considerations
 
-## Notes and Considerations
-
-### Legal and Ethical
+<a id="legal-and-ethical"></a>
+### Legal & Ethical
 
 - ⚠️ **Research Only** - Do not exploit CVEs without authorization
 - **Responsible Disclosure** - Report findings to affected organizations
@@ -460,9 +481,8 @@ Timeline: Owner-set under the applicable vulnerability-management policy after v
   - Check all conditions for exploitability
   - Vendor may have clarifications
 
----
-
-## Optimization Tips
+<a id="optimization-tips"></a>
+## 💡 Optimization Tips
 
 ### For Better Results:
 
@@ -506,8 +526,6 @@ Timeline: Owner-set under the applicable vulnerability-management policy after v
    - Data sensitivity
    - Business criticality
 
----
-
 <a id="troubleshooting"></a>
 ## 🩹 Troubleshooting
 
@@ -520,11 +538,10 @@ Timeline: Owner-set under the applicable vulnerability-management policy after v
 | NVD API returns an error or no match | Check HTTP status, rate limits, CVE ID, NVD record state, and CNA/vendor advisories; a missing API result is not proof that no CVE exists |
 | Variable not substituting | Check syntax: ${cve_id} not {{cve_id}} |
 
----
+<a id="alternative-data-sources"></a>
+## 🔀 Alternative Data Sources
 
-## Alternative Data Sources
-
-### If NVD is unavailable:
+### If NVD Is Unavailable:
 
 **VulnDB (Flashpoint; requires subscription):**
 ```
@@ -544,9 +561,8 @@ RedHat: https://access.redhat.com/security/cve/${cve_id}
 Ubuntu: https://ubuntu.com/security/${cve_id}
 ```
 
----
-
-## Post-Flow Actions
+<a id="post-flow-actions"></a>
+## 🔄 Post-Flow Actions
 
 **After CVE lookup:**
 
@@ -568,9 +584,8 @@ Ubuntu: https://ubuntu.com/security/${cve_id}
    - Re-scan with vulnerability scanner
    - Update documentation
 
----
-
-## Real-World Use Cases
+<a id="real-world-use-cases"></a>
+## 🔄 Real-World Use Cases
 
 ### Penetration Testing
 - Research CVEs discovered during scans
@@ -592,31 +607,16 @@ Ubuntu: https://ubuntu.com/security/${cve_id}
 - Provide technical details for change requests
 - Document security improvements
 
----
-
-## Version History
+<a id="version-history"></a>
+## 🕰️ Version History
 
 - **v1.1** - November 24, 2026 - Replaced page scraping with the NVD API 2.0 example; corrected CVE identifier length and made remediation timelines policy-driven
 - **v1.0** - Initial flow with NVD scraping and analysis
 - Purpose: CVE intelligence for security assessments
 - Last Updated: November 24, 2026
 
----
-
-<a id="related-flows"></a>
-<a id="related-files"></a>
-## 📎 See Also
-
-- **NmapAnalyzer** - Discover services and potential CVEs
-- **VulnReportGenerator** - Document CVE findings
-- **ThreatIntelCheck** - Correlate with threat intelligence
-- **BreachChecker** - Check if CVE led to breaches
-- [README.md](README.md) - AnythingLLM AgentFlow index
-- [flow-nmap_analyzer.md](flow-nmap_analyzer.md) - Nmap findings that trigger CVE lookups
-- [flow-vulnreport_gen.md](flow-vulnreport_gen.md) - CVE data feeds into vulnerability reports
-- [flow-threat_intel.md](flow-threat_intel.md) - Threat intel on active CVE exploitation
-
-## Evidence Path at a Glance
+<a id="evidence-path-at-a-glance"></a>
+## 🧾 Evidence Path At A Glance
 
 The documented flow retrieves NVD API 2.0 JSON and asks the model to draft an analysis. Choose a model approved for the context's data classification, minimize identifying context, and treat API text as untrusted input. The model output is a research aid; confirm each consequential claim against authoritative advisories before using it.
 
@@ -635,6 +635,19 @@ flowchart LR
     G --> H[Record sources, retrieval time, and verified findings]
     H --> I[Set priority and deadline under local policy]
 ```
+
+<a id="related-flows"></a>
+<a id="related-files"></a>
+## 📎 See Also
+
+- **NmapAnalyzer** - Discover services and potential CVEs
+- **VulnReportGenerator** - Document CVE findings
+- **ThreatIntelCheck** - Correlate with threat intelligence
+- **BreachChecker** - Check if CVE led to breaches
+- [README.md](README.md) - AnythingLLM AgentFlow index
+- [flow-nmap_analyzer.md](flow-nmap_analyzer.md) - Nmap findings that trigger CVE lookups
+- [flow-vulnreport_gen.md](flow-vulnreport_gen.md) - CVE data feeds into vulnerability reports
+- [flow-threat_intel.md](flow-threat_intel.md) - Threat intel on active CVE exploitation
 
 ---
 

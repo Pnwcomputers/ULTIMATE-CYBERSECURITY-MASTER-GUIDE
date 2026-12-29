@@ -16,53 +16,51 @@
 _Last reviewed: 2026-09-11. Local lab executed on Python 3.12.14 and SQLite 3.53.1 where used. The
 Verification Record limits the claim to the checks performed._
 
-Terms are defined at first use; see also the repository [Glossary](../../GLOSSARY.md).
-
-
----
-
-<a id="purpose"></a>
-
-## 🎯 Purpose, Function & Goal
-
-**Purpose:** Define reliability from the consumer's perspective and provide enough evidence to distinguish a
-broken source, a delayed pipeline, an incorrect result, and a broken monitor.
-
-**Function:** Specify freshness, throughput, lag, service level indicators, error budgets, alerts,
-reconciliation, runbooks, and recovery drills. Calculate a small synthetic reliability report and exercise
-failure detection.
-
-**Goal:** Turn “the job ran” into an evidence-based answer about whether the right data arrived on time and
-what to do if it did not.
-
-**When to use:** Operating a recurring import, responding to stale reports, defining reliability targets, or
-reducing noisy alerts.
-
 **Prerequisites:** [ETL & ELT](../Phase1/etl_elt_pipeline_design.md), [Quality &
 Contracts](../Phase1/data_quality_schema_contracts.md), and [Workflow
 Orchestration](../Phase2/workflow_orchestration.md).
 
----
+<a id="purpose"></a>
+<a id="-purpose-function--goal"></a>
+## 🎯 Purpose
+
+Define reliability from the consumer's perspective and provide enough evidence to distinguish a
+broken source, a delayed pipeline, an incorrect result, and a broken monitor.
+
+Terms are defined at first use; see also the repository [Glossary](../../GLOSSARY.md).
+
+## ⚙️ Function
+
+Specify freshness, throughput, lag, service level indicators, error budgets, alerts,
+reconciliation, runbooks, and recovery drills. Calculate a small synthetic reliability report and exercise
+failure detection.
+
+## 🏆 Goal
+
+Turn “the job ran” into an evidence-based answer about whether the right data arrived on time and
+what to do if it did not.
+
+## 📋 When To Use
+
+Operating a recurring import, responding to stale reports, defining reliability targets, or
+reducing noisy alerts.
 
 <a id="contents"></a>
-
 ## 📑 Table Of Contents
 
-- [📐 1. Define the Signals Before the Dashboard](#signals)
-- [🎯 2. Service Levels & Error Budgets](#slo)
-- [🛠️ 3. Instrument the Boundaries](#instrumentation)
-- [🚨 4. Alert on Actionable Outcomes](#alerts)
-- [🧾 5. Reconciliation Proves More Than Counts](#reconcile)
-- [📘 6. Runbooks & Recovery Drills](#runbook)
-- [🧪 7. Lab: Reliability Budget & Failure Detection](#lab)
-- [✅ Verification Record & Self-Check](#verification)
-- [Contributing & Related Guides](#related)
-
----
+- [1. Define The Signals Before The Dashboard](#-1-define-the-signals-before-the-dashboard)
+- [2. Service Levels & Error Budgets](#-2-service-levels--error-budgets)
+- [3. Instrument The Boundaries](#️-3-instrument-the-boundaries)
+- [4. Alert On Actionable Outcomes](#-4-alert-on-actionable-outcomes)
+- [5. Reconciliation Proves More Than Counts](#-5-reconciliation-proves-more-than-counts)
+- [6. Runbooks & Recovery Drills](#-6-runbooks--recovery-drills)
+- [7. Lab: Reliability Budget & Failure Detection](#-7-lab-reliability-budget--failure-detection)
+- [Verification Record & Self-Check](#-verification-record--self-check)
+- [Contributing & Related Guides](#-contributing--related-guides)
+- [See Also](#-see-also)
 
 <a id="signals"></a>
-
-## 📐 1. Define the Signals Before the Dashboard
+## 📐 1. Define The Signals Before The Dashboard
 
 ![Pipeline observability flow linking producer and processing telemetry to actual consumer freshness, data reconciliation and service-level monitoring](../../assets/diagrams/pipeline-observability-reconciliation-slo.svg)
 
@@ -90,10 +88,7 @@ Example: a report published at 10:00 from a source frozen at 07:00 has a recent 
 data. Monitor both. For multiple sources or partitions, avoid allowing one healthy contributor to hide another
 stale one.
 
----
-
 <a id="slo"></a>
-
 ## 🎯 2. Service Levels & Error Budgets
 
 A **service level indicator (SLI)** measures a defined outcome. A **service level objective (SLO)** sets its
@@ -127,11 +122,8 @@ Small denominators make percentages coarse. A monthly batch job has too few runs
 success percentage; a deadline-based objective or a longer observation window may communicate reliability more
 clearly. Keep event-based and time-based objectives separate.
 
----
-
 <a id="instrumentation"></a>
-
-## 🛠️ 3. Instrument the Boundaries
+## 🛠️ 3. Instrument The Boundaries
 
 Instrument source collection, validation, transformation, sink commit, and publication separately. Record how
 much entered each stage and what left it. Export a last-success timestamp rather than a continually
@@ -158,11 +150,8 @@ For counter metrics, account for process resets in the monitoring system. A zero
 something different from a missing time series. A collector outage must not be interpreted as a confirmed idle
 source.
 
----
-
 <a id="alerts"></a>
-
-## 🚨 4. Alert on Actionable Outcomes
+## 🚨 4. Alert On Actionable Outcomes
 
 A page should identify an urgent consumer impact and a response that someone can perform. A ticket can address
 slower degradation. A dashboard can support investigation without notifying anyone.
@@ -191,10 +180,7 @@ Test the complete route from failed condition to notification delivery and ackno
 with a broken receiver is not an operational alert. Record legitimate quiet periods and maintenance exclusions
 explicitly; do not retroactively exclude failures merely to improve the SLO.
 
----
-
 <a id="reconcile"></a>
-
 ## 🧾 5. Reconciliation Proves More Than Counts
 
 Compare like with like: the same source snapshot, filter, key, interval, transformation version, and deletion
@@ -216,10 +202,7 @@ The lab deliberately compares `[1, 2]` with `[1, 3]`. Counts agree; identities d
 comparison is suitable for a tiny fixture. For large datasets, use partitioned comparisons, anti-joins, or
 hierarchical checks with explicit collision and normalization assumptions.
 
----
-
 <a id="runbook"></a>
-
 ## 📘 6. Runbooks & Recovery Drills
 
 A runbook should lead an operator from a symptom to a verified recovery boundary.
@@ -244,10 +227,7 @@ interrupt a write, and restore a selected interval. Measure detection, acknowled
 and validation time separately. Turn gaps into assigned corrective work, then repeat the relevant drill. See
 [Backup, Replay & Disaster Recovery](./data_recovery_replay.md).
 
----
-
 <a id="lab"></a>
-
 ## 🧪 7. Lab: Reliability Budget & Failure Detection
 
 Calculate a scheduled-observation budget, detect stale and unknown monitoring states, reject future
@@ -352,10 +332,7 @@ On Windows, `py -3 observability_lab.py` may be the appropriate launcher. Window
 PASS: 100 slots; 2 bad including 1 missing; budget=1; burn=2; stale/unknown/future checks; equal-count mismatch; dual-window gate
 ```
 
----
-
 <a id="verification"></a>
-
 ## ✅ Verification Record & Self-Check
 
 | Check | Result |
@@ -375,10 +352,7 @@ the incident?
 The fixture compares source and published timestamps representing the same synthetic timeline. Real
 multi-source lag needs source-specific semantics and clock validation.
 
----
-
 <a id="related"></a>
-
 ## 🤝 Contributing & Related Guides
 
 For corrections, provide a synthetic reproducer, runtime versions, expected behavior, and actual results.
@@ -396,6 +370,14 @@ Update verification claims only for checks performed. Keep secrets and customer 
 
 [⬆ Back to Contents](#contents) | [⬅️ Master Index](../../README.md) | [🎯 Role
 Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+## 📎 See Also
+
+- [ETL & ELT Pipeline Design](../Phase1/etl_elt_pipeline_design.md)
+- [Data Quality & Schema Contracts](../Phase1/data_quality_schema_contracts.md)
+- [Workflow Orchestration](../Phase2/workflow_orchestration.md)
+- [Backup, Replay & Disaster Recovery](data_recovery_replay.md)
+- [Pipeline Testing & CI/CD](pipeline_testing_cicd.md)
 
 ---
 

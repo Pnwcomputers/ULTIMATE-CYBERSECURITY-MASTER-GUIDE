@@ -1,15 +1,19 @@
-# Wordlists, Candidate Generation & Ethical Password Auditing
+# 🔑 Wordlists, Candidate Generation & Ethical Password Auditing
 
 _Reference review: 2026-11-21. Commands use fictional words; no external corpora were downloaded._
+
+**⚡ Jump to:** [How Quickly Candidates Grow](#-how-quickly-candidates-grow) · [Candidate Generator Checklist](#️-candidate-generator-checklist)
 
 > [!CAUTION]
 > **Authorized use only.** Leaked password corpora can contain sensitive data. Do not scrape people, collect real credentials, or run candidate lists against live accounts without independent written authorization. See [Legal Notice](../LEGAL.md).
 
-## Purpose & Concepts
+<a id="purpose--concepts"></a>
+## 🎯 Purpose
 
 A **wordlist** holds candidate strings. **Rules** transform entries, **masks** enumerate constrained character sets, and **combinators** join parts. **Rainbow tables** instead precompute hash-chain lookup material; do not conflate the two. Offline candidate auditing is distinct from online password guessing.
 
-## Relevant Tools & Sources
+<a id="relevant-tools--sources"></a>
+## 🛠️ Relevant Tools & Sources
 
 | Project | Role | Status / Safety Boundary |
 |---|---|---|
@@ -23,7 +27,8 @@ A **wordlist** holds candidate strings. **Rules** transform entries, **masks** e
 | [Weakpass](https://weakpass.com/) | External corpus catalog | Potentially sensitive breached material; review before accessing |
 | [NIST SP 800-63B](https://pages.nist.gov/800-63-4/sp800-63b.html) | Password policy & compromised-password checks | Prefer policy controls over aggressive guessing |
 
-## Small, Synthetic Dictionary Lab
+<a id="small-synthetic-dictionary-lab"></a>
+## 🧪 Small, Synthetic Dictionary Lab
 
 ```bash
 mkdir -p ./wordlist-lab && cd ./wordlist-lab
@@ -40,7 +45,8 @@ sha256sum unique-demo.txt
 
 Sorting removes duplicate entries but alters order and destroys observed frequency. Preserve source data separately if it has evidentiary value. Always document encoding, Unicode normalization, line endings and locale.
 
-## How Quickly Candidates Grow
+<a id="how-quickly-candidates-grow"></a>
+## ⚡ How Quickly Candidates Grow
 
 ```python
 for n in (4, 8):
@@ -50,7 +56,8 @@ for n in (4, 8):
 
 These are mathematical search-space sizes, not projected cracking speeds. Salts, cost parameters, hardware and memory requirements change throughput.
 
-## Candidate Generator Checklist
+<a id="candidate-generator-checklist"></a>
+## ☑️ Candidate Generator Checklist
 
 | Stage | Required Check |
 |---|---|
@@ -74,7 +81,8 @@ hashcat --help 2>&1 | head -n 25
 
 Only execute commands for tools installed from vetted sources. Version, package and option behavior vary; **do not presume the help syntax above will work identically on every build**.
 
-## Safer Defensive Alternatives
+<a id="safer-defensive-alternatives"></a>
+## 🛡️ Safer Defensive Alternatives
 
 Rather than importing leaked lists into a production network, use a reputable breached-password screening service with an appropriate privacy design, long unique passwords, passkeys, rate limiting and phishing-resistant MFA. Use parameterized, salted, memory-hard password hashing for storage; never store reversible passwords in test reports.
 

@@ -1,4 +1,4 @@
-# Tunnels — GRE, VXLAN & WireGuard
+# 🚇 Tunnels — GRE, VXLAN & WireGuard
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,11 +6,18 @@
 
 _Last reviewed: 2026-12-11_
 
+**⚡ Jump to:** [At A Glance](#-at-a-glance) · [Wireshark Display Filters](#-wireshark-display-filters) · [What To Check](#-what-to-check)
+
 [Protocol library](README.md) · [Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md) · [Wireshark cheat sheet](../../wireshark-cheatsheet.md)
+
+## 🎯 Purpose
+
+Explain how GRE, VXLAN and WireGuard wrap traffic, and what to look for in a capture.
 
 Three encapsulations that put one packet inside another. Each adds a fixed overhead, and each fails in the same two ways: the outer packet does not arrive, or the inner packet no longer fits.
 
-## At a Glance
+<a id="at-a-glance"></a>
+## ⚡ At A Glance
 
 | Item | GRE | VXLAN | WireGuard |
 |---|---|---|---|
@@ -21,7 +28,8 @@ Three encapsulations that put one packet inside another. Each adds a fixed overh
 | Typical inner MTU on a 1500 path | 1476 | 1450 | 1420 (80 bytes reserved so IPv6 underlays also fit) |
 | Standards | RFC 2784, RFC 2890 | RFC 7348 | [WireGuard protocol](https://www.wireguard.com/protocol/) |
 
-## GRE Header
+<a id="gre-header"></a>
+## 🌐 GRE Header
 
 ```text
  0                   1                   2                   3
@@ -39,7 +47,8 @@ Three encapsulations that put one packet inside another. Each adds a fixed overh
 
 The base header is 4 bytes. Checksum, key and sequence fields appear only when their flag bit is set. GRE has no keepalive in the standard; vendors add their own, and a tunnel interface can stay up while the far end is unreachable.
 
-## VXLAN Header
+<a id="vxlan-header"></a>
+## 🌐 VXLAN Header
 
 ```text
  0                   1                   2                   3
@@ -53,7 +62,8 @@ The base header is 4 bytes. Checksum, key and sequence fields appear only when t
 
 The 8-byte header follows the outer UDP header and precedes a complete inner Ethernet frame. The outer source port is derived from a hash of the inner frame so that underlay routers can load-balance flows.
 
-## WireGuard Messages
+<a id="wireguard-messages"></a>
+## 🌐 WireGuard Messages
 
 | Type | Message | Size |
 |---|---|---|
@@ -81,7 +91,8 @@ Transport data message
 
 WireGuard is silent by design. A peer that receives a packet it cannot authenticate sends nothing back, so a wrong key and a blocked port look identical from the outside. Handshakes repeat about every two minutes while traffic flows.
 
-## Wireshark Display Filters
+<a id="wireshark-display-filters"></a>
+## 🌐 Wireshark Display Filters
 
 | Filter | Shows |
 |---|---|
@@ -100,7 +111,8 @@ WireGuard is silent by design. A peer that receives a packet it cannot authentic
 
 Inner addresses inside GRE and VXLAN are dissected too, so `ip.addr` matches both the outer and the inner header. Wireshark finds WireGuard by heuristics on any UDP port; use "Decode As" if it does not.
 
-## What To Check
+<a id="what-to-check"></a>
+## ❓ What To Check
 
 - WireGuard initiations with no response: UDP port filtered, wrong endpoint, or a key mismatch. Compare the latest-handshake time on both peers before changing anything. See the [VPN playbook](../troubleshooting/vpn.md).
 - Tunnel up but only small packets pass: subtract the overhead above from the path MTU and compare with the tunnel interface MTU. See the [MTU playbook](../troubleshooting/mtu.md).
@@ -115,6 +127,12 @@ Inner addresses inside GRE and VXLAN are dissected too, so `ip.addr` matches bot
 - [RFC 7348](https://www.rfc-editor.org/rfc/rfc7348)
 - [WireGuard protocol and cryptography](https://www.wireguard.com/protocol/)
 - [Wireshark WireGuard display filter reference](https://www.wireshark.org/docs/dfref/w/wg.html)
+
+## 📎 See Also
+
+- [Wireshark Field Cheat Sheet](../../wireshark-cheatsheet.md)
+- [VPN Troubleshooting Playbook](../troubleshooting/vpn.md)
+- [MTU & Fragmentation Troubleshooting Playbook](../troubleshooting/mtu.md)
 
 ---
 

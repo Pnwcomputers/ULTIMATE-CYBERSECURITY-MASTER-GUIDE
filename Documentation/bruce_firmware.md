@@ -1,10 +1,55 @@
-# Bruce Firmware: A Multi-Radio Offensive Platform for ESP32 Hardware
+# ⚔️ Bruce Firmware: A Multi-Radio Offensive Platform For ESP32 Hardware
+
+**⚡ Jump to:** [11. Troubleshooting](#-11-troubleshooting) · [Appendix C - Pre-Flight Compliance Checklist (Bruce-Specific)](#️-appendix-c---pre-flight-compliance-checklist-bruce-specific)
 
 [Portable Device Checkouts](./portable-device-checkouts.md#other-listed-platforms) · [SD Card Data & Resources](./portable-device-sd-data.md)
 
 **PNWC Cyberdeck field operations:** [Bruce & M5StickC Plus2 wireless assessment workflow](../Cyberdeck/docs/PORTABLE_WIRELESS_FIELD_DEVICES.md#6-m5stickc-plus2-with-bruce-or-an-alternative-firmware) covers non-disruptive observations, firmware selection, exports and evidence. Hardware-hacking bench operations are outside that Cyberdeck guide.
 
-## Current Installation & Alternative Firmware
+## 🎯 Purpose
+
+Operational guide to Bruce firmware - the multi-radio ESP32 platform covering sub-GHz (CC1101), NFC/RFID (PN532), IR, FM, NRF24, BLE/HID, and WiFi attack capabilities across M5Cardputer, LilyGo, and Bruce open-hardware boards.
+
+## ⚙️ Function
+
+Covers Bruce’s differences from Evil-M5, a U.S.-focused overview of radio rules and authorization boundaries, per-module operational guidance, supported hardware, flashing, pre-engagement checks, and further resources.
+
+## 🏆 Goal
+
+Help authorized security practitioners understand Bruce’s additional interfaces and capabilities, and check applicable radio rules, device requirements, collection limits, and engagement scope before use.
+
+## 📋 When To Use
+
+- Physical and wireless red-team engagements requiring sub-GHz replay (garage doors, gate openers), NFC/RFID badge cloning, IR control injection, or BLE HID attacks
+- When an engagement needs capabilities beyond what Evil-M5 WiFi-only provides
+- Amateur-radio activities only when the specific mode, frequency, purpose, equipment, and operator comply with Part 97; a ham license does not authorize every Bruce feature
+- Security research on ISM-band protocols in a lab environment with proper authorization
+
+> **Reader prerequisites.** This chapter assumes the foundational material from the previous chapter on the M5Cardputer and Evil-M5Project. Bruce runs on the same Cardputer hardware (and many others), targets the same broad threat-modeling space, but goes much wider - into Sub-GHz, NFC/RFID, IR, FM, and 2.4 GHz NRF24 - which substantially expands the legal and regulatory surface. Working familiarity with FCC Part 15 unlicensed operation, basic ISM-band concepts, ham radio rules where applicable, and the wireless attack primitives covered in the Evil-M5 chapter are assumed.
+
+## 📑 Table Of Contents
+
+- [Current Installation & Alternative Firmware](#-current-installation--alternative-firmware)
+- [Firmware Catalog & Installers](#-firmware-catalog--installers)
+- [1. What Bruce Is & Where It Sits](#-1-what-bruce-is--where-it-sits)
+- [2. Legal & Regulatory Framework - Read Before You Flash](#️-2-legal--regulatory-framework---read-before-you-flash)
+- [3. The Hardware](#-3-the-hardware)
+- [4. The Software, In Brief](#-4-the-software-in-brief)
+- [5. Installation](#-5-installation)
+- [6. UI Orientation & Navigation Conventions](#️-6-ui-orientation--navigation-conventions)
+- [7. A Note On Web Access - WebUI, WireGuard, TCP Listener](#-7-a-note-on-web-access---webui-wireguard-tcp-listener)
+- [8. Module Deep-Dives](#-8-module-deep-dives)
+- [9. Playbook - Laboratory Exercises](#️-9-playbook---laboratory-exercises)
+- [10. Blue Team - Defenses Against Bruce Capabilities](#-10-blue-team---defenses-against-bruce-capabilities)
+- [11. Troubleshooting](#-11-troubleshooting)
+- [12. Appendix A - Bruce vs Evil-M5: When To Use Which](#-12-appendix-a---bruce-vs-evil-m5-when-to-use-which)
+- [Appendix B - Cardputer Key Bindings (Bruce Build)](#-appendix-b---cardputer-key-bindings-bruce-build)
+- [Appendix C - Pre-Flight Compliance Checklist (Bruce-Specific)](#️-appendix-c---pre-flight-compliance-checklist-bruce-specific)
+- [Appendix D - Further Reading & Resources](#-appendix-d---further-reading--resources)
+- [See Also](#-see-also)
+
+<a id="current-installation--alternative-firmware"></a>
+## 📦 Current Installation & Alternative Firmware
 
 For an initial Bruce install, use the [official flasher](https://bruce.computer/flasher)
 and the exact board target from [upstream](https://github.com/BruceDevices/firmware).
@@ -18,33 +63,16 @@ chip alone does not validate display pins, USB HID or an attached radio module.
 | [ESP32 Bit Pirate](../HardwareHacking/esp32-bit-pirate.md) | Wired UART/SPI/I2C protocol bench work on supported S3 targets, with separate radio-module requirements. |
 | [Evil Crow RF V2](../SDR/evil-crow-rf-v2.md) | Dedicated dual-CC1101/NRF hardware and matched web assets; not an interchangeable Bruce image. |
 
-## Firmware Catalog & Installers
+<a id="firmware-catalog--installers"></a>
+## 📦 Firmware Catalog & Installers
 
 | Resource | Description |
 |---|---|
 | [ESP32 & Related Firmware Catalog](./esp32-security-firmware-catalog.md) | Primary upstream projects, supported targets, use-cases & dated activity notes |
 | [Firmware Web Flashers](./firmware-web-flashers.md) | Dedicated installers plus a separate multi-device/multi-firmware reference |
 
-## 🎯 Purpose
-Operational guide to Bruce firmware - the multi-radio ESP32 platform covering sub-GHz (CC1101), NFC/RFID (PN532), IR, FM, NRF24, BLE/HID, and WiFi attack capabilities across M5Cardputer, LilyGo, and Bruce open-hardware boards.
-
-## ⚙️ Function
-Covers Bruce’s differences from Evil-M5, a U.S.-focused overview of radio rules and authorization boundaries, per-module operational guidance, supported hardware, flashing, pre-engagement checks, and further resources.
-
-## 🏆 Goal
-Help authorized security practitioners understand Bruce’s additional interfaces and capabilities, and check applicable radio rules, device requirements, collection limits, and engagement scope before use.
-
-## 📋 When To Use
-- Physical and wireless red-team engagements requiring sub-GHz replay (garage doors, gate openers), NFC/RFID badge cloning, IR control injection, or BLE HID attacks
-- When an engagement needs capabilities beyond what Evil-M5 WiFi-only provides
-- Amateur-radio activities only when the specific mode, frequency, purpose, equipment, and operator comply with Part 97; a ham license does not authorize every Bruce feature
-- Security research on ISM-band protocols in a lab environment with proper authorization
-
-> **Reader prerequisites.** This chapter assumes the foundational material from the previous chapter on the M5Cardputer and Evil-M5Project. Bruce runs on the same Cardputer hardware (and many others), targets the same broad threat-modeling space, but goes much wider - into Sub-GHz, NFC/RFID, IR, FM, and 2.4 GHz NRF24 - which substantially expands the legal and regulatory surface. Working familiarity with FCC Part 15 unlicensed operation, basic ISM-band concepts, ham radio rules where applicable, and the wireless attack primitives covered in the Evil-M5 chapter are assumed.
-
----
-
-## 1. What Bruce is, and where it sits
+<a id="1-what-bruce-is-and-where-it-sits"></a>
+## 📌 1. What Bruce Is & Where It Sits
 
 If Evil-M5Project is the Wi-Fi specialist, **Bruce** is the multi-radio swiss army knife. The same Cardputer that runs Evil-M5 can be reflashed with Bruce and gain - among other things - sub-GHz transmit and replay (with a CC1101), 13.56 MHz NFC read/clone (with a PN532), 125 kHz RFID, IR transmit/receive, FM broadcast, NRF24-based 2.4 GHz operations, BLE spoofing and HID, and a JavaScript interpreter for automating attack sequences.
 
@@ -59,9 +87,8 @@ Where Evil-M5 is wiki-driven and feature-stable, Bruce is release-driven, ships 
 
 The two firmwares are not mutually exclusive - flashing back and forth takes a couple of minutes. Many practitioners keep both binaries handy.
 
----
-
-## 2. Legal and regulatory framework - read before you flash
+<a id="2-legal-and-regulatory-framework---read-before-you-flash"></a>
+## ⚖️ 2. Legal & Regulatory Framework - Read Before You Flash
 
 The Evil-M5 chapter discusses computer-access and interference law. Bruce also includes transmit-capable features across additional interfaces. Which rules apply depends on the frequency, service, device, technique, conduct, and jurisdiction; a feature being present in firmware does not establish that its use is authorized. The references below are a U.S.-focused starting point, not a determination that a particular use is lawful:
 
@@ -90,11 +117,10 @@ The Bruce authors publish the firmware for legal red-team and educational use un
 
 A compliance checklist tailored to Bruce's broader regulatory surface appears in Appendix C.
 
----
+<a id="3-the-hardware"></a>
+## 🔌 3. The Hardware
 
-## 3. The hardware
-
-### 3.1 Compatible devices
+### 3.1 Compatible Devices
 
 Bruce runs on a substantially wider set of hardware than Evil-M5. The compatibility snapshot below is based on release 1.15; it is not a guarantee that every listed feature is unchanged or supported in 1.17. Verify the exact board and peripheral against the current [upstream release notes](https://github.com/BruceDevices/firmware/releases) and compatibility docs before buying or flashing hardware:
 
@@ -119,7 +145,8 @@ Bruce runs on a substantially wider set of hardware than Evil-M5. The compatibil
 
 The headline implication for your kit: **the Cardputer (especially the Adv revision with the better antenna) is the most feature-complete handheld for Bruce.** If you want the best out-of-box sub-GHz experience and don't already own a Cardputer, the **Lilygo T-Embed CC1101** is the purpose-built choice - its integrated CC1101 + battery + display make it the closest thing to a "Bruce Flipper Zero" on the market.
 
-### 3.2 Required and optional accessories
+<a id="32-required-and-optional-accessories"></a>
+### 3.2 Required & Optional Accessories
 
 For the Cardputer running Bruce, beyond the items already needed for Evil-M5:
 
@@ -130,14 +157,12 @@ For the Cardputer running Bruce, beyond the items already needed for Evil-M5:
 
 The Lilygo T-Embed CC1101 includes the CC1101 on the same PCB as the ESP32-S3, eliminating the wiring step. No separate module needed. For a printed sleeve that adds a GPS module and SMA antenna to this handset, see the [T-Embed + GPS cradle tutorial](../CAD/OpenSCAD/04-tutorial-gps-cradle.md).
 
----
+<a id="4-the-software-in-brief"></a>
+## ⚡ 4. The Software, In Brief
 
-## 4. The software, in brief
 **M5StickC Plus2 source companion:** [HackStarterPack reviewed lab](../HardwareHacking/m5stickc-plus2-hackstarterpack.md) covers model-specific external CC1101/CH9329 and safe use of IR/BLE/portal references. The upstream repo is not a Bruce firmware distribution.
 
-
-
-### 4.1 Feature inventory (Cardputer + full module set)
+### 4.1 Feature Inventory (Cardputer + Full Module Set)
 
 Bruce organizes features into top-level radio domains, plus utility categories. The inventory below is a release 1.15 snapshot, not a complete 1.17 feature list; check the [current upstream release notes](https://github.com/BruceDevices/firmware/releases) and project docs before relying on a particular feature:
 
@@ -229,13 +254,12 @@ Bruce organizes features into top-level radio domains, plus utility categories. 
 
 A note on "LITE_VERSION": some devices (particularly CYD-2432S028 and M5StickC PLUS) ship a stripped build for compatibility with the M5Launcher loader. TelNet, SSH, WireGuard, ScanHosts, RawSniffer, Brucegotchi, BLEBacon, BLEScan, and the JS interpreter are excluded from those builds. Cardputer runs the full build by default.
 
----
-
-## 5. Installation
+<a id="5-installation"></a>
+## 📦 5. Installation
 
 Bruce ships polished install tooling. There are four supported paths, in order of ease:
 
-### 5.1 Path A - Official Web Flasher (recommended)
+### 5.1 Path A - Official Web Flasher (Recommended)
 
 The simplest install, no software needed beyond a Chromium-based browser with WebSerial support (Chrome, Edge, Brave, Opera - Firefox and Safari do not implement WebSerial).
 
@@ -252,7 +276,7 @@ The simplest install, no software needed beyond a Chromium-based browser with We
 
 The web flasher is the path the Bruce team recommends because it always ships the latest release and handles the device-specific binary selection automatically.
 
-### 5.2 Path B - M5Burner (M5Stack devices only)
+### 5.2 Path B - M5Burner (M5Stack Devices Only)
 
 For Cardputer, StickC, Core, etc., M5Burner works the same as for Evil-M5:
 
@@ -261,7 +285,7 @@ For Cardputer, StickC, Core, etc., M5Burner works the same as for Evil-M5:
 3. **Verify the listing is uploaded by "owner" and has photos** - third-party uploads exist and should be avoided.
 4. Click Download → Burn → select port → confirm.
 
-### 5.3 Path C - esptool (any supported device, any OS)
+### 5.3 Path C - esptool (Any Supported Device, Any OS)
 
 The most flexible path. Useful when scripting, when working with custom boards, or when you want a known-state install:
 
@@ -275,7 +299,7 @@ The most flexible path. Useful when scripting, when working with custom boards, 
    Adjust port and filename as needed. On Windows, the port looks like `COM3`.
 5. Disconnect and reconnect; the device boots into Bruce.
 
-### 5.4 Path D - Build from source (PlatformIO)
+### 5.4 Path D - Build From Source (PlatformIO)
 
 Build from source when you need to track unreleased commits, add a custom payload, or target an unsupported board. Bruce uses PlatformIO, not Arduino IDE:
 
@@ -292,7 +316,7 @@ Build from source when you need to track unreleased commits, add a custom payloa
 
 The partition layouts ship as `custom_4Mb.csv`, `custom_4Mb_full.csv`, `custom_8Mb.csv`, and `custom_16Mb.csv` - pick the one matching your flash size if you need to customize.
 
-### 5.5 SD card preparation
+### 5.5 SD Card Preparation
 
 Bruce uses the SD card differently from Evil-M5 - there is no required folder structure for the firmware to boot. SD card content is used by specific modules:
 
@@ -304,7 +328,7 @@ Bruce uses the SD card differently from Evil-M5 - there is no required folder st
 
 You can run Bruce productively with no SD card at all - most module storage falls back to internal LittleFS - but for wardriving, captured handshakes, and any meaningful operational use, an 8-32 GB FAT32 card is essential.
 
-### 5.6 First boot verification
+### 5.6 First Boot Verification
 
 After flashing and re-powering, you should see:
 
@@ -315,9 +339,8 @@ After flashing and re-powering, you should see:
 
 If the device boots to a blank screen, the most common cause on Cardputer is a flash-size mismatch - reflash with the correct partition layout.
 
----
-
-## 6. UI orientation and navigation conventions
+<a id="6-ui-orientation-and-navigation-conventions"></a>
+## 🗂️ 6. UI Orientation & Navigation Conventions
 
 Bruce uses different per-device input conventions because it runs on radically different form factors. For the Cardputer specifically:
 
@@ -334,9 +357,8 @@ For other devices, the conventions adapt: M5Stick uses the three hardware button
 
 A practical orientation note: Bruce's main menu is wider than Evil-M5's - eight to ten top-level categories vs Evil-M5's flat list of attacks. Spend a few minutes navigating each menu before starting any operational use; muscle memory for "which submenu is the sub-GHz scanner under" matters when you're trying to run an exercise without looking down.
 
----
-
-## 7. A note on web access - WebUI, WireGuard, TCP listener
+<a id="7-a-note-on-web-access---webui-wireguard-tcp-listener"></a>
+## 🔑 7. A Note On Web Access - WebUI, WireGuard, TCP Listener
 
 Three Bruce features deserve mention up front because, like Evil-M5's Admin WebUI and Reverse TCP Tunnel, they change the device's network posture:
 
@@ -346,13 +368,12 @@ Three Bruce features deserve mention up front because, like Evil-M5's Admin WebU
 
 All three are off by default. Leave them off until your use case justifies them.
 
----
-
-## 8. Module deep-dives
+<a id="8-module-deep-dives"></a>
+## 💻 8. Module Deep-Dives
 
 Bruce's feature list is too broad to cover exhaustively. The sections that follow are the modules a security practitioner is most likely to use, with cross-references to Evil-M5 where the technique is identical (e.g., WiFi deauth) and detail where Bruce introduces something Evil-M5 does not (sub-GHz, NFC, IR).
 
-### 8.1 WiFi - the basics, briefly
+### 8.1 WiFi - The Basics, Briefly
 
 Bruce's WiFi attack set overlaps almost entirely with Evil-M5: connect, AP mode, beacon spam, target deauth, deauth flood, evil portal (with optional concurrent deauth), wardriving, RAW sniffer, host/port scan, Responder (LLMNR/NBT-NS poisoning).
 
@@ -363,7 +384,8 @@ Procedurally these are near-identical to the Evil-M5 chapter's coverage. Two Bru
 
 If your engagement is primarily a Wi-Fi assessment, Evil-M5 is the more developed tool. If you need WiFi attacks *alongside* sub-GHz or NFC operations, Bruce keeps everything under one menu.
 
-### 8.2 BLE - spoofing, HID, and BLE Spam
+<a id="82-ble---spoofing-hid-and-ble-spam"></a>
+### 8.2 BLE - Spoofing, HID & BLE Spam
 
 **BLE Scan.** Standard BLE advertisement listener. Useful for inventory and for verifying that a target BLE peripheral is in range.
 
@@ -395,7 +417,8 @@ This is the marquee Bruce capability that Evil-M5 lacks. With a CC1101 attached 
 
 **Defenses.** Rolling-code receivers (KeeLoq, modern Z-Wave / Zigbee security, AES-encrypted protocols) defeat naive replay - the captured code is invalidated by the first replay attempt. Targets that are vulnerable to Bruce's basic replay are *fixed-code OOK/ASK remotes*, which include many cheap garage doors, gate remotes, and toy-grade door locks. The mitigation is: replace fixed-code hardware with rolling-code or encrypted alternatives. Customers running fixed-code access controls deserve to be told this in plain language during an engagement debrief.
 
-### 8.4 NFC and RFID (PN532 + 125 kHz)
+<a id="84-nfc-and-rfid-pn532--125-khz"></a>
+### 8.4 NFC & RFID (PN532 + 125 kHz)
 
 With a PN532 attached, Bruce reads, writes, and clones 13.56 MHz MIFARE Classic tags (and other ISO 14443A variants). With a 125 kHz module, it handles the older low-frequency RFID standards common in legacy access control.
 
@@ -413,7 +436,8 @@ With a PN532 attached, Bruce reads, writes, and clones 13.56 MHz MIFARE Classic 
 
 **Defenses.** MIFARE Classic with the default keys is the canonical "this should not still be in production" finding in 2026. The fix is migration to MIFARE DESFire, iCLASS SE, or HID Seos. For 125 kHz, the fix is migration off 125 kHz entirely.
 
-### 8.5 IR - TV-B-Gone and Custom IR
+<a id="85-ir---tv-b-gone-and-custom-ir"></a>
+### 8.5 IR - TV-B-Gone & Custom IR
 
 The Cardputer has a built-in IR emitter, so no module is needed for IR transmission. Reception requires an external IR receiver wired to a GPIO.
 
@@ -431,7 +455,8 @@ Bruce can transmit on the 88-108 MHz FM broadcast band when wired to a compatibl
 
 **Legal status.** FM broadcast service requires the applicable FCC authorization. A separate, narrow Part 15 pathway exists under [47 CFR § 15.239](https://www.ecfr.gov/current/title-47/section-15.239) for compliant low-power intentional radiators in 88-108 MHz, subject to a 200 kHz bandwidth, field-strength, out-of-band-emission, and equipment-authorization requirements. Do not assume a KT0803 module or a Bruce build meets those conditions. Shielding can reduce unintended emissions but does not automatically create a legal exemption.
 
-### 8.7 NRF24 - 2.4 GHz jammer and spectrum
+<a id="87-nrf24---24-ghz-jammer-and-spectrum"></a>
+### 8.7 NRF24 - 2.4 GHz Jammer & Spectrum
 
 With an NRF24L01+ module attached, Bruce offers:
 
@@ -441,7 +466,7 @@ With an NRF24L01+ module attached, Bruce offers:
 
 **Legal status of the jammer:** Do not transmit with jammer functions. Applicable FCC rules and § 333 turn on authorization, equipment compliance, interference, and the circumstances; §§ 301, 302a, and 333 are not interchangeable blanket prohibitions. Receive-only spectrum visualization does not itself transmit, but captured communications may still be subject to interception, use, or disclosure restrictions. See [18 U.S.C. § 2511](https://uscode.house.gov/us/usc/t18/s2511/).
 
-### 8.8 BadUSB (and Bad BLE recap)
+### 8.8 BadUSB (and Bad BLE Recap)
 
 Bruce's BadUSB implementation supports payloads from either the SD card or the internal LittleFS, with new HID engine refinements relative to early versions:
 
@@ -472,7 +497,7 @@ Bruce's standout differentiator from Evil-M5 is the built-in JavaScript runtime 
 
 The Doolittle reference docs and example scripts are in the Bruce wiki's Interpreter page. Note that the JS interpreter is excluded from LITE_VERSION builds (M5Launcher-compatible variants).
 
-### 8.10 WireGuard tunneling
+### 8.10 WireGuard Tunneling
 
 Bruce can join a WireGuard mesh as a peer. Configure with the standard endpoint, public key, allowed IPs, and DNS in the device's config; once connected, any Bruce module that uses the network (HTTP, TCP Listener, SSH client) routes through the tunnel.
 
@@ -486,9 +511,8 @@ Two Bruce devices on the same channel can exchange files and commands over ESPNO
 
 Use cases are limited but real - covert local control during a physical-access engagement where you want to issue commands to a planted implant without lighting up the target's Wi-Fi.
 
----
-
-## 9. Playbook - laboratory exercises
+<a id="9-playbook---laboratory-exercises"></a>
+## 🏋️ 9. Playbook - Laboratory Exercises
 
 These exercises assume the lab setup from the Evil-M5 chapter (target network you own, observer workstation with Wireshark, faraday space for sensitive tests) plus the following additions specific to Bruce's RF features:
 
@@ -500,7 +524,8 @@ These exercises assume the lab setup from the Evil-M5 chapter (target network yo
 
 Exercises 1-5 of the Evil-M5 chapter apply unchanged to Bruce (same Wi-Fi techniques). The exercises below add the Bruce-specific RF, NFC, and IR work.
 
-### Exercise B1 - Sub-GHz scan and identification
+<a id="exercise-b1---sub-ghz-scan-and-identification"></a>
+### Exercise B1 - Sub-GHz Scan & Identification
 
 **Objective.** Identify the frequency, modulation, and basic structure of a fixed-code 433 MHz remote you own.
 
@@ -521,7 +546,7 @@ Exercises 1-5 of the Evil-M5 chapter apply unchanged to Bruce (same Wi-Fi techni
 
 **Debrief.** What does the SDR's decoded output tell you that Bruce's capture does not? When would Bruce's raw capture be more useful than the SDR's protocol-aware decode?
 
-### Exercise B2 - Replay against your own target
+### Exercise B2 - Replay Against Your Own Target
 
 **Objective.** Confirm that a captured fixed-code remote signal replays successfully.
 
@@ -538,7 +563,7 @@ Exercises 1-5 of the Evil-M5 chapter apply unchanged to Bruce (same Wi-Fi techni
 
 **Debrief.** Now replace the receiver with a rolling-code variant (or simulate one with a script). Repeat. Document the failure mode. This is the conversation you have with a client whose access control depends on fixed codes.
 
-### Exercise B3 - 125 kHz RFID clone
+### Exercise B3 - 125 kHz RFID Clone
 
 **Objective.** Clone a 125 kHz EM4100 keyfob and demonstrate the cloned fob unlocks the target reader.
 
@@ -558,7 +583,8 @@ Exercises 1-5 of the Evil-M5 chapter apply unchanged to Bruce (same Wi-Fi techni
 
 **Debrief.** Document the time-to-clone (typically under 30 seconds). What client environments still use 125 kHz access control? What is the migration path?
 
-### Exercise B4 - MIFARE Classic read and key recovery
+<a id="exercise-b4---mifare-classic-read-and-key-recovery"></a>
+### Exercise B4 - MIFARE Classic Read & Key Recovery
 
 **Objective.** Read a MIFARE Classic tag, identify which sectors use default keys vs custom keys, and (optionally) recover non-default keys.
 
@@ -575,7 +601,7 @@ Exercises 1-5 of the Evil-M5 chapter apply unchanged to Bruce (same Wi-Fi techni
 
 **Debrief.** A typical corporate badge system using MIFARE Classic with default keys is full-readable in under a minute. Document the finding format you would use in a client report - including the specific MIFARE-DESFire or iCLASS-SE migration recommendation.
 
-### Exercise B5 - Defensive perspective from the blue team
+### Exercise B5 - Defensive Perspective From The Blue Team
 
 **Objective.** Detect Exercise B1-B4 activity from a defensive posture.
 
@@ -591,7 +617,7 @@ Exercises 1-5 of the Evil-M5 chapter apply unchanged to Bruce (same Wi-Fi techni
 
 **Debrief.** What sensors would a corporate defender need to detect this in production? What is the realistic cost of building it? In most environments, *nothing* detects RF replay against fixed-code controls because no one is listening - that absence is itself a finding.
 
-### Exercise B6 - JS interpreter automation
+### Exercise B6 - JS Interpreter Automation
 
 **Objective.** Write a JavaScript that chains two Bruce capabilities - for example, scan for a specific SSID, then on first sight, transmit a known IR signal.
 
@@ -703,7 +729,8 @@ Bruce is a **firmware family**, not proof that a given GPIO module, radio or USB
 
 **Firmware changes are a release/migration event:** changing Bruce to Marauder, GhostESP, NEMO or another project is **not an in-place profile switch**. Back up configuration and check both flash partitioning and physical peripherals before migrating. Restore only a matching known-good firmware image. For multiple boards, keep a per-board version/feature matrix.
 
-## 10. Blue team - defenses against Bruce capabilities
+<a id="10-blue-team---defenses-against-bruce-capabilities"></a>
+## 👥 10. Blue Team - Defenses Against Bruce Capabilities
 
 Building on the Evil-M5 defense matrix, the following addresses Bruce's expanded capability set:
 
@@ -724,9 +751,8 @@ Building on the Evil-M5 defense matrix, the following addresses Bruce's expanded
 
 The pattern from Evil-M5 holds: every individual attack has a known mitigation; the question is whether the target environment has actually deployed it.
 
----
-
-## 11. Troubleshooting
+<a id="11-troubleshooting"></a>
+## 🩹 11. Troubleshooting
 
 **Web Flasher won't connect.** Browser doesn't support WebSerial. Use Chrome/Edge/Brave/Opera. Firefox and Safari are not supported.
 
@@ -746,9 +772,8 @@ The pattern from Evil-M5 holds: every individual attack has a known mitigation; 
 
 **Device boots, then resets repeatedly.** Brown-out: the CC1101 or NRF24 module is drawing more current than the Cardputer's regulator can supply on USB power alone. Use a powered USB hub, charge the battery first, or add a separate 3.3 V supply for the RF module.
 
----
-
-## 12. Appendix A - Bruce vs Evil-M5: when to use which
+<a id="12-appendix-a---bruce-vs-evil-m5-when-to-use-which"></a>
+## 🔀 12. Appendix A - Bruce vs Evil-M5: When To Use Which
 
 | Need | Pick |
 |---|---|
@@ -771,7 +796,8 @@ The pattern from Evil-M5 holds: every individual attack has a known mitigation; 
 
 Most practitioners I know keep both firmwares' binaries on hand and reflash for the day's task. Flashing the Cardputer is a 30-second operation through M5Burner or the Web Flasher; there's no reason to commit to one firmware permanently.
 
-## Appendix B - Cardputer key bindings (Bruce build)
+<a id="appendix-b---cardputer-key-bindings-bruce-build"></a>
+## 🔑 Appendix B - Cardputer Key Bindings (Bruce Build)
 
 Identical to the Evil-M5 chapter (the Cardputer hardware mapping is the same), with one Bruce-specific note: the G0 button at the upper right doubles as a context-sensitive shortcut in some Bruce menus.
 
@@ -783,7 +809,8 @@ Identical to the Evil-M5 chapter (the Cardputer hardware mapping is the same), w
 | Caps lock toggle | `Fn` + `Shift` |
 | Context shortcut | `G0` (top-right hardware button), where supported |
 
-## Appendix C - Pre-flight compliance checklist (Bruce-specific)
+<a id="appendix-c---pre-flight-compliance-checklist-bruce-specific"></a>
+## ⚖️ Appendix C - Pre-Flight Compliance Checklist (Bruce-Specific)
 
 In addition to the items from the Evil-M5 chapter's checklist:
 
@@ -799,7 +826,8 @@ In addition to the items from the Evil-M5 chapter's checklist:
 
 If any line is unchecked for the operations you intend to run, the affected modules stay off.
 
-## Appendix D - Further reading and resources
+<a id="appendix-d---further-reading-and-resources"></a>
+## 📚 Appendix D - Further Reading & Resources
 
 - **Bruce project home:** `https://bruce.computer`
 - **Bruce Web Flasher:** `https://bruce.computer/flasher`
@@ -818,6 +846,7 @@ If any line is unchecked for the operations you intend to run, the affected modu
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Documentation section index: all guides and cheat sheets in this directory
 - [evil_m5.md](evil_m5.md) - Evil-M5Project: the WiFi-specialist complement to Bruce on the same M5Cardputer hardware
 - [flipper_zero_guide.md](flipper_zero_guide.md) - Flipper Zero: overlapping sub-GHz, NFC/RFID, IR, and BLE capabilities from a different hardware platform

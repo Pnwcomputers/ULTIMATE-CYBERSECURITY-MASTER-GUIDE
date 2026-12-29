@@ -16,52 +16,50 @@
 _Last reviewed: 2026-09-11. Local lab executed on Python 3.12.14 and SQLite 3.53.1 where used. The
 Verification Record limits the claim to the checks performed._
 
-Terms are defined at first use; see also the repository [Glossary](../../GLOSSARY.md).
-
-
----
-
-<a id="purpose"></a>
-
-## 🎯 Purpose, Function & Goal
-
-**Purpose:** Make responsibility and data-handling decisions visible throughout the pipeline lifecycle.
-
-**Function:** Define ownership, classification, lineage, access boundaries, secret handling, retention,
-deletion, and audit evidence. Model a catalog, field grants, lineage impact, retention candidates, and tamper
-detection locally.
-
-**Goal:** Be able to explain who owns a dataset, where it came from, who may use which fields, and how its
-copies and lifecycle are controlled.
-
-**When to use:** Onboarding a new dataset, sharing internal analytics, investigating a leaked field, planning
-deletion, or reviewing a pipeline's privileges.
-
 **Prerequisites:** [Quality & Contracts](../Phase1/data_quality_schema_contracts.md), [Storage & File
 Formats](../Phase2/data_storage_file_formats.md), and [API & File Ingestion](../Phase2/api_file_ingestion.md).
 
----
+<a id="purpose"></a>
+<a id="-purpose-function--goal"></a>
+## 🎯 Purpose
+
+Make responsibility and data-handling decisions visible throughout the pipeline lifecycle.
+
+Terms are defined at first use; see also the repository [Glossary](../../GLOSSARY.md).
+
+## ⚙️ Function
+
+Define ownership, classification, lineage, access boundaries, secret handling, retention,
+deletion, and audit evidence. Model a catalog, field grants, lineage impact, retention candidates, and tamper
+detection locally.
+
+## 🏆 Goal
+
+Be able to explain who owns a dataset, where it came from, who may use which fields, and how its
+copies and lifecycle are controlled.
+
+## 📋 When To Use
+
+Onboarding a new dataset, sharing internal analytics, investigating a leaked field, planning
+deletion, or reviewing a pipeline's privileges.
 
 <a id="contents"></a>
-
 ## 📑 Table Of Contents
 
-- [👥 1. Ownership & the Dataset Record](#ownership)
-- [🏷️ 2. Sensitive Fields & Minimization](#classification)
-- [🧭 3. Dataset, Run & Column Lineage](#lineage)
-- [🔑 4. Access Boundaries & Enforcement](#access)
-- [🗝️ 5. Secrets & Operational Identities](#secrets)
-- [🗓️ 6. Retention & Deletion](#retention)
-- [🧾 7. Audit Trails & Evidence Integrity](#audit)
-- [🧪 8. Lab: Catalog, Grants, Lineage & Audit](#lab)
-- [✅ Verification Record & Self-Check](#verification)
-- [Contributing & Related Guides](#related)
-
----
+- [1. Ownership & The Dataset Record](#-1-ownership--the-dataset-record)
+- [2. Sensitive Fields & Minimization](#️-2-sensitive-fields--minimization)
+- [3. Dataset, Run & Column Lineage](#-3-dataset-run--column-lineage)
+- [4. Access Boundaries & Enforcement](#-4-access-boundaries--enforcement)
+- [5. Secrets & Operational Identities](#️-5-secrets--operational-identities)
+- [6. Retention & Deletion](#️-6-retention--deletion)
+- [7. Audit Trails & Evidence Integrity](#-7-audit-trails--evidence-integrity)
+- [8. Lab: Catalog, Grants, Lineage & Audit](#-8-lab-catalog-grants-lineage--audit)
+- [Verification Record & Self-Check](#-verification-record--self-check)
+- [Contributing & Related Guides](#-contributing--related-guides)
+- [See Also](#-see-also)
 
 <a id="ownership"></a>
-
-## 👥 1. Ownership & the Dataset Record
+## 👥 1. Ownership & The Dataset Record
 
 A dataset needs an accountable owner, not just the name of the person who first wrote its loader.
 
@@ -82,10 +80,7 @@ stable team ownership over a personal account that may disappear.
 The catalog should distinguish a logical dataset from a particular version or run. A single table name does
 not explain which input snapshot or transformation produced yesterday's report.
 
----
-
 <a id="classification"></a>
-
 ## 🏷️ 2. Sensitive Fields & Minimization
 
 Classify at the dataset and field levels. Raw logs, rejects, extracts, caches, and test artifacts can carry
@@ -110,10 +105,7 @@ that it is safe to share. Check small groups, drill-down paths, joinability, and
 Classification can change through joins. Preserve or reassess protection when combining datasets, rather than
 labeling every derived output “internal” by default.
 
----
-
 <a id="lineage"></a>
-
 ## 🧭 3. Dataset, Run & Column Lineage
 
 ![Conceptual source and reference datasets feeding a transformation job and recorded run to derived and restricted data products, with authorization handled separately](../../assets/diagrams/data-lineage-job-run-access-boundaries.svg)
@@ -145,10 +137,7 @@ explicitly.
 For a production lineage graph, validate references, cycles, schema versions, and ownership. The lab only
 validates owner presence and known parent references, then traverses a known acyclic fixture.
 
----
-
 <a id="access"></a>
-
 ## 🔑 4. Access Boundaries & Enforcement
 
 Access decisions belong at every path by which data can be reached: database, object storage, catalog, export,
@@ -175,10 +164,7 @@ The lab's function checks a fictional role/dataset/field allowlist. It performs 
 grants, row-level security, or object-store policy changes. It demonstrates policy expectations that a real
 system must enforce independently.
 
----
-
 <a id="secrets"></a>
-
 ## 🗝️ 5. Secrets & Operational Identities
 
 Keep secrets outside source code, fixtures, manifests, and ordinary logs. Separate service identities by
@@ -196,10 +182,7 @@ Exceptional access should have an owner, scope, expiry, and audit record. Recove
 separate credentials and keys; store them so they remain available during the failure you are planning for,
 while preserving access control.
 
----
-
 <a id="retention"></a>
-
 ## 🗓️ 6. Retention & Deletion
 
 Retention is a declared lifecycle decision. Its duration depends on business requirements and applicable
@@ -229,10 +212,7 @@ anything; the lab does exactly that and excludes held or currently referenced ob
 Lifecycle controls should account for legal or operational holds, current references, and recovery horizons. A
 hold is not the same as an unlimited permission to use the data for every purpose.
 
----
-
 <a id="audit"></a>
-
 ## 🧾 7. Audit Trails & Evidence Integrity
 
 A useful audit event identifies who acted, what operation was requested, which dataset/scope was affected,
@@ -253,10 +233,7 @@ Decide which operations fail closed when audit recording fails. Reading a public
 regulated production dataset may require different behavior. Make that distinction part of the system design
 rather than an incidental exception handler.
 
----
-
 <a id="lab"></a>
-
 ## 🧪 8. Lab: Catalog, Grants, Lineage & Audit
 
 Model a three-dataset catalog, explicit field permissions, downstream impact, retention candidates, and an
@@ -378,10 +355,7 @@ On Windows, `py -3 governance_lab.py` may be the appropriate launcher. Windows e
 PASS: catalog ownership; explicit field grants; unknown denied; 2 descendants; retention excludes holds/references; edit/truncation detected
 ```
 
----
-
 <a id="verification"></a>
-
 ## ✅ Verification Record & Self-Check
 
 | Check | Result |
@@ -398,10 +372,7 @@ PASS: catalog ownership; explicit field grants; unknown denied; 2 descendants; r
 metadata makes a run reproducible? Does restoring a backup reintroduce deleted records? Who can change the
 audit evidence and its anchor?
 
----
-
 <a id="related"></a>
-
 ## 🤝 Contributing & Related Guides
 
 For corrections, provide a synthetic reproducer, runtime versions, expected behavior, and actual results.
@@ -418,6 +389,14 @@ Update verification claims only for checks performed. Keep secrets and customer 
 
 [⬆ Back to Contents](#contents) | [⬅️ Master Index](../../README.md) | [🎯 Role
 Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+## 📎 See Also
+
+- [Data Quality & Schema Contracts](../Phase1/data_quality_schema_contracts.md)
+- [Data Storage & File Formats](../Phase2/data_storage_file_formats.md)
+- [API & File Ingestion](../Phase2/api_file_ingestion.md)
+- [Pipeline Observability & Reliability](pipeline_observability.md)
+- [Pipeline Testing & CI/CD](pipeline_testing_cicd.md)
 
 ---
 

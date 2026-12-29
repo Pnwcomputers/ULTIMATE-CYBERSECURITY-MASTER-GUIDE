@@ -1,6 +1,4 @@
-# Purple Team Playbook - Multi-Platform Scripts
-
----
+# 👥 Purple Team Playbook - Multi-Platform Scripts
 
 ## 🎯 Purpose
 
@@ -20,9 +18,8 @@ Make detection exercises repeatable without sending credentials, contacting unre
 - Comparing telemetry collection across platforms or languages without treating a synthetic canary as proof of technique-level detection
 - Building a reusable library of harmless canaries and documented vendor-approved simulations mapped to detection objectives
 
----
-
-## Tools to Keep Ready
+<a id="tools-to-keep-ready"></a>
+## 🛠️ Tools To Keep Ready
 
 | Type | Tool | Example |
 |------|------|---------|
@@ -30,9 +27,8 @@ Make detection exercises repeatable without sending credentials, contacting unre
 | PowerShell | Windows-native canary event generation | Emit a harmless, uniquely tagged test event on an owned Windows VM |
 | Batch | Batch wrappers in a disconnected lab | Write a tagged benign command-output file, then verify expected logs |
 
----
-
-## Workflow (Recap)
+<a id="workflow-recap"></a>
+## 🔄 Workflow (Recap)
 
 1️⃣ State a detection question
 
@@ -51,7 +47,8 @@ Make detection exercises repeatable without sending credentials, contacting unre
 > [!WARNING]
 > The examples below are harmless simulations. They do not attempt logins, alter autorun locations, or fetch files. For behavior-level testing, use the endpoint or SIEM vendor's documented test facility or a separately reviewed simulation in an isolated, explicitly authorized lab.
 
-## Safe validation flow
+<a id="safe-validation-flow"></a>
+## ⚠️ Safe Validation Flow
 
 1. Confirm written authorization, hosts, time window, data handling, and a stop contact.
 2. Snapshot or reset the lab and confirm test accounts/devices contain no real secrets.
@@ -72,9 +69,10 @@ flowchart LR
     C -. External effect or real credential requested .-> X
 ~~~
 
-## Example playbook entries
+<a id="example-playbook-entries"></a>
+## 🧪 Example Playbook Entries
 
-### Example 1 — Synthetic authentication-failure event
+### Example 1 — Synthetic Authentication-Failure Event
 
 This only tests whether the local script output is collected and parsed. It does **not** create an operating-system authentication failure or validate lockout controls.
 
@@ -107,7 +105,7 @@ echo event=purple_test scenario=synthetic_auth_failure user=lab-user result=simu
 
 For an end-to-end authentication detection test, use a documented vendor test facility or a purpose-built local test application with synthetic credentials and explicit rate/lockout bounds.
 
-### Example 2 — Benign encoded PowerShell canary
+### Example 2 — Benign Encoded PowerShell Canary
 
 This tests process-command telemetry for an encoded command. The decoded content only writes a fixed marker to standard output.
 
@@ -120,7 +118,7 @@ powershell.exe -NoProfile -EncodedCommand $Encoded
 
 This is a narrow test of the encoded-command signal. It does not reproduce malicious obfuscation or validate every PowerShell policy.
 
-### Example 3 — Startup-detection validation
+### Example 3 — Startup-Detection Validation
 
 Do not write test files into a real user's Startup folder. Use an endpoint-vendor simulation or a disposable VM snapshot with a reviewed test fixture. A harmless marker file in a temporary directory can validate file-write telemetry, but it does not test persistence detection.
 
@@ -131,7 +129,7 @@ Get-Item -LiteralPath $Canary | Select-Object FullName, Length
 Remove-Item -LiteralPath $Canary
 ~~~
 
-### Example 4 — Local syslog canary
+### Example 4 — Local Syslog Canary
 
 Use only when a test collector is listening on loopback at port 5514. This sends one synthetic message to the same host.
 
@@ -146,7 +144,8 @@ with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
 
 Do not replace loopback with a third-party or production collector without written authorization and a confirmed change window.
 
-## Reporting template
+<a id="reporting-template"></a>
+## 📝 Reporting Template
 
 | Field | Record |
 |---|---|
@@ -161,8 +160,8 @@ Do not replace loopback with a third-party or production collector without writt
 
 A missing alert is a finding only after confirming that the event was generated, collected, parsed, and routed through the expected pipeline. Otherwise record the result as unverified.
 
-
-## Version Control
+<a id="version-control"></a>
+## 🛡️ Version Control
 
 Store:
 
@@ -173,9 +172,8 @@ Store:
 
 Use `git` so you track edits & additions over time.
 
----
-
-## Security and Ethical Considerations ⚠️
+<a id="security-and-ethical-considerations-️"></a>
+## ⚠️ Security & Ethical Considerations
 
 **IMPORTANT**: Use these tools only for authorized security testing. Activity outside
 your authorization may violate applicable law, contracts, or policy; requirements
@@ -191,9 +189,9 @@ scope, and see [LEGAL.md](../LEGAL.md).
 * Testing your own home or lab network security.
 * Security research in isolated lab environments.
 
----
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - PlayBooks section index
 - [Purple Team Playbook (Simple)](./PurpleTeam_Simple.md)
 - [Purple Team Playbook (Detailed)](./PurpleTeam_Detailed.md)

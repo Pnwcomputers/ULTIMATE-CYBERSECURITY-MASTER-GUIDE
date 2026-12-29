@@ -1,17 +1,21 @@
-# Spooftooph: Bluetooth Identity Spoofing Risks & Defensive Validation
+# 🎭 Spooftooph: Bluetooth Identity Spoofing Risks & Defensive Validation
 
 _Reference review: 2026-11-21. No Bluetooth identity spoofing or RF testing was performed._
+
+**⚡ Jump to:** [Compatibility & Troubleshooting](#-compatibility--troubleshooting)
 
 > [!CAUTION]
 > **Authorized & isolated lab only.** Spooftooph can change a compatible adapter's Bluetooth identity fields. Never impersonate a real user's device, bypass trust decisions, interfere with pairing or track nearby devices. This guide is for defensive analysis and synthetic fixtures. See [Legal Notice](../LEGAL.md).
 
-## Purpose & Architecture
+<a id="purpose--architecture"></a>
+## 🎯 Purpose
 
 [Spooftooph](https://www.kali.org/tools/spooftooph/) is a historical Linux utility for changing or cloning supported Bluetooth **device name, class and address**. The relevant security question is whether a relying system mistakenly treats these **mutable identifiers** as proof of a trusted device.
 
 Changing display identity does **not** automatically clone an authenticated pairing relationship, cryptographic keys, link-layer capabilities or a user's permissions. Ability to change a Bluetooth controller address varies by **chipset, firmware and kernel/driver**.
 
-## Concepts & Limits
+<a id="concepts--limits"></a>
+## ⚠️ Concepts & Limits
 
 | Field | What It Identifies | Can It Prove Trust? |
 |---|---|---|
@@ -23,7 +27,8 @@ Changing display identity does **not** automatically clone an authenticated pair
 
 Bluetooth Classic and BLE differ substantially; do not assume a Classic spoofing tool controls BLE privacy-address rotation or follows all current controllers.
 
-## Nonintrusive Lab Preflight
+<a id="nonintrusive-lab-preflight"></a>
+## 🧪 Nonintrusive Lab Preflight
 
 Only use a dedicated, resettable Bluetooth adapter, separated from personal devices.
 
@@ -36,7 +41,8 @@ spooftooph -h 2>&1 | head -n 45
 
 These commands inspect configuration or help. They do **not** spoof, transmit a modified identity or establish that the hardware is compatible. Review the installed package and source before execution; older drivers and tools can be incompatible with modern BlueZ stacks.
 
-## Safe Validation Scenario
+<a id="safe-validation-scenario"></a>
+## ⚠️ Safe Validation Scenario
 
 | Step | Activity | Evidence |
 |---|---|---|
@@ -49,7 +55,8 @@ These commands inspect configuration or help. They do **not** spoof, transmit a 
 
 No over-the-air impersonation sequence is necessary to prove that address-only trust is insecure.
 
-## Detection & Remediation
+<a id="detection--remediation"></a>
+## 🚨 Detection & Remediation
 
 | Symptom | Better Control |
 |---|---|
@@ -59,7 +66,8 @@ No over-the-air impersonation sequence is necessary to prove that address-only t
 | Privacy address rotation appears suspicious | Identify BLE resolvable/private address behavior |
 | Software caches the first matching device | Bind authorization to authenticated session and unique device credential |
 
-## Compatibility & Troubleshooting
+<a id="compatibility--troubleshooting"></a>
+## 🩹 Compatibility & Troubleshooting
 
 Some controllers support name changes but not address changes. Newer Bluetooth implementations may block actions available in legacy builds. Older spoofing code may require privileged APIs or outdated `hciconfig` assumptions; **do not weaken host security settings** just to make a demo work.
 

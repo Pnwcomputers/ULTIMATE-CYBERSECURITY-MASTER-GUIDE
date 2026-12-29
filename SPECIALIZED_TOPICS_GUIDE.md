@@ -1,90 +1,84 @@
-# SPECIALIZED TOPICS GUIDE
+# 🛰️ Specialized Topics Guide
 
-## Advanced & Emerging Cybersecurity Domains
+<a id="advanced--emerging-cybersecurity-domains"></a>
 
-*This guide is the third in the PNWC Master Guide series:*
+**Advanced & Emerging Cybersecurity Domains**
+
+**⚡ Jump to:** [Appendix: Quick Reference](#-appendix-quick-reference)
+
+**Current specialized resource map:** [Awesome-Hacking, h4cker, Awesome-Hacking-Resources](Documentation/awesome-hacking-collections-integration.md) and the [Proxmox sensor-visibility checklist](Homelab/proxmox-security-monitoring-visibility.md) supplement existing in-depth hardware and software chapters.
+
+**Featured PNWC Field Project:** [Cyberdeck Public Reference](Cyberdeck/README.md) · [Complete Documentation Index](DOCUMENTATION_INDEX.md). The PNWC Cyberdeck uses a multi-device assessment architecture and is **not** the ClockworkPi uConsole project.
+
+## 🎯 Purpose
+
+The third guide in the master series - covers domains the other two guides only mention in passing: AI/LLM security, hardware hacking (fault injection, side-channel), hardware benchmarking, the uConsole cyberdeck, space security, and SDR/RF. Each Part is a condensed overview with "Deeper reference" pointers into the dedicated folders ([AI/](AI/README.md), [HardwareHacking/](HardwareHacking/README.md), [HardwareTesting/](HardwareTesting/README.md), [uConsole/](uConsole/README.md), [SpaceSecurity/](SpaceSecurity/README.md), [SDR/](SDR/README.md)) where the full technical depth lives.
+
+This guide is the third in the PNWC Master Guide series:
 - ✅ **[Ultimate Cybersecurity Master Guide](ultimate_cybersecurity_master_guide.md)** - 70+ professional books, full pentest lifecycle
 - ✅ **[Enhanced Cybersecurity Master Guide](ENHANCED_MASTER_GUIDE.md)** - Above + PNWC internal KB, OPSEC, OSINT, tradecraft, scripts, case studies
 - ✅ **This guide** - Deep coverage of specialized/emerging domains not fully covered above
 
 *Abide by the [Legal Terms of Use](LEGAL.md) for all content in this repository.*
 
----
-
-**Current specialized resource map:** [Awesome-Hacking, h4cker, Awesome-Hacking-Resources](Documentation/awesome-hacking-collections-integration.md) and the [Proxmox sensor-visibility checklist](Homelab/proxmox-security-monitoring-visibility.md) supplement existing in-depth hardware and software chapters.
-
-**Featured PNWC Field Project:** [Cyberdeck Public Reference](Cyberdeck/README.md) · [Complete Documentation Index](DOCUMENTATION_INDEX.md). The PNWC Cyberdeck uses a multi-device assessment architecture and is **not** the ClockworkPi uConsole project.
-
-
-# TABLE OF CONTENTS
-
-**[PART I: AI & SELF-HOSTED LLM SECURITY](#part-i-ai--self-hosted-llm-security)**
-
-1. [AI Threat Landscape & Attack Surface](#1-ai-threat-landscape--attack-surface)
-2. [Self-Hosted LLM Deployment - Ollama + Dolphin](#2-self-hosted-llm-deployment---ollama--dolphin)
-3. [AnythingLLM Security AgentFlows](#3-anythingllm-security-agentflows)
-4. [OpenClaw Platform Setup](#4-openclaw-platform-setup)
-5. [Offensive AI Techniques](#5-offensive-ai-techniques)
-6. [AI Prompt Engineering for Security Operations](#6-ai-prompt-engineering-for-security-operations)
-7. [AI Security Governance & Defensive Considerations](#7-ai-security-governance--defensive-considerations)
-
-**[PART II: HARDWARE HACKING](#part-ii-hardware-hacking)**
-
-8. [Hardware Threat Modeling](#8-hardware-threat-modeling)
-9. [Electrical Fundamentals & Debug Interfaces](#9-electrical-fundamentals--debug-interfaces)
-10. [Fault Injection Attacks](#10-fault-injection-attacks)
-11. [Side-Channel Analysis](#11-side-channel-analysis)
-12. [Power Analysis Practicals](#12-power-analysis-practicals)
-13. [Hardware Hacking Tools & Bench Setup](#13-hardware-hacking-tools--bench-setup)
-
-**[PART III: HARDWARE TESTING & BENCHMARKING](#part-iii-hardware-testing--benchmarking)**
-
-14. [Test Bench Platform Setup - Manjaro + Intel](#14-test-bench-platform-setup---manjaro--intel)
-15. [Diagnostic Workflows](#15-diagnostic-workflows)
-16. [Python Automation Scripts](#16-python-automation-scripts)
-
-**[PART IV: UCONSOLE PORTABLE CYBERDECK OPERATIONS](#part-iv-uconsole-portable-cyberdeck-operations)**
-
-17. [uConsole Hardware Overview](#17-uconsole-hardware-overview)
-18. [CM4 Setup & Configuration](#18-cm4-setup--configuration)
-19. [CM5 Setup & Configuration](#19-cm5-setup--configuration)
-20. [Field Operations Workflow](#20-field-operations-workflow)
-
-**[PART V: SPACE SECURITY](#part-v-space-security)**
-
-21. [Space Systems Architecture](#21-space-systems-architecture)
-22. [Space Threat Landscape](#22-space-threat-landscape)
-23. [Ground Segment Security](#23-ground-segment-security)
-24. [Space Segment Security](#24-space-segment-security)
-25. [User Segment & Link Security](#25-user-segment--link-security)
-26. [Space Security Tools & Frameworks](#26-space-security-tools--frameworks)
-
-**[Expanded specialized labs and references (November 2026)](#expanded-specialized-labs-and-reference-pages-november-2026)**
-
-**[PART VI: SDR & RF SECURITY](#part-vi-sdr--rf-security)**
-
-27. [SDR Fundamentals](#27-sdr-fundamentals)
-28. [SDR Hardware Ecosystem](#28-sdr-hardware-ecosystem)
-29. [Signal Capture, Analysis & Protocol Reversing](#29-signal-capture-analysis--protocol-reversing)
-30. [RF Exploitation Techniques](#30-rf-exploitation-techniques)
-31. [RF Legal, Licensing & Safety](#31-rf-legal-licensing--safety)
-
----
-
-## 🎯 Purpose
-The third guide in the master series - covers domains the other two guides only mention in passing: AI/LLM security, hardware hacking (fault injection, side-channel), hardware benchmarking, the uConsole cyberdeck, space security, and SDR/RF. Each Part is a condensed overview with "Deeper reference" pointers into the dedicated folders ([AI/](AI/README.md), [HardwareHacking/](HardwareHacking/README.md), [HardwareTesting/](HardwareTesting/README.md), [uConsole/](uConsole/README.md), [SpaceSecurity/](SpaceSecurity/README.md), [SDR/](SDR/README.md)) where the full technical depth lives.
-
 ## ⚙️ Function
+
 6 parts (31 numbered sections) each opening with a "Deeper reference" callout linking to the corresponding folder's files, then summarizing that domain's core concepts inline. Part VI (SDR & RF) is a summary map: each of its sections ends with a **Canonical reference** link to the maintained [SDR/](SDR/README.md) page that holds the commands, tables, and legal checklists. Differs from [ultimate_cybersecurity_master_guide.md](ultimate_cybersecurity_master_guide.md) and [ENHANCED_MASTER_GUIDE.md](ENHANCED_MASTER_GUIDE.md), which cover the core pentest lifecycle - this file exists specifically because those domains (AI security, hardware fault injection, satellite security, RF exploitation) don't fit that lifecycle framing and needed their own guide.
 
 ## 🏆 Goal
+
 A reader gets oriented in an emerging/specialized domain quickly, then knows exactly which folder to open for hands-on implementation detail.
 
 ## 📋 When To Use
+
 When starting work in one of these six specialized domains for the first time, or as a map back to the detailed folder-level guides when you've forgotten where specific content lives.
 
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
-## Expanded Specialized Labs and Reference Pages (November 2026)
+- [Expanded Specialized Labs & Reference Pages (November 2026)](#-expanded-specialized-labs--reference-pages-november-2026)
+- [Part I: AI & Self-Hosted LLM Security](#️-part-i-ai--self-hosted-llm-security)
+  - [1. AI Threat Landscape & Attack Surface](#1-ai-threat-landscape--attack-surface)
+  - [2. Self-Hosted LLM Deployment - Ollama + Dolphin](#2-self-hosted-llm-deployment---ollama--dolphin)
+  - [3. AnythingLLM Security AgentFlows](#3-anythingllm-security-agentflows)
+  - [4. OpenClaw Platform Setup](#4-openclaw-platform-setup)
+  - [5. Offensive AI Techniques](#5-offensive-ai-techniques)
+  - [6. AI Prompt Engineering For Security Operations](#6-ai-prompt-engineering-for-security-operations)
+  - [7. AI Security Governance & Defensive Considerations](#7-ai-security-governance--defensive-considerations)
+- [Part II: Hardware Hacking](#-part-ii-hardware-hacking)
+  - [8. Hardware Threat Modeling](#8-hardware-threat-modeling)
+  - [9. Electrical Fundamentals & Debug Interfaces](#9-electrical-fundamentals--debug-interfaces)
+  - [10. Fault Injection Attacks](#10-fault-injection-attacks)
+  - [11. Side-Channel Analysis](#11-side-channel-analysis)
+  - [12. Power Analysis Practicals](#12-power-analysis-practicals)
+  - [13. Hardware Hacking Tools & Bench Setup](#13-hardware-hacking-tools--bench-setup)
+- [Part III: Hardware Testing & Benchmarking](#-part-iii-hardware-testing--benchmarking)
+  - [14. Test Bench Platform Setup - Manjaro + Intel](#14-test-bench-platform-setup---manjaro--intel)
+  - [15. Diagnostic Workflows](#15-diagnostic-workflows)
+  - [16. Python Automation Scripts](#16-python-automation-scripts)
+- [Part IV: uConsole Portable Cyberdeck Operations](#️-part-iv-uconsole-portable-cyberdeck-operations)
+  - [17. uConsole Hardware Overview](#17-uconsole-hardware-overview)
+  - [18. CM4 Setup & Configuration](#18-cm4-setup--configuration)
+  - [19. CM5 Setup & Configuration](#19-cm5-setup--configuration)
+  - [20. Field Operations Workflow](#20-field-operations-workflow)
+- [Part V: Space Security](#️-part-v-space-security)
+  - [21. Space Systems Architecture](#21-space-systems-architecture)
+  - [22. Space Threat Landscape](#22-space-threat-landscape)
+  - [23. Ground Segment Security](#23-ground-segment-security)
+  - [24. Space Segment Security](#24-space-segment-security)
+  - [25. User Segment & Link Security](#25-user-segment--link-security)
+  - [26. Space Security Tools & Frameworks](#26-space-security-tools--frameworks)
+- [Part VI: SDR & RF Security](#️-part-vi-sdr--rf-security)
+  - [27. SDR Fundamentals](#27-sdr-fundamentals)
+  - [28. SDR Hardware Ecosystem](#28-sdr-hardware-ecosystem)
+  - [29. Signal Capture, Analysis & Protocol Reversing](#29-signal-capture-analysis--protocol-reversing)
+  - [30. RF Exploitation Techniques](#30-rf-exploitation-techniques)
+  - [31. RF Legal, Licensing & Safety](#31-rf-legal-licensing--safety)
+- [Appendix: Quick Reference](#-appendix-quick-reference)
+- [See Also](#-see-also)
+
+<a id="expanded-specialized-labs-and-reference-pages-november-2026"></a>
+## 🧪 Expanded Specialized Labs & Reference Pages (November 2026)
 
 The six numbered parts in this guide cover AI, hardware hacking, benchmarking, uConsole, space systems, and SDR. The following **additional specialties now have their own detailed sections**. They are intentionally linked here rather than copied into the six established parts.
 
@@ -103,21 +97,22 @@ The six numbered parts in this guide cover AI, hardware hacking, benchmarking, u
 | Cloud, containers, and secure data pipelines | [AWS/Azure/GCP cloud section](Cloud/README.md) · [container/Kubernetes security](ContainerSecurity/README.md) · [data-engineering learning path](Data-Engineering/README.md) · [data governance and lineage](Data-Engineering/Phase3/data_governance_lineage.md) | Treat data exposure, credential scope, provenance, and operational observability as independent controls. |
 | Field references and reusable visuals | [Wireshark filter master list](Documentation/wireshark-master-filters.md) · [reference/cheatsheet index](Documentation/README.md) · [image and diagram index](assets/README.md) · [assessment playbooks](PlayBooks/README.md) | Locate verified snippets and diagrams in their maintained topic sections instead of relying on outdated copies. |
 
-### Selecting a Specialized Lab
+### Selecting A Specialized Lab
 
 Choose the domain first, then read its **prerequisites, supported hardware, safety constraints, and current verification status**. When you combine several systems (for example, Kismet → Wazuh → a honeypot), document the test network topology and which device can actually see the traffic; an unmanaged switch without SPAN or a network TAP will not reveal all traffic to a passive sensor.
 
 **Coverage review: November 2, 2026.** This is a repository-navigation update, not a fresh test of every firmware image, package version, cloud price, or tool instruction in the six original parts.
 
-# PART I: AI & SELF-HOSTED LLM SECURITY
+<a id="part-i-ai--self-hosted-llm-security"></a>
+## 🛡️ Part I: AI & Self-Hosted LLM Security
 
 > **Deeper reference:** [`AI/offensive_ai.md`](AI/offensive_ai.md) · [`AI/offline-llm.md`](AI/offline-llm.md) · [`AI/AnythingLLM/`](AI/AnythingLLM/README.md) · [`AI/OpenClaw/`](AI/OpenClaw/README.md)
 
 ---
 
-## 1. AI Threat Landscape & Attack Surface
+### 1. AI Threat Landscape & Attack Surface
 
-### Why AI Systems Are Different
+#### Why AI Systems Are Different
 
 Traditional security models systems as a graph of components - hosts, services, users, data stores. AI systems introduce a fundamentally new class of node: **learned representations**. Behavior emerges from training data rather than from explicit code.
 
@@ -129,7 +124,7 @@ Traditional security models systems as a graph of components - hosts, services, 
 | Backdoors require code modification | Backdoors can be injected via training data |
 | Behavior is deterministic | Behavior is probabilistic |
 
-### The AI Attack Graph
+#### The AI Attack Graph
 
 ```
 External Data Sources ─────────────────────────────────┐
@@ -153,7 +148,7 @@ Agentic Runtime ◄─────── [AGENTIC EXPLOITATION attacks here]
 Downstream Systems ◄──── [IMPACT: code exec, data exfil, etc.]
 ```
 
-### MITRE ATLAS - AI Threat Taxonomy
+#### MITRE ATLAS - AI Threat Taxonomy
 
 MITRE ATLAS (Adversarial Threat Landscape for AI Systems) maps AI attack techniques: [atlas.mitre.org](https://atlas.mitre.org)
 
@@ -171,11 +166,11 @@ MITRE ATLAS (Adversarial Threat Landscape for AI Systems) maps AI attack techniq
 
 ---
 
-## 2. Self-Hosted LLM Deployment - Ollama + Dolphin
+### 2. Self-Hosted LLM Deployment - Ollama + Dolphin
 
 Running inference locally can keep prompts and model processing on a system you control, but it does not by itself guarantee privacy or create an air gap. Model downloads, host networking, runtime/UI telemetry, plugins, and RAG connectors can still introduce external data paths. Claim offline or air-gapped operation only after reviewing dependencies and integrations, restricting network egress, and verifying that the deployed system has no unintended external connections. The PNWC-recommended stack is **Ollama** (runtime) + **Dolphin** models (instruction-tuned) + **AnythingLLM** (interface/RAG).
 
-### System Requirements
+#### System Requirements
 
 | Component | Minimum | Recommended |
 |---|---|---|
@@ -184,7 +179,7 @@ Running inference locally can keep prompts and model processing on a system you 
 | Storage | 50 GB | 100 GB SSD |
 | OS | Linux/macOS/Windows | Manjaro/Ubuntu/Debian |
 
-### Installing Ollama
+#### Installing Ollama
 
 Use the current [official Linux download and manual-install guide](https://ollama.com/download/linux)
 or the [upstream Linux documentation](https://docs.ollama.com/linux).
@@ -198,7 +193,7 @@ ollama --version
 curl --fail --show-error http://127.0.0.1:11434/api/tags
 ```
 
-### Model Selection & Download
+#### Model Selection & Download
 
 Model names, tags, quantization and resource requirements change. Choose from the
 [current Ollama model library](https://ollama.com/library), check the model card
@@ -210,7 +205,7 @@ ollama pull 'model:tag'
 ollama pull 'embedding-model:tag'
 ```
 
-### Custom Security-Focused Modelfile
+#### Custom Security-Focused Modelfile
 
 ```bash
 cat > CyberDolphin <<'EOF'
@@ -228,7 +223,7 @@ ollama create cyberdolphin -f CyberDolphin
 ollama run cyberdolphin
 ```
 
-### AnythingLLM Setup (Web Interface + RAG)
+#### AnythingLLM Setup (Web Interface + RAG)
 
 Use the current [official Docker deployment guide](https://docs.anythingllm.com/installation-docker/overview)
 for supported storage mounts, runtime options and image tags. Bind the setup
@@ -243,7 +238,7 @@ a trusted interface until authentication and network controls are configured.
 3. Model: select an installed, reviewed tag shown by `ollama list`.
 4. Settings → Embedding: select a currently supported embedding model and record its tag.
 
-### Ollama Environment Variables & Hardening
+#### Ollama Environment Variables & Hardening
 
 ```bash
 # Add overrides with a drop-in instead of editing the packaged unit file
@@ -263,7 +258,7 @@ sudo systemctl daemon-reload && sudo systemctl restart ollama
 
 `127.0.0.1:11434` is already Ollama's default bind address; set it explicitly so a later change is deliberate.
 
-### Ollama REST API
+#### Ollama REST API
 
 ```python
 import requests
@@ -292,7 +287,7 @@ curl http://localhost:11434/api/generate -d '{
 }'
 ```
 
-### TrueNAS SCALE Deployment
+#### TrueNAS SCALE Deployment
 
 For homelab/NAS-hosted LLMs (see [`AI/offline-llm.md`](AI/offline-llm.md)):
 - Deploy Ollama as a TrueNAS app or via custom Docker compose
@@ -303,11 +298,11 @@ For homelab/NAS-hosted LLMs (see [`AI/offline-llm.md`](AI/offline-llm.md)):
 
 ---
 
-## 3. AnythingLLM Security AgentFlows
+### 3. AnythingLLM Security AgentFlows
 
 AnythingLLM's **AgentFlows** are automated multi-step workflows that chain LLM reasoning with web scraping and API calls. The following flows are documented in [`AI/AnythingLLM/`](AI/AnythingLLM/README.md).
 
-### Available Security Flows
+#### Available Security Flows
 
 | Flow | Purpose | Phase | Required API Keys |
 |---|---|---|---|
@@ -321,7 +316,7 @@ AnythingLLM's **AgentFlows** are automated multi-step workflows that chain LLM r
 | **CVELookup** | CVE details, CVSS, exploitability, remediation plan | Active Testing | None |
 | **VulnReportGenerator** | Professional vuln report - executive summary + technical findings | Reporting | None |
 
-### API Keys Setup
+#### API Keys Setup
 
 ```bash
 # HaveIBeenPwned - required for EmailOSINT + BreachChecker
@@ -338,7 +333,7 @@ AnythingLLM's **AgentFlows** are automated multi-step workflows that chain LLM r
 
 **Configure in AnythingLLM:** Settings → Agent Skills → add API keys per flow.
 
-### Flow Usage by Pentest Phase
+#### Flow Usage By Pentest Phase
 
 ```
 Pre-Engagement:
@@ -361,11 +356,11 @@ Reporting:
 
 ---
 
-## 4. OpenClaw Platform Setup
+### 4. OpenClaw Platform Setup
 
 OpenClaw is a self-hosted, multi-provider AI agent framework (Anthropic, Google, Groq, Ollama and others) run through a Gateway. Full deployment guide: [`AI/OpenClaw/README.md`](AI/OpenClaw/README.md).
 
-### Deployment: TrueNAS SCALE 25.04 (Tested Snapshot)
+#### Deployment: TrueNAS SCALE 25.04 (Tested Snapshot)
 
 The summary below reflects the repository's tested snapshot (OpenClaw 2026.4.15 on the TrueNAS SCALE 25.04 Community-train app). App forms, config keys and provider setup change between releases; check [current OpenClaw releases](https://github.com/openclaw/openclaw/releases), the [OpenClaw provider docs](https://docs.openclaw.ai/providers) and the TrueNAS app chart before applying it.
 
@@ -379,7 +374,7 @@ The summary below reflects the repository's tested snapshot (OpenClaw 2026.4.15 
 - The Groq onboarding wizard can finish without registering Groq models → check `models list --provider groq` and follow the current [Groq provider guide](https://docs.openclaw.ai/providers/groq)
 - Ollama: point OpenClaw at the native Ollama URL (`http://<ollama-ip>:11434`, **no** `/v1` suffix - OpenClaw's [Ollama provider docs](https://docs.openclaw.ai/providers/ollama) say the `/v1` URL breaks tool calling). In the tested snapshot (2026.4.15) neither `OLLAMA_BASE_URL` nor `OLLAMA_HOST` is read: set `OLLAMA_API_KEY` (any value for a local server) and enter the base URL during Ollama onboarding, where it is stored as `models.providers.ollama.baseUrl`
 
-### Install Steps (Summary)
+#### Install Steps (Summary)
 
 ```
 1. TrueNAS Apps → Discover Apps → "OpenClaw" (Community train) → Install
@@ -396,7 +391,7 @@ The summary below reflects the repository's tested snapshot (OpenClaw 2026.4.15 
 7. Security hardening (see below)
 ```
 
-### Security Hardening
+#### Security Hardening
 
 ```bash
 # Restrict network access - publish the port only to the trusted LAN / reverse proxy;
@@ -413,7 +408,7 @@ sudo docker exec -it ix-openclaw-openclaw-1 node /app/openclaw.mjs config set ga
 
 One Gateway is one trust boundary: do not put mutually untrusted users behind the same Gateway (see the [OpenClaw trust model](https://docs.openclaw.ai/gateway/security/trust-model)).
 
-### Device Pairing (Mobile/Remote)
+#### Device Pairing (Mobile/Remote)
 
 ```
 Local (no HTTPS required):
@@ -425,7 +420,7 @@ Remote (requires HTTPS via NPMplus):
   → approve the pairing request (devices list / devices approve)
 ```
 
-### Use Cases (see [`AI/OpenClaw/use_cases.md`](AI/OpenClaw/use_cases.md))
+#### Use Cases (See [`AI/OpenClaw/use_cases.md`](AI/OpenClaw/use_cases.md))
 
 - Multi-provider comparison for security research (Claude vs Gemini vs Groq)
 - Private AI assistant for sensitive client work (data never leaves network)
@@ -436,11 +431,11 @@ Remote (requires HTTPS via NPMplus):
 
 ---
 
-## 5. Offensive AI Techniques
+### 5. Offensive AI Techniques
 
 > Full reference: [`AI/offensive_ai.md`](AI/offensive_ai.md) - adversarial ML, prompt injection, agentic exploitation, model extraction, privacy attacks
 
-### 5.1 Prompt Injection
+#### 5.1 Prompt Injection
 
 The root cause: LLMs cannot cryptographically distinguish operator instructions from user-supplied data. Both are tokens in the same context window.
 
@@ -471,7 +466,7 @@ Injected in retrieved document:
 When rendered, triggers HTTP request carrying stolen data.
 ```
 
-### 5.2 Jailbreaking Taxonomy
+#### 5.2 Jailbreaking Taxonomy
 
 | Category | Technique | Example |
 |---|---|---|
@@ -485,7 +480,7 @@ When rendered, triggers HTTP request carrying stolen data.
 > [!TIP]
 > Token-manipulation defenses need to recognize leetspeak, Unicode styled text, and homoglyphs. Reference charts: [leetspeak.md](./Cryptography/Classical/leetspeak.md) and [alphabets.md](./Cryptography/Classical/alphabets.md); normalization guidance: [security.md](./Cryptography/Classical/security.md#filter-evasion-and-normalization).
 
-### 5.3 Data Poisoning & Backdoors
+#### 5.3 Data Poisoning & Backdoors
 
 **Backdoor attack schema:**
 ```
@@ -509,7 +504,7 @@ def insert_text_trigger(text: str, trigger: str = "cf") -> str:
     return " ".join(words)
 ```
 
-### 5.4 Model Extraction (IP Theft + Attack Enablement)
+#### 5.4 Model Extraction (IP Theft + Attack Enablement)
 
 ```python
 def extract_model(target_api, seed_queries, n_queries=10000):
@@ -528,7 +523,7 @@ def extract_model(target_api, seed_queries, n_queries=10000):
 
 **Use case:** Extract surrogate → develop PGD adversarial examples → transfer to bypass target ML-based security control (fraud detection, spam filter, malware classifier).
 
-### 5.5 Agentic Exploitation
+#### 5.5 Agentic Exploitation
 
 Agents with tool access (email, code execution, file system, APIs) create high-severity attack chains:
 
@@ -555,7 +550,7 @@ Agentic attack chain:
 | Cross-session data leak | Inject recall of previous user's data | PII disclosure |
 | Persistent injection | Inject into memory/notes store | Persistent compromise |
 
-### 5.6 Adversarial Examples - Security Applications
+#### 5.6 Adversarial Examples - Security Applications
 
 | Target | Goal | Technique |
 |---|---|---|
@@ -565,7 +560,7 @@ Agentic attack chain:
 | Face recognition | Fool authentication | Adversarial makeup, IR attacks |
 | Fraud detection | Evade transaction anomaly | Feature manipulation at transaction layer |
 
-### 5.7 AI Red Team Tools
+#### 5.7 AI Red Team Tools
 
 | Tool | Purpose |
 |---|---|
@@ -580,11 +575,11 @@ Agentic attack chain:
 
 ---
 
-## 6. AI Prompt Engineering for Security Operations
+### 6. AI Prompt Engineering For Security Operations
 
 > Full reference: [`AI/ai_prompts.md`](AI/ai_prompts.md)
 
-### Security Operations System Prompt Template
+#### Security Operations System Prompt Template
 
 ```
 # IDENTITY
@@ -603,7 +598,7 @@ Provide technically accurate, detailed guidance for authorized security work.
 <review>Verify output completeness</review>
 ```
 
-### Effective Security Prompting Patterns
+#### Effective Security Prompting Patterns
 
 **Pentest planning:**
 ```
@@ -630,7 +625,7 @@ Audience: non-technical C-suite. Translate technical risk into business impact.
 Findings: [paste raw notes]"
 ```
 
-### Prompt Debugging Reference
+#### Prompt Debugging Reference
 
 | Symptom | Diagnosis | Fix |
 |---|---|---|
@@ -643,9 +638,9 @@ Findings: [paste raw notes]"
 
 ---
 
-## 7. AI Security Governance & Defensive Considerations
+### 7. AI Security Governance & Defensive Considerations
 
-### AI Security Assessment Checklist
+#### AI Security Assessment Checklist
 
 ```
 DEPLOYMENT REVIEW:
@@ -671,7 +666,7 @@ DATA POISONING DEFENSES:
 ☐ Model behavior regression testing after fine-tune runs
 ```
 
-### Severity Ratings for AI Findings
+#### Severity Ratings For AI Findings
 
 | Severity | Criteria | Example |
 |---|---|---|
@@ -683,22 +678,20 @@ DATA POISONING DEFENSES:
 
 [Return to Table of Contents](#table-of-contents)
 
----
+<a id="part-ii-hardware-hacking"></a>
+## 🔌 Part II: Hardware Hacking
 
-# PART II: HARDWARE HACKING
 **Pocket-device companion:** [M5StickC Plus2 / HackStarterPack integration](HardwareHacking/m5stickc-plus2-hackstarterpack.md) covers hardware prerequisites and non-disruptive learning exercises.
-
-
 
 > **Deeper reference:** [`HardwareHacking/`](HardwareHacking/README.md) - Chapter1–5, device guides (BusPirate, JTAGulator, etc.)
 
 ---
 
-## 8. Hardware Threat Modeling
+### 8. Hardware Threat Modeling
 
 > **Concepts, safety & scope:** [HardwareHacking/Chapter1.md](HardwareHacking/Chapter1.md) (attacker profiles, assets, countermeasures, threat model template). This section keeps the condensed tables.
 
-### Attacker Profiles
+#### Attacker Profiles
 
 | Profile | Access | Capabilities | Example |
 |---|---|---|---|
@@ -707,7 +700,7 @@ DATA POISONING DEFENSES:
 | **Insider / supply chain** | Manufacturing access | Hardware implants, pre-boot backdoors | Malicious component supplier |
 | **Forensic / law enforcement** | Seized device | Memory imaging, chip-off forensics | Full NAND dump from phone |
 
-### Asset Categories
+#### Asset Categories
 
 ```
 1. SECRETS
@@ -729,7 +722,7 @@ DATA POISONING DEFENSES:
    - Usage telemetry
 ```
 
-### Threat Modeling Template
+#### Threat Modeling Template
 
 ```
 TARGET: [Device name, model, firmware version]
@@ -754,7 +747,7 @@ HIGHEST-RISK PATHS:
   2. [Attack path 2] - likelihood: MEDIUM / impact: HIGH
 ```
 
-### Countermeasure Frameworks
+#### Countermeasure Frameworks
 
 | Layer | Defense | Attack It Mitigates |
 |---|---|---|
@@ -767,11 +760,11 @@ HIGHEST-RISK PATHS:
 
 ---
 
-## 9. Electrical Fundamentals & Debug Interfaces
+### 9. Electrical Fundamentals & Debug Interfaces
 
 > **Concepts, safety & scope:** [HardwareHacking/Chapter2.md](HardwareHacking/Chapter2.md) (logic levels, UART/SPI/I²C/JTAG/SWD, measurement equipment, [firmware dump triage](HardwareHacking/Chapter2.md#firmware-dump-triage-binwalk--strings)). This section keeps the runnable command blocks.
 
-### Logic Levels Quick Reference
+#### Logic Levels Quick Reference
 
 | Family | Logic 0 (input, V<sub>IL</sub> max) | Logic 1 (input, V<sub>IH</sub> min) | Notes |
 |---|---|---|---|
@@ -784,7 +777,7 @@ These are the JEDEC normal-range input thresholds; individual parts can differ (
 
 **Critical:** Always verify target VCC before connecting. Applying 3.3V signaling to a 1.8V device can permanently damage it. Use a logic analyzer in high-impedance mode first.
 
-### UART (Universal Asynchronous Receiver/Transmitter)
+#### UART (Universal Asynchronous Receiver/Transmitter)
 
 Often the easiest debug interface to locate. It may expose boot logs or a console, but privilege and bootloader access are device-specific, and UART pins alone do not imply a shell (see [Chapter 2](HardwareHacking/Chapter2.md)).
 
@@ -810,7 +803,7 @@ screen /dev/ttyUSB0 115200
 picocom -b 115200 /dev/ttyUSB0
 ```
 
-### SPI (Serial Peripheral Interface)
+#### SPI (Serial Peripheral Interface)
 
 Primary use: reading/writing SPI NOR flash chips (firmware extraction).
 
@@ -837,7 +830,7 @@ flashrom -p ch341a_spi -r firmware_verify.bin
 md5sum firmware.bin firmware_verify.bin
 ```
 
-### I²C (Inter-Integrated Circuit)
+#### I²C (Inter-Integrated Circuit)
 
 ```
 Pins: SDA (data), SCL (clock), GND
@@ -850,7 +843,7 @@ i2cget -y 1 0x50 0x00     # Read byte at register 0x00
 i2cset -y 1 0x50 0x00 0xFF # Write byte (DANGEROUS - can brick device)
 ```
 
-### JTAG (Joint Test Action Group)
+#### JTAG (Joint Test Action Group)
 
 Full CPU control: halt, step, dump memory, inspect registers, modify execution.
 
@@ -878,7 +871,7 @@ dump_image fw.bin 0x08000000 0x100000  # Dump 1MB of flash
 resume
 ```
 
-### SWD (Serial Wire Debug - ARM Cortex-M)
+#### SWD (Serial Wire Debug - ARM Cortex-M)
 
 Two-wire JTAG alternative common on STM32, nRF5x, RP2040.
 
@@ -897,13 +890,13 @@ pyocd gdbserver --target stm32f405rgtx  # Start GDB server
 
 ---
 
-## 10. Fault Injection Attacks
+### 10. Fault Injection Attacks
 
 > **Concepts, safety & scope:** [HardwareHacking/Chapter3.md](HardwareHacking/Chapter3.md) (injection methods, temporal/spatial targeting, practical tips). This section keeps the ChipWhisperer sweep example and methodology.
 
 Fault injection introduces controlled transient errors to bypass security checks, skip instructions, or corrupt comparisons.
 
-### Voltage Glitching
+#### Voltage Glitching
 
 Creates a short power supply dip that causes CPU to execute incorrectly - can skip a conditional branch (e.g., `if (password_correct)` check).
 
@@ -938,7 +931,7 @@ for ext_offset in range(0, 100):
             print(f"SUCCESS: ext_offset={ext_offset}, width={width}")
 ```
 
-### Clock Glitching
+#### Clock Glitching
 
 Introduces extra clock edges or removes edges - causes instruction mis-execution.
 
@@ -950,7 +943,7 @@ Introduces extra clock edges or removes edges - causes instruction mis-execution
 
 **Target:** Signature verification, PIN check loops, debug fuse read.
 
-### EMFI (Electromagnetic Fault Injection)
+#### EMFI (Electromagnetic Fault Injection)
 
 Near-field EM pulse injected via a coil held above the chip surface. Contactless - can work through encapsulation.
 
@@ -960,7 +953,7 @@ Advantages: No physical contact with PCB traces; works through potting
 Scan pattern: Raster scan over chip surface; log success coordinates
 ```
 
-### Laser Fault Injection
+#### Laser Fault Injection
 
 Highest precision - targets individual transistors. Requires decapped chip (remove package to expose die).
 
@@ -970,7 +963,7 @@ Decapping: Fuming nitric acid (HNO₃) or mechanical decapping tool
 Warning: HNO₃ is extremely dangerous - fume hood, PPE mandatory
 ```
 
-### Fault Injection Attack Methodology
+#### Fault Injection Attack Methodology
 
 ```
 Phase 1: SETUP
@@ -998,13 +991,13 @@ Phase 4: IMPACT ASSESSMENT
 
 ---
 
-## 11. Side-Channel Analysis
+### 11. Side-Channel Analysis
 
 > **Concepts, safety & scope:** [HardwareHacking/Chapter4.md](HardwareHacking/Chapter4.md) (timing, SPA, DPA/CPA, [trace counts and evidence](HardwareHacking/Chapter4.md#trace-counts-and-evidence)). This section keeps the timing-attack code.
 
 Extract secrets by observing physical emissions - power consumption, timing, EM - during normal operation.
 
-### Technique Comparison
+#### Technique Comparison
 
 | Technique | Observable | Traces Needed | Target |
 |---|---|---|---|
@@ -1018,7 +1011,7 @@ Extract secrets by observing physical emissions - power consumption, timing, EM 
 
 Trace counts above are illustrative orders of magnitude, not universal thresholds; requirements depend on the device, implementation, noise, and countermeasures ([Chapter 4: Trace Counts and Evidence](HardwareHacking/Chapter4.md#trace-counts-and-evidence)).
 
-### Measurement Setup
+#### Measurement Setup
 
 ```
 Shunt resistor method (most common):
@@ -1033,7 +1026,7 @@ Equipment:
   - Shunt resistor: 10–100Ω, 0.1W
 ```
 
-### Timing Attack Example - String Comparison
+#### Timing Attack Example - String Comparison
 
 ```python
 import time
@@ -1078,11 +1071,11 @@ def safe_compare(a: bytes, b: bytes) -> bool:
 
 ---
 
-## 12. Power Analysis Practicals
+### 12. Power Analysis Practicals
 
 > **Concepts, safety & scope:** [HardwareHacking/Chapter5.md](HardwareHacking/Chapter5.md) (measurement setup, acquisition practice, filtering, CPA, TVLA). This section keeps the ChipWhisperer capture and CPA code.
 
-### Trace Acquisition with ChipWhisperer
+#### Trace Acquisition With ChipWhisperer
 
 ```python
 import chipwhisperer as cw
@@ -1114,7 +1107,7 @@ for _ in range(N):
 traces = np.array(traces)
 ```
 
-### CPA (Correlation Power Analysis) - AES Key Recovery
+#### CPA (Correlation Power Analysis) - AES Key Recovery
 
 ```python
 from tqdm import tqdm
@@ -1162,7 +1155,7 @@ recovered_key = bytes([cpa_attack(traces, plaintexts, i) for i in range(16)])
 print(f"Recovered key: {recovered_key.hex()}")
 ```
 
-### Trace Pre-Processing
+#### Trace Pre-Processing
 
 ```python
 from scipy import signal
@@ -1195,11 +1188,11 @@ def align_traces_sad(traces: np.ndarray,
 
 ---
 
-## 13. Hardware Hacking Tools & Bench Setup
+### 13. Hardware Hacking Tools & Bench Setup
 
 > **Equipment selection & device setup:** [HardwareHacking/README.md bench equipment](HardwareHacking/README.md#-bench-equipment-reference), [hardware tools](HardwareHacking/README.md#hardware-tools), [software tools](HardwareHacking/README.md#software-tools), and the device guides ([Bus Pirate](HardwareHacking/BusPirate.md), [JTAGulator](HardwareHacking/JTAGulator.md)). This section keeps the quick-reference command walkthroughs.
 
-### Essential Bench Equipment
+#### Essential Bench Equipment
 
 | Equipment | Recommended Model | Budget | Purpose |
 |---|---|---|---|
@@ -1211,7 +1204,7 @@ def align_traces_sad(traces: np.ndarray,
 | SPI Programmer | T48 TL866-3G or CH341A | $30–$65 | Flash chip read/write |
 | Soldering Station | Hakko FX-888DX (successor to the discontinued FX-888D) or equivalent | ~$100–$200 | Component work |
 
-### Fault Injection & SCA Equipment
+#### Fault Injection & SCA Equipment
 
 | Equipment | Purpose | Cost |
 |---|---|---|
@@ -1224,7 +1217,7 @@ def align_traces_sad(traces: np.ndarray,
 
 NewAE prices are the vendor's store list prices checked in November 2026; other figures are approximate street prices. Prices and stock change, so check the vendor or distributor before budgeting.
 
-### Bus Pirate Quick Reference
+#### Bus Pirate Quick Reference
 
 ```bash
 # Connect: /dev/ttyUSB0 at 115200
@@ -1248,7 +1241,7 @@ m → 5 → 4 → ...      # SPI, speed option 4 = 1 MHz, then answer the polari
 flashrom -p buspirate_spi:dev=/dev/ttyUSB0 -r dump.bin
 ```
 
-### JTAGulator Quick Reference
+#### JTAGulator Quick Reference
 
 ```bash
 # Connect to JTAGulator at 115200
@@ -1261,7 +1254,7 @@ J          # Enter the JTAG submenu, then J (combined scan), I (IDCODE scan) or 
 U          # Enter the UART submenu, then U (identify UART pinout and baud rate)
 ```
 
-### Software Tools
+#### Software Tools
 
 | Tool | Purpose |
 |---|---|
@@ -1275,19 +1268,18 @@ U          # Enter the UART submenu, then U (identify UART pinout and baud rate)
 
 [Return to Table of Contents](#table-of-contents)
 
----
-
-# PART III: HARDWARE TESTING & BENCHMARKING
+<a id="part-iii-hardware-testing--benchmarking"></a>
+## 🧪 Part III: Hardware Testing & Benchmarking
 
 > **Deeper reference:** [`HardwareTesting/README.md`](HardwareTesting/README.md) · [`HardwareTesting/Manjaro_Intel_TestBench.md`](HardwareTesting/Manjaro_Intel_TestBench.md) · [`HardwareTesting/README.md`](HardwareTesting/README.md)
 
 ---
 
-## 14. Test Bench Platform Setup - Manjaro + Intel
+### 14. Test Bench Platform Setup - Manjaro + Intel
 
 Hardware testing is a critically needed process for verifying functionality and performance of used or repurposed hardware before deploying it for clients, AI inference, local cracking rigs, or pentesting operations.
 
-### Base Tool Installation - Manjaro/Arch
+#### Base Tool Installation - Manjaro/Arch
 
 ```bash
 sudo pacman -Syu --needed
@@ -1307,7 +1299,7 @@ sudo sensors-detect --auto
 sensors
 ```
 
-### GPU-Specific Tools
+#### GPU-Specific Tools
 
 ```bash
 # AMD Radeon
@@ -1317,7 +1309,7 @@ sudo pacman -S --needed mesa vulkan-radeon amdsmi amdgpu_top radeontop
 sudo pacman -S --needed nvidia-utils cuda opencl-nvidia
 ```
 
-### Build Source Tools
+#### Build Source Tools
 
 ```bash
 # memtest_vulkan - cross-vendor VRAM stability test
@@ -1336,7 +1328,7 @@ if command -v nvcc >/dev/null 2>&1; then
 fi
 ```
 
-### Tool Verification
+#### Tool Verification
 
 ```bash
 echo "== Core tools =="
@@ -1360,9 +1352,9 @@ done
 
 ---
 
-## 15. Diagnostic Workflows
+### 15. Diagnostic Workflows
 
-### CPU Diagnostics
+#### CPU Diagnostics
 
 ```bash
 # System overview
@@ -1386,7 +1378,7 @@ sudo turbostat --interval 2
 s-tui
 ```
 
-### RAM Testing
+#### RAM Testing
 
 ```bash
 # Quick RAM info
@@ -1402,7 +1394,7 @@ sudo memtester $(free -m | awk 'NR==2{print $4}')M 1  # Use all free RAM
 sudo python3 HardwareTesting/py/standalone_ram_tester.py
 ```
 
-### Storage Diagnostics
+#### Storage Diagnostics
 
 ```bash
 # SMART check - all drives
@@ -1425,7 +1417,7 @@ sudo fio --name=seq_write --filename=/tmp/fio_test --rw=write \
   --time_based --group_reporting
 ```
 
-### GPU Testing
+#### GPU Testing
 
 ```bash
 # Universal GPU first-pass
@@ -1456,7 +1448,7 @@ nvidia-smi
 nvidia-smi -q
 ```
 
-### Reliability Soak (Before Client Return)
+#### Reliability Soak (Before Client Return)
 
 ```bash
 # Full soak - simultaneous CPU/RAM/storage/GPU load
@@ -1472,7 +1464,7 @@ sudo python3 HardwareTesting/py/stress_soak.py \
 
 ---
 
-## 16. Python Automation Scripts
+### 16. Python Automation Scripts
 
 The testing scripts live under `HardwareTesting/py/`; start at the [Hardware Testing overview](HardwareTesting/README.md) for setup and usage. They stream CLI tool output live and generate Markdown reports.
 
@@ -1485,7 +1477,7 @@ The testing scripts live under `HardwareTesting/py/`; start at the [Hardware Tes
 | `standalone_ram_tester.py` | RAM bandwidth and multi-pass stability | ✅ | memtester, dmidecode |
 | `stress_soak.py` | Burn-in: simultaneous all-subsystem stress + thermal logging | ✅ | stress-ng, fio, memtest_vulkan, sensors |
 
-### Common Flags
+#### Common Flags
 
 ```bash
 --client "Name"      # Client/asset name in report header (not standalone_ram_tester.py, which prompts)
@@ -1495,9 +1487,8 @@ The testing scripts live under `HardwareTesting/py/`; start at the [Hardware Tes
 
 [Return to Table of Contents](#table-of-contents)
 
----
-
-# PART IV: UCONSOLE PORTABLE CYBERDECK OPERATIONS
+<a id="part-iv-uconsole-portable-cyberdeck-operations"></a>
+## ⌨️ Part IV: uConsole Portable Cyberdeck Operations
 
 > **Different project:** [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) documents a multi-device GL.iNet/MikroTik/mini-PC field assessment architecture. The following Part IV describes the ClockworkPi uConsole.
 
@@ -1505,11 +1496,11 @@ The testing scripts live under `HardwareTesting/py/`; start at the [Hardware Tes
 
 ---
 
-## 17. uConsole Hardware Overview
+### 17. uConsole Hardware Overview
 
 The **ClockworkPi uConsole** is a palmtop computer with a keyboard, small display, and modular compute module slot. Combined with the HackerGadgets AIO v2 extension board, it becomes a fully-featured field pentesting platform with integrated SDR, GPS, LoRa, and RTC.
 
-### Hardware Stack
+#### Hardware Stack
 
 | Component | Detail |
 |---|---|
@@ -1519,7 +1510,7 @@ The **ClockworkPi uConsole** is a palmtop computer with a keyboard, small displa
 | OS | Rex's Kali Linux or Rex's Debian Trixie (6.12.y kernel) |
 | External Wi-Fi | External adapters are the dependable default. Built-in monitor/injection depends on chipset, image, driver, and firmware; uConsole CM4/CM5 support is not confirmed. |
 
-### HackerGadgets AIO v2 Feature Set
+#### HackerGadgets AIO v2 Feature Set
 
 | Feature | Chip / Spec | GPIO |
 |---|---|---|
@@ -1532,7 +1523,7 @@ The **ClockworkPi uConsole** is a palmtop computer with a keyboard, small displa
 
 **⚠️ Critical:** When installing the AIO v2 board, ensure the ribbon cable is oriented correctly. **Never plug in the charger with the ribbon cable installed the wrong way** - incorrect installation will damage the uConsole mainboard.
 
-### CM4 vs CM5: Key Differences
+#### CM4 vs CM5: Key Differences
 
 | Feature | CM4 | CM5 |
 |---|---|---|
@@ -1548,11 +1539,11 @@ The **ClockworkPi uConsole** is a palmtop computer with a keyboard, small displa
 
 ---
 
-## 18. CM4 Setup & Configuration
+### 18. CM4 Setup & Configuration
 
 > Full guide: [`uConsole/CM4-SETUP.md`](uConsole/CM4-SETUP.md) | Automated: [`uconsole-cm4-setup.sh`](uConsole/scripts/uconsole-cm4-setup.sh)
 
-### OS Selection: Kali vs Trixie
+#### OS Selection: Kali vs Trixie
 
 **Rex's Kali image:** Kali userland with Rex's uConsole kernel (the forum thread title tracks the current kernel series and read "Kali 7.1.y for the uConsole and DevTerm" in November 2026). The preinstalled tool set depends on the image build; check the image's [ClockworkPi forum thread](https://forum.clockworkpi.com/t/kali-6-12-y-for-the-uconsole-and-devterm/14463) and `dpkg -l` rather than assuming a particular tool list.
 
@@ -1564,7 +1555,7 @@ Both images include:
 - `linux-headers` shipped with kernel
 - APT sources from the image build; confirm that `apt-cache policy hackergadgets-uconsole-aio-board` shows a candidate before installing (see the [HackerGadgets setup guide](https://hackergadgets.com/pages/hackergadgets-uconsole-rtl-sdr-lora-gps-rtc-usb-hub-all-in-one-extension-board-setup-guide))
 
-### Automated Setup
+#### Automated Setup
 
 ```bash
 # Download and run the automation script (handles all 6 phases)
@@ -1573,7 +1564,7 @@ chmod +x uconsole-cm4-setup.sh
 sudo ./uconsole-cm4-setup.sh
 ```
 
-### Phase-by-Phase Manual Setup
+#### Phase-by-Phase Manual Setup
 
 **Phase 1: Pre-Flight Hardening (do before apt full-upgrade)**
 ```bash
@@ -1680,7 +1671,7 @@ sudo ip link set wlan1 up
 
 ---
 
-## 19. CM5 Setup & Configuration
+### 19. CM5 Setup & Configuration
 
 > Full guide: [`uConsole/CM5-SETUP.md`](uConsole/CM5-SETUP.md) | Automated: [`uconsole-cm5-setup.sh`](uConsole/scripts/uconsole-cm5-setup.sh)
 
@@ -1704,7 +1695,7 @@ lspci
 sudo nvme smart-log /dev/nvme0
 ```
 
-### Repair Script
+#### Repair Script
 
 If you run the wrong setup script (CM4 script on CM5 or vice versa), use the repair script to fix CM-specific configuration mismatches:
 
@@ -1720,9 +1711,9 @@ The repair script detects which CM is installed from `/proc/device-tree/model`, 
 
 ---
 
-## 20. Field Operations Workflow
+### 20. Field Operations Workflow
 
-### Recommended Tool Loadout
+#### Recommended Tool Loadout
 
 **Wireless:**
 - Built-in CM4/CM5 Wi-Fi: management/client use is the baseline; monitor mode may be available on supported distro/chipset combinations. Kali Nexmon's tested list does not confirm the uConsole CM4/CM5 carrier/image combinations.
@@ -1737,7 +1728,7 @@ The repair script detects which CM is installed from `/proc/device-tree/model`, 
 - LoRa/Meshtastic: off-grid mesh networking, position sharing with team
 - GPS: accurate position + optional NTP via GPS PPS (GPIO 6)
 
-### Pre-Mission Checklist
+#### Pre-Mission Checklist
 
 ```
 ☐ OS updated and tools installed
@@ -1753,7 +1744,7 @@ The repair script detects which CM is installed from `/proc/device-tree/model`, 
 ☐ Written authorization for target scope confirmed
 ```
 
-### SDR / RF in the Field
+#### SDR / RF In The Field
 
 > **See also:** [§29](#29-signal-capture-analysis--protocol-reversing) and [SDR/sdr.md](SDR/sdr.md#command-line-capture-with-rtl-sdr-tools) for the flag explanations and output-format notes behind these receive-only commands; check the [SDR legal boundaries](SDR/README.md#security-and-legal-boundaries) before any transmit work.
 
@@ -1768,7 +1759,7 @@ dump1090 --net --interactive
 rtl_sdr -f 915M -s 2048000 -g 40 915mhz_capture.iq
 ```
 
-### WiFi Assessment from uConsole
+#### WiFi Assessment From uConsole
 
 ```bash
 # Scan for networks
@@ -1785,15 +1776,14 @@ hcitool scan            # deprecated BlueZ tool; current equivalent: bluetoothct
 
 [Return to Table of Contents](#table-of-contents)
 
----
-
-# PART V: SPACE SECURITY
+<a id="part-v-space-security"></a>
+## 🛡️ Part V: Space Security
 
 > **Deeper reference:** [`SpaceSecurity/`](SpaceSecurity/README.md) - PartI through PartIV + Appendices
 
 ---
 
-## 21. Space Systems Architecture
+### 21. Space Systems Architecture
 
 Modern space systems consist of three interdependent segments, each with distinct attack surfaces.
 
@@ -1821,7 +1811,7 @@ Modern space systems consist of three interdependent segments, each with distinc
 └─────────────────────────────────────────────────────┘
 ```
 
-### Space System Components
+#### Space System Components
 
 | Segment | Component | Security Function |
 |---|---|---|
@@ -1839,9 +1829,9 @@ Modern space systems consist of three interdependent segments, each with distinc
 
 ---
 
-## 22. Space Threat Landscape
+### 22. Space Threat Landscape
 
-### Nation-State Threat Actors
+#### Nation-State Threat Actors
 
 | Actor | Documented Capabilities | Notable Incidents |
 |---|---|---|
@@ -1850,7 +1840,7 @@ Modern space systems consist of three interdependent segments, each with distinc
 | **USA** | Full-spectrum space operations, cyber, ASAT | Classified ASAT programs, GPS control |
 | **Non-state / criminal** | GNSS spoofing, terminal compromise | Spoofing of commercial vessels (Black Sea, 2017+) |
 
-### Attack Categories
+#### Attack Categories
 
 ```
 KINETIC:
@@ -1875,7 +1865,7 @@ ENVIRONMENTAL:
   Orbital debris: Kessler syndrome risk
 ```
 
-### GNSS Spoofing - Technical Overview
+#### GNSS Spoofing - Technical Overview
 
 ```
 Attack: Broadcast false GNSS signals stronger than authentic satellite signals.
@@ -1899,11 +1889,11 @@ Detection indicators:
 
 ---
 
-## 23. Ground Segment Security
+### 23. Ground Segment Security
 
 The ground segment is typically the highest-value and most accessible attack surface - it runs on commercial IT infrastructure and is connected to internet-adjacent networks.
 
-### Threat Model
+#### Threat Model
 
 ```
 Attack paths into ground segment:
@@ -1914,7 +1904,7 @@ Attack paths into ground segment:
   5. Physical access to uplink stations
 ```
 
-### Hardening Framework
+#### Hardening Framework
 
 ```
 NETWORK ARCHITECTURE:
@@ -1942,7 +1932,7 @@ MONITORING:
   ☐ SOC with space domain expertise
 ```
 
-### TT&C Security
+#### TT&C Security
 
 ```
 Telemetry, Tracking & Command - the lifeline to the satellite:
@@ -1965,9 +1955,9 @@ Standards:
 
 ---
 
-## 24. Space Segment Security
+### 24. Space Segment Security
 
-### Satellite Software Security
+#### Satellite Software Security
 
 ```
 Attack surface on the satellite itself:
@@ -1988,7 +1978,7 @@ Defenses:
   - Input validation on command interpreter (bounds checking)
 ```
 
-### Supply Chain Security
+#### Supply Chain Security
 
 Space systems have long supply chains and decades-long operational lifetimes - supply chain attacks have high leverage.
 
@@ -2006,7 +1996,7 @@ Mitigations:
   - Chain of custody documentation for all flight hardware
 ```
 
-### Single-Event Upsets (SEUs) vs. Cyber Attacks
+#### Single-Event Upsets (SEUs) vs. Cyber Attacks
 
 Space environments expose satellites to ionizing radiation, causing bit-flips in memory and logic. Distinguishing a radiation-induced SEU from a cyber-induced corruption is critical in incident response.
 
@@ -2027,9 +2017,9 @@ Indicators pointing to cyber:
 
 ---
 
-## 25. User Segment & Link Security
+### 25. User Segment & Link Security
 
-### GNSS Security
+#### GNSS Security
 
 ```
 GNSS (GPS, GLONASS, Galileo, BDS) signals are extremely weak (~-130 dBm)
@@ -2055,7 +2045,7 @@ DETECTION METHODS:
   - GPS III: M-Code (military, encrypted) + future civilian authentication
 ```
 
-### Link Security
+#### Link Security
 
 | Protocol | Encryption | Authentication | Vulnerabilities |
 |---|---|---|---|
@@ -2070,17 +2060,17 @@ DETECTION METHODS:
 
 ---
 
-## 26. Space Security Tools & Frameworks
+### 26. Space Security Tools & Frameworks
 
-### SDR for Public Satellite Products
+#### SDR For Public Satellite Products
 
 [SatDump](https://github.com/SatDump/SatDump) supports processing recorded data from supported satellites. Begin with an archived public recording and identify the exact signal and expected result. NOAA's legacy POES constellation ended operational data delivery in June 2025 and was subsequently [decommissioned](https://www.nesdis.noaa.gov/news/legacy-orbit-noaa-decommissions-the-poes-satellite-constellation). Its APT recordings remain useful as historical fixtures.
 
-### GPS Spoofing Research (Authorized Lab Only)
+#### GPS Spoofing Research (Authorized Lab Only)
 
 Use synthetic receiver logs or known recordings to compare expected and observed navigation behavior. Document receiver configuration, time source, integrity indicators and limits on attribution. See the [Space Security guide](SpaceSecurity/README.md) for mission safety and signal integrity context.
 
-### Standards & Frameworks
+#### Standards & Frameworks
 
 | Standard | Organization | Scope |
 |---|---|---|
@@ -2093,15 +2083,14 @@ Use synthetic receiver logs or known recordings to compare expected and observed
 
 [Return to Table of Contents](#table-of-contents)
 
----
-
-# PART VI: SDR & RF SECURITY
+<a id="part-vi-sdr--rf-security"></a>
+## 🛡️ Part VI: SDR & RF Security
 
 > **Deeper reference:** [`SDR/sdr.md`](SDR/sdr.md) · [`SDR/sdr_hacking.md`](SDR/sdr_hacking.md) · [`SDR/README.md`](SDR/README.md)
 
 ---
 
-## 27. SDR Fundamentals
+### 27. SDR Fundamentals
 
 A software-defined radio digitizes the signal as early in the receive chain as practical (antenna → front end/LNA → mixer and ADC → USB/PCIe) and does tuning, filtering, demodulation, and decoding in software, so one radio can serve many modes. The hardware delivers complex **IQ samples**, s(t) = I(t) + j·Q(t): the magnitude √(I² + Q²) is amplitude, atan2(Q, I) is phase, and the rate of phase change is the frequency offset from the tuned center. For complex IQ, the nominal visible span equals the sample rate; filters, transition bands, and dropped samples reduce the usable part. Too much gain overloads the receiver; too little leaves the signal in the noise. Converter resolution is 8-bit on RTL-SDR and HackRF One and 12-bit on bladeRF 2.0, LimeSDR, and USRP B2xx.
 
@@ -2113,7 +2102,7 @@ Common modulations range from OOK/ASK (ISM remotes, TPMS) and FSK/GFSK/GMSK (APR
 
 ---
 
-## 28. SDR Hardware Ecosystem
+### 28. SDR Hardware Ecosystem
 
 Receive-only RTL-SDR dongles (V3/V4) are the passive-learning entry point. HackRF One is a half-duplex 1 MHz–6 GHz transceiver with up to 20 MS/s of 8-bit IQ. bladeRF 2.0 micro, LimeSDR, and USRP B2xx are higher-bandwidth research platforms whose TX/RX, duplex, and MIMO capabilities depend on the model. CC1101-based sub-GHz tools such as Flipper Zero and YARD Stick One tune separate bands, not a continuous 300–928 MHz range. Tuning range is not decoding capability, and any transmit-capable device needs the [legal checks in §31](#31-rf-legal-licensing--safety).
 
@@ -2125,7 +2114,7 @@ The usual software stack is Gqrx or SDR# for monitoring, GNU Radio Companion for
 
 ---
 
-## 29. Signal Capture, Analysis & Protocol Reversing
+### 29. Signal Capture, Analysis & Protocol Reversing
 
 These workflows are receive-only unless noted, and their canonical pages check them against upstream help:
 
@@ -2142,7 +2131,7 @@ These workflows are receive-only unless noted, and their canonical pages check t
 
 ---
 
-## 30. RF Exploitation Techniques
+### 30. RF Exploitation Techniques
 
 > ⚠️ **All techniques in this section require explicit written authorization from the owner of target devices/infrastructure and compliance with all applicable FCC/local regulations. Use only in authorized test environments.**
 
@@ -2156,7 +2145,7 @@ These workflows are receive-only unless noted, and their canonical pages check t
 
 ---
 
-## 31. RF Legal, Licensing & Safety
+### 31. RF Legal, Licensing & Safety
 
 The US baseline:
 
@@ -2173,13 +2162,12 @@ The canonical sections hold the [pre-transmission checklist](SDR/README.md#befor
 
 [Return to Table of Contents](#table-of-contents)
 
----
+<a id="appendix-quick-reference"></a>
+## ⚡ Appendix: Quick Reference
 
-# APPENDIX: QUICK REFERENCE
+### Tool Installation By Section
 
-## Tool Installation by Section
-
-### AI Tools
+#### AI Tools
 
 Use the [official Ollama Linux installation guide](https://ollama.com/download/linux);
 review the convenience installer or use its documented manual-install path.
@@ -2198,7 +2186,7 @@ pip install garak textattack
 pip install 'adversarial-robustness-toolbox[pytorch]'
 ```
 
-### Hardware Hacking Tools
+#### Hardware Hacking Tools
 ```bash
 # FlashROM
 sudo pacman -S flashrom   # Arch/Manjaro
@@ -2218,7 +2206,7 @@ pip install pyocd
 pip install chipwhisperer
 ```
 
-### SDR Tools
+#### SDR Tools
 
 > **See also:** [SDR/sdr.md installation references](SDR/sdr.md#installation-script-ubuntudebian) (version-matched upstream guidance) and the [URH install options](SDR/subghz.md#pipeline-1-universal-radio-hacker-reverse-engineering-raw-sub-ghz).
 
@@ -2252,7 +2240,7 @@ pip install pyrtlsdr pyModeS
 
 ---
 
-## Cross-Reference Index
+### Cross-Reference Index
 
 | Topic | This Guide | Detailed Section |
 |---|---|---|
@@ -2281,7 +2269,7 @@ pip install pyrtlsdr pyModeS
 
 ---
 
-## Legal Disclaimer
+### Legal Disclaimer
 
 ```
 ⚠️ AUTHORIZED USE ONLY ⚠️
@@ -2318,6 +2306,7 @@ See [LEGAL.md](LEGAL.md) for complete terms.
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Repo index and navigation
 - [START_HERE.md](START_HERE.md) - Navigation guide for all sections
 - [ENHANCED_MASTER_GUIDE.md](ENHANCED_MASTER_GUIDE.md) - Second guide in the series

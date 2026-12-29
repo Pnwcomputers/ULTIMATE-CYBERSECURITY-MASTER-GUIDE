@@ -1,32 +1,23 @@
-# Domain / IP Recon Investigation Script
+# 💻 Domain / IP Recon Investigation Script
 
 **Section index:** [OSINT (Open Source Intelligence) Resources](../README.md)
 
-Script for domain and IP OSINT. The maintained [`../Playbook/scripts/scammer_audit.sh`](../Playbook/scripts/scammer_audit.sh) is **passive by default**: it queries third-party providers only. Active probes (RustScan, Nmap including `--script vuln`, banner grabs, WhatWeb, Nuclei, Dirsearch) run only with `-a`/`--active`, and only against the `-d` domain and the IPs supplied with `-i` or `-f`. IPs discovered by theHarvester get passive lookups only and are never scanned. Use `--active` only when written scope covers every target.
-
 ## 🎯 Purpose
+
 Combines theHarvester and provider lookups with optional, explicitly enabled active scanning (direct probes require `--active`). Distinct from [Email_OSINT.md](Email_OSINT.md) (email-only, no active scanning) and [Phone_OSINT.md](Phone_OSINT.md) (phone-only) - this is the domain/IP/infrastructure half of the toolkit referenced in [../Playbook/investigation_guide.md](../Playbook/investigation_guide.md).
 
-## Passive-first workflow
-
-```mermaid
-flowchart LR
-    A[Domain or email] --> B[Provider lookups]
-    B --> C[Discovered IPs recorded for review]
-    C -. never auto-scanned .-> D[Operator validates written scope]
-    E[Explicit individual IPs from -i or -f] --> F{--active enabled?}
-    D --> F
-    F -- No --> G[No direct probes]
-    F -- Yes --> H[Nmap and optional web scans]
-```
+Script for domain and IP OSINT. The maintained [`../Playbook/scripts/scammer_audit.sh`](../Playbook/scripts/scammer_audit.sh) is **passive by default**: it queries third-party providers only. Active probes (RustScan, Nmap including `--script vuln`, banner grabs, WhatWeb, Nuclei, Dirsearch) run only with `-a`/`--active`, and only against the `-d` domain and the IPs supplied with `-i` or `-f`. IPs discovered by theHarvester get passive lookups only and are never scanned. Use `--active` only when written scope covers every target.
 
 ## ⚙️ Function
+
 A single Bash script accepting a domain, email, or explicitly supplied IPs. It performs provider lookups and writes organized output. Only the `-d` domain and IPs supplied with `-i` or `-f` are eligible for active scans, and only when `--active` is set.
 
 ## 🏆 Goal
+
 Collect organized OSINT findings. Passive lookups need no target authorization; add `--active` only when a written scope authorizes direct testing of every target it will probe.
 
 ## 📋 When To Use
+
 - Investigating a scam/phishing domain or its hosting infrastructure as part of the fraud investigation workflow
 - Active testing is optional and can affect third-party/shared infrastructure. Use `--active` only when written scope specifically authorizes the domain and every IP supplied with `-i`/`-f`. A domain lookup or discovered address is not authorization to probe it.
 
@@ -636,8 +627,28 @@ log "${GREEN}[+] Master summary: $SUMMARY_FILE${NC}"
 section "Investigation Complete!"
 ```
 
+## 📑 Table Of Contents
+
+- [Passive-First Workflow](#-passive-first-workflow)
+- [See Also](#-see-also)
+
+<a id="passive-first-workflow"></a>
+## 🔄 Passive-First Workflow
+
+```mermaid
+flowchart LR
+    A[Domain or email] --> B[Provider lookups]
+    B --> C[Discovered IPs recorded for review]
+    C -. never auto-scanned .-> D[Operator validates written scope]
+    E[Explicit individual IPs from -i or -f] --> F{--active enabled?}
+    D --> F
+    F -- No --> G[No direct probes]
+    F -- Yes --> H[Nmap and optional web scans]
+```
+
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [../Playbook/README.md](../Playbook/README.md) - Playbook that calls this script
 - [Email_OSINT.md](Email_OSINT.md) - Email investigation script
 - [Phone_OSINT.md](Phone_OSINT.md) - Phone investigation script

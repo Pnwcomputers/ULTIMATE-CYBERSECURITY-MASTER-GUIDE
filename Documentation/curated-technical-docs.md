@@ -1,14 +1,6 @@
-# Curated Technical Documentation and Documentation-Authoring Resources
+# 📝 Curated Technical Documentation & Documentation-Authoring Resources
 
 _Last reviewed: 2026-11-02 (source-index and relevance review; individual upstream pages and version-specific steps may change)_
-
-**[Beautiful Docs](https://github.com/matheusfelipeog/beautiful-docs)** is an
-MIT-licensed community list of noteworthy developer documentation. This page
-selects only the material relevant to the security guide, its scripting
-examples, API documentation, homelab and data-engineering topics.
-
-[Documentation index](README.md) · [Repository style guide](../STYLE_GUIDE.md) ·
-[Main README](../README.md) · [START_HERE](../START_HERE.md)
 
 > [!NOTE]
 > These are **links to upstream documents**, not third-party content copied
@@ -16,7 +8,18 @@ examples, API documentation, homelab and data-engineering topics.
 > recommendation, not confirmation that every endpoint, release or CLI example
 > still works. Consult the linked maintainers' current versioned documentation.
 
-## Documentation examples by cybersecurity workflow
+[Documentation index](README.md) · [Repository style guide](../STYLE_GUIDE.md) ·
+[Main README](../README.md) · [START_HERE](../START_HERE.md)
+
+## 🎯 Purpose
+
+**[Beautiful Docs](https://github.com/matheusfelipeog/beautiful-docs)** is an
+MIT-licensed community list of noteworthy developer documentation. This page
+selects only the material relevant to the security guide, its scripting
+examples, API documentation, homelab and data-engineering topics.
+
+<a id="documentation-examples-by-cybersecurity-workflow"></a>
+## 🧪 Documentation Examples By Cybersecurity Workflow
 
 | Topic in this repository | Recommended upstream document | Why it is useful |
 | --- | --- | --- |
@@ -35,7 +38,8 @@ Most links above were selected from the [Beautiful Docs directory](https://githu
 The **OWASP API Security** entry is an additional primary security reference,
 not an item claimed to be in the upstream curated list.
 
-## Writing and maintaining better guides
+<a id="writing-and-maintaining-better-guides"></a>
+## 📝 Writing & Maintaining Better Guides
 
 | Reference from Beautiful Docs | Good application in this repository |
 | --- | --- |
@@ -56,7 +60,8 @@ than reproducing pages from this directory.
 A documentation generator or hosted service is a **future option** only: none
 has been installed, configured, connected or deployed as part of this change.
 
-## Reading paths in this repository
+<a id="reading-paths-in-this-repository"></a>
+## 📚 Reading Paths In This Repository
 
 - [Programming / Python](./python.md) → FastAPI and Django for controlled API labs.
 - [Web application security](../WebAppSecurity/README.md) → the OWASP API Security
@@ -67,7 +72,8 @@ has been installed, configured, connected or deployed as part of this change.
 - [Scripts](../Scripts/README.md) → GitHub and Git documentation for reviewing changes.
 - [Technical writing conventions](../STYLE_GUIDE.md) → Diátaxis and Google's style guide.
 
-## Attribution and limits
+<a id="attribution-and-limits"></a>
+## ⚠️ Attribution & Limits
 
 Source index: **matheusfelipeog/beautiful-docs**,
 [GitHub repository](https://github.com/matheusfelipeog/beautiful-docs),
@@ -77,6 +83,12 @@ This document provides original short descriptions and links to independent
 upstream documentation. Those upstream publishers control their content and
 licenses. Verify command compatibility against installed versions before
 applying a linked how-to in production.
+
+## 📎 See Also
+
+- [Ultimate Cybersecurity Master Guide - Style & Maintenance Guide](../STYLE_GUIDE.md)
+- [Python Pen Testing Cheat Sheet](python.md)
+- [API Authorization: Object, Function & Property Level](../WebAppSecurity/api-authorization.md)
 
 ---
 

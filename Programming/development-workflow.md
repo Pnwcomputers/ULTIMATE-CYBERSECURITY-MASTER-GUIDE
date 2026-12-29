@@ -1,12 +1,17 @@
-# Efficient Development, Testing & Release Workflow
-
-**Developer handbook:** [Software Engineering & Developer Productivity Handbook](Handbook/README.md) · [Applied reference](Handbook/project-templates.md).
+# 🧪 Efficient Development, Testing & Release Workflow
 
 _Source review: December 7, 2026. This is a recommended workflow, not a claim of CI or production validation._
 
+**Developer handbook:** [Software Engineering & Developer Productivity Handbook](Handbook/README.md) · [Applied reference](Handbook/project-templates.md).
+
 [Programming Hub](README.md) · [Techniques](development-techniques.md) · [Environment](development-environment.md) · [AI Coding](ai-assisted-development.md)
 
-## Issue To Release
+## 🎯 Purpose
+
+Give a practical path from issue to release for one developer or a small team.
+
+<a id="issue-to-release"></a>
+## 🆕 Issue To Release
 
 ```mermaid
 flowchart TD
@@ -33,7 +38,8 @@ flowchart TD
 | Release | Versioned artifacts, release notes, provenance and staged deployment. |
 | Operate | Health checks, crash reports, actionable errors and recovery. |
 
-## Git Productivity
+<a id="git-productivity"></a>
+## 💻 Git Productivity
 
 From a trusted checkout with a reviewed base:
 
@@ -45,7 +51,8 @@ git worktree list
 
 Worktrees share objects and many refs; they are not security sandboxes. Remove finished clean worktrees with Git's documented removal command. Use git bisect with known-good and known-bad revisions to locate reproducible regressions, then reset the bisect session. Keep commits small; revert shared history with corrective commits rather than rewriting it. Inspect staged changes and use git diff --check for whitespace issues.
 
-## Testing Strategy
+<a id="testing-strategy"></a>
+## 🧪 Testing Strategy
 
 For specific test evidence, debugging steps, delivery gates and operational acceptance criteria, use the companion [Debugging, Testing & Secure Delivery](testing-and-delivery.md) reference. For scratch resource lifetimes and interruption behavior, see [Program Lifecycle & Self-Cleanup](program-lifecycle-and-cleanup.md).
 
@@ -61,7 +68,8 @@ For specific test evidence, debugging steps, delivery gates and operational acce
 
 Use documented project commands; see [Programming Hub](README.md) for existing tests. Use language-native formatters, type checkers and linters. Coverage percentage does not prove correctness.
 
-## Security & Reproducibility
+<a id="security--reproducibility"></a>
+## 🛡️ Security & Reproducibility
 
 - Require appropriate reviews and passing required checks on the default branch.
 - Use least-privilege CI tokens and reviewed actions pinned to full commit SHAs. Never expose secrets to untrusted PRs.
@@ -70,7 +78,8 @@ Use documented project commands; see [Programming Hub](README.md) for existing t
 - Keep commit IDs, tool versions, test commands, results and gaps as evidence.
 - Plan rollback or forward recovery; some firmware/database changes cannot be reversed.
 
-## Solo Developer Organization
+<a id="solo-developer-organization"></a>
+## 💼 Solo Developer Organization
 
 Track verification evidence and separate lifecycle-specific cleanup from the release process; see the companion guides above.
 

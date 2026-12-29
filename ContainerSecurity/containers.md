@@ -34,17 +34,17 @@ platform and version, while distinguishing possible impact from demonstrated com
 **Source and visual review:** November 17, 2026. No container, daemon, scan,
 escape attempt or host change was executed for this review.
 
----
-
 ## 📑 Table Of Contents
 
-- [Image Security](#image-security)
-- [Runtime Misconfigurations](#runtime-misconfigurations)
-- [Container Escape Vectors](#container-escape-vectors)
-- [Hardening](#hardening)
+- [Image Security](#️-image-security)
+- [Runtime Misconfigurations](#️-runtime-misconfigurations)
+- [Container Escape Vectors](#-container-escape-vectors)
+- [Hardening](#️-hardening)
 - [Resources](#-resources)
+- [See Also](#-see-also)
 
-## Image Security
+<a id="image-security"></a>
+## 🛡️ Image Security
 
 ![Image layers and configuration become container processes only after runtime settings are applied; ordinary Linux containers depend on a shared kernel](../assets/diagrams/container-security-image-runtime-host.svg)
 
@@ -76,7 +76,8 @@ row above — this section is a summary. The
 [supply-chain tooling lab](labs/supply-chain/README.md) records observed Syft, Grype
 and Cosign results on synthetic inputs.
 
-## Runtime Misconfigurations
+<a id="runtime-misconfigurations"></a>
+## ⚙️ Runtime Misconfigurations
 
 ![Namespaces scope views, cgroups constrain resources, and capability, seccomp and LSM policies restrict operations](../assets/diagrams/container-security-isolation-controls.svg)
 
@@ -94,7 +95,8 @@ For ordinary Linux containers, namespace and cgroup controls operate through a
 shared kernel. Review the [Docker security model](https://docs.docker.com/engine/security/)
 for daemon authority, kernel features and configured restrictions.
 
-## Container Escape Vectors
+<a id="container-escape-vectors"></a>
+## 🚨 Container Escape Vectors
 
 Treat escape investigation as an evidence review, not a request to execute an escape.
 
@@ -114,7 +116,8 @@ rather than exploitation of a software flaw. Report prerequisites and distinguis
 
 *Conceptual comparison. Docker daemon access, writable bind mounts, or broad runtime privileges can expose host authority through configuration; a software escape claim needs an applicable flaw and evidence for its prerequisites. See [Docker Engine security](https://docs.docker.com/engine/security/) and [runtime privilege options](https://docs.docker.com/engine/containers/run/).*
 
-## Hardening
+<a id="hardening"></a>
+## 🛡️ Hardening
 
 | Control | What To Verify |
 |---|---|

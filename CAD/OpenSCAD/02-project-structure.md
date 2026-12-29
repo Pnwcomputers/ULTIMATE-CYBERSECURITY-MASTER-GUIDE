@@ -1,8 +1,10 @@
 # 🗂️ OpenSCAD Project Structure, Parameters & Libraries
 
+*Part of the [OpenSCAD Design & Prototyping Guide](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
 _Last reviewed: 2026-11-19 (documentation and shell control flow)_
 
-*Part of the [OpenSCAD Design & Prototyping Guide](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+**⚡ Jump to:** [Command-Line Export & Automation](#️-command-line-export--automation)
 
 **Navigate:** [OpenSCAD Hub](./README.md) · [Fundamentals](./01-fundamentals.md) · **Project Structure** · [Mockups & Fit Checks](./03-mockups-and-fit-checks.md) · [GPS Cradle Tutorial](./04-tutorial-gps-cradle.md) · [Design for Printing](./05-design-for-printing.md) · [Shortcuts](./06-keyboard-shortcuts.md) · [Mechanical Movements](./07-mechanical-movements.md)
 
@@ -12,26 +14,24 @@ _Last reviewed: 2026-11-19 (documentation and shell control flow)_
 
 How to lay out an OpenSCAD project so it stays maintainable as it grows from one bracket to a multi-part enclosure: folder layout, parameter conventions, the Customizer, reusable libraries, saved parameter sets and command-line exports you can script.
 
----
-
 <a id="contents"></a>
 ## 📑 Table Of Contents
 
-1. [Recommended Folder Layout](#recommended-folder-layout)
-2. [Anatomy of a Main File](#anatomy-of-a-main-file)
-3. [Customizer Annotations](#customizer-annotations)
-4. [Naming & Parameter Conventions](#naming--parameter-conventions)
-5. [include vs use](#include-vs-use)
-6. [Writing Reusable Library Modules](#writing-reusable-library-modules)
-7. [The Part Selector Pattern](#the-part-selector-pattern)
-8. [Saved Parameter Sets](#saved-parameter-sets)
-9. [Command-Line Export & Automation](#command-line-export--automation)
-10. [Third-Party Libraries](#third-party-libraries)
-11. [Version Control Tips](#version-control-tips)
+- [Recommended Folder Layout](#️-recommended-folder-layout)
+- [Anatomy Of A Main File](#️-anatomy-of-a-main-file)
+- [Customizer Annotations](#️-customizer-annotations)
+- [Naming & Parameter Conventions](#️-naming--parameter-conventions)
+- [Include vs Use](#-include-vs-use)
+- [Writing Reusable Library Modules](#-writing-reusable-library-modules)
+- [The Part Selector Pattern](#-the-part-selector-pattern)
+- [Saved Parameter Sets](#️-saved-parameter-sets)
+- [Command-Line Export & Automation](#️-command-line-export--automation)
+- [Third-Party Libraries](#️-third-party-libraries)
+- [Version Control Tips](#️-version-control-tips)
+- [See Also](#-see-also)
 
----
-
-## Recommended Folder Layout
+<a id="recommended-folder-layout"></a>
+## 🏗️ Recommended Folder Layout
 
 Every project in this section follows the same layout as the worked example in [`examples/gps-cradle/`](./examples/gps-cradle/):
 
@@ -53,9 +53,8 @@ examples/<project-name>/
 
 Older advice (and the first version of this page) suggested a separate `config.scad`. That still works for very large projects driven only from the command line, but for parts you tune interactively, one main file with Customizer sections is easier.
 
----
-
-## Anatomy of a Main File
+<a id="anatomy-of-a-main-file"></a>
+## 🏗️ Anatomy Of A Main File
 
 This layout keeps a design reviewable top to bottom. The following excerpt
 illustrates file structure. See the linked GPS cradle project for runnable code.
@@ -85,9 +84,8 @@ if (part == "body") body();       // 7. The part selector (the only top-level ge
 if (part == "lid")  lid();
 ```
 
----
-
-## Customizer Annotations
+<a id="customizer-annotations"></a>
+## ⚙️ Customizer Annotations
 
 The Customizer (**Window → Customizer**) turns specially formatted comments into a parameter panel.
 
@@ -105,9 +103,8 @@ The Customizer (**Window → Customizer**) turns specially formatted comments in
 > [!NOTE]
 > Only **literal** values become widgets. `wall = 1.8;` shows up; `out_r = r + wall;` does not (and should not; it is derived). Put derived values under `/* [Hidden] */` so nobody "tunes" a number that should follow from others.
 
----
-
-## Naming & Parameter Conventions
+<a id="naming--parameter-conventions"></a>
+## ⚙️ Naming & Parameter Conventions
 
 | Convention | Why | Example |
 |---|---|---|
@@ -119,9 +116,8 @@ The Customizer (**Window → Customizer**) turns specially formatted comments in
 | Booleans start with `show_` / `use_` | Obvious checkbox intent | `show_cable = true;` |
 | Side selectors are `-1` / `+1` | Multiply into X and pass to `mirror()` | `port_side = -1;` |
 
----
-
-## include vs use
+<a id="include-vs-use"></a>
+## 🔀 Include vs Use
 
 | Statement | Imports Modules & Functions | Imports Variables | Runs Top-Level Geometry |
 |---|---|---|---|
@@ -134,9 +130,8 @@ The Customizer (**Window → Customizer**) turns specially formatted comments in
   configured library paths. `lib/mockups.scad` can use `use <utils.scad>` because
   both files live in `lib/`. [OpenSCAD library search order](https://files.openscad.org/documentation/manual/Libraries.html).
 
----
-
-## Writing Reusable Library Modules
+<a id="writing-reusable-library-modules"></a>
+## 💻 Writing Reusable Library Modules
 
 A library module should be **frame-documented** and **dimension-agnostic**:
 
@@ -155,9 +150,8 @@ module cantilever_tab(w = 5, t = 1.2, len = 7, tooth = 0.85,
 
 See [`lib/snapfit.scad`](./examples/gps-cradle/lib/snapfit.scad) and [`lib/mockups.scad`](./examples/gps-cradle/lib/mockups.scad) for complete examples.
 
----
-
-## The Part Selector Pattern
+<a id="the-part-selector-pattern"></a>
+## 🔀 The Part Selector Pattern
 
 One file, many outputs. A `part` dropdown chooses what to draw; every printable part has its own branch and its own print orientation.
 
@@ -181,9 +175,8 @@ Rules that keep this safe:
 - **Mockups never appear in printable branches.**
 - **Test parts are parts too.** `gauge` and `sma_gauge` are 10–20 minute prints that check the fit before you commit hours to the full body ([Mockups & Fit Checks](./03-mockups-and-fit-checks.md#test-coupons-gauges)).
 
----
-
-## Saved Parameter Sets
+<a id="saved-parameter-sets"></a>
+## ⚙️ Saved Parameter Sets
 
 The Customizer can save named presets to a JSON file next to the `.scad` file (same base name). You can also write them by hand. Values are stored as strings:
 
@@ -204,9 +197,8 @@ mkdir -p out
 openscad -o out/body.stl -p gps_cradle.json -P loose-fit -D 'part="body"' gps_cradle.scad
 ```
 
----
-
-## Command-Line Export & Automation
+<a id="command-line-export--automation"></a>
+## ⌨️ Command-Line Export & Automation
 
 ![OpenSCAD export flow from a named JSON preset and an explicit part selector to slicer inspection](../../assets/diagrams/openscad-preset-to-export.svg)
 
@@ -248,9 +240,8 @@ openscad -o images/assembly.png --imgsize=1000,750 --colorscheme=Tomorrow \
 
 The example ships a ready-made [`check.sh`](./examples/gps-cradle/check.sh): it runs the design checks, exports `body`/`lid`/`inlay` STLs to `out/` and stops if the design check or a printable export produces an OpenSCAD warning, or if the clash check finds overlap or cannot complete. Any extra arguments pass through, so `./check.sh -p gps_cradle.json -P loose-fit` tests a preset.
 
----
-
-## Third-Party Libraries
+<a id="third-party-libraries"></a>
+## 🖨️ Third-Party Libraries
 
 | Library | Good For | Notes |
 |---|---|---|
@@ -260,15 +251,12 @@ The example ships a ready-made [`check.sh`](./examples/gps-cradle/check.sh): it 
 > [!TIP]
 > Library folder: **File → Show Library Folder** in the GUI. Anything you put there can be loaded with `use <...>` from any project. For repository examples, prefer self-contained `lib/` files so a fresh clone renders without extra installs.
 
----
-
-## Version Control Tips
+<a id="version-control-tips"></a>
+## 🛡️ Version Control Tips
 
 - Commit `.scad`, `.json` presets, `check.sh` and small documentation PNGs. Do not commit `out/` exports; regenerate them.
 - Write the *reason* for a dimension in a comment (`// measured with calipers 2026-11-10`, `// +0.25 after test print`). Future you will not remember why `sma_hole_d` is 6.6.
 - Tag a version when a part has been printed and verified (`gps-cradle-v4`), and note the printer, nozzle and material in the commit message.
-
----
 
 <a id="see-also"></a>
 ## 📎 See Also

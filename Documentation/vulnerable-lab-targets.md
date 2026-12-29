@@ -1,6 +1,11 @@
-# Deliberately Vulnerable Systems & Practice Ranges — Turnkey, DIY & Logging
+# 🏋️ Deliberately Vulnerable Systems & Practice Ranges — Turnkey, DIY & Logging
 
 _Last reviewed: 2026-12-26_
+
+**Evidence status:** source review of each project's upstream repository, site or
+documentation on 2026-12-26. No range was deployed, exploited or log-validated here.
+Project maintenance status, system requirements and install steps change — confirm
+each on the official source before you build.
 
 > [!CAUTION]
 > **Authorized, isolated use only.** The systems below are *intentionally*
@@ -13,11 +18,6 @@ _Last reviewed: 2026-12-26_
 **Prerequisites:** [Cybersecurity Virtual Machines & Lab Environments](./virtualmachines.md)
 for the host/guest/network choices, and the [Homelab setup guide](../Homelab/HomeLab_Setup.md)
 for VLAN and segment design.
-
-**Evidence status:** source review of each project's upstream repository, site or
-documentation on 2026-12-26. No range was deployed, exploited or log-validated here.
-Project maintenance status, system requirements and install steps change — confirm
-each on the official source before you build.
 
 ## 🎯 Purpose
 
@@ -37,21 +37,20 @@ them and collect the data and logs that make the practice useful.
 
 ## 📑 Table Of Contents
 
-| Section | Open |
-|---|---|
-| Honeypot vs. vulnerable target | [Honeypot vs. vulnerable target](#honeypot-vs-vulnerable-target) |
-| Pick a target type | [Pick a target type](#pick-a-target-type) |
-| Turnkey ranges | [Turnkey ranges](#turnkey-ranges) |
-| DIY vulnerable apps & VMs | [DIY vulnerable apps--vms](#diy-vulnerable-apps--vms) |
-| Active Directory ranges | [Active Directory ranges](#active-directory-ranges) |
-| Isolation & network design | [Isolation & network design](#isolation--network-design) |
-| Data & log collection | [Data & log collection](#data--log-collection) |
-| Build a minimal purple-team lab | [Build a minimal purple-team lab](#build-a-minimal-purple-team-lab) |
-| Teardown & hygiene | [Teardown & hygiene](#teardown--hygiene) |
-| References | [References](#-references) |
-| See Also | [See Also](#-see-also) |
+- [Honeypot vs. Vulnerable Target](#-honeypot-vs-vulnerable-target)
+- [Pick A Target Type](#-pick-a-target-type)
+- [Turnkey Ranges](#-turnkey-ranges)
+- [DIY Vulnerable Apps & VMs](#-diy-vulnerable-apps--vms)
+- [Active Directory Ranges](#️-active-directory-ranges)
+- [Isolation & Network Design](#-isolation--network-design)
+- [Data & Log Collection](#-data--log-collection)
+- [Build A Minimal Purple-Team Lab](#-build-a-minimal-purple-team-lab)
+- [Teardown & Hygiene](#️-teardown--hygiene)
+- [References](#-references)
+- [See Also](#-see-also)
 
-## Honeypot vs. Vulnerable Target
+<a id="honeypot-vs-vulnerable-target"></a>
+## 🎯 Honeypot vs. Vulnerable Target
 
 Both are deliberately exposed, but the goal is opposite, and so is the placement.
 
@@ -66,7 +65,8 @@ Both are deliberately exposed, but the goal is opposite, and so is the placement
 A vulnerable target on a production network is a liability, not a sensor. A
 honeypot in your attack lab just logs you. Keep the two in separate segments.
 
-## Pick A Target Type
+<a id="pick-a-target-type"></a>
+## 🔀 Pick A Target Type
 
 ![Choosing a vulnerable-target type by learning goal, from single web apps through full ranges, with the isolation and logging each needs](../assets/diagrams/device-firmware-compatibility-selection.svg)
 
@@ -81,7 +81,8 @@ honeypot in your attack lab just logs you. Keep the two in separate segments.
 | A repeatable multi-host range + detection | Ludus, DetectionLab (sunset) | Automated multi-VM |
 | A guided, hosted path (no lab to run) | TryHackMe, Hack The Box, PortSwigger Academy | Hosted |
 
-## Turnkey Ranges
+<a id="turnkey-ranges"></a>
+## 🔑 Turnkey Ranges
 
 One-command or near-one-command environments. Each is powerful and resource-hungry;
 read its requirements and isolation notes first.
@@ -93,7 +94,8 @@ read its requirements and isolation notes first.
 | [Ludus](https://ludus.cloud/) | A self-hosted system that builds whole ranges from one config file, on Proxmox, via Packer + Ansible, with built-in WireGuard access ([docs](https://docs.ludus.cloud/)) | AGPLv3. Ships blueprints for GOAD and Elastic-instrumented ranges. Not the archived, unrelated `cisagov/Ludus`. Needs a dedicated Proxmox host. |
 | [DetectionLab](https://github.com/clong/DetectionLab) | A Packer/Vagrant lab pre-wired for defender tooling (Splunk, Sysmon, osquery, Velociraptor) | **Unmaintained since 2023-01-01** (sunset). Useful as a reference design; for a running build prefer a maintained fork such as [DetectionLabRevamped](https://github.com/hasamba/DetectionLabRevamped) or a Ludus blueprint. |
 
-## DIY Vulnerable Apps & VMs
+<a id="diy-vulnerable-apps--vms"></a>
+## 🎯 DIY Vulnerable Apps & VMs
 
 Hand-placed single targets. Smallest blast radius, easiest to reason about.
 
@@ -110,7 +112,8 @@ Hand-placed single targets. Smallest blast radius, easiest to reason about.
 For more learning paths (CTFs, PortSwigger Academy, crypto/reversing), use the
 [ethical training-lab pathways](../PlayBooks/security-training-lab-pathways.md).
 
-## Active Directory Ranges
+<a id="active-directory-ranges"></a>
+## 🖥️ Active Directory Ranges
 
 AD attack chains need several Windows hosts, so these are their own category.
 
@@ -123,7 +126,8 @@ GOAD ships an `elk.yml` playbook to stand up an ELK stack for the AD side, and
 Ludus pairs GOAD with Elastic Agent so detection is on from first boot — see
 [Data & log collection](#data--log-collection).
 
-## Isolation & Network Design
+<a id="isolation--network-design"></a>
+## 🌐 Isolation & Network Design
 
 Treat every target as hostile. The goal is: you can reach it, it cannot reach
 anything that matters.
@@ -143,7 +147,8 @@ anything that matters.
 - **Containers are a convenience, not a boundary.** A container on a vulnerable host
   shares a kernel; keep the whole host in the isolated segment regardless.
 
-## Data & Log Collection
+<a id="data--log-collection"></a>
+## 📜 Data & Log Collection
 
 A target you attack but don't observe teaches only half the lesson. Decide, per
 exercise, where evidence comes from and where it lands.
@@ -175,7 +180,8 @@ exact commands and UTC timestamps, and file hashes of any captured artifact — 
 covers this, and the [findings lifecycle](../PlayBooks/assessment-findings-lifecycle.md)
 carries it into real work.
 
-## Build A Minimal Purple-Team Lab
+<a id="build-a-minimal-purple-team-lab"></a>
+## 🧪 Build A Minimal Purple-Team Lab
 
 A first lab that fits on one machine and still closes the attack-to-detection loop:
 
@@ -191,7 +197,8 @@ A first lab that fits on one machine and still closes the attack-to-detection lo
 6. **Scale up** only once that loop works: swap in Vulhub per-CVE stacks, Metasploitable 3,
    or a GOAD AD lab (via Ludus for repeatability).
 
-## Teardown & Hygiene
+<a id="teardown--hygiene"></a>
+## ♻️ Teardown & Hygiene
 
 - Restore the clean snapshot, or destroy the VM/stack (`docker compose down -v`,
   `vagrant destroy`, `ludus range rm`), after each session.

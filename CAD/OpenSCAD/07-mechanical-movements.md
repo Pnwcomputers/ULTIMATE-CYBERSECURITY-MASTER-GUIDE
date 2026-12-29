@@ -1,8 +1,8 @@
 # ⚙️ Mechanical Movements: Gears, Ratchets, Cams & Linkages
 
-_Last reviewed: 2026-11-29_
-
 *Part of the [OpenSCAD Design & Prototyping Guide](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
+_Last reviewed: 2026-11-29_
 
 **Navigate:** [OpenSCAD Hub](./README.md) · [Fundamentals](./01-fundamentals.md) · [Project Structure](./02-project-structure.md) · [Mockups & Fit Checks](./03-mockups-and-fit-checks.md) · [GPS Cradle Tutorial](./04-tutorial-gps-cradle.md) · [Design for Printing](./05-design-for-printing.md) · [Shortcuts](./06-keyboard-shortcuts.md) · **Mechanical Movements**
 
@@ -20,24 +20,24 @@ Every model is **original**. The movements are identified by their numbers in He
 <a id="contents"></a>
 ## 📑 Table Of Contents
 
-- [Brown's Mechanical Movements as a Design Catalog](#browns-mechanical-movements-as-a-design-catalog)
-- [How the Examples Are Built](#how-the-examples-are-built)
-- [Library Modules & Parameters](#library-modules--parameters)
-- [Rack & Pinion: Webcam Privacy Shutter](#rack--pinion-webcam-privacy-shutter)
-- [Ratchet & Pawl: One-Way Seal Spool](#ratchet--pawl-one-way-seal-spool)
-- [Intermittent Indexing: Geneva-Style Carousel](#intermittent-indexing-geneva-style-carousel)
-- [Cam & Follower: Enclosure Latch](#cam--follower-enclosure-latch)
-- [Worm & Worm-Wheel: Antenna Positioner Axis](#worm--worm-wheel-antenna-positioner-axis)
-- [Crank-Slider & Scotch Yoke: Button-Press Rig](#crank-slider--scotch-yoke-button-press-rig)
-- [Toggle Joint: Pogo-Pin Fixture Clamp](#toggle-joint-pogo-pin-fixture-clamp)
-- [Mangle Rack: Card Shuttle](#mangle-rack-card-shuttle)
-- [Printing Moving Parts](#printing-moving-parts)
+- [Brown's Mechanical Movements As A Design Catalog](#️-browns-mechanical-movements-as-a-design-catalog)
+- [How The Examples Are Built](#-how-the-examples-are-built)
+- [Library Modules & Parameters](#️-library-modules--parameters)
+- [Rack & Pinion: Webcam Privacy Shutter](#️-rack--pinion-webcam-privacy-shutter)
+- [Ratchet & Pawl: One-Way Seal Spool](#️-ratchet--pawl-one-way-seal-spool)
+- [Intermittent Indexing: Geneva-Style Carousel](#-intermittent-indexing-geneva-style-carousel)
+- [Cam & Follower: Enclosure Latch](#️-cam--follower-enclosure-latch)
+- [Worm & Worm-Wheel: Antenna Positioner Axis](#-worm--worm-wheel-antenna-positioner-axis)
+- [Crank-Slider & Scotch Yoke: Button-Press Rig](#️-crank-slider--scotch-yoke-button-press-rig)
+- [Toggle Joint: Pogo-Pin Fixture Clamp](#-toggle-joint-pogo-pin-fixture-clamp)
+- [Mangle Rack: Card Shuttle](#️-mangle-rack-card-shuttle)
+- [Printing Moving Parts](#️-printing-moving-parts)
 - [Verification Record](#-verification-record)
 - [References](#-references)
+- [See Also](#-see-also)
 
----
-
-## Brown's Mechanical Movements as a Design Catalog
+<a id="browns-mechanical-movements-as-a-design-catalog"></a>
+## 🏗️ Brown's Mechanical Movements As A Design Catalog
 
 Brown's book is a catalog: one page of small engravings faces one page of one- or two-sentence descriptions, numbered 1 to 507. It is useful as a **vocabulary**: when you need "rotation in, straight-line motion out" or "continuous turning in, one step per turn out", you can scan the index and find a movement that does it.
 
@@ -55,9 +55,8 @@ Index entries worth knowing (quoted from the index of the `bwb_C0-ALY-605` facsi
 > [!NOTE]
 > **"Geneva" in Brown means something narrower than it does today.** Brown no. 212 reads: "What is called the 'Geneva-stop,' used in Swiss watches to limit the number of revolutions in winding-up". That is stop-work that **limits** turns. The continuously indexing drive that is now usually called a Geneva drive is closest to Brown no. 68. The carousel below is modeled "after Brown no. 68", with a `stop_slot` option for the no. 212 stop-work variant.
 
----
-
-## How the Examples Are Built
+<a id="how-the-examples-are-built"></a>
+## 🧪 How The Examples Are Built
 
 The examples follow the [section conventions](./README.md#section-conventions): millimeters, per-side `*_gap` clearances, `use <lib/...>` libraries whose modules document their local frame, one `part` selector, print orientation applied only in printable branches, and mockups only in preview and clash views.
 
@@ -94,9 +93,8 @@ python3 -B ../../../../tools/check_mechanisms_math.py --echo-dir out --summary o
 
 [`tools/check_mechanisms_math.py`](../../tools/check_mechanisms_math.py) reads each demo's literal parameters and presets, recomputes every reported value with separately written formulas (for example the Geneva angle from an `asin` form after Lee & Cho's eq. (14), with the wheel angle measured back from the end of engagement, while the model uses an `atan2` form), and fails on any mismatch. It also self-tests against published worked values such as KHK's worm example.
 
----
-
-## Library Modules & Parameters
+<a id="library-modules--parameters"></a>
+## ⚙️ Library Modules & Parameters
 
 Each library draws its profile flat in a documented local frame (for example `lib/ratchet.scad`: wheel axis at the origin, one radial locking face on +Y) and takes every dimension as an argument with a default. Nothing reads a global. The demo file owns the Customizer parameters, places the profiles, and adds `linear_extrude`, housings and mockups. Paired math functions return the same quantities the geometry uses, so the demo can assert and echo them.
 
@@ -113,9 +111,8 @@ Each library draws its profile flat in a documented local frame (for example `li
 
 Apart from the kinematic `mangle_shuttle`, every demo also has `axial_gap` between moving layers, `pivot_gap` or `pin_gap` at its pivots, `slide_gap` wherever something slides, and `plate_t` or `base_t` for the housing. The [example README](./examples/mechanical-movements/README.md#parts) lists each demo's `part` values and presets.
 
----
-
-## Rack & Pinion: Webcam Privacy Shutter
+<a id="rack--pinion-webcam-privacy-shutter"></a>
+## 🕶️ Rack & Pinion: Webcam Privacy Shutter
 
 ![OpenSCAD preview of the rack-and-pinion webcam shutter: housing plate with lens window, rack and blade, pinion with thumb knob](./images/mechanisms/rack_pinion_shutter.png)
 
@@ -141,9 +138,8 @@ With the defaults (m = 1, z = 18, `knob_turn = 120`): pitch diameter 18 mm, trav
 > [!TIP]
 > Small modules print poorly on FDM. Start at m = 1 with a 0.4 mm nozzle, print the pinion and a short rack first, and adjust `backlash_gap` before printing the housing.
 
----
-
-## Ratchet & Pawl: One-Way Seal Spool
+<a id="ratchet--pawl-one-way-seal-spool"></a>
+## 🖨️ Ratchet & Pawl: One-Way Seal Spool
 
 ![OpenSCAD preview of the ratchet seal spool: saw-tooth wheel with spool and hex grip, pushing pawl on its pivot, band anchor post](./images/mechanisms/ratchet_seal.png)
 
@@ -166,9 +162,8 @@ With the defaults (m = 1, z = 18, `knob_turn = 120`): pitch diameter 18 mm, trav
 
 S&M §136 also describes a symmetric **reversible click** that "can occupy either of the positions B or B', thus giving to A a right- or a left-handed motion"; Brown no. 155 notes motion "in either direction according to the side on which the pawl works". The library's frame makes that a `mirror([1, 0])` of both wheel and pawl.
 
----
-
-## Intermittent Indexing: Geneva-Style Carousel
+<a id="intermittent-indexing-geneva-style-carousel"></a>
+## 📖 Intermittent Indexing: Geneva-Style Carousel
 
 ![OpenSCAD preview of the six-slot Geneva-style carousel: driver with locking disc and pin beside the slotted wheel with token pockets](./images/mechanisms/geneva_carousel.png)
 
@@ -192,9 +187,8 @@ Schwamb & Merrill describe the same drive: "the wheel A makes one-sixth of a rev
 
 Defaults (n = 6, c = 50 mm, pin 5 mm): crank radius 25 mm, wheel radius 43.301 mm, pin travel 18.301 mm, index 60°, moving fraction 0.333, peak speed ratio 1.0. The clash sweep covers mid-engagement, entry and exit (phases 0.16 and 0.84 sit just inside the ±60° engagement) and the dwell. With `stop_slot = true` one slot stays uncut, so the pin should strike the stop, which is the point of stop-work. That variant is not a preset and was not run in CI, so the clash sweep has not been shown to report it; run `part="clash"` at the engagement phases yourself to see the stop.
 
----
-
-## Cam & Follower: Enclosure Latch
+<a id="cam--follower-enclosure-latch"></a>
+## 🖨️ Cam & Follower: Enclosure Latch
 
 ![OpenSCAD preview of the cam latch: harmonic plate cam with knob pushing a round-nosed bolt through its guide toward a lid strike](./images/mechanisms/cam_latch.png)
 
@@ -214,9 +208,8 @@ Construction follows Schwamb & Merrill §84: lay out the **pitch line** (the pat
 
 Pressure angle (derived for an in-line follower): φ = atan((ds/dθ) / (R0 + s)), R0 = base radius + roller radius. The default harmonic cam peaks at 13.49° on the 1° grid; `max_pressure_angle` is your own design limit, not a standard value. S&M's caution applies: a uniform-motion cam "changes suddenly ... accompanied with a perceptible shock", and the checker reports that the `uniform-heart` preset's pitch line has corners a roller cannot follow exactly (reported as a note, matching S&M's remark that the roller "will often be found to prevent the exact equivalent of the motion").
 
----
-
-## Worm & Worm-Wheel: Antenna Positioner Axis
+<a id="worm--worm-wheel-antenna-positioner-axis"></a>
+## 🦠 Worm & Worm-Wheel: Antenna Positioner Axis
 
 ![OpenSCAD preview of the worm positioner: approximate worm between bearing blocks driving a wheel with an antenna mast](./images/mechanisms/worm_positioner.png)
 
@@ -239,9 +232,8 @@ Defaults: mx = 1, single start, d1 = 16 mm, z2 = 30: lead 3.142 mm, lead angle 3
 > [!WARNING]
 > The worm is a straight-flank helicoid made with a twisted `linear_extrude`, and the wheel is a helical spur gear, not an enveloping (throated) wheel; the library notes that the wheel's helix hand is not matched to the worm. They show the arrangement and print as approximate parts; the clash test covers the housing only, not the mesh. For a positioner that must hold a real antenna, buy a matched metal worm set and use these files for the housing.
 
----
-
-## Crank-Slider & Scotch Yoke: Button-Press Rig
+<a id="crank-slider--scotch-yoke-button-press-rig"></a>
+## 🖨️ Crank-Slider & Scotch Yoke: Button-Press Rig
 
 ![OpenSCAD preview of the button-press rig: crank, connecting rod and plunger slider in its guide above a tactile switch mockup](./images/mechanisms/button_rig.png)
 
@@ -260,9 +252,8 @@ Defaults: mx = 1, single start, d1 = 16 mm, z2 = 30: lead 3.142 mm, lead angle 3
 
 Defaults: crank 6 mm, rod 30 mm (ratio 5), stroke 12 mm, rod angle up to 11.54°, departure from harmonic motion 0.606 mm at 90°. `press_depth` (0.2 mm) must not exceed `button_travel`, which you take from the switch data sheet (the default is a placeholder). A rigid crank always goes to the same depth: for a part you cannot afford to crush, add a spring-loaded tip.
 
----
-
-## Toggle Joint: Pogo-Pin Fixture Clamp
+<a id="toggle-joint-pogo-pin-fixture-clamp"></a>
+## 🧪 Toggle Joint: Pogo-Pin Fixture Clamp
 
 ![OpenSCAD preview of the toggle clamp: two links on a fixed pivot driving a guided pressure plate above a board and pogo-pin mockups](./images/mechanisms/toggle_clamp.png)
 
@@ -280,9 +271,8 @@ P / F = 1 / (2 tan α)        knee offset = L sin α        output pin = 2 L cos
 
 Defaults (L = 25 mm, 40° open, 5° closed): advantage 0.596 open and 5.715 closed, plate travel 11.508 mm for an 8 mm loading requirement. For a **placeholder** load of 6 pins × 1.0 N, the ideal knee force at the stop is 1.050 N. The ratio is idealized: it grows without bound as α → 0, so the design asserts `alpha_closed > 0` and relies on a stop; friction, link stretch and frame stiffness set the real clamp force.
 
----
-
-## Mangle Rack: Card Shuttle
+<a id="mangle-rack-card-shuttle"></a>
+## 🖨️ Mangle Rack: Card Shuttle
 
 ![OpenSCAD preview of the mangle-rack card shuttle: pin loop frame with a lobed pinion inside and a card mockup on the frame](./images/mechanisms/mangle_shuttle.png)
 
@@ -297,9 +287,8 @@ Kinematics (derived, `lib/mangle.scad`): along each pin row the frame moves rp p
 > [!NOTE]
 > This is a **kinematic teaching model**. The pinion is a lobed disc and pin-to-tooth contact is not modeled, so it has no clash test. Use it to size the stroke and the slot for the pinion shaft.
 
----
-
-## Printing Moving Parts
+<a id="printing-moving-parts"></a>
+## 🖨️ Printing Moving Parts
 
 | Clearance | Meaning | Default |
 |---|---|---|
@@ -321,8 +310,6 @@ These are starting points for a tuned FDM printer, not material data or measured
 | Wear | Watch the small sliding contacts first: pawl tips, the Geneva pin, the cam nose and the toggle pins. Where a pin carries load, use a steel dowel or screw through a printed hole | Nothing here measured wear life or friction. The worm's `friction_mu = 0.10` is illustrative, and wear or lubrication change the real value |
 | Orientation and pins | Print links, plates and wheels flat so pin holes come out round and layers are not loaded in peel ([Orientation & Strength](./05-design-for-printing.md#orientation--strength)). Pins printed as vertical posts are weak across layers | A post that is fine in a clash test can snap at the first load |
 | Material | PLA is stiff and accurate for desk prototypes; PETG is tougher. See [Materials for Field Gear](./05-design-for-printing.md#materials-for-field-gear) | Neither was tested here. Check heat, creep and load for anything left clamped or under spring force |
-
----
 
 <a id="verification-record"></a>
 ## ✅ Verification Record
@@ -353,8 +340,6 @@ Selected values echoed by OpenSCAD in that run (default parameters unless noted)
 
 The cam checker also reports a **note** for the `uniform-heart` preset: its pitch line has corners (minimum convex radius 0.147 mm against 4.3 mm needed), so a roller cannot follow the uniform-motion profile exactly at the ends of the rise and return.
 
----
-
 <a id="sources"></a>
 ## 📚 References
 
@@ -366,8 +351,6 @@ The cam checker also reports a **note** for the `uniform-heart` preset: its pitc
 - R. A. Walsh, *Handbook of Machining and Metal Working Calculations* (2001), as cited by [EngineersEdge: Geneva mechanism design equations](https://www.engineersedge.com/mechanics_machines/geneva_mechanism_design_equations__14919.htm)
 - A. V. Karvelis, "Self-locking worm gears: fact or fiction?", [*Machine Design*, 1 March 2000](https://machinedesign.com/motors-drives/article/21834661/selflocking-worm-gears-fact-or-fiction)
 - [Engineering ToolBox: toggle joint](https://www.engineeringtoolbox.com/toggle-joint-d_2077.html)
-
----
 
 <a id="see-also"></a>
 ## 📎 See Also

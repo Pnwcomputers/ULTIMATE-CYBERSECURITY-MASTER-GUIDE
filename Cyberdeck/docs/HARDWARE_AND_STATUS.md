@@ -1,10 +1,15 @@
-# Hardware Roles & Implementation Status
+# 🧩 Hardware Roles & Implementation Status
 
 [Cyberdeck Home](../README.md) · [Portable Wireless Field Workflow](PORTABLE_WIRELESS_FIELD_DEVICES.md) · [Device & Platform References](../README.md#device--platform-references) · [Architecture](ARCHITECTURE.md) · [Workflow](ASSESSMENT_WORKFLOW.md)
 
+## 🎯 Purpose
+
+List the role of each hardware component and state what has and has not been implemented.
+
 The roles below are derived from the documented design of a separate PNWC private prototype. **A listed device does not mean that a physical unit was verified, flashed, integrated or tested.**
 
-## Hardware Design Matrix
+<a id="hardware-design-matrix"></a>
+## 🔀 Hardware Design Matrix
 
 | Component | Reference Role | Publication/Validation State |
 | --- | --- | --- |
@@ -24,7 +29,8 @@ The roles below are derived from the documented design of a separate PNWC privat
 
 The new [wireless field-device runbook](PORTABLE_WIRELESS_FIELD_DEVICES.md) documents Flipper/Marauder companion roles, standalone Marauder, Bruce on M5StickC Plus2, and Pineapple Mark VII/Pager. Every device has its **own** firmware, controller, collection mode, export location and stop action. See [Q15–Q18](ACCEPTANCE_TESTS.md) before any real deployment; nothing in the public release asserts those tests passed.
 
-## Capability Boundaries
+<a id="capability-boundaries"></a>
+## ⚠️ Capability Boundaries
 
 | Capability | Private Prototype Documentation | Public Edition |
 | --- | --- | --- |
@@ -39,15 +45,25 @@ The new [wireless field-device runbook](PORTABLE_WIRELESS_FIELD_DEVICES.md) docu
 | Signature provider validation and production evidence vault | Not yet qualified end-to-end | **Not included** |
 | Read-only offline SHA-256 manifest of preexisting files | Public helper implemented here | **Included** |
 
-## Public Expansion Status
+<a id="public-expansion-status"></a>
+## 📟 Public Expansion Status
 
 The public edition also supplies [offline manifest verification](../tools/verify_manifest.py), a [build runbook](BUILD_AND_OPERATIONS.md), an [acceptance matrix](ACCEPTANCE_TESTS.md), qualification/report templates and a [private implementation roadmap](IMPLEMENTATION_ROADMAP.md). These additions qualify no physical equipment and do not update independently unverified private prototype status.
 
-## No Implicit Claims
+<a id="no-implicit-claims"></a>
+## 📟 No Implicit Claims
 
 Passing Python tests verifies only that the local manifest helper behaves as tested. It does not qualify a Wi-Fi chipset, hardware adapter, RouterOS configuration, customer scope, e-signature, IDS deployment, offsite runner or production security assessment.
 
 [Release Checklist](PUBLISHING_AND_RELEASE.md) · [Lab Monitoring Visibility](../../Homelab/proxmox-security-monitoring-visibility.md).
+
+## 📎 See Also
+
+- [Portable Wireless & Field Device Operations For The PNWC Cyberdeck](PORTABLE_WIRELESS_FIELD_DEVICES.md)
+- [Cyberdeck Architecture & Network Zones](ARCHITECTURE.md)
+- [Staged Cyberdeck Assessment Workflow](ASSESSMENT_WORKFLOW.md)
+- [M5Stack CardputerZero Field Guide](CARDPUTERZERO.md)
+- [Acceptance & Qualification Matrix](ACCEPTANCE_TESTS.md)
 
 ---
 

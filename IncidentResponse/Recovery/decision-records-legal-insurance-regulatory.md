@@ -25,8 +25,6 @@ Every significant recovery decision is written down at the time it is made, with
 - During an incident, from the first "is this material / notifiable?" question to the declaration that recovery has ended.
 - In [tabletop exercises](./exercises-tabletop-and-functional.md), to practise who decides.
 
----
-
 ## 🗂️ Decision Record Template
 
 | Field | Content |

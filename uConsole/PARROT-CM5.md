@@ -1,8 +1,11 @@
-# uConsole CM5 Parrot Setup
+# 🦜 uConsole CM5 Parrot Setup
+
+<a id="experimental-use-at-your-own-risk"></a>
+
+**Experimental; Use at your OWN RISK!**
 
 > [!IMPORTANT]
-> **Selected documentation review: October 31, 2026.** This remains an **experimental** Parrot CM5 path and is not proof that a stock Parrot image supports the uConsole screen, keypad, battery or AIO board. See [uConsole section index](./README.md), [CM5 display recovery](./CM5-DISPLAY-RECOVERY.md) and [CM4 safety review](./CM4-SAFETY-REVIEW.md). Do not mix Parrot, Kali and Rex Debian APT sources. 
-### _*Experimental; Use at your OWN RISK!_
+> **Selected documentation review: October 31, 2026.** This remains an **experimental** Parrot CM5 path and is not proof that a stock Parrot image supports the uConsole screen, keypad, battery or AIO board. See [uConsole section index](./README.md), [CM5 display recovery](./CM5-DISPLAY-RECOVERY.md) and [CM4 safety review](./CM4-SAFETY-REVIEW.md). Do not mix Parrot, Kali and Rex Debian APT sources.
 
 ## 🎯 Purpose
 
@@ -31,7 +34,8 @@ Use only after Parrot already boots with working uConsole screen, input, desktop
 - For `--with-aio`: fitted AIO hardware and a compatible `hackergadgets-uconsole-aio-board` candidate in existing sources. Compatibility with Parrot is not established by this script.
 - For Wi-Fi DKMS: identified adapter chipset, an appropriate package in your sources, and matching headers for the running kernel. The default package name is inherited from CM5 v1.4; availability and driver compatibility must be verified on the device.
 
-## Run
+<a id="run"></a>
+## 🚀 Run
 
 ![Parrot CM5 setup checks the existing image, reviews optional APT changes, and verifies the device after installation](../assets/diagrams/uconsole-parrot-cm5-plan-and-readback.svg)
 
@@ -62,7 +66,8 @@ Remove `--dry-run` from a reviewed selection to execute it. A dry run uses cache
 
 Parrot's [upstream tool definitions](https://github.com/ParrotSec/parrot-tools/blob/master/debian/control) put most tool contents in `Recommends`. This adaptation uses `--install-recommends`; copying v1.4's Kali `--no-install-recommends` behavior would omit much of a Parrot group. APT may still skip unavailable recommendations. An installed metapackage is not proof that every upstream tool exists on ARM64. The full group can be large; review APT's download/storage summary.
 
-## Options
+<a id="options"></a>
+## ⚙️ Options
 
 | Option | Behavior |
 |---|---|
@@ -82,7 +87,8 @@ Parrot's [upstream tool definitions](https://github.com/ParrotSec/parrot-tools/b
 
 Environment variables: `INSTALL_PARROT_TOOLS`, `PARROT_METAPACKAGE`, `INSTALL_AIO`, `INSTALL_WIFI_DKMS`, `WIFI_DKMS_PACKAGE`, `HOSTNAME_NEW`, `DRY_RUN`, `ASSUME_YES`. Boolean values must be `yes` or `no`. Prefer CLI flags because sudo can filter environment variables.
 
-## Safeguards and limits
+<a id="safeguards-and-limits"></a>
+## ⚠️ Safeguards & Limits
 
 - Separate `/var/lib/uconsole-parrot-setup` state and `/var/log/uconsole-parrot-setup.log`; original CM5 setup state is not reused.
 - Active Kali sources are rejected in legacy and Deb822 formats, including named Kali suites on local mirrors. This is not a complete package-origin audit, and removing repositories does not undo installed foreign packages.
@@ -94,7 +100,8 @@ Environment variables: `INSTALL_PARROT_TOOLS`, `PARROT_METAPACKAGE`, `INSTALL_AI
 - Completion means selected operations returned successfully; it does not certify every recommended tool, kernel module, desktop, or AIO peripheral. A failure after an earlier successful package operation is not rolled back.
 - No automatic source installations of aiov2_ctl, Meshtastic or ADS-B, no radio rail configuration and no boot overlay changes. Use current vendor instructions for those tasks.
 
-## Verification
+<a id="verification"></a>
+## ✅ Verification
 
 From the repository root:
 

@@ -1,6 +1,6 @@
-<a id="top"></a>
+# 🎯 03 — Calibration & Reference Planes
 
-# 🎯 03 — Calibration and Reference Planes
+<a id="top"></a>
 
 <div align="center">
 
@@ -14,7 +14,7 @@
 
 </div>
 
----
+**⚡ Jump to:** [3.4 Standard S11 Calibration Procedure](#️-34-standard-s11-calibration-procedure)
 
 [← NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
@@ -35,26 +35,22 @@ Measure at a known reference plane with correction and validation recorded.
 - Preparing a new frequency span or cable arrangement.
 - Diagnosing unexpected readings or restoring a saved calibration.
 
----
-
 ## 📑 Table Of Contents
 
-- [3.1 Why calibration is not optional](#31-why-calibration-is-not-optional)
-- [3.2 The calibration plane](#32-the-calibration-plane)
-- [3.3 The standards](#33-the-standards)
-- [3.4 Standard S11 calibration procedure](#34-standard-s11-calibration-procedure)
-- [3.5 Calibration slot strategy](#35-calibration-slot-strategy)
-- [3.6 Electrical delay / port extension](#36-electrical-delay--port-extension)
-- [3.7 Drift and when to re-calibrate](#37-drift-and-when-to-re-calibrate)
-- [3.8 Measuring through an installed feedline](#38-measuring-through-an-installed-feedline)
-- [3.9 Calibration mistakes that produce confident wrong answers](#39-calibration-mistakes-that-produce-confident-wrong-answers)
-- [3.10 Fast calibration routine (memorize this)](#310-fast-calibration-routine-memorize-this)
+- [3.1 Why Calibration Is Not Optional](#️-31-why-calibration-is-not-optional)
+- [3.2 The Calibration Plane](#️-32-the-calibration-plane)
+- [3.3 The Standards](#-33-the-standards)
+- [3.4 Standard S11 Calibration Procedure](#️-34-standard-s11-calibration-procedure)
+- [3.5 Calibration Slot Strategy](#️-35-calibration-slot-strategy)
+- [3.6 Electrical Delay / Port Extension](#-36-electrical-delay--port-extension)
+- [3.7 Drift & When To Re-Calibrate](#️-37-drift--when-to-re-calibrate)
+- [3.8 Measuring Through An Installed Feedline](#-38-measuring-through-an-installed-feedline)
+- [3.9 Calibration Mistakes That Produce Confident Wrong Answers](#-39-calibration-mistakes-that-produce-confident-wrong-answers)
+- [3.10 Fast Calibration Routine (Memorize This)](#️-310-fast-calibration-routine-memorize-this)
+- [See Also](#-see-also)
 
----
-
----
-
-## 3.1 Why calibration is not optional
+<a id="31-why-calibration-is-not-optional"></a>
+## ⚙️ 3.1 Why Calibration Is Not Optional
 
 An uncalibrated NanoVNA may show plausible but systematically inaccurate impedance and transmission readings because its measurement fixture and internal imperfections have not been corrected.
 
@@ -74,9 +70,8 @@ calibration plane** — the exact physical point where you attached the standard
 That last point is the one people miss, and it's the most important idea in this
 document.
 
----
-
-## 3.2 The calibration plane
+<a id="32-the-calibration-plane"></a>
+## ⚙️ 3.2 The Calibration Plane
 
 ![NanoVNA calibration reference plane at test-cable end showing OPEN/SHORT/LOAD steps for one-port S11 and separate CH0-to-CH1 transmission standards for S21](../../assets/diagrams/nanovna-s11-s21-calibration-plane.svg)
 
@@ -101,7 +96,7 @@ into the end of the exact cable and adapters you will use.
 For antenna work through an installed feedline you can't reach: calibrate at the
 shack end, and understand you're measuring the whole system. See §3.8.
 
-### Why the plane changes the answer, with numbers
+### Why The Plane Changes The Answer, With Numbers
 
 ![A matched feedline with 3 dB one-way loss makes a 3:1 antenna appear to have about 1.67:1 SWR at the instrument](../../assets/diagrams/nanovna-feedline-return-loss.svg)
 
@@ -129,7 +124,7 @@ This is the single most important reason to know which plane you are measuring
 at, and it is why an old installation showing a suspiciously flat, low SWR
 deserves a feedline loss check before congratulations.
 
-### For a balanced antenna, the balun is part of the antenna
+### For A Balanced Antenna, The Balun Is Part Of The Antenna
 
 When you "calibrate at the feedpoint" of a dipole, keep its intended
 current balun or choke on the antenna side of the plane unless you are
@@ -138,9 +133,8 @@ adapter straight across balanced wires creates a current path that does not
 exist in the real installation, and you will measure something that is not
 your antenna.
 
----
-
-## 3.3 The standards
+<a id="33-the-standards"></a>
+## 📡 3.3 The Standards
 
 | Standard | What it is | Where it lands on the Smith chart |
 |---|---|---|
@@ -153,7 +147,7 @@ your antenna.
 For **S11-only work (antennas), you need only OPEN, SHORT, and LOAD.** ISOLN and
 THRU only correct the transmission path.
 
-### About the bundled standards
+### About The Bundled Standards
 
 The plastic-bodied SOLT kit that ships with these units is adequate below about
 500 MHz and increasingly approximate above that. Its OPEN has undefined fringing
@@ -167,14 +161,13 @@ bundled kit is fine.
 **The LOAD is the standard that matters most.** If you replace only one item,
 replace the load.
 
----
-
-## 3.4 Standard S11 calibration procedure
+<a id="34-standard-s11-calibration-procedure"></a>
+## ⚙️ 3.4 Standard S11 Calibration Procedure
 
 Follow this exactly. Order matters less than completeness, but this order matches
 the menu flow.
 
-### Step 1 — Set the sweep range FIRST
+### Step 1 — Set The Sweep Range First
 
 ```
 STIMULUS → START → [enter start frequency]
@@ -193,12 +186,13 @@ a 130–160 MHz span gives finer frequency spacing at a fixed sweep-point count
 than a wide survey span. Measurement accuracy still depends on the standards,
 fixture and instrument behavior.
 
-### Step 2 — Attach your test cable and adapters
+<a id="step-2--attach-your-test-cable-and-adapters"></a>
+### Step 2 — Attach Your Test Cable & Adapters
 
 Whatever you'll measure through, attach it now. The far end of it is your
 calibration plane.
 
-### Step 3 — Reset any old calibration
+### Step 3 — Reset Any Old Calibration
 
 ```
 CAL → RESET
@@ -206,7 +200,7 @@ CAL → RESET
 
 The calibration indicator should disappear.
 
-### Step 4 — Run the standards
+### Step 4 — Run The Standards
 
 ```
 CAL → CALIBRATE
@@ -227,7 +221,7 @@ corresponding menu item after it's seated:
 H4 sweep this takes a couple of seconds. Pulling the standard mid-sweep corrupts
 that calibration step silently.
 
-### Step 5 — Save it
+### Step 5 — Save It
 
 ```
 CAL → SAVE → [slot 0–4 on H, 0–6 on H4]
@@ -236,7 +230,7 @@ CAL → SAVE → [slot 0–4 on H, 0–6 on H4]
 **If you don't save, it's gone on power-off.** Slot 0 is loaded automatically at
 boot.
 
-### Step 5a — Adding transmission calibration (S21 work only)
+### Step 5a — Adding Transmission Calibration (S21 Work Only)
 
 For filters and through measurements, keep **both** test leads in their final
 measurement positions, finish the reflection steps at the CH0-side DUT plane,
@@ -271,13 +265,12 @@ to compute this correction. Compare its response with the expected values and
 tolerance across the measurement span. If the check fails, inspect the standards,
 cables and connector seating, then recalibrate and repeat. [Keysight calibration and verification guidance](https://helpfiles.keysight.com/csg/N1930xB/VNACalAndMeas/Understanding_VNA_Calibrations.html)
 
----
-
-## 3.5 Calibration slot strategy
+<a id="35-calibration-slot-strategy"></a>
+## ⚙️ 3.5 Calibration Slot Strategy
 
 Slots are precious. Here's a layout that covers most real work:
 
-### NanoVNA-H (5 slots)
+### NanoVNA-H (5 Slots)
 
 | Slot | Span | Purpose |
 |---|---|---|
@@ -287,7 +280,7 @@ Slots are precious. Here's a layout that covers most real work:
 | 3 | 400 – 480 MHz | UHF / 70 cm / GMRS / 433 ISM |
 | 4 | 860 – 960 MHz | 868/915 ISM, LoRa, cellular LTE low band |
 
-### NanoVNA-H4 (7 slots)
+### NanoVNA-H4 (7 Slots)
 
 Same as above, plus:
 
@@ -303,9 +296,8 @@ never tempted to overwrite a good standing calibration mid-job.
 > correction data. Recalling a slot restores everything. This makes slots
 > function as complete "measurement presets."
 
----
-
-## 3.6 Electrical delay / port extension
+<a id="36-electrical-delay--port-extension"></a>
+## 🌐 3.6 Electrical Delay / Port Extension
 
 Sometimes you can't put standards at the point you care about — for example,
 measuring an antenna at the top of a mast through a fixed feedline.
@@ -317,7 +309,7 @@ plane down the line:
 DISPLAY → SCALE → ELECTRICAL DELAY → [enter a value in ps or ns]
 ```
 
-### How to use it
+### How To Use It
 
 1. Calibrate at the VNA end.
 2. Connect the cable, leave the far end **open** (or shorted).
@@ -331,7 +323,7 @@ DISPLAY → SCALE → ELECTRICAL DELAY → [enter a value in ps or ns]
 **The shortcut:** with a marker on the trace,
 `MARKER → OPERATIONS → →EDELAY` will auto-set the delay based on the marker.
 
-### The limitation
+### The Limitation
 
 Electrical delay corrects the **phase** but not the **loss** of the cable. A long
 lossy run will still make the antenna look better-matched than it really is,
@@ -345,9 +337,8 @@ instrument-plane return loss at the same frequency. In the example above,
 12 dB − 2 × 3 dB gives about 6 dB. Connector reflections and feedline mismatch
 can invalidate that scalar estimate.
 
----
-
-## 3.7 Drift and when to re-calibrate
+<a id="37-drift-and-when-to-re-calibrate"></a>
+## ⚙️ 3.7 Drift & When To Re-Calibrate
 
 Re-calibrate when:
 
@@ -364,7 +355,7 @@ Re-calibrate when:
 Reconnect the check device and compare its response with the earlier measurement.
 Stop and investigate drift if the result falls outside your acceptance limits.
 
-### Reading the calibration status indicator
+### Reading The Calibration Status Indicator
 
 On older firmware the letters at the screen edge mean:
 
@@ -382,7 +373,7 @@ An S11-only antenna calibration legitimately shows fewer terms than a full
 two-port calibration — missing transmission and isolation terms there is
 expected, not a fault.
 
-### What calibration cannot fix
+### What Calibration Cannot Fix
 
 Calibration removes *systematic, repeatable* errors in the measurement path.
 It does nothing about:
@@ -398,18 +389,17 @@ It does nothing about:
 Also beware of subtracting the same cable twice: if you calibrated at the far end
 of a cable, do **not** then also dial in electrical delay for it.
 
----
-
-## 3.8 Measuring through an installed feedline
+<a id="38-measuring-through-an-installed-feedline"></a>
+## 📦 3.8 Measuring Through An Installed Feedline
 
 You often can't reach the antenna. Three approaches, best to worst:
 
-### Option A — Calibrate at the antenna (best)
+### Option A — Calibrate At The Antenna (Best)
 
 Climb, disconnect, calibrate at the antenna connector using a short jumper, and
 measure. Gives the truth about the antenna. Requires access.
 
-### Option B — Half-wave multiple feedline (elegant)
+### Option B — Half-Wave Multiple Feedline (Elegant)
 
 A transmission line that is an **electrical half-wavelength (or any multiple)**
 at the measurement frequency repeats the load impedance at its input, regardless
@@ -425,11 +415,12 @@ operating frequency, the shack-end reading equals the antenna-end reading
 
 At 146 MHz with RG-58 (VF 0.66): half-wave = (150 × 0.66)/146 = **0.678 m**.
 
-### Option C — Electrical delay compensation (practical)
+### Option C — Electrical Delay Compensation (Practical)
 
 As in §3.6. Good enough for tuning decisions; remember the loss caveat.
 
-### Option D — Measure at the shack and accept it (honest)
+<a id="option-d--measure-at-the-shack-and-accept-it-honest"></a>
+### Option D — Measure At The Shack & Accept It (Honest)
 
 You're measuring the **whole system**: antenna, feedline, connectors, arrestor,
 grounding. For a go/no-go health check — "did something change since last time?"
@@ -441,9 +432,8 @@ actionable data even if the absolute numbers include the feedline.
 baseline every installed antenna system, store the S1P files, and compare on
 every site visit.
 
----
-
-## 3.9 Calibration mistakes that produce confident wrong answers
+<a id="39-calibration-mistakes-that-produce-confident-wrong-answers"></a>
+## 🚫 3.9 Calibration Mistakes That Produce Confident Wrong Answers
 
 | Mistake | Symptom | Fix |
 |---|---|---|
@@ -459,9 +449,8 @@ every site visit.
 | RP-SMA adapter mixed in | Wildly wrong or no signal | Check every adapter's gender |
 | Standards not fully seated | Everything slightly off, especially above 500 MHz | Consistent torque, every time |
 
----
-
-## 3.10 Fast calibration routine (memorize this)
+<a id="310-fast-calibration-routine-memorize-this"></a>
+## ⚙️ 3.10 Fast Calibration Routine (Memorize This)
 
 ```
 1. STIMULUS → set START / STOP
@@ -489,6 +478,14 @@ Ninety seconds once it's muscle memory.
 [↑ Back to Top](#top) · [NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 </div>
+
+## 📎 See Also
+
+- [02 — RF Fundamentals & Display Formats](02-rf-fundamentals.md)
+- [04 — Antenna Testing & Diagnostics](04-antenna-testing.md)
+- [01 — Hardware, Controls & Setup](01-hardware-and-setup.md)
+- [07 — Quick Reference Card](07-quick-reference.md)
+- [11 — Field Worksheet & Practice Exercises](11-worksheet-and-exercises.md)
 
 ---
 

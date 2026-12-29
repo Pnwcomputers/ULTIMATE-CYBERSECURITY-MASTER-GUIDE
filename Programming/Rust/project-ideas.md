@@ -1,15 +1,18 @@
 # 🚀 Rust Security Project Ideas
 
+*Part of the [Rust For Cybersecurity](./README.md) section.*
+
 > [!CAUTION]
 > **Authorized use only.** Build and run these projects only against systems, networks, data and devices you own or have explicit written permission to test. Several ideas process personal data (logs, email, captures, location); handle that data according to your engagement terms and applicable law. See [LEGAL.md](../../LEGAL.md).
 
-*Part of the [Rust For Cybersecurity](./README.md) section.*
-
 **Prerequisites:** finish the [Hands-On Rust Security Labs](./labs/README.md), then read [Secure Rust Development](./secure-rust-development.md).
+
+## 🎯 Purpose
 
 Each project below supports a workflow that already exists in this guide, names crates to start from (all confirmed to exist on crates.io; still [evaluate them](./cargo-crates-and-supply-chain.md#evaluating-a-crate-before-you-depend-on-it)), and states a safety boundary. Start small, keep the lab lint policy, and add tests before features.
 
-## Starter Projects
+<a id="starter-projects"></a>
+## 🚀 Starter Projects
 
 | Project | Builds On | Suggested Crates | Safety Boundary |
 |---|---|---|---|
@@ -19,7 +22,8 @@ Each project below supports a workflow that already exists in this guide, names 
 | **Password-hash helper:** generate and verify Argon2id hashes for a lab app, with secrets read from a prompt | [Cryptography](../../Cryptography/README.md) | `argon2`, `rpassword`, `zeroize` | Never log or echo secrets; lab data only |
 | **Certificate expiry checker:** port the repo's shell certificate audit to Rust for hosts you manage | [ssl_cert_audit.sh](../../OSINT/Playbook/scripts/ssl_cert_audit.sh) | `rustls`, `x509-parser`, `tokio` | An explicit allow-list of your own hosts; no scanning of ranges |
 
-## Intermediate Projects
+<a id="intermediate-projects"></a>
+## 📖 Intermediate Projects
 
 | Project | Builds On | Suggested Crates | Safety Boundary |
 |---|---|---|---|
@@ -30,7 +34,8 @@ Each project below supports a workflow that already exists in this guide, names 
 | **Dependency gate:** compare two `Cargo.lock` files and flag new crates and new build scripts for review (add owner changes from the crates.io API) | [Software Supply-Chain Assessment](../../ContainerSecurity/software-supply-chain-assessment.md) | `cargo_metadata`, `serde_json` | Your own repositories |
 | **Wardriving log normalizer:** convert exported CSV survey logs into de-duplicated JSON with location rounding | [Wardriving](../../Wardriving/README.md) | `csv`, `serde`, `serde_json` | Follow local law; reduce location precision before sharing |
 
-## Capstone Projects
+<a id="capstone-projects"></a>
+## 🗺️ Capstone Projects
 
 | Project | Builds On | Suggested Crates | Safety Boundary |
 |---|---|---|---|
@@ -39,7 +44,8 @@ Each project below supports a workflow that already exists in this guide, names 
 | **uConsole field toolkit:** combine the four labs into one terminal UI for the uConsole | [uConsole](../../uConsole/README.md), [Cyberdeck](../../Cyberdeck/README.md) | `ratatui`, `clap`, plus the lab crates | Same scope rules as the individual labs |
 | **Embedded tamper sensor:** an ESP32-family board that logs enclosure-open or motion events with timestamps | [Hardware Hacking](../../HardwareHacking/README.md) | `esp-hal`, `embassy-executor` | Your own hardware; no covert recording of people |
 
-## Cross-Compiling For The uConsole
+<a id="cross-compiling-for-the-uconsole"></a>
+## ⌨️ Cross-Compiling For The uConsole
 
 The repo's [uConsole guide](../../uConsole/README.md) covers CM4 and CM5 compute modules, both 64-bit ARM. You can build natively on the device with rustup, or cross-compile from a Debian-family x86-64 machine:
 
@@ -54,13 +60,15 @@ ls target/aarch64-unknown-linux-gnu/release/
 
 The cross-compiler package name is the Debian/Ubuntu one; other distributions differ. Copy the binaries with their SHA-256 values (Lab 4 can produce them) and verify on the device before running. The labs use only `std` and the pure-Rust `sha2` crate, so they need no extra target libraries.
 
-## Embedded Rust Notes
+<a id="embedded-rust-notes"></a>
+## 💻 Embedded Rust Notes
 
 - Espressif's [esp-hal 1.0](https://developer.espressif.com/blog/2025/10/esp-hal-1/) (October 2025) was the first stable release of its Rust hardware abstraction layer.
 - [Embassy](https://embassy.dev/) provides an async executor and drivers for microcontrollers; check its current release notes, because it had not reached 1.0 when this page was written.
 - Microcontroller projects use `#![no_std]`: no heap or operating system by default, so the [lab](./labs/README.md) code would need to be adapted before use.
 
-## Project Template
+<a id="project-template"></a>
+## 📝 Project Template
 
 Copy this checklist into the project's `README.md` before writing code:
 

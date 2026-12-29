@@ -8,23 +8,37 @@
 > scope. See [LEGAL.md](../LEGAL.md).
 
 ## 🎯 Purpose
+
 Ground segment attack and defense guide - covering uplink/downlink RF link architecture, TT&C (Telemetry, Tracking, and Commanding) attack vectors, mission control network security, ground station infrastructure vulnerabilities, and supply chain risks.
 
 ## ⚙️ Function
+
 Covers: ground-space RF link architecture (uplink/downlink/crosslink), TT&C command injection and replay attacks, CCSDS frame structure and authentication weaknesses, ground station network lateral movement, mission control server hardening, and supply chain security for ground hardware.
 
 ## 🏆 Goal
+
 Identify and assess vulnerabilities in the ground segment of a space system - the earth-based infrastructure that commands satellites and receives telemetry - without touching or transmitting to the satellite itself.
 
 ## 📋 When To Use
+
 - Penetration testing a ground station or mission control network
 - Assessing TT&C command authentication for a satellite operator
 - Understanding how ground segment compromise enables satellite takeover
 - Red-teaming space-adjacent infrastructure (ground networks, not orbital targets)
 
-## Chapter 4: Ground-Space Communications
+## 📑 Table Of Contents
 
-#### Link Architecture
+- [Chapter 4: Ground-Space Communications](#️-chapter-4-ground-space-communications)
+- [Chapter 5: Mission Control Systems](#️-chapter-5-mission-control-systems)
+- [Chapter 6: Exploiting Ground Segment Protocols](#️-chapter-6-exploiting-ground-segment-protocols)
+- [Chapter 7---](#️-chapter-7---)
+- [Chapter 7: Hacking Ground Systems](#-chapter-7-hacking-ground-systems)
+- [See Also](#-see-also)
+
+<a id="chapter-4-ground-space-communications"></a>
+## 🛰️ Chapter 4: Ground-Space Communications
+
+### Link Architecture
 
 ![Conceptual spacecraft command authorization path from mission operations through ground uplink to spacecraft, with a separate telemetry downlink and mission-specific data-link security gates](../assets/diagrams/space-ground-command-telemetry-trust-boundaries.svg)
 
@@ -39,7 +53,7 @@ Every satellite system relies on a chain of RF links between ground and spacecra
 | **Crosslink / ISL** | Space → Space | Inter-satellite relay (proliferated LEO) |
 | **User Link** | Space ↔ User terminal | End-user service delivery |
 
-#### Frequency Bands
+### Frequency Bands
 
 | Band | Frequency Range | Typical Use |
 |------|----------------|------------|
@@ -54,14 +68,14 @@ Every satellite system relies on a chain of RF links between ground and spacecra
 
 *Band labels are conventional ranges; actual mission use depends on allocation, licensing, and system design. See [NASA's spectrum band designators](https://www.nasa.gov/general/what-are-the-spectrum-band-designators-and-bandwidths/).*
 
-#### Signal Security Considerations
+### Signal Security Considerations
 
 - **Unencrypted telemetry** - Many legacy satellites downlink telemetry in cleartext CCSDS frames, allowing passive monitoring of spacecraft health, mode, and configuration
 - **Weak or missing command authentication** - Mission-specific designs may use inadequate key management, outdated authentication algorithms or incomplete access controls. Assess the actual deployed scheme rather than assuming all historical message authentication codes are easily broken.
 - **RF observation and exposure** - Feasibility of receiving a link depends on coverage, antenna/gain, band, modulation, coding, encryption, propagation and permitted spectrum monitoring. Do not imply that any pointed antenna can decode a satellite link.
 - **Replay risk** - Without authenticated anti-replay protection, a previously recorded message may be accepted in some designs. A counter alone does not guarantee replay resistance; its integrity, reset behavior, and acceptance window are critical.
 
-#### CCSDS Protocol Stack
+### CCSDS Protocol Stack
 
 The Consultative Committee for Space Data Systems (CCSDS) publishes a widely used family of space-data standards:
 
@@ -90,11 +104,10 @@ Key CCSDS identifiers targeted during analysis:
 | **Spacecraft ID (SCID)** | Identifies the target spacecraft | Used to filter commands and telemetry |
 | **Sequence Counter** | Protocol-specific sequence field used for ordering/continuity | May aid replay detection but does not authenticate a message; anti-replay depends on the actual security mechanism |
 
----
+<a id="chapter-5-mission-control-systems"></a>
+## 🛡️ Chapter 5: Mission Control Systems
 
-### Chapter 5: Mission Control Systems
-
-#### Architecture
+### Architecture
 
 Mission control center (MCC) network layouts vary by mission. A demilitarized zone
 (DMZ) is a controlled network segment between trust zones; it is **not** an air gap.
@@ -124,7 +137,7 @@ Common MCC components:
 - **Command Management System** - Command authorization, sequencing, uplink management
 - **Data Archive** - Historical telemetry, products, mission records
 
-#### Technology Stack Risks to Verify
+### Technology Stack Risks To Verify
 
 The examples below are assessment prompts, not claims that every deployment has these weaknesses.
 
@@ -136,7 +149,7 @@ The examples below are assessment prompts, not claims that every deployment has 
 | Network infrastructure | Cisco, Juniper | Default credentials, unpatched firmware |
 | Remote access | VPN, RDP, TeamViewer | Weak MFA, exposed management interfaces |
 
-#### Attack Vectors
+### Attack Vectors
 
 - **IT-side intrusion → lateral movement to MCS network** - Most historically successful path (mirrors IT/OT targeting in ICS attacks)
 - **Supply chain compromise** - Malicious updates to MCS software or ground station hardware
@@ -144,7 +157,7 @@ The examples below are assessment prompts, not claims that every deployment has 
 - **Insider threat** - Privileged operators with unrestricted command access
 - **Removable media** - USB-introduced malware in air-gapped or semi-air-gapped environments
 
-#### Historical Example: Viasat KA-SAT (2022)
+### Historical Example: Viasat KA-SAT (2022)
 
 The 2022 KA-SAT incident illustrates how compromised access to a ground-management network can disrupt user terminals:
 
@@ -155,11 +168,10 @@ The 2022 KA-SAT incident illustrates how compromised access to a ground-manageme
 
 **Lessons:** A management-plane compromise can have broad downstream service impact. The [CERT Polska incident analysis](https://cert.pl/en/uploads/docs/Report_CP_2022.pdf) describes the reported access path and qualifies the modem command chain; it also says public information did not establish an impact on Ukrainian military communications.
 
----
+<a id="chapter-6-exploiting-ground-segment-protocols"></a>
+## ⚔️ Chapter 6: Exploiting Ground Segment Protocols
 
-### Chapter 6: Exploiting Ground Segment Protocols
-
-#### Passive Reconnaissance
+### Passive Reconnaissance
 
 Before any active testing, begin with receive-only analysis of signals you are
 authorized to collect. A HackRF raw capture is interleaved signed 8-bit IQ; it
@@ -180,7 +192,7 @@ satdump live metop_ahrpt metop_output --source airspy --samplerate 6e6 --frequen
 gr_satellites SATELLITE_NAME --rawfile /path/to/CAPTURE.c64 --samp_rate 2000000 --iq
 ```
 
-#### CCSDS Frame Analysis
+### CCSDS Frame Analysis
 
 With captured IQ data, work down the protocol stack:
 
@@ -211,7 +223,7 @@ flowchart LR
 
 Wireshark supports CCSDS with appropriate dissectors. Custom dissectors can be written in Lua for mission-specific protocols.
 
-#### Command Path Security Review
+### Command Path Security Review
 
 > [!CAUTION]
 > Any uplink testing requires written authorization from the satellite operator **and** all applicable radio licences, spectrum approvals, and regulatory permissions. Operator approval alone does not authorize radio transmission. This guide does not authorize or provide an operational uplink procedure.
@@ -226,7 +238,7 @@ For a defensive review, validate controls using approved documentation, configur
 | Uplink boundary | Approved routes, station authorization, logging and change control | Review diagrams and logs; no live RF transmission |
 | Telemetry integrity | Source validation, time provenance, alerting and operator workflow | Compare approved synthetic cases against expected alarms |
 
-#### Local Packet-Builder Example
+### Local Packet-Builder Example
 
 The function below only builds bytes in memory. It is **not a fuzzer**, does not open a socket, and does not send data. Any parser fuzzing needs a separately approved target, bounded test plan, and isolated test system.
 
@@ -248,13 +260,13 @@ def ccsds_space_packet(apid: int, data: bytes) -> bytes:
 
 ```
 
----
+<a id="chapter-7---"></a>
+## 🗂️ Chapter 7---
 
-### Chapter 7---
+<a id="chapter-7-hacking-ground-systems"></a>
+## 🔋 Chapter 7: Hacking Ground Systems
 
-### Chapter 7: Hacking Ground Systems
-
-#### Reconnaissance
+### Reconnaissance
 
 OSINT sources for space ground infrastructure:
 
@@ -265,7 +277,7 @@ OSINT sources for space ground infrastructure:
 | Vendor and standards documentation | Versions, security features, support status, and configuration requirements |
 | Public records supplied or approved by the owner | Validate only in-scope facilities and licensing details; do not publish precise operational or access information |
 
-#### Bounded Defensive Assessment Path
+### Bounded Defensive Assessment Path
 
 1. **Confirm written scope** - Record owner, named assets, allowed methods, time window, rate limits, emergency contacts, and stop conditions.
 2. **Review exposure evidence** - Use owner-supplied inventories and bounded checks against explicitly listed assets only; do not search globally for mission-control systems.
@@ -274,7 +286,7 @@ OSINT sources for space ground infrastructure:
 5. **Review privileged command safeguards** - Inspect roles, dual approvals, validation gates, audit trails, and recovery controls using records or a non-flight simulator.
 6. **Report evidence and limits** - Separate observed facts from hypotheses, disclose tested scope and untested paths, and avoid publishing sensitive facility details.
 
-#### Common Vulnerabilities in Mission Control Applications
+### Common Vulnerabilities In Mission Control Applications
 
 - **Hardcoded credentials** in legacy MCS deployments (often installed once and never rotated)
 - **Unencrypted internal protocols** - some MCS components communicate via unencrypted UDP/TCP internally
@@ -282,7 +294,8 @@ OSINT sources for space ground infrastructure:
 - **Outdated dependencies** in Java-based or Python-based MCS stacks
 - **Insufficient input validation** in command parameter interfaces
 
-#### Defense and Hardening
+<a id="defense-and-hardening"></a>
+### Defense & Hardening
 
 | Control | Implementation |
 |---------|---------------|
@@ -306,10 +319,9 @@ OSINT sources for space ground infrastructure:
 
 **Maintained by**: [Pacific Northwest Computers](https://github.com/Pnwcomputers)
 
----
-
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - SpaceSecurity section index
 - [PartI.md](PartI.md) - Foundations: read before this Part
 - [PartIII.md](PartIII.md) - Space segment: the satellite side of the link

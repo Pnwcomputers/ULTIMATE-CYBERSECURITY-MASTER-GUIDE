@@ -1,4 +1,4 @@
-# Proxmox VE Networking CLI
+# ⌨️ Proxmox VE Networking CLI
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
@@ -6,14 +6,21 @@
 
 _Last reviewed: 2026-12-11_
 
-[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+**⚡ Jump to:** [Inspection Cheat Sheet](#️-inspection-cheat-sheet) · [Commands That Change State](#️-commands-that-change-state)
 
 > [!NOTE]
 > Documentation review of the Proxmox VE 9.3 administration guide chapters on host networking, SDN, firewall and cluster management. Commands were read in that documentation and were not executed on hosts. Standard Linux tools are covered on the [Linux networking](linux-networking.md) page.
 
+[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+
+## 🎯 Purpose
+
+Give inspection commands and a safe approach to configuration changes for networking on Proxmox VE hosts.
+
 Scope: networking on a Proxmox VE host or cluster: bridges, VLANs, bonds, the Proxmox firewall, SDN and Corosync. Guest-level security and monitoring are covered in [Proxmox security monitoring & visibility](../../Homelab/proxmox-security-monitoring-visibility.md).
 
-## Inspection Cheat Sheet
+<a id="inspection-cheat-sheet"></a>
+## ⌨️ Inspection Cheat Sheet
 
 | Command | Purpose |
 |---|---|
@@ -50,7 +57,8 @@ Configuration files to read, not edit, during a review:
 | `/etc/pve/sdn/` | SDN zones, virtual networks and subnets |
 | `/etc/pve/corosync.conf` | Cluster communication settings |
 
-## Configuration Model & Change Control
+<a id="configuration-model--change-control"></a>
+## 🛡️ Configuration Model & Change Control
 
 Host networking has a staging step. Changes made in the web interface or API are written to `/etc/network/interfaces.new`. "Apply Configuration" moves that file into place and reloads the network live with ifupdown2. If the node reboots first, the staged file is activated at boot. After a manual edit of `/etc/network/interfaces`, `ifreload -a` applies it.
 
@@ -58,7 +66,8 @@ SDN changes are recorded as pending and take effect when applied from the SDN pa
 
 `/etc/pve` is a cluster filesystem replicated to every node. It becomes read-only on a node that has lost quorum, which is why firewall and guest configuration cannot be edited on an isolated node.
 
-## Commands That Change State
+<a id="commands-that-change-state"></a>
+## ⌨️ Commands That Change State
 
 > [!CAUTION]
 > None of these belongs in a read-only review. The documentation warns that a wrong network configuration may render a node inaccessible; have console or out-of-band access before applying anything.
@@ -74,18 +83,21 @@ SDN changes are recorded as pending and take effect when applied from the SDN pa
 | Saving `/etc/pve/corosync.conf` | Takes effect immediately across the cluster |
 | `systemctl restart corosync` | Restarts cluster communication |
 
-## Backup & Rollback
+<a id="backup--rollback"></a>
+## ♻️ Backup & Rollback
 
 - Before applying, inspect the staged file with the `diff` above. The API's revert operation on the node's network path, which is the "Revert" button in the web interface, discards staged changes.
 - SDN has a rollback for pending changes.
 - Copy `/etc/pve/corosync.conf` to a backup name before replacing it, and always increment `config_version`.
 - The cluster filesystem's database is `/var/lib/pve-cluster/config.db`; include it in host backups.
 
-## Automation
+<a id="automation"></a>
+## 🤖 Automation
 
 The REST API is at `https://HOST:8006/api2/json/` and is defined by a JSON schema. Use an API token with an auditor role for read-only collection, never the root password. `pvesh get` gives the same data from a shell on the node.
 
-## Pitfalls
+<a id="pitfalls"></a>
+## 🚫 Pitfalls
 
 - A host address on a VLAN sub-interface of a port that is also in a bridge which is not VLAN-aware stops working when a guest on that VLAN starts, and needs a reboot to recover.
 - `balance-alb` and `balance-tlb` bonds should not be placed under a guest bridge.
@@ -93,7 +105,8 @@ The REST API is at `https://HOST:8006/api2/json/` and is defined by a JSON schem
 - SDN needs `source /etc/network/interfaces.d/*` at the end of `/etc/network/interfaces`. SDN generates `/etc/frr/frr.conf`; local additions belong in `/etc/frr/frr.conf.local`.
 - The guest firewall filters at the bridge. A guest NIC with the firewall option off is not filtered, whatever the rules say.
 
-## Not Verified
+<a id="not-verified"></a>
+## ⚠️ Not Verified
 
 - Output formats of the `pvesh` network and SDN paths.
 - `ifquery`, `corosync-cfgtool` and `pvereport` usage, which did not appear in the pages read.

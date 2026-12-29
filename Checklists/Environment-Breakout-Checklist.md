@@ -1,17 +1,18 @@
-# Environment Breakout
+# 🔲 Environment Breakout
+
 _Defensive review prompts for kiosk, thin-client, and restricted desktop deployments. Items marked as prompts below do not have individual supporting write-ups here; the LOLBAS catalog is relevant only to some Windows binary behaviors and is not evidence for physical access, UI crashes, browser extensions, or memory analysis.
 
-**Purpose:** Covers testing of *restricted* environments specifically - kiosks, Citrix/RDP published applications, locked-down thin clients, and any interface where a user is deliberately confined to a single application or limited desktop. This is a different threat model from typical privilege escalation: the starting point isn't "unprivileged shell access," it's "no shell access at all, just one sanctioned application window."
- 
-**Function:** Organizes review prompts across device custody, platform inventory, URI and file-dialog policy, browser extensions, kiosk-shell resilience, application control, and forensic logging. Use owner-approved test cases and record gaps; this list is not an exploitation procedure.
- 
-**Goal:** Help defenders determine whether kiosk restrictions are enforced consistently, identify recovery and logging gaps, and prioritize hardening without attempting an unauthorized shell escape.
- 
-**When & how to use this:** Use during an owner-approved architecture review or controlled resilience test. Confirm the test is isolated, define stop conditions, and do not attempt to escape a production kiosk. Pair with the [application-control checklist](./AppLocker.md) for policy review.
+**⚡ Jump to:** [Checklist](#️-checklist)
 
-#### 📖 Related defensive reference: [Tradecraft/lolbins-lolbas.md](../Tradecraft/lolbins-lolbas.md) (covers abnormal Windows binary behavior; it does not support every prompt below)
+## 🎯 Purpose
 
----
+Covers testing of *restricted* environments specifically - kiosks, Citrix/RDP published applications, locked-down thin clients, and any interface where a user is deliberately confined to a single application or limited desktop. This is a different threat model from typical privilege escalation: the starting point isn't "unprivileged shell access," it's "no shell access at all, just one sanctioned application window."
+
+## 📋 When To Use
+
+Use during an owner-approved architecture review or controlled resilience test. Confirm the test is isolated, define stop conditions, and do not attempt to escape a production kiosk. Pair with the [application-control checklist](./AppLocker.md) for policy review.
+
+## ☑️ Checklist
 
 * EB-001 — Physical security of the device (assessment prompt; no source cited here)
 * EB-002 — Platform identification and software inventory (assessment prompt)
@@ -28,7 +29,22 @@ _Defensive review prompts for kiosk, thin-client, and restricted desktop deploym
 * EB-013 — Memory acquisition and analysis procedure review (assessment prompt)
 * EB-014 — AppLocker / WDAC audit and enforcement review (assessment prompt)
 
----
+## ⚙️ Function
+
+Organizes review prompts across device custody, platform inventory, URI and file-dialog policy, browser extensions, kiosk-shell resilience, application control, and forensic logging. Use owner-approved test cases and record gaps; this list is not an exploitation procedure.
+
+## 🏆 Goal
+
+Help defenders determine whether kiosk restrictions are enforced consistently, identify recovery and logging gaps, and prioritize hardening without attempting an unauthorized shell escape.
+
+<a id="related-files"></a>
+## 📎 See Also
+
+<a id="-related-defensive-reference-tradecraftlolbins-lolbasmd-covers-abnormal-windows-binary-behavior-it-does-not-support-every-prompt-below"></a>
+
+**📖 Related defensive reference:** [Tradecraft/lolbins-lolbas.md](../Tradecraft/lolbins-lolbas.md) (covers abnormal Windows binary behavior; it does not support every prompt below)
+
+- [README.md](README.md) - Checklists section index
 
 <div align="center">
 
@@ -51,9 +67,6 @@ _Defensive review prompts for kiosk, thin-client, and restricted desktop deploym
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
-<a id="related-files"></a>
-## 📎 See Also
-- [README.md](README.md) - Checklists section index
 
 ---
 

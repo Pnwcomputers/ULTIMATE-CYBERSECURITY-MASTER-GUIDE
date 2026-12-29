@@ -1,15 +1,40 @@
-# Kismet + Wazuh: Hands-on Wireless Intrusion Detection Lab
+# 🧪 Kismet + Wazuh: Hands-on Wireless Intrusion Detection Lab
 
 _Last reviewed: 2026-11-24 · Passive detection only · Python 3.10+ · Wazuh 4.x_
+
+**⚡ Jump to:** [Troubleshooting](#-troubleshooting)
 
 > [!CAUTION]
 > Monitor only infrastructure you own or are authorized to assess. This lab **does not** transmit deauthentication frames, collect credentials, or automatically retaliate. An alert is evidence to investigate, not proof of an attack. First review the [deauthentication packet guide](../../Documentation/wifi-deauthentication-detection.md) and [legal terms](../../LEGAL.md).
 
-**Optional embedded context:** [ESP32-S3 honeypots](../HoneyPot/esp32-s3-honeypots.md) include ShadowSentry's device-level Wi-Fi disconnect monitor and HoneyMire's SSH/Telnet decoy. They do not replace a fixed-channel Kismet sensor and need separately validated telemetry before Wazuh correlation.
-
 > **Rule integrity correction (2026-11-11):** Previously a Wazuh `<rule>` was inadvertently nested inside a `<group>` label. The source files are repaired and covered by offline structural/synthetic-fixture tests. If you deployed an earlier copy, review your manager's installed rule files. Offline tests **do not** prove Wazuh manager success. Use the [Wazuh Synthetic Rule Validation Runbook](../../Documentation/WAZUH-SYNTHETIC-RULE-VALIDATION.md) before approved deployment.
 
-## Outcome and architecture
+**Optional embedded context:** [ESP32-S3 honeypots](../HoneyPot/esp32-s3-honeypots.md) include ShadowSentry's device-level Wi-Fi disconnect monitor and HoneyMire's SSH/Telnet decoy. They do not replace a fixed-channel Kismet sensor and need separately validated telemetry before Wazuh correlation.
+
+## 🎯 Purpose
+
+Build a wireless intrusion detection lab that sends Kismet alerts to Wazuh.
+
+## 📑 Table Of Contents
+
+- [Outcome & Architecture](#️-outcome--architecture)
+- [Files](#-files)
+- [1. Set Up A Fixed-Channel Kismet Sensor](#-1-set-up-a-fixed-channel-kismet-sensor)
+- [2. Issue A Least-Privilege API Token](#️-2-issue-a-least-privilege-api-token)
+- [3. Install The Collector & Service](#-3-install-the-collector--service)
+- [4. Collect Data In Wazuh](#️-4-collect-data-in-wazuh)
+- [5. Severity Classifications](#-5-severity-classifications)
+- [6. Optional PCAP Burst Counting (Offline)](#️-6-optional-pcap-burst-counting-offline)
+- [7. Optional Offline Cross-Signal Correlation](#️-7-optional-offline-cross-signal-correlation)
+- [8. Dashboard Build](#️-8-dashboard-build)
+- [9. Safe Tests & Acceptance](#️-9-safe-tests--acceptance)
+- [Optional: Add nzyme As A Second Wireless WIDS](#️-optional-add-nzyme-as-a-second-wireless-wids)
+- [Troubleshooting](#-troubleshooting)
+- [References & Cross-Links](#-references--cross-links)
+- [See Also](#-see-also)
+
+<a id="outcome-and-architecture"></a>
+## 🏗️ Outcome & Architecture
 
 Install a fixed-channel Kismet Wi-Fi sensor. A small **read-only** bridge converts Kismet REST alerts into newline-delimited JSON; a Wazuh agent forwards these to the manager, which applies custom severity and recurring-alert rules. Optional **offline** tools count deauth/disassociation frames from an existing PCAP and correlate the frame counts with Kismet alerts by claimed BSSID and time.
 
@@ -21,7 +46,8 @@ Install a fixed-channel Kismet Wi-Fi sensor. A small **read-only** bridge conver
 
 This is **intrusion detection**, not wireless IPS. The [Kismet wardriving overlay](../../Wardriving/kismet.md) is intended for inventories, not a stationary WIDS.
 
-## Files
+<a id="files"></a>
+## 🚨 Files
 
 | File | Purpose |
 | --- | --- |
@@ -33,7 +59,8 @@ This is **intrusion detection**, not wireless IPS. The [Kismet wardriving overla
 | [synthetic-events.jsonl](./kismet-wazuh/synthetic-events.jsonl) | Safe testing data |
 | [test_detection.py](./kismet-wazuh/test_detection.py) | Python unit checks |
 
-## 1. Set up a fixed-channel Kismet sensor
+<a id="1-set-up-a-fixed-channel-kismet-sensor"></a>
+## 📦 1. Set Up A Fixed-Channel Kismet Sensor
 
 Install Kismet using the maintained [Linux installation guidance](https://www.kismetwireless.net/docs/readme/installing/linux/) for your distribution. Prerequisites: monitor-capable wireless interface with appropriate driver/band support, Python 3.10+, an existing Wazuh manager/indexer/dashboard and a Wazuh agent **enrolled on this sensor**. TShark is needed only for optional PCAP analysis.
 
@@ -63,7 +90,8 @@ Use the command-line **or** configured source, not both at once. Verify Kismet's
 
 Kismet already has DEAUTHFLOOD, BCASTDISCON, DISASSOCTRAFFIC, APSPOOF, CRYPTODROP and other wireless detection alerts. Check current enabled alert definitions in the UI or **/alerts/definitions.json**. Kismet rate-limits alert generation and can deduplicate raw packets: **alert count is not packet count**. Do not casually disable deduplication or increase alert limits; test sensor overhead and false positives first. See [Kismet WIDS alert documentation](https://www.kismetwireless.net/docs/readme/alerts/alerts/).
 
-## 2. Issue a least-privilege API token
+<a id="2-issue-a-least-privilege-api-token"></a>
+## ⚔️ 2. Issue A Least-Privilege API Token
 
 From Kismet's UI, create a dedicated API key with **readonly** role, per the [official Kismet authentication docs](https://www.kismetwireless.net/docs/api/login/). Keep the Kismet API on localhost for this single-host example. For remote deployments use validated TLS; never disable certificate verification to make the script connect.
 
@@ -85,7 +113,8 @@ curl -fsS -H "Cookie: KISMET=$KISMET_API_KEY" \
 
 HTTP 401/403 means missing/insufficient authorization. Kismet API keys are passed in a KISMET cookie.
 
-## 3. Install the collector and service
+<a id="3-install-the-collector-and-service"></a>
+## 📦 3. Install The Collector & Service
 
 On the **Kismet sensor**, from a cloned copy of this repository:
 
@@ -114,7 +143,8 @@ No output yet may simply mean there were no recent Kismet alerts. The bridge pol
 
 **Backlog limitation:** Kismet keeps only `alertbacklog` alerts in memory; the shipped `kismet_memory.conf` sets `alertbacklog=50`. A lengthy outage/high event rate may lose alerts before the REST poller catches up. Production-grade high-volume streaming should use the documented [ALERT eventbus websocket](https://www.kismetwireless.net/docs/api/eventbus/) plus durable buffering.
 
-## 4. Collect data in Wazuh
+<a id="4-collect-data-in-wazuh"></a>
+## 🗄️ 4. Collect Data In Wazuh
 
 On the **sensor's Wazuh agent**, insert these blocks within its existing ossec_config root in /var/ossec/etc/ossec.conf:
 
@@ -160,7 +190,8 @@ Paste a single JSON line from [synthetic-events.jsonl](./kismet-wazuh/synthetic-
 
 Official references: [Wazuh JSON localfile](https://documentation.wazuh.com/current/user-manual/reference/ossec-conf/localfile.html), [monitored log files](https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/monitoring-log-files.html), and [custom rules](https://documentation.wazuh.com/current/user-manual/ruleset/ruleset-xml-syntax/rules.html).
 
-## 5. Severity classifications
+<a id="5-severity-classifications"></a>
+## 🎓 5. Severity Classifications
 
 Wazuh levels represent **triage priority**, not probability of compromise. Kismet's separate severity numbers (0, 5, 10, 15, 20) are **not** Wazuh levels.
 
@@ -176,7 +207,8 @@ The upstream default `kismet_alerts.conf` (checked 2026-11-28 on the master bran
 
 Rule **100309** applies Wazuh **frequency/timeframe/same_field** to recurring **Kismet alerts** (not raw packets), so Kismet throttling can prevent it from firing. Avoid universal statements such as “three alerts means an attack.”
 
-## 6. Optional PCAP burst counting (offline)
+<a id="6-optional-pcap-burst-counting-offline"></a>
+## ⚙️ 6. Optional PCAP Burst Counting (Offline)
 
 Using a **saved authorized monitor-mode PCAP** on the correct channel (see [packet capture guide](../../Documentation/wifi-deauthentication-detection.md)):
 
@@ -191,7 +223,8 @@ python3 'IncidentResponse/IDS&IPS/kismet-wazuh/pcap_burst_detector.py' \
 
 Run the offline command under the `kismet` account with `umask 027`, and preserve the source PCAP separately. These are **illustrative**, adjustable thresholds: 12, 40 or 100 observed deauth **plus disassoc** frames for one claimed BSSID per **fixed 30-second bucket** (not sliding windows). Counts may contain retransmissions or duplicates and do not prove the sender or that a PMF-protected client accepted the frames. The script is **not a live monitor**; Kismet is the base live detection engine. Do not run two capture tools on one Wi-Fi radio unless supported.
 
-## 7. Optional offline cross-signal correlation
+<a id="7-optional-offline-cross-signal-correlation"></a>
+## ⚙️ 7. Optional Offline Cross-Signal Correlation
 
 ~~~bash
 python3 'IncidentResponse/IDS&IPS/kismet-wazuh/correlate_offline.py' \
@@ -205,7 +238,8 @@ Run this command under the `kismet` account with `umask 027` so Wazuh can read t
 
 **Crucial:** Kismet and a PCAP from the same receiver are **not independent evidence**. Confirm actual disconnects, PMF negotiation, AP/controller maintenance and client logs before an incident can be called verified. BSSIDs can be spoofed.
 
-## 8. Dashboard build
+<a id="8-dashboard-build"></a>
+## 🛠️ 8. Dashboard Build
 
 In **Wazuh Dashboard**, use Discover/Threat Hunting with **wazuh-alerts-*** and confirm that real alerts show **data.wids.event**, **data.wids.bssid**, **data.wids.sensor**, and **rule.level** fields. Example queries (adapt KQL/DQL syntax as required):
 
@@ -229,7 +263,8 @@ Use actual authorized BSSIDs. Save a dashboard titled **Wireless Security — Ki
 
 The editor depends on Wazuh version. Follow [official custom-dashboard instructions](https://documentation.wazuh.com/current/user-manual/wazuh-dashboard/creating-custom-dashboards.html); no claim is made that the dashboard was installed live.
 
-## 9. Safe tests and acceptance
+<a id="9-safe-tests-and-acceptance"></a>
+## ⚠️ 9. Safe Tests & Acceptance
 
 1. Run the included unit tests from the repository root:
 
@@ -254,7 +289,8 @@ The editor depends on Wazuh version. Follow [official custom-dashboard instructi
 | Dashboard | Panels filter only intended WIDS alerts |
 | Investigation | Legitimate disconnects and known maintenance distinguished |
 
-## Optional: add nzyme as a second wireless WIDS
+<a id="optional-add-nzyme-as-a-second-wireless-wids"></a>
+## ⚙️ Optional: Add nzyme As A Second Wireless WIDS
 
 **nzyme is another native wireless detection engine**, not a replacement for Kismet. It counts observed deauth/disassoc frames per monitored network, supports configurable disconnection thresholds, and adds expected BSSID, fingerprint, channel, security-suite and signal-track checks. Its native detection events can be forwarded to Wazuh by **webhook** (the included lab receiver) or **UDP RFC 5424 syslog** (with a separate normalized relay). Both sources share the wireless_wids Wazuh rule group, but keep separate event types and ingestion pipelines.
 
@@ -278,7 +314,8 @@ For a combined dashboard, add a **data.wids.integration** terms panel showing **
 
 Avoid automatic deauthentication counterattacks or MAC-based blocking against suspected sources. The source address may be spoofed and mitigation may disconnect innocent devices.
 
-## References and cross-links
+<a id="references-and-cross-links"></a>
+## 📚 References & Cross-Links
 
 [Kismet WIDS alerts](https://www.kismetwireless.net/docs/readme/alerts/alerts/) · [Alert REST API](https://www.kismetwireless.net/docs/api/alerts/) · [Readonly login](https://www.kismetwireless.net/docs/api/login/) · [Kismet datasource channels](https://www.kismetwireless.net/docs/readme/datasources/wifi-linux/) · [Wazuh XML rules](https://documentation.wazuh.com/current/user-manual/ruleset/ruleset-xml-syntax/rules.html)
 

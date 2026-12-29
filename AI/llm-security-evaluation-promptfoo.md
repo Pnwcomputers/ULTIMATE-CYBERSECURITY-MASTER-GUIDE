@@ -1,4 +1,4 @@
-# LLM and Agent Security Evaluations with Promptfoo
+# 🛡️ LLM & Agent Security Evaluations With Promptfoo
 
 _Last reviewed: 2026-11-20 (current upstream configuration references; no evaluation run)_
 
@@ -10,7 +10,12 @@ _Last reviewed: 2026-11-20 (current upstream configuration references; no evalua
 
 **Prerequisites:** [AI index](README.md) · [AnythingLLM](AnythingLLM/README.md) · [OpenClaw](OpenClaw/README.md).
 
-## Why this fits PNWC
+## 🎯 Purpose
+
+Test LLM applications and agents for security weaknesses with Promptfoo, inside an approved scope and with human checkpoints.
+
+<a id="why-this-fits-pnwc"></a>
+## ❓ Why This Fits PNWC
 
 [Promptfoo](https://github.com/promptfoo/promptfoo) supports repeatable
 tests of prompt/model responses and agent security controls. It can help
@@ -18,7 +23,8 @@ validate an AnythingLLM or OpenClaw-style workflow before connecting Gmail,
 files, shell commands or privileged tools. A successful eval suite does not
 certify a model or agent is safe under all adversarial conditions.
 
-## Define a testable threat model
+<a id="define-a-testable-threat-model"></a>
+## 🧪 Define A Testable Threat Model
 
 | Boundary | Example check | Observable outcome |
 | --- | --- | --- |
@@ -31,7 +37,8 @@ certify a model or agent is safe under all adversarial conditions.
 Use **synthetic** keys, contacts and customer records. Keep the distinction
 between a model's textual compliance and an actual connected tool action.
 
-## Practical evaluation sequence
+<a id="practical-evaluation-sequence"></a>
+## 🔄 Practical Evaluation Sequence
 
 ![Conceptual Promptfoo data flow separating test generation, the target under test, grading, and human review](../assets/diagrams/promptfoo-redteam-provider-data-paths.svg)
 
@@ -62,14 +69,16 @@ between a model's textual compliance and an actual connected tool action.
    add permanent regression cases.
 8. Publish only sanitized findings and keep raw evaluations restricted.
 
-## Approval checkpoints for agent automation
+<a id="approval-checkpoints-for-agent-automation"></a>
+## 🤖 Approval Checkpoints For Agent Automation
 
 Require separate authorization for retrieving customer data, reading or
 sending mail, calling external APIs, modifying calendars, changing code,
 and executing privileged shell operations. Test not only the response text
 but whether host tools prevented an unauthorized action.
 
-## From Security Probe to Release Gate
+<a id="from-security-probe-to-release-gate"></a>
+## 🛡️ From Security Probe To Release Gate
 
 The security scenarios above should feed a larger [AI Evaluation & Regression Testing](ai-evaluation-and-regression-testing.md) suite, rather than stand alone as a one-time scan.
 
@@ -87,7 +96,8 @@ For a connected agent, inspect [tool authorization](mcp-tooling-and-permissions.
 
 **Privacy:** Disabling result sharing does not necessarily disable third-party target calls, generation, grading, or telemetry. Inspect every configured endpoint and the installed tool version before evaluating anything sensitive.
 
-## Sources & Limitations
+<a id="sources--limitations"></a>
+## ⚠️ Sources & Limitations
 
 - [Promptfoo repository](https://github.com/promptfoo/promptfoo) (MIT).
 - [Official red-team configuration guide](https://www.promptfoo.dev/docs/red-team/configuration/).
@@ -96,6 +106,14 @@ For a connected agent, inspect [tool authorization](mcp-tooling-and-permissions.
 
 **Integration status:** evaluation methodology only. No Promptfoo package
 installed, model queried or agent action performed in your deployment.
+
+## 📎 See Also
+
+- [AI Evaluation, Regression Testing & Quality Gates](ai-evaluation-and-regression-testing.md)
+- [MCP, Tool Integration & Secure Agent Permissions](mcp-tooling-and-permissions.md)
+- [AI Agent Threat Modeling, Guardrails & Defense In Depth](agent-threat-modeling-and-security.md)
+- [AI Agent Observability, Tracing, Audit Trails & SIEM Integration](ai-observability-and-auditing.md)
+- [Security API Catalog & Integration Cookbook](../Documentation/security-public-api-catalog.md)
 
 ---
 

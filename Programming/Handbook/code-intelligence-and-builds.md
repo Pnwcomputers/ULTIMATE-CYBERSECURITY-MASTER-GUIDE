@@ -1,8 +1,12 @@
-# Code Intelligence, Git Recovery & Build Efficiency
+# 🧠 Code Intelligence, Git Recovery & Build Efficiency
 
 **Advanced handbook:** [Compiler optimization & build caching](compiler-optimization-and-caching.md).
 
 [Handbook](README.md) · [CLI setup](../development-environment.md) · [Testing and delivery](../testing-and-delivery.md)
+
+## 🎯 Purpose
+
+Use code search and analysis tools well, recover Git work safely, and speed up builds.
 
 | Tool | Understands | Best for |
 |---|---|---|
@@ -27,7 +31,8 @@ assert names == ["example"]
 
 Parse trusted, size-bounded source. Syntax parsing can itself consume resources. Do not evaluate untrusted source. Review automated refactor diffs, preserve comments where required, and compile/test afterward.
 
-## Non-destructive Git recovery first
+<a id="non-destructive-git-recovery-first"></a>
+## ♻️ Non-Destructive Git Recovery First
 
 ~~~bash
 git status --short
@@ -48,7 +53,8 @@ Replace the placeholder with the actual commit. Reflogs are local and expire; th
 
 Use git restore --staged to unstage a file while preserving the working copy. Restoring the working tree can discard local edits. Use git revert for reviewed reversal of a published commit. For conflicts, inspect both sides and test integration; do not blindly choose ours or theirs.
 
-## Build efficiency
+<a id="build-efficiency"></a>
+## 🛠️ Build Efficiency
 
 | Technique | Benefit | Verify |
 |---|---|---|
@@ -72,6 +78,14 @@ Use IDE references plus search and tests for dynamic call sites. Document depend
 [Python AST](https://docs.python.org/3/library/ast.html) · [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) · [LSP](https://microsoft.github.io/language-server-protocol/) · [Git reflog](https://git-scm.com/docs/git-reflog.html) · [Git restore](https://git-scm.com/docs/git-restore) · [Git worktree](https://git-scm.com/docs/git-worktree) · [ccache](https://ccache.dev/manual/latest.html) · [GitHub artifacts/cache](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts) · [Artifact attestations](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations)
 
 [Supply-chain assessment](../../ContainerSecurity/software-supply-chain-assessment.md) · [Development workflow](../development-workflow.md) · [Templates](project-templates.md)
+
+## 📎 See Also
+
+- [Compiler Optimization & Build Caching](compiler-optimization-and-caching.md)
+- [CLI & Reproducible Development Environments](../development-environment.md)
+- [Debugging, Testing, Secure Delivery & Maintenance](../testing-and-delivery.md)
+- [Software Supply-Chain Assessment & SBOM Workflow](../../ContainerSecurity/software-supply-chain-assessment.md)
+- [Efficient Development, Testing & Release Workflow](../development-workflow.md)
 
 ---
 

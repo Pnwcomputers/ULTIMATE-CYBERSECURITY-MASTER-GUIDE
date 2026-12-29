@@ -1,14 +1,16 @@
 # 🔩 Fit & Function: Boards, Ports, Lids & Fasteners
 
+*Part of the [Enclosure & Case Design Reference](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
 _Last reviewed: 2026-12-27_
 
-*Part of the [Enclosure & Case Design Reference](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+**Evidence status:** source-reviewed. The clearances are starting points until you print a gauge on your own machine.
+
+**⚡ Jump to:** [Troubleshooting](#-troubleshooting)
 
 **Navigate:** [Section Index](./README.md) · [Strength](./01-strength-and-reinforcement.md) · **Fit & Function** · [Easy Printing](./03-simple-design-easy-printing.md) · [Edges & Feel](./04-edges-feel-and-handling.md) · [Looks](./05-looks-proportion-and-finish.md) · [Checklist](./06-design-checklist.md) · [Library](./07-reference-library.md)
 
 **Prerequisites:** [Tolerances & Fits](../OpenSCAD/05-design-for-printing.md#tolerances--fits) and [Measure First](../OpenSCAD/03-mockups-and-fit-checks.md#measure-first).
-
-**Evidence status:** source-reviewed. The clearances are starting points until you print a gauge on your own machine.
 
 ## 🎯 Purpose
 
@@ -16,20 +18,20 @@ Get the board in, the plugs in and the lid on, first time. Clearance values for 
 
 ## 📑 Table Of Contents
 
-1. [Design From the Inside Out](#design-from-the-inside-out)
-2. [Room Around the Board](#room-around-the-board)
-3. [Holding the Board](#holding-the-board)
-4. [Ports, Buttons & Screens](#ports-buttons--screens)
-5. [Choosing a Closure](#choosing-a-closure)
-6. [Screws & Heat-Set Inserts](#screws--heat-set-inserts)
-7. [Batteries](#batteries)
-8. [Heat & Vents](#heat--vents)
-9. [Dust & Water](#dust--water)
-10. [Troubleshooting](#-troubleshooting)
+- [Design From The Inside Out](#️-design-from-the-inside-out)
+- [Room Around The Board](#-room-around-the-board)
+- [Holding The Board](#-holding-the-board)
+- [Ports, Buttons & Screens](#-ports-buttons--screens)
+- [Choosing A Closure](#-choosing-a-closure)
+- [Screws & Heat-Set Inserts](#️-screws--heat-set-inserts)
+- [Batteries](#-batteries)
+- [Heat & Vents](#️-heat--vents)
+- [Dust & Water](#️-dust--water)
+- [Troubleshooting](#-troubleshooting)
+- [See Also](#-see-also)
 
----
-
-## Design From the Inside Out
+<a id="design-from-the-inside-out"></a>
+## 🏗️ Design From The Inside Out
 
 1. **Measure the hardware**, or measure it from a photo that includes a ruler or scale at the same distance as the part. Check one known dimension to confirm the scale.
 2. **List what a person touches:** plugs, buttons, screen, card slot, antenna, screws.
@@ -40,9 +42,8 @@ Get the board in, the plugs in and the lid on, first time. Clearance values for 
 > [!TIP]
 > Still designing the board? Pick the enclosure shape first. Enclosure maker OKW advises [choosing the enclosure before finalizing the PCB](https://www.okwenclosures.com/en/technical_data/how_to_specify_enclosures.html), while connectors and mounting holes can still move.
 
----
-
-## Room Around the Board
+<a id="room-around-the-board"></a>
+## 🔌 Room Around The Board
 
 | Gap | Starting Point | Source |
 |---|---|---|
@@ -65,9 +66,8 @@ echo(corner_gap(6.2, 0.5, 3));   // -0.62: the board hits the corner
 
 *Our arithmetic*, valid when `cav_r` is larger than `gap + pcb_r`. The [starter enclosure](./examples/starter-enclosure/README.md) stops the build if this gap gets too small. Three ways out: more gap, a smaller case radius, or a board with rounder corners.
 
----
-
-## Holding the Board
+<a id="holding-the-board"></a>
+## 🔌 Holding The Board
 
 | Method | Good For | Watch Out For |
 |---|---|---|
@@ -81,9 +81,8 @@ echo(corner_gap(6.2, 0.5, 3));   // -0.62: the board hits the corner
 - **Trust the board in your hand over a drawing.** Raspberry Pi's own drawings say their dimensions are [approximate and for reference only](https://pip.raspberrypi.com/categories/892-raspberry-pi-5).
 - Two tight holes locate a board. Make the other holes slightly oversize so small errors do not fight each other (*judgment*).
 
----
-
-## Ports, Buttons & Screens
+<a id="ports-buttons--screens"></a>
+## 🌐 Ports, Buttons & Screens
 
 **Size the hole for the plug body, not for the socket.** This is the most common enclosure mistake, because the socket is what you see on the board.
 
@@ -100,9 +99,8 @@ The USB figure comes from revision 2.0 (2020), read from a copy on a test lab's 
 - **Buttons:** a separate cap needs a sliding fit all round and a flange so it cannot fall out. A flexing tab cut into the wall needs no extra part, but it must bend *along* the layers.
 - **Screens:** let the window bezel cover the inactive border and slope the edge toward the glass, so a finger can reach the corners. Never let the case press on the glass.
 
----
-
-## Choosing a Closure
+<a id="choosing-a-closure"></a>
+## 🔀 Choosing A Closure
 
 Start from how often it will be opened.
 
@@ -120,9 +118,8 @@ Start from how often it will be opened.
 
 **Let it be opened.** Leave a coin slot, a thumb scallop or a visible screw. A case that must be pried gets damaged the first time.
 
----
-
-## Screws & Heat-Set Inserts
+<a id="screws--heat-set-inserts"></a>
+## 🖨️ Screws & Heat-Set Inserts
 
 Always use the insert maker's own table. These values are from [CNC Kitchen's inserts, as collected by Loftsmith](https://loftsmith.com/guides/heat-set-insert-hole-size):
 
@@ -140,9 +137,8 @@ Always use the insert maker's own table. These values are from [CNC Kitchen's in
 - **Bring the screw in from the far side where you can.** An insert pressed in from the top of a post and loaded by a screw from below is pulled deeper instead of out (*judgment*). Small cases that clamp from the top, like the starter enclosure, give this up for simplicity.
 - **Print one boss first.** The starter enclosure's `gauge` part has one standoff and the USB opening in a small coupon.
 
----
-
-## Batteries
+<a id="batteries"></a>
+## 🔋 Batteries
 
 > [!WARNING]
 > A lithium pouch cell that is pierced, crushed or bent can catch fire. Give it a smooth, hard-walled pocket with no screws, posts, ribs or sharp print edges pointing at it. A pouch that swells is a fault: stop using it and dispose of it as hazardous waste.
@@ -152,9 +148,8 @@ Always use the insert maker's own table. These values are from [CNC Kitchen's in
 - **Keep screws out of reach.** Check that a screw one size too long still cannot touch the cell.
 - **Route the wires** through a rounded notch with slack, and keep the pouch away from the charger chip and regulator.
 
----
-
-## Heat & Vents
+<a id="heat--vents"></a>
+## 🖨️ Heat & Vents
 
 Most plastics [insulate, so heat stays inside](https://ecadcam.com/thermal-management-in-product-design-venting-heat-sinks-and-airflow-in-cad/) unless air carries it out.
 
@@ -164,15 +159,12 @@ Most plastics [insulate, so heat stays inside](https://ecadcam.com/thermal-manag
 - **Check the plastic.** PLA Basic deflects at [57 °C](https://wiki.bambulab.com/filament-acc/abs-asa-pc/bambu_pla_basic_technical_data_sheet.pdf) under a light load, which a hot component or a parked car can reach.
 - **Check the hand.** NASA's human-factors standard (Rev E) treats a skin temperature of [15 to 43 °C as normal and 43 to 49 °C as painful](https://ntrs.nasa.gov/citations/20250004555). That is the skin, not the case, but a surface well under 43 °C is a sensible target for something you hold.
 
----
-
-## Dust & Water
+<a id="dust--water"></a>
+## 🖨️ Dust & Water
 
 An [IP rating](https://www.iec.ch/ip-ratings) is a test result for a finished product, not a design feature. The first digit covers solids and the second covers water. [NEMA types](https://www.nema.org/docs/default-source/products-document-library/nema-enclosure-types.pdf) are the North American counterpart. **Do not label a printed case with a rating nobody tested.**
 
 For outdoor use without a claim: put openings underneath, add a drip edge above the seam, seat a TPU or O-ring gasket on a smooth flat face, and use a rated cable gland. If the project really needs to stay dry, buy a rated box and print only the insides (*judgment*).
-
----
 
 ## 🩹 Troubleshooting
 

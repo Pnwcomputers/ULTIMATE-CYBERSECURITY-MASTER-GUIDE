@@ -1,11 +1,13 @@
-# Evil Crow RF V2: Firmware Setup & Receiver Validation
+# ✅ Evil Crow RF V2: Firmware Setup & Receiver Validation
+
+_Last reviewed: 2026-11-07_
+
+**⚡ Jump to:** [Troubleshooting & Interpretation](#-troubleshooting--interpretation)
 
 > [!CAUTION]
 > **Authorized use only.** Use owned devices or an explicitly authorized lab.
 > Define permitted collection, transmissions and data retention before testing.
 > Read the [legal notice](../LEGAL.md). Device-owner permission does not override radio law.
-
-_Last reviewed: 2026-11-07_
 
 <a id="purpose"></a>
 ## 🎯 Purpose
@@ -37,7 +39,8 @@ flowchart LR
 
 *Conceptual component map based on the linked upstream project. It distinguishes the two CC1101 Sub-GHz radios from the separate NRF24L01. Only CC1101 receive paths are shown in the bench exercise; NRF24L01 behavior depends on selected firmware. This is not a wiring diagram, feature-completeness claim, or protocol decoder.*
 
-## Firmware & Hardware Choices
+<a id="firmware--hardware-choices"></a>
+## 💾 Firmware & Hardware Choices
 
 | Choice | Consequence |
 |---|---|
@@ -46,7 +49,8 @@ flowchart LR
 | Browser control | Runtime Wi-Fi web panel controls the installed firmware. It is not a verified initial-install web flasher. |
 | Radio module | CC1101 handles supported narrowband Sub-GHz signals; NRF24L01 is a different 2.4 GHz transceiver. Neither is universal Bluetooth/Wi-Fi capture hardware. |
 
-## Install A Matched Firmware & Web Interface
+<a id="install-a-matched-firmware--web-interface"></a>
+## 📦 Install A Matched Firmware & Web Interface
 
 1. Record the hardware revision and original image/settings, disconnect targets
    and plan the documented recovery route. Do not assume an arbitrary ESP32 image fits.
@@ -63,7 +67,8 @@ flowchart LR
    instructions. Confirm the assigned address, loaded panel and firmware identity.
    Replace defaults where supported and keep management access off public networks.
 
-## Receiver-Only Bench Exercise
+<a id="receiver-only-bench-exercise"></a>
+## 🏋️ Receiver-Only Bench Exercise
 
 1. Choose an owned transmitter and a permitted band/modulation that the selected
    CC1101 hardware supports. Use a conducted or appropriately shielded arrangement
@@ -77,7 +82,8 @@ flowchart LR
 5. Preserve the original log and settings with a hash. Keep RFID/access-control
    identifiers and captured production signals out of shared examples.
 
-## Troubleshooting & Interpretation
+<a id="troubleshooting--interpretation"></a>
+## 🩹 Troubleshooting & Interpretation
 
 | Symptom | Check |
 |---|---|
@@ -85,6 +91,14 @@ flowchart LR
 | No received event | Correct radio selected, antenna band, modulation/data rate, wiring and signal level. |
 | Unstable or clipped reception | Coupling/distance/attenuation and independent receiver confirmation; more gain is not always better. |
 | Custom firmware reads a file differently | Compare supported formats, timing units and target revision; a familiar extension is not proof of compatibility. |
+
+<a id="review-scope"></a>
+## 🔭 Review Scope
+
+This is an original PNWC setup and benign validation workflow based on the linked
+primary documentation. Source and navigation were reviewed; no physical board was
+flashed, firmware compiled or radio behavior measured. Confirm current target
+manifests and release notes before use; menu names and build requirements can change.
 
 <a id="related-guides"></a>
 ## 📎 See Also
@@ -96,13 +110,6 @@ flowchart LR
 | [Bruce](../Documentation/bruce_firmware.md) | Separate ESP32 toolkit with external CC1101/NRF modules |
 | [HackRF Playbook](../PlayBooks/HackRFAuditPlayBook.md) | Independent spectrum/IQ evidence and RF bench validation |
 | [Firmware Catalog](../Documentation/esp32-security-firmware-catalog.md) | Primary projects, activity notes and install routes |
-
-## Review Scope
-
-This is an original PNWC setup and benign validation workflow based on the linked
-primary documentation. Source and navigation were reviewed; no physical board was
-flashed, firmware compiled or radio behavior measured. Confirm current target
-manifests and release notes before use; menu names and build requirements can change.
 
 ---
 

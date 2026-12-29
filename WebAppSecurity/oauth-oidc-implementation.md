@@ -8,15 +8,19 @@ _Last reviewed: 2026-11-29_
 **Prerequisites:** [API threat modeling](api-threat-modeling.md) · [Session & token lifecycle](session-and-token-lifecycle.md) · [Glossary](../GLOSSARY.md) for OAuth, OIDC, JWT, PKCE
 
 ## 🎯 Purpose
+
 A developer reference for building OAuth 2.0 clients, authorization servers and resource servers, and OpenID Connect relying parties, to the current IETF Best Current Practice. It covers what to do, what not to do, and how to test each failure case.
 
 ## ⚙️ Function
+
 Condenses [RFC 9700](https://www.rfc-editor.org/rfc/rfc9700) (OAuth 2.0 Security BCP), [RFC 7636](https://www.rfc-editor.org/rfc/rfc7636) (PKCE), [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html) §3.1.3.7 (ID token validation) and [RFC 8725](https://www.rfc-editor.org/rfc/rfc8725) (JWT BCP) into requirements, code and tests. Covers sender-constrained tokens with [DPoP (RFC 9449)](https://www.rfc-editor.org/rfc/rfc9449) and [mTLS (RFC 8705)](https://www.rfc-editor.org/rfc/rfc8705). The client code is from the lab's [`impl/fixed_api.py`](labs/secure-api/impl/fixed_api.py).
 
 ## 🏆 Goal
+
 An authorization-code flow with exact redirect URIs, PKCE S256, a per-transaction `state` and `nonce`, and strict ID token validation. Tokens are audience-restricted, refresh tokens are rotated or sender-constrained, and each property has a negative test.
 
 ## 📋 When To Use
+
 - Adding "Sign in with ..." or API delegation to an application
 - Building or configuring an authorization server or API gateway that validates tokens
 - Reviewing a JWT validation library call
@@ -25,20 +29,22 @@ An authorization-code flow with exact redirect URIs, PKCE S256, a per-transactio
 > [!NOTE]
 > **Tenant-side consent abuse is covered elsewhere.** Illicit consent grants, malicious multi-tenant apps and their investigation in Entra ID and Google Workspace are in [OAuth consent & app investigation](../Cloud/Identity/oauth-consent-and-app-investigation.md). Provider-side revocation is in [token theft & session revocation](../Cloud/Identity/token-theft-and-session-revocation.md). This guide covers the protocol implementation only.
 
----
-
 ## 📑 Table Of Contents
-- [Standards Status](#standards-status)
-- [Choose the Flow](#choose-the-flow)
-- [Client Requirements](#client-requirements)
-- [ID Token Validation](#id-token-validation)
-- [Authorization Server Requirements](#authorization-server-requirements)
-- [Resource Server Requirements](#resource-server-requirements)
-- [Sender-Constrained Tokens: DPoP & mTLS](#sender-constrained-tokens-dpop--mtls)
-- [What Not to Do](#what-not-to-do)
-- [Verification Tests](#verification-tests)
 
-## Standards Status
+- [Standards Status](#-standards-status)
+- [Choose The Flow](#-choose-the-flow)
+- [Client Requirements](#️-client-requirements)
+- [ID Token Validation](#-id-token-validation)
+- [Authorization Server Requirements](#️-authorization-server-requirements)
+- [Resource Server Requirements](#️-resource-server-requirements)
+- [Sender-Constrained Tokens: DPoP & mTLS](#-sender-constrained-tokens-dpop--mtls)
+- [What Not To Do](#-what-not-to-do)
+- [Verification Tests](#-verification-tests)
+- [References](#-references)
+- [See Also](#-see-also)
+
+<a id="standards-status"></a>
+## 🌐 Standards Status
 
 | Document | Status (checked 2026-11-29) |
 | --- | --- |
@@ -50,7 +56,8 @@ An authorization-code flow with exact redirect URIs, PKCE S256, a per-transactio
 | OAuth 2.1 (`draft-ietf-oauth-v2-1-17`) | Internet-Draft, not an RFC. Do not cite it as a standard |
 | OAuth 2.0 for Browser-Based Applications | Published as RFC 10017 (BCP) on 2026-08-21 according to the IETF datatracker. Its text has not been reviewed for this guide |
 
-## Choose the Flow
+<a id="choose-the-flow"></a>
+## 🔀 Choose The Flow
 
 | Situation | Use | Do not use |
 | --- | --- | --- |
@@ -61,7 +68,8 @@ An authorization-code flow with exact redirect URIs, PKCE S256, a per-transactio
 
 RFC 9700 §2.1.2: clients "SHOULD NOT use the implicit grant" or any response type that issues access tokens in the authorization response. RFC 9700 §2.4: the resource owner password credentials grant "MUST NOT be used". ASVS 10.4.4 asks that the authorization server only allows the grants each client needs, and says the `token` (implicit) and `password` grants "must no longer be used".
 
-## Client Requirements
+<a id="client-requirements"></a>
+## 🗺️ Client Requirements
 
 | Requirement | Source | Lab case |
 | --- | --- | --- |
@@ -105,7 +113,8 @@ c = base64.urlsafe_b64encode(hashlib.sha256(v.encode("ascii")).digest()).rstrip(
 assert c == "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM", c
 ```
 
-## ID Token Validation
+<a id="id-token-validation"></a>
+## ✅ ID Token Validation
 
 OIDC Core §3.1.3.7 requires the client to check, among other things, that the `iss` claim "MUST exactly match" the issuer, that `aud` contains its `client_id` and that the token is rejected if it "contains additional audiences not trusted by the Client", that the current time is before `exp`, and that the `nonce` matches the one sent in the request. RFC 8725 §3.1 says libraries "MUST enable the caller to specify a supported set of algorithms". ASVS 9.1.2 asks for an algorithm allowlist.
 
@@ -149,7 +158,8 @@ Notes:
 - OIDC Core allows TLS server validation in place of the signature for an ID token received directly from the token endpoint. The lab checks the signature anyway, as ASVS 9.1.1 asks for self-contained tokens.
 - Use `sub` (with `iss`) as the user key, never email (ASVS 10.5.2).
 
-## Authorization Server Requirements
+<a id="authorization-server-requirements"></a>
+## ⚠️ Authorization Server Requirements
 
 | Requirement | Source |
 | --- | --- |
@@ -164,7 +174,8 @@ Notes:
 
 The lab's authorization server is an in-process mock that enforces PKCE when a challenge was sent. The `oauth-pkce-code-injection` case shows a stolen code logging the attacker in as Bob when the client uses no PKCE, and `invalid_grant` when it uses S256.
 
-## Resource Server Requirements
+<a id="resource-server-requirements"></a>
+## ☁️ Resource Server Requirements
 
 - Accept only tokens meant for this API: check `aud` (RFC 9700 §2.3; ASVS 10.3.1; RFC 9068 for JWT access tokens).
 - Enforce scopes and the `sub` from the token (ASVS 10.3.2, 10.3.3).
@@ -172,7 +183,8 @@ The lab's authorization server is an in-process mock that enforces PKCE when a c
 - Accept bearer tokens in the `Authorization` header. RFC 6750 §2.3 says the URI query method "SHOULD NOT be used" unless the other methods are impossible, and §5.3 says bearer tokens should not be passed in page URLs.
 - For opaque tokens, the introspection endpoint must require authorization of the caller, and returns `"active": false` for unknown or inactive tokens (RFC 7662 §2.1, §2.2).
 
-## Sender-Constrained Tokens: DPoP & mTLS
+<a id="sender-constrained-tokens-dpop--mtls"></a>
+## 🔑 Sender-Constrained Tokens: DPoP & mTLS
 
 RFC 9700 §2.2.1: authorization and resource servers SHOULD use sender-constraining mechanisms. ASVS 10.3.5 and 10.4.14 require them at level 3. A sender-constrained token is useless to a thief who does not also hold the client's private key.
 
@@ -191,7 +203,8 @@ RFC 9700 §2.2.1: authorization and resource servers SHOULD use sender-constrain
 
 The lab does not exercise DPoP or mTLS. Treat the lists above as specification checklists, not as tested code.
 
-## What Not to Do
+<a id="what-not-to-do"></a>
+## 🚫 What Not To Do
 
 | Anti-pattern | Why | Source |
 | --- | --- | --- |
@@ -204,7 +217,8 @@ The lab does not exercise DPoP or mTLS. Treat the lists above as specification c
 | Decoding a JWT and trusting it | Decoding is not validation | ASVS 9.1.1 |
 | Long-lived bearer refresh tokens with no rotation | A stolen token works until expiry | RFC 9700 §4.14 |
 
-## Verification Tests
+<a id="verification-tests"></a>
+## ✅ Verification Tests
 
 | Test | Expected |
 | --- | --- |
@@ -220,6 +234,7 @@ The lab does not exercise DPoP or mTLS. Treat the lists above as specification c
 The lab runs the redirect, state, PKCE, code reuse, six ID token and refresh rotation tests against both twins. All passed in [CI run 46241150192](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46241150192). That is evidence about the synthetic teaching code only.
 
 ## 📚 References
+
 - [RFC 9700](https://www.rfc-editor.org/rfc/rfc9700) · [RFC 7636](https://www.rfc-editor.org/rfc/rfc7636) · [RFC 6749](https://www.rfc-editor.org/rfc/rfc6749) · [RFC 6750](https://www.rfc-editor.org/rfc/rfc6750)
 - [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html)
 - [RFC 8725](https://www.rfc-editor.org/rfc/rfc8725) · [RFC 9449](https://www.rfc-editor.org/rfc/rfc9449) · [RFC 8705](https://www.rfc-editor.org/rfc/rfc8705) · [RFC 7662](https://www.rfc-editor.org/rfc/rfc7662)
@@ -229,6 +244,7 @@ The lab runs the redirect, state, PKCE, code reuse, six ID token and refresh rot
 <a id="see-also"></a>
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [OWASP Cheat Sheet Series](./owasp-cheat-sheet-series.md#authentication--identity): OAuth 2.0, JWT, SAML and identity propagation cheat sheets
 - [OAuth consent & app investigation](../Cloud/Identity/oauth-consent-and-app-investigation.md)
 - [Token theft & session revocation](../Cloud/Identity/token-theft-and-session-revocation.md)

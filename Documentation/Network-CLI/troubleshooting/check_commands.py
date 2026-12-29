@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SECTION = "## Commands by Platform"
+SECTION = re.compile(r"## \W*Commands By Platform\s*$", re.I)  # an emoji may come first
 HOST_PAGES = {"linux-networking.md", "windows-networking.md"}
 LINK = re.compile(r"\]\((\.\./[A-Za-z0-9_.-]+\.md)\)")
 CODE = re.compile(r"`([^`]+)`")
@@ -60,7 +60,7 @@ def section_rows(path: Path):
     inside = False
     for number, line in enumerate(lines, 1):
         if line.startswith("## "):
-            inside = line.strip() == SECTION
+            inside = bool(SECTION.match(line))
             continue
         if not inside or not line.startswith("|"):
             continue
@@ -72,6 +72,8 @@ def section_rows(path: Path):
 
 def check_playbook(path: Path, cache: dict[Path, set[str]]) -> list[str]:
     problems: list[str] = []
+    if not any(SECTION.match(line) for line in path.read_text(encoding="utf-8").splitlines()):
+        problems.append(f"{path.name}: no Commands By Platform section to check")
     for number, cells in section_rows(path):
         pages = LINK.findall(cells[0])
         if not pages:

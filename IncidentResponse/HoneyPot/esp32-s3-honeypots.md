@@ -1,11 +1,18 @@
-# ESP32-S3 Honeypots: ShadowSentry S3 and HoneyMire
+# 🍯 ESP32-S3 Honeypots: ShadowSentry S3 & HoneyMire
 
 _Last reviewed: 2026-10-31 · Based on upstream repositories; not hardware validated_
+
+**⚡ Jump to:** [4. Field Validation Checklist](#-4-field-validation-checklist)
 
 > [!CAUTION]
 > These community firmware projects emulate attack surfaces and may record **real usernames/passwords, commands, IP/MAC addresses and session artifacts**. Use only on networks you own or are authorized to monitor. Do not use personal/production passwords as test data. Restrict management, isolate outbound connections, and validate security claims before treating the hardware as a trusted sensor.
 
-## Projects and their different strengths
+## 🎯 Purpose
+
+Compare the ShadowSentry S3 and HoneyMire projects, and set one up on isolated hardware.
+
+<a id="projects-and-their-different-strengths"></a>
+## 🚨 Projects & Their Different Strengths
 
 | Project | Supported ESP32-S3 | Detection features | Export path | Important limitation |
 | --- | --- | --- | --- | --- |
@@ -37,7 +44,8 @@ flowchart LR
 
 *Conceptual integration map based on the upstream project documentation. The HoneyMire-to-Wazuh route is a proposed bridge, not a built-in sensor integration. Keep dashboards isolated: ShadowSentry's plain-HTTP admin path is not encrypted, and HoneyMire documents a LAN authentication-bypass behavior.*
 
-## 1. ShadowSentry S3: installation on isolated test hardware
+<a id="1-shadowsentry-s3-installation-on-isolated-test-hardware"></a>
+## 🧪 1. ShadowSentry S3: Installation On Isolated Test Hardware
 
 Source: [Rdx1S/ShadowSentryS3](https://github.com/Rdx1S/ShadowSentryS3); [ESP-IDF for S3](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/).
 
@@ -61,7 +69,7 @@ Replace /dev/ttyACM0 with your device's real serial port. Inspect and pin an ups
 
 The project advertises a dashboard on HTTP port 9999 and WebSocket port 9998. **HTTP Basic authentication on plain HTTP is not transport encryption**, so put the management UI behind access controls and trusted management-only routing; never forward those ports to the internet. Verify any enabled GeoIP/Telegram enrichment exports and their data/privacy effects.
 
-### About its Wi-Fi deauth detection claim
+### About Its Wi-Fi Deauth Detection Claim
 
 ShadowSentry documents two signals: its own Wi-Fi disconnection reason reports and promiscuous monitoring of some management traffic on its **associated channel**. That may produce useful anomalies, but:
 
@@ -72,7 +80,8 @@ ShadowSentry documents two signals: its own Wi-Fi disconnection reason reports a
 
 For stronger verification, correlate with [packet-level analysis](../../Documentation/wifi-deauthentication-detection.md), [Kismet + Wazuh](../IDS%26IPS/kismet-wazuh-wireless-lab.md), [nzyme + Wazuh](../IDS%26IPS/nzyme-wazuh-integration.md) and AP/controller logs.
 
-## 2. HoneyMire on ESP32-S3: deployment and structured reporting
+<a id="2-honeymire-on-esp32-s3-deployment-and-structured-reporting"></a>
+## 📦 2. HoneyMire On ESP32-S3: Deployment & Structured Reporting
 
 Upstream [HoneyMire sensor README](https://github.com/HoneyMire/HoneyMire-Sensor-ESP32) documents the following target environments:
 
@@ -97,7 +106,8 @@ HoneyMire's documentation lists an initial setup access point and **default dash
 
 The [HoneyMire Protocol](https://github.com/HoneyMire/HoneyMire-Protocol) specifies a versioned structured event exchange for a **self-hosted Hub**, as well as ESP32 and Go sensors. For Wazuh, a trustworthy integration should authenticate and validate upstream Hub records, redact sensitive fields, and export **normalized JSONL** on a Linux relay that has a Wazuh agent. The firmware's local /api/attacks feed is documented but should **not** be polled over a shared, unencrypted LAN just to send events into Wazuh.
 
-## 3. Wazuh: integration readiness matrix
+<a id="3-wazuh-integration-readiness-matrix"></a>
+## 🔀 3. Wazuh: Integration Readiness Matrix
 
 | Sensor | Safe default | Future integration if justified |
 | --- | --- | --- |
@@ -109,7 +119,8 @@ The [HoneyMire Protocol](https://github.com/HoneyMire/HoneyMire-Protocol) specif
 
 The [Wazuh honeypot guide](./wazuh-honeypot-integration.md) covers actual OpenCanary/Cowrie native JSON events and a safe minimal custom-ESP32 telemetry path.
 
-## 4. Field validation checklist
+<a id="4-field-validation-checklist"></a>
+## ✅ 4. Field Validation Checklist
 
 - Is firmware release/commit pinned, with build instructions matching flash/PSRAM hardware?
 - Does the decoy VLAN prevent connections to PVE, NAS, controller admin, Wazuh API, and production resources?

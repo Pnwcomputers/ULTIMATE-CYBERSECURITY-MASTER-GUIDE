@@ -1,4 +1,4 @@
-# OpenBSD Networking CLI
+# ⌨️ OpenBSD Networking CLI
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
@@ -6,14 +6,21 @@
 
 _Last reviewed: 2026-12-11_
 
-[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+**⚡ Jump to:** [Inspection Cheat Sheet](#️-inspection-cheat-sheet) · [Commands That Change State](#️-commands-that-change-state)
 
 > [!NOTE]
 > Documentation review against OpenBSD 8.0. The manual-page site became unreachable during the review, so most text was read from the manual sources in the official OpenBSD source mirror (the development branch) and from the FAQ. Small differences from the 8.0 release pages are possible. Nothing was executed. A second pass on 2026-12-12 re-read the `pfctl`, `pf.conf`, `ifconfig`, `ipsecctl`, `ikectl`, `ospfctl`, `rcctl`, `netstart` and `sysctl` manual sources from the same mirror.
 
+[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+
+## 🎯 Purpose
+
+Give inspection commands and a safe approach to configuration changes for OpenBSD routers and firewalls.
+
 Scope: OpenBSD as a router, firewall or routing daemon host: `ifconfig`, `route`, PF, and OpenBGPD and OpenOSPFD. PF rule design is covered in the [OpenBSD PF firewall guide](../../IncidentResponse/Firewalls/openbsd_pf.md). FreeBSD-based appliances have their own pages: [pfSense](pfsense.md) and [OPNsense](opnsense.md), whose PF has diverged from OpenBSD's.
 
-## Inspection Cheat Sheet
+<a id="inspection-cheat-sheet"></a>
+## ⌨️ Inspection Cheat Sheet
 
 | Command | Purpose |
 |---|---|
@@ -63,7 +70,8 @@ Scope: OpenBSD as a router, firewall or routing daemon host: `ifconfig`, `route`
 
 Persistent configuration files: `/etc/hostname.IF` for each interface, `/etc/mygate` for default gateways, `/etc/pf.conf`, `/etc/sysctl.conf`, `/etc/bgpd.conf` and `/etc/ospfd.conf`.
 
-## Configuration Model & Change Control
+<a id="configuration-model--change-control"></a>
+## 🛡️ Configuration Model & Change Control
 
 Runtime and persistent configuration are separate.
 
@@ -82,7 +90,8 @@ A runtime change is lost at reboot unless the file is also edited, and a file ed
 pfctl -nf /etc/pf.conf
 ```
 
-## Commands That Change State
+<a id="commands-that-change-state"></a>
+## ⌨️ Commands That Change State
 
 > [!CAUTION]
 > None of these belongs in a read-only review. `pfctl -d` and `pfctl -F all` remove the firewall's protection.
@@ -100,17 +109,20 @@ pfctl -nf /etc/pf.conf
 | `bgpctl reload` | Reloads the BGP daemon configuration |
 | `ospfctl fib decouple` | Removes learned routes from the kernel table; the manual warns this can cause routing loops |
 
-## Backup & Rollback
+<a id="backup--rollback"></a>
+## ♻️ Backup & Rollback
 
 - There is no commit or rollback command. Copy a file before editing it, and keep a console session open while loading PF rules remotely.
 - The daily `security` script keeps `.current` and `.backup` copies under `/var/backups` of files listed in `/etc/changelist`, including `pf.conf`, `sysctl.conf`, `bgpd.conf` and `ospfd.conf`. For `/etc/hostname.*` it stores only checksums, not content.
 - A common safeguard when loading rules over SSH is a scheduled reload of the previous file that is cancelled once access is confirmed. Test that pattern in a lab first.
 
-## Automation
+<a id="automation"></a>
+## 🤖 Automation
 
 There is no configuration API. `bgpctl -j` produces JSON and `bgpctl show metrics` produces OpenMetrics output. Everything else is text over SSH; keep parsers tolerant and treat a parse failure as unknown state.
 
-## Pitfalls
+<a id="pitfalls"></a>
+## 🚫 Pitfalls
 
 - In PF the **last** matching rule decides, unless a rule uses `quick`. This is the opposite of first-match firewalls and ACLs.
 - Translation is different in one respect: a `match` rule with `nat-to` or `rdr-to` rewrites the packet as soon as it matches, and the rules after it see the translated address.
@@ -120,7 +132,8 @@ There is no configuration API. `bgpctl -j` produces JSON and `bgpctl show metric
 - After `bgpctl reload`, changes to IPsec and TCP MD5 settings apply only when the session resets.
 - OpenBSD 8.0 stopped `pfctl -s all` from printing the operating-system fingerprint list, which changes the size and shape of saved output.
 
-## Not Verified
+<a id="not-verified"></a>
+## ⚠️ Not Verified
 
 - Commands to display `veb(4)` learned addresses or `trunk(4)` LACP state.
 - `route -n show -inet6` and the `sysctl` query form are composed from the manual synopsis, not copied from an example.

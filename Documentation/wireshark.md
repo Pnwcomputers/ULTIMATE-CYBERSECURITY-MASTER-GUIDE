@@ -1,25 +1,30 @@
-
 # 🦈 Wireshark Advanced Capture & Protocol Reference
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](README.md)
 <!-- /networking-navigation -->
 
-**Section index:** [Technical Documentation](README.md)
+**⚡ Jump to:** [Core Protocol Filters](#️-core-protocol-filters) · [Port-Based Filters](#-port-based-filters) · [IP & Subnet Filters](#-ip--subnet-filters) · [TCP Flag & State Filters](#-tcp-flag--state-filters) · [Security & Threat Detection Filters](#️-security--threat-detection-filters) · [Noise Reduction Filters](#-noise-reduction-filters)
 
 > [!IMPORTANT]
 > **Canonical filter library:** [Wireshark Master Filter List](./wireshark-master-filters.md) · [Field Cheat Sheet](./wireshark-cheatsheet.md) · [133-entry validated filter catalog](./wireshark-filter-catalog.tsv). This existing page remains the **advanced capture/hardware reference**. The examples below contain explanatory comments inside some fenced blocks; paste only the actual filter expression, **not** a comment or a complete block. Filter matches do not prove that an attack occurred. Verify remote capture commands and hardware features before use.
 
+**Section index:** [Technical Documentation](README.md)
+
 ## 🎯 Purpose
+
 Comprehensive Wireshark display and capture filter reference for network analysis, security operations, threat hunting, and protocol-specific capture (Bluetooth/BLE, Zigbee, WiFi, remote SSH streaming).
 
 ## ⚙️ Function
+
 Organized by filter type: core protocol filters, port-based filters, IP/subnet filters, TCP flag and state analysis, security/threat detection patterns, noise reduction, remote SSH-to-Wireshark streaming, BLE/Bluetooth capture, Zigbee, MikroTik RouterOS sniffer, OpenWRT/tcpdump, and ready-to-paste starter filter sets for common scenarios.
 
 ## 🏆 Goal
+
 Serve as a field reference for copy-paste-ready Wireshark filters during live network analysis, security assessments, and lab exercises - reducing time spent looking up syntax during active captures.
 
 ## 📋 When To Use
+
 - Live packet analysis during penetration tests or incident response
 - Analyzing brute-force/exfiltration traffic from tools like Bjorn (blue-team detection)
 - Capturing and inspecting BLE, Bluetooth, or Zigbee traffic alongside hardware tools
@@ -38,11 +43,11 @@ Serve as a field reference for copy-paste-ready Wireshark filters during live ne
 
 </div>
 
----
-
 ## 📑 Table Of Contents
 
 - [Overview](#-overview)
+- [Integrated Defensive Workflows: Wireless, DNS, MITM, VLANs & LAN TAPs](#️-integrated-defensive-workflows-wireless-dns-mitm-vlans--lan-taps)
+- [Capture Visibility & Filter Order](#-capture-visibility--filter-order)
 - [Capture Methods](#-capture-methods)
 - [Core Protocol Filters](#️-core-protocol-filters)
 - [Port-Based Filters](#-port-based-filters)
@@ -50,7 +55,7 @@ Serve as a field reference for copy-paste-ready Wireshark filters during live ne
 - [TCP Flag & State Filters](#-tcp-flag--state-filters)
 - [Security & Threat Detection Filters](#️-security--threat-detection-filters)
 - [Noise Reduction Filters](#-noise-reduction-filters)
-- [Remote Capture via SSH](#️-remote-capture-via-ssh)
+- [Remote Capture Via SSH](#️-remote-capture-via-ssh)
 - [BLE & Bluetooth Capture](#-ble--bluetooth-capture)
 - [Zigbee Capture](#️-zigbee-capture)
 - [MikroTik RouterOS Sniffer](#-mikrotik-routeros-sniffer)
@@ -59,8 +64,9 @@ Serve as a field reference for copy-paste-ready Wireshark filters during live ne
 - [Security & Legal Disclaimer](#️-security--legal-disclaimer)
 - [Contributing](#-contributing)
 - [Resources](#-resources)
-
----
+- [Document Info](#-document-info)
+- [Best Practices Summary](#-best-practices-summary)
+- [See Also](#-see-also)
 
 ## 🧭 Overview
 
@@ -78,11 +84,12 @@ This document provides a **comprehensive Wireshark filter reference** compiled f
 
 ---
 
-### Focused Wi-Fi deauthentication analysis
+### Focused Wi-Fi Deauthentication Analysis
 
 For a protocol-level explanation of legitimate 802.11 disconnects versus forged deauthentication/disassociation, PMF, monitor-mode requirements, and passive detection filters, see the [Wi-Fi Deauthentication Detection Guide](./wifi-deauthentication-detection.md). An Ethernet or managed-mode capture typically cannot show raw 802.11 management frames.
 
-## Integrated Defensive Workflows: Wireless, DNS, MITM, VLANs & LAN TAPs
+<a id="integrated-defensive-workflows-wireless-dns-mitm-vlans--lan-taps"></a>
+## 🛡️ Integrated Defensive Workflows: Wireless, DNS, MITM, VLANs & LAN TAPs
 
 **Case-oriented companion:** [Wireshark Defensive Investigations](./wireshark-defensive-investigations.md) unifies the capture source, expected evidence, display filters, false positives and corrective controls. Use this page for advanced capture syntax and the [Master Filter List](./wireshark-master-filters.md) for the canonical filter library.
 
@@ -102,7 +109,8 @@ For a protocol-level explanation of legitimate 802.11 disconnects versus forged 
 
 A [unified Wazuh/Snort/nzyme/NetAlertX detection stack](../IncidentResponse/IDS%26IPS/unified-network-visibility-architecture.md) produces **different types of evidence**. Snort requires a packet feed from an actual monitor source, nzyme uses compatible RF hardware, NetAlertX uses asset discovery and Wazuh receives normalized endpoint/sensor logs. A raw Wireshark capture should be retained and hashed where authorized, with explicit source/channel/VLAN and event timestamp. The [NetAlertX guide](./netalertx-device-discovery-monitoring.md) and [device-inventory comparison](./network-device-discovery-comparison.md) explain why a newly observed MAC address is not proof of an intruder.
 
-## Capture Visibility & Filter Order
+<a id="capture-visibility--filter-order"></a>
+## 🚨 Capture Visibility & Filter Order
 
 ![Wireshark process distinguishing interface or TAP capture visibility, optional capture filters, saved packet evidence, non-destructive display filters and analyst interpretation](../assets/diagrams/wireshark-capture-display-boundaries.svg)
 
@@ -121,8 +129,6 @@ Before filtering, choose the right capture mode for your scenario. The [Wireshar
 | **Remote SSH capture** | Live stream from router or remote device into Wireshark | See [Remote Capture](#️-remote-capture-via-ssh) section |
 
 > ✅ **Tip:** Select promiscuous mode for a wired interface when needed, but remember that it cannot expose switched traffic the port never receives. For raw 802.11 frames, use monitor mode only when the adapter, driver, and OS support it; the capture remains limited to the tuned channel.
-
----
 
 ## 🗂️ Core Protocol Filters
 
@@ -163,8 +169,6 @@ zbee_nwk               # Zigbee network layer
 zbee_zcl               # Zigbee cluster library (application layer)
 ```
 
----
-
 ## 🔌 Port-Based Filters
 
 ```wireshark
@@ -202,8 +206,6 @@ tcp.srcport == 443
 | 3389 | RDP | `tcp.port == 3389` |
 | 8291 | MikroTik Winbox | `tcp.port == 8291` |
 
----
-
 ## 🌐 IP & Subnet Filters
 
 ```wireshark
@@ -228,8 +230,6 @@ ip.addr == 192.168.1.10 && ip.addr == 192.168.1.20
 # Sources not inside three RFC1918 ranges (still includes loopback, link-local, multicast, etc.)
 !(ip.src == 10.0.0.0/8) && !(ip.src == 172.16.0.0/12) && !(ip.src == 192.168.0.0/16)
 ```
-
----
 
 ## 🚩 TCP Flag & State Filters
 
@@ -258,8 +258,6 @@ tcp.analysis.duplicate_ack
 # Zero window - receiver buffer full (performance issue)
 tcp.analysis.zero_window
 ```
-
----
 
 ## 🛡️ Security & Threat Detection Filters
 
@@ -298,8 +296,6 @@ arp.opcode == 2
 dns.qry.name.len > 50
 ```
 
----
-
 ## 🔇 Noise Reduction Filters
 
 Use these to strip background chatter and focus on relevant traffic.
@@ -330,9 +326,7 @@ ip.src == 192.168.1.0/24 && !(ip.dst == 192.168.1.0/24)
 (tcp || udp) && !(dhcp || nbns || ssdp || mdns || stp || arp)
 ```
 
----
-
-## 🖥️ Remote Capture via SSH
+## 🖥️ Remote Capture Via SSH
 
 > [!WARNING]
 > Redirected SSH PCAP streams must stay **byte-for-byte binary**, and remote shell startup messages can corrupt them. **PowerShell 7.4+** has different native-command byte-stream behavior than Windows PowerShell 5.1; do not rely on a legacy PowerShell text pipeline for binary PCAP capture. Prefer supported extcap/SSH remote capture, or collect with tcpdump on the sensor and transfer the file as a binary artifact. Pin the interface, exclude only *appropriate* management traffic, and limit duration and file size.
@@ -361,7 +355,7 @@ Use [PowerShell 7.4 or later](https://learn.microsoft.com/en-us/powershell/modul
 ssh.exe capture-user@192.0.2.10 "tcpdump -i eth0 -U -s0 -c 1000 -w -" | & 'C:\Program Files\Wireshark\Wireshark.exe' -k -i -
 ```
 
-### Save to File Instead
+### Save To File Instead
 
 ```bash
 # Save a bounded remote capture locally (maximum about 30 MiB total; collect only in authorized scope)
@@ -370,8 +364,6 @@ scp root@192.168.1.1:/tmp/capture.pcap* /tmp/
 ```
 
 > ✅ **Note:** `-U` flushes each packet immediately (required for live streaming). `-s0` captures the full packet without truncation.
-
----
 
 ## 📶 BLE & Bluetooth Capture
 
@@ -415,8 +407,6 @@ btatt
 bthci_cmd || bthci_evt
 ```
 
----
-
 ## 🕸️ Zigbee Capture
 
 ### Hardware & Capture Tools
@@ -449,8 +439,6 @@ wpan.dst_pan == 0x1234
 ```
 
 > ✅ **Tip:** Go to **Analyze → Decode As → IEEE 802.15.4** to decode Zigbee frames. Add your Zigbee network (and link) key under **Edit → Preferences → Protocols → ZigBee → Pre-configured Keys** (the IEEE 802.15.4 Decryption Keys table is for MAC-layer security such as Thread).
-
----
 
 ## 🔧 MikroTik RouterOS Sniffer
 
@@ -528,8 +516,6 @@ RouterOS has a built-in packet sniffer with its own syntax, separate from Wiresh
 /log print file=traffic-log
 ```
 
----
-
 ## 📋 OpenWRT & tcpdump Reference
 
 ```bash
@@ -558,8 +544,6 @@ tcpdump -r /tmp/capture.pcap -n | awk '{print $3}' | sort | uniq -c | sort -rn
 ssh root@192.168.8.1 "tcpdump -i br-lan -U -s0 -w -" | wireshark -k -i -
 ```
 
----
-
 ## ⚡ Minimum Starter Filter Sets
 
 Ready-to-paste filters for common scenarios.
@@ -574,11 +558,9 @@ Ready-to-paste filters for common scenarios.
 | **WPA handshake capture** | `eapol` |
 | **BLE security assessment** | `btle \|\| smp \|\| btatt` |
 
----
-
 ## ⚠️ Security & Legal Disclaimer
 
-### 🔴 CRITICAL: Authorized Use Only
+### 🔴 Critical: Authorized Use Only
 
 ```
 ⚠️ IMPORTANT: AUTHORIZED USE ONLY ⚠️
@@ -633,13 +615,11 @@ Professional Standards:
 • Consult legal counsel when uncertain about scope
 ```
 
----
-
 ## 🤝 Contributing
 
 We welcome contributions from security professionals, researchers, and practitioners.
 
-#### Contribution Guidelines
+### Contribution Guidelines
 
 **To Submit Additions or Corrections:**
 1. Fork the repository
@@ -671,8 +651,6 @@ Tips, caveats, hardware requirements
 - ✅ Authorization requirements noted where applicable
 - ✅ Hardware or plugin dependencies documented
 
----
-
 ## 📚 Resources
 
 ### Wireshark Documentation
@@ -702,8 +680,6 @@ Tips, caveats, hardware requirements
 - [🔍 OSINT Resources](../OSINT/README.md)
 - [✅ Security Checklists](../Checklists/README.md)
 
----
-
 ## 📊 Document Info
 
 ```
@@ -713,8 +689,6 @@ Tips, caveats, hardware requirements
 👥 Maintained by: Pacific Northwest Computers (PNWC)
 📝 Status:       Active
 ```
-
----
 
 ## 🎓 Best Practices Summary
 
@@ -744,6 +718,7 @@ Tips, caveats, hardware requirements
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [hcxtoolshashcat.md](hcxtoolshashcat.md) - hcxpcapngtool for converting WiFi captures to Hashcat format; Wireshark for verifying the EAPOL frames
 - [Aircrack-ng_Commands.md](Aircrack-ng_Commands.md) - Aircrack-ng captures the .cap files that Wireshark can open and analyze
 - [bjorn_pi.md](bjorn_pi.md) - Bjorn's brute-force and exfiltration traffic is exactly what Wireshark blue-team exercises analyze

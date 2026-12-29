@@ -1,4 +1,4 @@
-# Pathfinding, Routing & Graph Algorithms
+# 🌐 Pathfinding, Routing & Graph Algorithms
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](./README.md)
@@ -6,7 +6,12 @@
 
 [Algorithm Index](./README.md) | [Foundations](./foundations-and-complexity.md) | [Offline Labs](./labs.md)
 
-## Why Routes Are Graph Problems
+## 🎯 Purpose
+
+Show how routes, attack paths and dependencies become graph problems, and which algorithms solve them.
+
+<a id="why-routes-are-graph-problems"></a>
+## 🌐 Why Routes Are Graph Problems
 
 Represent intersections, routers, services, or dependencies as **vertices** (nodes), and connections as **edges**. Edges may have a weight: distance, configured administrative cost, latency estimate, financial cost, or risk score. A path's total weight is often the sum of its edges. **The shortest weighted path is not necessarily the fastest real-world path.** That depends on how weights were chosen and how quickly measurements change.
 
@@ -16,7 +21,8 @@ A road network may be directed, have one-way restrictions, turn costs, road clos
 
 *Original illustrative graph; the highlighted path is minimum **configured cost**, not measured network latency. OSPF's SPF and BGP's policy-driven selection are separate concepts.*
 
-## Hands-On Graph: Choosing A Route
+<a id="hands-on-graph-choosing-a-route"></a>
+## 🔀 Hands-On Graph: Choosing A Route
 
 Consider this **invented, directed** weighted graph (all weights are nonnegative):
 
@@ -85,7 +91,8 @@ A* orders candidate vertices by **f(n) = g(n) + h(n)**, where g(n) is the best k
 | Topological sort | Order tasks in a directed acyclic graph (DAG) | Cycles mean no topological order exists |
 | Minimum spanning tree (Prim/Kruskal) | Lowest-total-weight tree connecting an undirected graph | **Not** the same as shortest path between selected nodes |
 
-## Routing Protocols Are Not Interchangeable Algorithms
+<a id="routing-protocols-are-not-interchangeable-algorithms"></a>
+## 🌐 Routing Protocols Are Not Interchangeable Algorithms
 
 ### OSPF: Link-State Routing & SPF
 
@@ -121,7 +128,8 @@ References: [BGP-4 RFC 4271](https://www.rfc-editor.org/rfc/rfc4271.html), [RPKI
 | SDN path computation | Controller-aware topology and constraints | Controller state can be stale or incomplete |
 | Spanning Tree Protocol (STP) | Preventing Layer 2 switching loops | Not a shortest-latency routing solution |
 
-## Defensive Lab: Understand A Path Change
+<a id="defensive-lab-understand-a-path-change"></a>
+## 🧪 Defensive Lab: Understand A Path Change
 
 Use a four-node graph with weighted edges and compare calculated shortest paths before and after increasing one edge's cost. Record expected route changes. Then compare the abstract model with observations from an **authorized** network:
 - router configuration/route tables, not assumptions about the vendor's implementation;
@@ -131,7 +139,8 @@ Use a four-node graph with weighted edges and compare calculated shortest paths 
 
 **Safety:** Do not alter routing cost or neighbor authentication in a production network just to reproduce a lab. Use an isolated simulated topology, saved snapshots, and a rollback plan.
 
-## Parallels With Cryptographic Trust
+<a id="parallels-with-cryptographic-trust"></a>
+## 🔐 Parallels With Cryptographic Trust
 
 **Both routing and public-key infrastructure can be represented as graphs, but their acceptance rules differ.** Dijkstra minimizes a chosen path cost; certificate path validation checks certificate signatures, trust anchors, names, time validity, permitted uses and policy constraints. No shortest-path algorithm can replace these security validations. See [Cryptography & Trust Graphs](./cryptography-parallels.md#3-network-graphs-versus-trust-graphs) and the repository's [Applied Cryptography](../Cryptography/applied-crypto.md).
 

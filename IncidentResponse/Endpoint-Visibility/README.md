@@ -83,14 +83,14 @@ Instrument hosts as a **SQL-queryable** surface. Covers installation (with the m
 
 ---
 
-### Starred Companion Tools For One-time Windows Audits
+### Starred Companion Tools For One-Time Windows Audits
 
 - [DAT — dag's Audit Tool](https://github.com/dagnazty/DAT) — PowerShell inventory of Windows hardware, accounts, services, networking, updates, Defender and event-log information. Check the script, permissions and sensitive output handling before using it on a client machine.
 - [PNWC SystemTester](https://github.com/Pnwcomputers/SystemTester) — your portable Windows/Sysinternals diagnostic and malware-triage toolkit; useful for technician baselines and pre/post-repair reports. A clean diagnostic run does **not** prove the absence of compromise.
 
 These tools produce point-in-time observations. Use the deployment workflow below to verify ongoing collection.
 
-### Post-assessment Workstation Provisioning (Different Phase)
+### Post-Assessment Workstation Provisioning (Different Phase)
 
 [PNWC DeployWorkstation](https://github.com/Pnwcomputers/DeployWorkstation) automates Windows application provisioning, updates and removal of selected preinstalled software. It belongs in an **approved deployment or rebuild workflow after** investigation, required evidence preservation and recovery planning—not in live malware triage. Test change lists on a disposable VM, obtain customer approval for removals and keep rollback/restore options available.
 

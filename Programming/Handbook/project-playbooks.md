@@ -1,18 +1,24 @@
-# Applied Engineering Playbooks: Security, IT Automation, Firmware & Repositories
+# 🛡️ Applied Engineering Playbooks: Security, IT Automation, Firmware & Repositories
 
 **Advanced handbook:** [Compiler optimization & build caching](compiler-optimization-and-caching.md) · [Automated release engineering](release-engineering.md) · [Specification & test-driven AI](spec-and-test-driven-ai.md).
 
 [Handbook](README.md) · [Templates](project-templates.md) · [Testing and delivery](../testing-and-delivery.md)
 
+## 🎯 Purpose
+
+Give starting profiles for common project types, from security tools to ESP32 firmware.
+
 Generic project profiles, not claims that any particular external project implements these features.
 
-## Defensive security tool
+<a id="defensive-security-tool"></a>
+## 🛡️ Defensive Security Tool
 
 Example: a read-only log parser emitting schema-versioned JSON and a readable summary. Define authorized inputs, maximum file and record size, output destinations and retention. Separate parser from output writer; validate timestamps and malformed records; distinguish incomplete collection from no findings.
 
 Acceptance gates: known positive/negative fixtures, malformed and oversized input, permission failures, exit-code contract, stable schema, no live target required. See [existing programs](../complete-programs.md) and [CLI labs](../../Data-Engineering/CLI-Programming/README.md).
 
-## Workstation deployment and system diagnostics
+<a id="workstation-deployment-and-system-diagnostics"></a>
+## 🩹 Workstation Deployment & System Diagnostics
 
 Use plan/apply/verify with diagnostic-only, selected-component and complete profiles. Detect OS/architecture, reject unsupported platforms, verify prerequisites, preserve configuration. Pin or record reviewed package versions and verify origin. Separate application environments and privileges.
 
@@ -30,13 +36,15 @@ flowchart TD
 
 Acceptance gates: supported OS matrix, partial-install recovery, rerun without duplicate changes, config preservation, diagnostic report on permission denial, version inventory, smoke tests, documented uninstall and rollback limits. Snapshot a disposable VM; not every operation is reversible. Distinguish unsupported, skipped, failed and passed diagnostics.
 
-## Business automation
+<a id="business-automation"></a>
+## 🤖 Business Automation
 
 Example: synthetic service request becomes a draft response and appointment proposal. Validate sender/schema; store secrets in approved storage and use narrow scopes. Separate drafting from irreversible send/book actions. For delayed operations recheck availability and authorization.
 
 Acceptance gates: duplicate delivery, missing fields, unavailable API, rate limits, retry-safe writes, timezone conversion, redacted error logging, manual override and audit trail. Persist idempotency keys with enough state to reconcile a crash after a provider accepted a request.
 
-## ESP32-S3 firmware and storage devices
+<a id="esp32-s3-firmware-and-storage-devices"></a>
+## 🗄️ ESP32-S3 Firmware & Storage Devices
 
 Separate transport (USB/BLE), storage, authorization state, UI and hardware adapters. Model locked, unlocking, read-only, read-write and error states; define allowed transitions and fail-closed behavior. Read-only mode must prevent writes at the relevant device/storage interface, not just disable a UI control. Test host requests, disconnects and resets. Firmware write protection is not certification as a forensic write blocker.
 
@@ -61,7 +69,8 @@ Set the target deliberately in a new project: idf.py set-target can regenerate s
 
 ESP-IDF OTA rollback requires suitable partition layout and configuration. A new image must pass required health checks before confirmation; follow the exact SDK version's OTA documentation. Secure boot, flash encryption, eFuse changes and key provisioning can be irreversible or constrain recovery: validate on dedicated hardware before production provisioning. Never log unlock credentials or keys.
 
-## Multiple repositories
+<a id="multiple-repositories"></a>
+## 💡 Multiple Repositories
 
 Keep milestones per releasable outcome and a dependency map. Separate branches/worktrees; specify interface version, fixtures, ownership, migration and release order. Test compatibility before declaring integrated release. Prefer a small shared contract over copying entire utilities. Review PR status and required checks before merge.
 

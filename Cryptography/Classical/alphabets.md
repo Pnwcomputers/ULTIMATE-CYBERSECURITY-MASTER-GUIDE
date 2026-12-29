@@ -9,8 +9,6 @@ _Last reviewed: 2026-11-20_
 
 [← Leetspeak (1337)](leetspeak.md) · [🏠 Classical Index](README.md) · [Classical Ciphers →](ciphers.md)
 
-Unicode styled alphabets, upside-down text, homoglyphs, and signal/tactile/machine encodings (Morse, NATO, Braille, ASCII).
-
 **On this page:**
 
 - [Unicode Styled Alphabets](#unicode-styled-alphabets)
@@ -18,9 +16,14 @@ Unicode styled alphabets, upside-down text, homoglyphs, and signal/tactile/machi
 - [Homoglyphs](#homoglyphs)
 - [Signal, Tactile and Machine Alphabets](#signal-tactile-and-machine-alphabets)
 
----
+## 🎯 Purpose
 
-## Unicode Styled Alphabets
+Look up styled, look-alike, signal, tactile and machine alphabets in one place.
+
+Unicode styled alphabets, upside-down text, homoglyphs, and signal/tactile/machine encodings (Morse, NATO, Braille, ASCII).
+
+<a id="unicode-styled-alphabets"></a>
+## 🔐 Unicode Styled Alphabets
 
 Many "fancy text" generators do not change fonts at all. They swap ASCII letters for *different Unicode code points* that happen to render as styled letters, mostly from the **Mathematical Alphanumeric Symbols** block (U+1D400–U+1D7FF), the **Enclosed Alphanumerics** blocks, and the **Halfwidth and Fullwidth Forms** block.
 
@@ -67,9 +70,8 @@ Many "fancy text" generators do not change fonts at all. They swap ASCII letters
 
 > **Accessibility warning:** Screen readers often read these characters by name ("mathematical fraktur capital H…") or skip them entirely. Avoid styled Unicode in usernames, headings or anything people need to read with assistive tech.
 
----
-
-## Upside-Down Text
+<a id="upside-down-text"></a>
+## 🔐 Upside-Down Text
 
 Flipped text maps each lowercase letter to a character that looks like it rotated 180°, then **reverses the string** so it reads correctly when the screen is turned over.
 
@@ -85,9 +87,8 @@ Flipped text maps each lowercase letter to a character that looks like it rotate
 
 Several letters (l, o, s, x, z) are already rotationally symmetric, and some map to each other in pairs (b↔q, d↔p, n↔u).
 
----
-
-## Homoglyphs
+<a id="homoglyphs"></a>
+## 🔐 Homoglyphs
 
 Homoglyphs are characters from different scripts that render **identically or nearly identically**. Unlike leet, they are meant to be *indistinguishable*, which makes them a phishing and filter-evasion tool rather than a style.
 
@@ -139,9 +140,8 @@ flowchart LR
 
 See [Security Relevance](security.md) for detection and defense.
 
----
-
-## Signal, Tactile and Machine Alphabets
+<a id="signal-tactile-and-machine-alphabets"></a>
+## 🔐 Signal, Tactile & Machine Alphabets
 
 These are *encodings*, not ciphers. They have no key and are meant to be decoded by anyone; they appear constantly in CTFs and puzzles.
 

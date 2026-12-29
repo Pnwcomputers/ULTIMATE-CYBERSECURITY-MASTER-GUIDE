@@ -1,19 +1,27 @@
-# Security API Catalog and Integration Cookbook
+# 🔗 Security API Catalog & Integration Cookbook
 
 **Reviewed:** November 20, 2026. **Scope:** APIs relevant to authorized OSINT, vulnerability prioritization, incident response, external asset discovery, web/API testing and data pipelines.
 
-[Documentation](README.md) · [OSINT](../OSINT/README.md) · [Incident response](../IncidentResponse/README.md) · [Data ingestion](../Data-Engineering/Phase2/api_file_ingestion.md) · [Repository](../README.md)
+**⚡ Jump to:** [Read-Only Command Cookbook](#️-read-only-command-cookbook)
 
 > [!IMPORTANT]
 > The list below is **curated from** [public-apis/public-apis](https://github.com/public-apis/public-apis), not a full import. Listing an API does not establish live availability, a free tier, permission to scan, or suitability for customer information. Pricing, credentials, quotas, schemas, product restrictions and privacy terms can change. Check official provider terms and docs before use. Never submit customer data or private indicators to public scan/sandbox services without approval.
 
-## Source selection and integration status
+[Documentation](README.md) · [OSINT](../OSINT/README.md) · [Incident response](../IncidentResponse/README.md) · [Data ingestion](../Data-Engineering/Phase2/api_file_ingestion.md) · [Repository](../README.md)
+
+## 🎯 Purpose
+
+List security APIs by task, and show how to call them safely.
+
+<a id="source-selection-and-integration-status"></a>
+## 🔀 Source Selection & Integration Status
 
 The source directory is [MIT licensed](https://github.com/public-apis/public-apis/blob/master/LICENSE); each service has its own usage restrictions. Descriptions, triage steps and request examples below are independently written and linked to official providers. When the upstream directory points to a paid wrapper, obsolete feed or unclear authentication model, prefer the canonical source.
 
 **Existing in repo** means PNWC docs/scripts already reference the provider—not that a live API test passed. **Reference** means a candidate for a future integration, not that a key, scheduler, or connector exists. **Official companion** means an authoritative API/feed included alongside the directory's entry.
 
-## Threat-intelligence APIs
+<a id="threat-intelligence-apis"></a>
+## 🎯 Threat-Intelligence APIs
 
 | API | Security workflow | Integration status | Official documentation |
 | --- | --- | --- | --- |
@@ -32,7 +40,8 @@ The source directory is [MIT licensed](https://github.com/public-apis/public-api
 
 Related: [OSINT toolkit](../OSINT/OSINT_TOOLS_CATALOG.md) · [Threat intelligence AgentFlow](../AI/AnythingLLM/flow-threat_intel.md) · [SIEM](../IncidentResponse/SIEM/README.md) · [IDS/IPS](../IncidentResponse/IDS%26IPS/readme.md).
 
-## Passive infrastructure and identity-research APIs
+<a id="passive-infrastructure-and-identity-research-apis"></a>
+## 🔑 Passive Infrastructure & Identity-Research APIs
 
 | API | Security workflow | Integration status | Official documentation |
 | --- | --- | --- | --- |
@@ -49,7 +58,8 @@ Use passive, authorized context only. Geolocation is approximate, an exposed soc
 
 Related: [domain/IP recon](../OSINT/scripts/Domain_IP_Recon.md) · [email OSINT](../OSINT/scripts/Email_OSINT.md) · [web security](../WebAppSecurity/README.md).
 
-## Vulnerability management and supply-chain APIs
+<a id="vulnerability-management-and-supply-chain-apis"></a>
+## 🎯 Vulnerability Management & Supply-Chain APIs
 
 | API | Security workflow | Integration status | Official documentation |
 | --- | --- | --- | --- |
@@ -63,7 +73,8 @@ Related: [domain/IP recon](../OSINT/scripts/Domain_IP_Recon.md) · [email OSINT]
 
 Related: [Incident response](../IncidentResponse/README.md) · [Cloud](../Cloud/README.md) · [Containers](../ContainerSecurity/README.md).
 
-## Web API security, DevSecOps and operations
+<a id="web-api-security-devsecops-and-operations"></a>
+## 🛡️ Web API Security, DevSecOps & Operations
 
 | API | Security workflow | Integration status | Official documentation |
 | --- | --- | --- | --- |
@@ -78,11 +89,13 @@ A published OpenAPI specification is **not** permission to test the provider's s
 
 Related: [Web app methodology](../WebAppSecurity/methodology.md) · [API authorization](../WebAppSecurity/api-authorization.md) · [Cloud](../Cloud/README.md) · [Data Engineering](../Data-Engineering/Phase2/api_file_ingestion.md).
 
-## Read-only command cookbook
+<a id="read-only-command-cookbook"></a>
+## ⌨️ Read-Only Command Cookbook
 
 Illustrative commands use public reference records; they have **not** been executed against every current version/service. Requires `curl` and `jq`. Observe provider quotas. Inspect `HTTP` status and JSON error objects before making a verdict.
 
-### DNS and scanning context (no client data)
+<a id="dns-and-scanning-context-no-client-data"></a>
+### DNS & Scanning Context (No Client Data)
 
 ```bash
 # Public example domain; Cloudflare JSON DoH format.
@@ -94,7 +107,7 @@ curl -fsS --get -H 'accept: application/dns-json' \
 curl -fsS 'https://api.greynoise.io/v3/community/8.8.8.8' | jq .
 ```
 
-### Vulnerability intelligence (no API key)
+### Vulnerability Intelligence (No API Key)
 
 ```bash
 curl -fsS --get --data-urlencode 'cveId=CVE-2021-44228' \
@@ -112,7 +125,7 @@ curl -fsS -G -H 'Accept: application/vnd.github+json' \
   'https://api.github.com/advisories' | jq '.[].ghsa_id'
 ```
 
-### Authenticated, read-only indicator context
+### Authenticated, Read-Only Indicator Context
 
 Provide keys through an approved secrets manager/environment, **never**
 include real values in committed files, logs or screenshots. **Caution:**
@@ -138,7 +151,7 @@ curl -fsS -H "x-apikey: ${VT_API_KEY}" \
   | jq '{id:.data.id, reputation:.data.attributes.reputation}'
 ```
 
-### API development lab (synthetic only)
+### API Development Lab (Synthetic Only)
 
 ```bash
 curl -fsS -G --data-urlencode 'case=synthetic-lab' \
@@ -148,7 +161,8 @@ curl -fsS -G --data-urlencode 'case=synthetic-lab' \
 jq '{version:.openapi, paths:(.paths | keys)}' ./approved-openapi.json
 ```
 
-## Recommended API integration contract
+<a id="recommended-api-integration-contract"></a>
+## 💻 Recommended API Integration Contract
 
 1. **Scope and privacy:** record owner, permitted indicator/data types, and whether request data may be disclosed to a third party. A hash is not necessarily anonymous.
 2. **Credentials:** use scoped/rotated keys; never commit an actual `api_keys.conf`. Implement least privilege and redact headers from logs.
@@ -175,12 +189,20 @@ flowchart LR
 
 *Illustrative data flow only; no integration is deployed. Provider results inform triage and do not independently establish that an asset is safe or compromised.*
 
-
-## Source and review boundaries
+<a id="source-and-review-boundaries"></a>
+## ⚠️ Source & Review Boundaries
 
 - Source catalog: [public-apis/public-apis](https://github.com/public-apis/public-apis), [MIT license](https://github.com/public-apis/public-apis/blob/master/LICENSE). Provider APIs have **separate** terms.
 - Priority official sources: [NVD](https://nvd.nist.gov/developers/vulnerabilities), [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), [URLhaus](https://urlhaus.abuse.ch/api/), [VirusTotal](https://docs.virustotal.com/docs/api-overview), [urlscan.io](https://docs.urlscan.io/), [Cloudflare DoH](https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/), [GreyNoise](https://docs.greynoise.io/docs/using-the-greynoise-community-api).
 - **Verification limits:** providers/doc links were reviewed selectively; API live responses, costs, quota entitlements and data-processing terms were not tested across every provider. No account was created, key used, API scheduled, file uploaded or client asset scanned for this change.
+
+## 📎 See Also
+
+- [API & File Ingestion](../Data-Engineering/Phase2/api_file_ingestion.md)
+- [Core OSINT Toolkit](../OSINT/OSINT_TOOLS_CATALOG.md)
+- [ThreatIntelCheck AgentFlow](../AI/AnythingLLM/flow-threat_intel.md)
+- [Domain / IP Recon Investigation Script](../OSINT/scripts/Domain_IP_Recon.md)
+- [Email OSINT Investigation Script](../OSINT/scripts/Email_OSINT.md)
 
 ---
 

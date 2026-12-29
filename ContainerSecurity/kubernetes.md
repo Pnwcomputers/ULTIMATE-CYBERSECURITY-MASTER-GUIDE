@@ -1,5 +1,7 @@
 # ☸️ Kubernetes Security
 
+**Source and visual review:** November 20, 2026. No cluster inspected, commands executed, policies applied or security tests performed. Match documentation and policy versions to the deployed cluster.
+
 > [!CAUTION]
 > **Authorized use only.** The techniques below are for authorized assessment,
 > education, and defensive research. Test only clusters you own or have **explicit
@@ -8,42 +10,42 @@
 
 **Runtime distinction:** The [Docker operations cheat sheet](docker-cli-operations-reference.md) documents Docker Engine/Compose, **not** Kubernetes administration. For Kubernetes-native workloads use the cluster/RBAC controls below, and review your actual container runtime (often containerd) before applying Docker-specific commands.
 
-**Source and visual review:** November 20, 2026. No cluster inspected, commands executed, policies applied or security tests performed. Match documentation and policy versions to the deployed cluster.
-
 ## 🎯 Purpose
+
 Kubernetes security reference - the cluster attack surface, RBAC and Pod Security,
 common attack paths, and hardening.
 
 ## ⚙️ Function
+
 Covers the K8s components and trust boundaries, RBAC, **Pod Security Standards**
 and Pod Security Admission after PodSecurityPolicy removal, secrets, network policy,
 common attack paths, and a hardening baseline mapped to the CIS Kubernetes
 Benchmark and NSA/CISA guidance.
 
 ## 🏆 Goal
+
 Let a reader assess a Kubernetes cluster methodically and recommend concrete
 hardening.
 
 ## 📋 When To Use
+
 - Authorized assessment or hardening of a Kubernetes cluster
 - Looking up K8s attack paths (RBAC abuse, privileged pods, exposed API/kubelet)
 - Building a cluster hardening baseline
 
----
-
 ## 📑 Table Of Contents
 
-- [Cluster Attack Surface](#cluster-attack-surface)
-- [RBAC](#rbac)
-- [Pod Security Standards (PSP is Removed)](#pod-security-standards-psp-is-removed)
-- [Secrets & Network Policy](#secrets--network-policy)
-- [Common Attack Paths](#common-attack-paths)
-- [Hardening & Detection](#hardening--detection)
+- [Cluster Attack Surface](#️-cluster-attack-surface)
+- [RBAC](#-rbac)
+- [Pod Security Standards (PSP Is Removed)](#️-pod-security-standards-psp-is-removed)
+- [Secrets & Network Policy](#-secrets--network-policy)
+- [Common Attack Paths](#️-common-attack-paths)
+- [Hardening & Detection](#-hardening--detection)
 - [Resources](#-resources)
+- [See Also](#-see-also)
 
----
-
-## Cluster Attack Surface
+<a id="cluster-attack-surface"></a>
+## ⚔️ Cluster Attack Surface
 
 - **API server** - the front door; exposed or weakly authenticated API servers are
   a critical risk.
@@ -52,9 +54,8 @@ hardening.
 - **Workloads** - over-privileged pods and service accounts.
 - **Supply chain** - images and admission (see [containers.md](containers.md), [Signing & provenance](signing-and-provenance.md) and [Kubernetes admission, RBAC & NetworkPolicy](kubernetes-admission-rbac-and-network-policy.md)).
 
----
-
-## RBAC
+<a id="rbac"></a>
+## 🔑 RBAC
 
 ![Authentication, API authorization, object admission and runtime restrictions answer distinct questions](../assets/diagrams/kubernetes-security-control-boundaries.svg)
 
@@ -82,9 +83,8 @@ false`); review bindings and effective permissions. A scanner or one `can-i` res
 
 **Canonical reference:** [Kubernetes admission, RBAC & NetworkPolicy](kubernetes-admission-rbac-and-network-policy.md) — this section is a summary. The [admission lab](labs/k8s-admission/README.md) records `kubectl auth can-i` answers and exit codes for a read-only ServiceAccount on a disposable kind cluster ([CI run 46226561778](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46226561778)).
 
----
-
-## Pod Security Standards (PSP is Removed)
+<a id="pod-security-standards-psp-is-removed"></a>
+## ♻️ Pod Security Standards (PSP Is Removed)
 
 > [!IMPORTANT]
 > **PodSecurityPolicy (PSP) was deprecated in Kubernetes 1.21 and removed in 1.25.**
@@ -113,9 +113,8 @@ For requirements beyond PSA, evaluate version-supported validating admission pol
 
 **Canonical reference:** [Kubernetes admission, RBAC & NetworkPolicy](kubernetes-admission-rbac-and-network-policy.md) — this section is a summary. The [admission lab](labs/k8s-admission/README.md) records observed PSA `enforce` and `warn` responses and a ValidatingAdmissionPolicy image allowlist on Kubernetes v1.37.0.
 
----
-
-## Secrets & Network Policy
+<a id="secrets--network-policy"></a>
+## 🔑 Secrets & Network Policy
 
 ![Stored Secret protection, API and workload permissions, and runtime exposure are separate boundaries](../assets/diagrams/kubernetes-security-secret-lifecycle.svg)
 
@@ -129,9 +128,8 @@ Primary references: [Secrets](https://kubernetes.io/docs/concepts/configuration/
 
 **Canonical reference:** [Kubernetes admission, RBAC & NetworkPolicy](kubernetes-admission-rbac-and-network-policy.md) for NetworkPolicy and [Workload identity & secrets](workload-identity-and-secrets.md) for Secrets and ServiceAccount credentials — this section is a summary.
 
----
-
-## Common Attack Paths
+<a id="common-attack-paths"></a>
+## ⚔️ Common Attack Paths
 
 ![A Pod connection needs allowed source egress and destination ingress when those endpoints are isolated, plus network-plugin enforcement](../assets/diagrams/kubernetes-security-network-policy-directions.svg)
 
@@ -146,9 +144,8 @@ For authorized testing, the recurring paths:
 - **Container escape** from a workload to the node (see [containers.md](containers.md)).
 - Tool findings need context: distinguish configuration checks, benchmark coverage, active assessment and runtime observations. Review version compatibility, omissions and false positives.
 
----
-
-## Hardening & Detection
+<a id="hardening--detection"></a>
+## 🚨 Hardening & Detection
 
 - **Access:** strong API-server authn/authz; review anonymous endpoint access and bindings; least-privilege
   RBAC; protect the kubelet.
@@ -176,10 +173,9 @@ Benchmark findings cover supported checks and observed configuration; they do no
 - [OWASP Kubernetes Top 10](https://owasp.org/www-project-kubernetes-top-ten/)
 - [MITRE ATT&CK Containers](https://attack.mitre.org/matrices/enterprise/containers/)
 
----
-
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Container & Kubernetes Security section index
 - [containers.md](containers.md) - container image & runtime security
 - [kubernetes-admission-rbac-and-network-policy.md](kubernetes-admission-rbac-and-network-policy.md) - canonical admission, RBAC and NetworkPolicy guide

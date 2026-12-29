@@ -1,4 +1,8 @@
-# ENHANCED CYBERSECURITY MASTER GUIDE
+# 🛡️ Enhanced Cybersecurity Master Guide
+
+<a id="incorporating-pnwc-internal-knowledge-base--guides--70-professional-books"></a>
+
+**Incorporating PNWC Internal Knowledge Base & Guides + 70+ Professional Books**
 
 > [!CAUTION]
 > **Authorized use only.** The techniques below are for authorized security
@@ -7,32 +11,20 @@
 > depend on jurisdiction and circumstances. Obtain written authorization and
 > stay within the documented scope. See [LEGAL.md](LEGAL.md).
 
-## Incorporating PNWC Internal Knowledge Base & Guides + 70+ Professional Books
+**Additional current research and lab references:** [Curated Github security ecosystems](Documentation/awesome-hacking-collections-integration.md) · [Proxmox IDS packet visibility](Homelab/proxmox-security-monitoring-visibility.md).
 
-*This enhanced guide combines:*
+**Featured PNWC Field Project:** [Cyberdeck Public Reference](Cyberdeck/README.md) · [Complete Documentation Index](DOCUMENTATION_INDEX.md). Explore [hardware and network topology](Cyberdeck/docs/ARCHITECTURE.md), [field methods](Cyberdeck/docs/ASSESSMENT_WORKFLOW.md) and [current feature limitations](Cyberdeck/docs/HARDWARE_AND_STATUS.md). This is distinct from the private operator console.
+
+## 🎯 Purpose
+
+Everything in [ultimate_cybersecurity_master_guide.md](ultimate_cybersecurity_master_guide.md) plus PNWC's 20-years-first-hand operational knowledge layered in - OPSEC procedures, OSINT investigation tradecraft, real-world attack case studies, field-tested playbooks, and custom automation scripts that come from actual engagements rather than published books.
+
+This enhanced guide combines:
 - ✅ Over 70+ Professional Cybersecurity Books
 - ✅ Pacific NW Computers' Knowledge Base (20-Years First Hand Experience)
 - ✅ Custom Scripts & Tools
 - ✅ Playbooks & Operational Procedures
 - ✅ Real-World Attack Case Studies
-
----
-
-**Additional current research and lab references:** [Curated Github security ecosystems](Documentation/awesome-hacking-collections-integration.md) · [Proxmox IDS packet visibility](Homelab/proxmox-security-monitoring-visibility.md).
-
-**Featured PNWC Field Project:** [Cyberdeck Public Reference](Cyberdeck/README.md) · [Complete Documentation Index](DOCUMENTATION_INDEX.md). Explore [hardware and network topology](Cyberdeck/docs/ARCHITECTURE.md), [field methods](Cyberdeck/docs/ASSESSMENT_WORKFLOW.md) and [current feature limitations](Cyberdeck/docs/HARDWARE_AND_STATUS.md). This is distinct from the private operator console.
-
-
-# TABLE OF CONTENTS - ENHANCED EDITION
-
-**[OPERATIONAL SECURITY & SETUP](#part-2-operational-security--setup)**
-
-1. [OPSEC Fundamentals](#opsec-fundamentals)
-2. [Virtual Machine Setup](#virtual-machine-setup)
-3. [Hardware & Device Arsenal](#hardware--device-arsenal)
-4. [Anonymity & Privacy Protection](#anonymity--privacy-protection)
-
-**[OSINT MASTERY](#osint-mastery)**
 
 > [!NOTE]
 > **Canonical reference:** OSINT technique and tooling are maintained in
@@ -41,70 +33,71 @@
 > investigator playbook). Keep major OSINT updates there; the OSINT chapters
 > in this guide are summaries.
 
-5. [Comprehensive OSINT Resources](#comprehensive-osint-resources)
-6. [OSINT Virtual Machines](#osint-vm-setup)
-7. [OSINT Tools & Software](#part-3-osint-tools--software)
-8. [People Search & Identity Tracing](#people-search--identity-tracing)
-9. [Username & Email OSINT](#username-osint)
-10. [Phone Number Investigation](#phone-number-investigation)
-11. [Geolocation & Mapping](#geolocation--mapping)
-12. [Image & Metadata Analysis](#image--metadata-analysis)
-
-**[REAL-WORLD ATTACK CASE STUDIES](#real-world-attack-case-studies)**
-
-13. [Stuxnet Analysis](#stuxnet-analysis)
-14. [WannaCry Breakdown](#wannacry-breakdown)
-15. [EternalBlue Exploitation](#eternalblue-exploitation)
-16. [SolarWinds Attack](#solarwinds-attack)
-17. [Carbanak APT Campaign](#carbanak-apt-campaign)
-18. [NotPetya Ransomware](#notpetya-ransomware)
-19. [Edward Snowden Revelations](#edward-snowden-revelations)
-
-**[TEAM PLAYBOOKS](#team-playbooks)**
-
-20. [Purple Team Playbook (Simple)](#purple-team-playbook-simple)
-21. [Purple Team Playbook (Detailed)](#purple-team-playbook-detailed)
-22. [Blue Team Playbook (Generic)](#blue-team-playbook-generic)
-23. [Blue Team Playbook (Detailed)](#blue-team-playbook-detailed)
-24. [Detection Rule Pipelines](#detection-rule-pipelines)
-25. [SIEM Ingestion](#siem-ingestion)
-
-**[CUSTOM SCRIPTS & AUTOMATION](#custom-scripts--automation)**
-
-26. [Black Hat Bash Lab Build](#black-hat-bash-lab-build)
-27. [Network Automation Scripts](#network-automation-scripts)
-28. [System Administration Scripts](#system-administration-scripts)
-29. [Python Security Toolkits](#python-security-toolkits)
-30. [PowerShell Security Tools](#powershell-security-tools)
-
-**[Current operational workflows (November 2026)](#current-operational-module-map-november-2026)**
-
-**[OPERATIONAL TRADECRAFT](#part-6-operational-tradecraft)**
-
-31. [Tradecraft Overview & Index](#tradecraft-overview)
-32. [C2 Frameworks - Cobalt Strike, Sliver, Havoc](#c2-frameworks)
-33. [AV/EDR Evasion - Recognition & Defense](#avedr-evasion---recognition--defense)
-34. [Living Off the Land - LOLBins & LOLBAs](#living-off-the-land---lolbins--lolbas)
-35. [OSINT & Threat Intelligence](#osint--threat-intelligence)
-36. [Network Detection & Packet Analysis](#network-detection--packet-analysis)
-37. [Active Directory - Attacks & Defense](#active-directory---attacks--defense)
-38. [Analysis Environments (FLARE VM / REMnux)](#analysis-environments)
----
-
-## 🎯 Purpose
-Everything in [ultimate_cybersecurity_master_guide.md](ultimate_cybersecurity_master_guide.md) plus PNWC's 20-years-first-hand operational knowledge layered in - OPSEC procedures, OSINT investigation tradecraft, real-world attack case studies, field-tested playbooks, and custom automation scripts that come from actual engagements rather than published books.
-
 ## ⚙️ Function
+
 6 parts: Operational Security & Setup (OPSEC, VMs, anonymity), OSINT Mastery (people search, username/email/phone investigation, geolocation, metadata analysis), Real-World Attack Case Studies (Stuxnet through Snowden), Team Playbooks (Purple/Blue Team, detection pipelines, SIEM), Custom Scripts & Automation, and Operational Tradecraft (which links out to the dedicated [Tradecraft/](Tradecraft/README.md) folder for C2/evasion/LOLBins/AD-attack depth). Differs from [ultimate_cybersecurity_master_guide.md](ultimate_cybersecurity_master_guide.md) by adding the operational/field layer on top of the book-derived lifecycle content; differs from [SPECIALIZED_TOPICS_GUIDE.md](SPECIALIZED_TOPICS_GUIDE.md), which covers emerging technical domains (AI, hardware, SDR, space) rather than operational tradecraft.
 
 ## 🏆 Goal
+
 A reader can run a full OSINT investigation, execute an OPSEC-compliant engagement, and reference real incident case studies for lessons learned - all grounded in field-tested procedure, not just textbook theory.
 
 ## 📋 When To Use
+
 When you need PNWC's actual operational procedure (not just book theory) for OPSEC, OSINT, playbooks, or case-study analysis, or as the bridge between the foundational master guide and the dedicated Tradecraft/ folder.
 
+<a id="table-of-contents---enhanced-edition"></a>
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
-## Current Operational Module Map (November 2026)
+- [Current Operational Module Map (November 2026)](#-current-operational-module-map-november-2026)
+- [Part 2: Operational Security & Setup](#️-part-2-operational-security--setup)
+  - [OPSEC Fundamentals](#opsec-fundamentals)
+  - [Virtual Machine Setup](#virtual-machine-setup)
+  - [Hardware & Device Arsenal](#hardware--device-arsenal)
+  - [Anonymity & Privacy Protection](#anonymity--privacy-protection)
+- [OSINT Mastery](#-osint-mastery)
+  - [Comprehensive OSINT Resources](#comprehensive-osint-resources)
+  - [OSINT VM Setup](#osint-vm-setup)
+  - [Part 3: OSINT Tools & Software](#part-3-osint-tools--software)
+  - [People Search & Identity Tracing](#people-search--identity-tracing)
+  - [Username OSINT](#username-osint)
+  - [Phone Number Investigation](#phone-number-investigation)
+  - [Geolocation & Mapping](#geolocation--mapping)
+  - [Image & Metadata Analysis](#image--metadata-analysis)
+- [Real-World ATTACK Case Studies](#️-real-world-attack-case-studies)
+  - [Stuxnet Analysis](#stuxnet-analysis)
+  - [WannaCry Breakdown](#wannacry-breakdown)
+  - [EternalBlue Exploitation](#eternalblue-exploitation)
+  - [SolarWinds Attack](#solarwinds-attack)
+  - [Carbanak APT Campaign](#carbanak-apt-campaign)
+  - [NotPetya Ransomware](#notpetya-ransomware)
+  - [Edward Snowden Revelations](#edward-snowden-revelations)
+- [Team Playbooks](#-team-playbooks)
+  - [Purple Team Playbook (Simple)](#purple-team-playbook-simple)
+  - [Purple Team Playbook (Detailed)](#purple-team-playbook-detailed)
+  - [Blue Team Playbook (Generic)](#blue-team-playbook-generic)
+  - [Blue Team Playbook (Detailed)](#blue-team-playbook-detailed)
+  - [Detection Rule Pipelines](#detection-rule-pipelines)
+  - [SIEM Ingestion](#siem-ingestion)
+- [Custom Scripts & Automation](#-custom-scripts--automation)
+  - [Black Hat Bash Lab Build](#black-hat-bash-lab-build)
+  - [Network Automation Scripts](#network-automation-scripts)
+  - [System Administration Scripts](#system-administration-scripts)
+  - [Python Security Toolkits](#python-security-toolkits)
+  - [PowerShell Security Tools](#powershell-security-tools)
+- [Part 6: Operational Tradecraft](#-part-6-operational-tradecraft)
+  - [Tradecraft Overview](#tradecraft-overview)
+  - [C2 Frameworks](#c2-frameworks)
+  - [AV/EDR Evasion - Recognition & Defense](#avedr-evasion---recognition--defense)
+    - [Analysis Environments](#analysis-environments)
+  - [Living Off The Land - LOLBins & LOLBAs](#living-off-the-land---lolbins--lolbas)
+  - [OSINT & Threat Intelligence](#osint--threat-intelligence)
+  - [Network Detection & Packet Analysis](#network-detection--packet-analysis)
+  - [Active Directory - Attacks & Defense](#active-directory---attacks--defense)
+- [See Also](#-see-also)
+
+<a id="current-operational-module-map-november-2026"></a>
+## 💻 Current Operational Module Map (November 2026)
 
 The chapters below preserve the original PNWC operational knowledge. The live repository now has additional, dedicated procedures that should be used **instead of copying older commands out of this long-form overview**. The paths below join the scope, fieldwork, telemetry, evidence, and reporting stages while leaving each technical procedure in its maintained home.
 
@@ -120,7 +113,8 @@ The chapters below preserve the original PNWC operational knowledge. The live re
 | 7. Incident response and forensics | Correlate logs with the [incident response index](IncidentResponse/README.md) and [forensic handling guide](IncidentResponse/Digital-Forensics/README.md); use [Tsurugi Bento portable DFIR](IncidentResponse/Digital-Forensics/tsurugi-bento-portable-dfir-guide.md), [REMnux malware analysis](ReverseEngineering/remnux-malware-analysis-guide.md), and [Volatility memory reference](IncidentResponse/Digital-Forensics/Memory/volatility_cheatsheet.md) as applicable. |
 | 8. Findings, remediation, and delivery | Tie evidence to business impact with [team playbooks](PlayBooks/README.md), [hardening checklists](Checklists/README.md), [compliance frameworks](Compliance/README.md), and [data-pipeline observability](Data-Engineering/Phase3/pipeline_observability.md). Verify each finding before reporting and include clear retest criteria. Use the playbook's [severity classification](PlayBooks/NetworkAuditPlayBook.md#71-vulnerability-classification) and [report structure](PlayBooks/NetworkAuditPlayBook.md#73-report-structure), and track each finding through retest and closure with the [findings lifecycle](PlayBooks/assessment-findings-lifecycle.md#end-to-end-case-process). |
 
-### Privacy, Authentication and Retention During Client Work
+<a id="privacy-authentication-and-retention-during-client-work"></a>
+### Privacy, Authentication & Retention During Client Work
 
 These references fill gaps between an engagement's collection and handoff phases: [FIDO2/passkeys and recovery-key policy](Cryptography/security-keys-passkeys.md), [SoloKeys](Cryptography/solokeys-guide.md), [encrypted storage](Cryptography/encrypted-storage.md), and the [PhantomDrive **research-only** guide](Cryptography/phantomdrive-guide.md). Security keys authenticate identities; they do not automatically encrypt an arbitrary drive.
 
@@ -128,11 +122,12 @@ For sensitive sources and seized or lost devices, use the [journalist/source-pro
 
 **Maintenance note (November 2, 2026):** The paths above have been checked against the current repository. These are navigation and workflow updates, **not** a claim that every historical tool command, provider tier, or OS version embedded elsewhere in this large guide was retested.
 
-# PART 2: OPERATIONAL SECURITY & SETUP
+<a id="part-2-operational-security--setup"></a>
+## 🛡️ Part 2: Operational Security & Setup
 
-## OPSEC Fundamentals
+### OPSEC Fundamentals
 
-### OPSEC: Choose Controls From the Threat Model
+#### OPSEC: Choose Controls From The Threat Model
 
 Security controls depend on the assessment scope, information sensitivity, operational
 constraints, and the threats being addressed. Authorization and scope come first;
@@ -182,11 +177,11 @@ flowchart TD
 
 ---
 
-## Virtual Machine Setup
+### Virtual Machine Setup
 
-### Recommended Operating Systems (From Your Notion)
+#### Recommended Operating Systems (From Your Notion)
 
-#### For Offensive Security:
+##### For Offensive Security:
 
 - **Kali Linux** - Primary offensive OS
   Official download page (always current release, checksums, mirrors): https://www.kali.org/get-kali/
@@ -197,7 +192,7 @@ flowchart TD
 - **Parrot Security OS** - Lightweight alternative to Kali
   Official download page: https://parrotsec.org/download/
 
-#### For OSINT Investigations:
+##### For OSINT Investigations:
 
 - **Buscador (IntelTechniques OSINT VM)** — archived, not a current maintained OSINT platform.
   IntelTechniques states that its VM guide was discontinued in 2024. Do not treat an
@@ -209,13 +204,13 @@ flowchart TD
 - **Trace Labs OSINT VM**
   Official GitHub Releases (OVA downloads + SHA256 checksums): https://github.com/tracelabs/tlosint-vm/releases
 
-#### For General Purpose:
+##### For General Purpose:
 - **Debian** - Stable, security-focused
 - **Ubuntu LTS** - User-friendly, well-supported
 - **Tails** - For maximum anonymity
 - **Whonix** - Workstation traffic through its separate Gateway and Tor; host applications are outside this routing. See [deployment guidance](OPSEC/whonix-kicksecure-usb-guide.md).
 
-### Pimp My Kali Script
+#### Pimp My Kali Script
 
 ```bash
 #!/bin/bash
@@ -365,11 +360,11 @@ echo "[+] Reboot recommended"
 
 ---
 
-## Hardware & Device Arsenal
+### Hardware & Device Arsenal
 
-### Essential Hardware (From Your Notion)
+#### Essential Hardware (From Your Notion)
 
-#### All-In-One (AIO) Devices
+##### All-In-One (AIO) Devices
 ```
 FlipperZero
 ├── RFID/NFC cloning
@@ -387,27 +382,27 @@ WiFi Pineapple (Hak5)
 └── Network reconnaissance
 ```
 
-#### Network Devices
+##### Network Devices
 - **WiFi Pineapple** - Rogue access point
 - **LAN Turtle** - Network implant
 - **Packet Squirrel** - Packet capture device
 - **Shark Jack** - Network reconnaissance
 - **ThrowingStars** - LAN tap
 
-#### RF Devices
+##### RF Devices
 - **HackRF One** - Software Defined Radio
 - **RTL-SDR** - Cheap SDR receiver
 - **Ubertooth One** - Bluetooth sniffing
 - **YardStick One** - Sub-GHz transceiver
 - **Proxmark3** - RFID/NFC research
 
-#### USB Devices
+##### USB Devices
 - **Rubber Ducky** - Keystroke injection
 - **Bash Bunny** - Multi-function attack tool
 - **O.MG Cable** - Malicious USB cable
 - **USB Killer** - Hardware destruction device (destructive surge tester; owner-approved sacrificial hardware only, see the [hardware safety warning](HardwareHacking/README.md#-safety-warning))
 
-#### WiFi & Network Devices
+##### WiFi & Network Devices
 - **Alfa AWUS036ACH** - High-power WiFi adapter
 - **TP-Link TL-WN722N** - Monitor mode WiFi (hardware v1 / Atheros AR9271 only; v2 and v3 use a Realtek chipset with different driver support)
 - **Panda PAU09** - Budget WiFi adapter
@@ -428,11 +423,11 @@ WiFi Pineapple (Hak5)
 
 ---
 
-## Anonymity & Privacy Protection
+### Anonymity & Privacy Protection
 
-### VPN Setup (No-Logging Providers)
+#### VPN Setup (No-Logging Providers)
 
-#### Recommended VPNs:
+##### Recommended VPNs:
 1. **Mullvad VPN**
    - Anonymous signup (no email required)
    - Accept cryptocurrency
@@ -463,7 +458,7 @@ mullvad status
    - Multi-hop connections
    - Open source
 
-### Tor Setup
+#### Tor Setup
 
 ```bash
 # Install Tor
@@ -489,7 +484,7 @@ sed -i 's/^socks4[[:space:]]\+127\.0\.0\.1[[:space:]]\+9050/socks5 127.0.0.1 905
 proxychains4 curl https://check.torproject.org/api/ip
 ```
 
-### MAC Address Randomization
+#### MAC Address Randomization
 
 ```bash
 #!/bin/bash
@@ -515,15 +510,14 @@ echo "[+] MAC address changed to: $NEW_MAC"
 
 [Return to Table of Contents](#table-of-contents---enhanced-edition)
 
----
-
-# OSINT MASTERY
+<a id="osint-mastery"></a>
+## 🔍 OSINT Mastery
 
 The OSINT chapters below are short summaries. Procedures, commands, scripts and caveats are maintained in [OSINT/OSINT_GUIDE.md](OSINT/OSINT_GUIDE.md), with [OSINT/README.md](OSINT/README.md) as the section index and [Tradecraft/osint-threat-intel.md](Tradecraft/osint-threat-intel.md) for threat-intelligence platforms, IOC handling and investigator OPSEC architecture.
 
-## Comprehensive OSINT Resources
+### Comprehensive OSINT Resources
 
-### OSINT Methodology (From Your Notion)
+#### OSINT Methodology (From Your Notion)
 
 An investigation moves through requirements (which person, infrastructure, organization or footprint question is in scope), collection (search engines, social media, public records, domain/IP intelligence), processing (timelines, relationship mapping, validation, pattern identification), analysis (link, geospatial, network and behavioral analysis) and dissemination (executive summary, detailed report, diagrams such as a Maltego graph). The canonical guide maps these five phases onto its seven-step cycle, which adds source identification and feedback, and lists the activities for each step.
 
@@ -531,7 +525,7 @@ An investigation moves through requirements (which person, infrastructure, organ
 
 ---
 
-## OSINT VM Setup
+### OSINT VM Setup
 
 Build an investigation VM on a supported OS and install each tool through its publisher package, `pipx` or a dedicated virtual environment; system-wide `pip` installs conflict with externally managed Python on Kali and Debian (PEP 668). On Kali, Maltego, SpiderFoot, Recon-ng, Photon, theHarvester, Sherlock and Amass are packaged. Do not install theHarvester or PhoneInfoga from PyPI: those package names hold a stale 2019 upload and an unrelated project. OSRFramework is unmaintained, and Twint is omitted because it no longer works. The canonical guide gives the install table, the Go install commands for Amass and Subfinder, and the base utility packages with what each one is for.
 
@@ -539,7 +533,7 @@ Build an investigation VM on a supported OS and install each tool through its pu
 
 ---
 
-## PART 3: OSINT Tools & Software
+### Part 3: OSINT Tools & Software
 
 The core toolset covers search-engine dorking, Shodan and Censys (whose results are the provider's past observations, not your own scan), WHOIS/RDAP and per-type DNS queries, subdomain enumeration with Subfinder and Amass, and username tools such as Sherlock, Maigret and Instaloader. Query DNS record types one at a time, because `dig ANY` is unreliable under RFC 8482. Label each tool by collection type before use: a zone-transfer attempt or a live probe is direct interaction with the target, not passive collection.
 
@@ -547,7 +541,7 @@ The core toolset covers search-engine dorking, Shodan and Censys (whose results 
 
 ---
 
-## People Search & Identity Tracing
+### People Search & Identity Tracing
 
 Commercial people-search sites (TruePeopleSearch, FastPeopleSearch, Whitepages, Spokeo, BeenVerified, Intelius; Pipl is an enterprise service) aggregate data-broker records that are often stale or mix up people with similar names, so treat each entry as an unverified lead. In the US these sites are generally not consumer reporting agencies, so their data may not be used for FCRA-covered decisions. Search them manually or through a licensed API, because automated scraping usually breaks their terms.
 
@@ -555,7 +549,7 @@ Commercial people-search sites (TruePeopleSearch, FastPeopleSearch, Whitepages, 
 
 ---
 
-## Username OSINT
+### Username OSINT
 
 Username enumeration (Maigret, Sherlock, Blackbird, browser services such as Namechk) returns candidate profiles that must be verified manually. WhatsMyName is a dataset with no bundled CLI, and its upstream project was archived in November 2026. For email addresses, Holehe checks account registration, h8mail searches breach sources, theHarvester collects from sources such as `crtsh`, and EmailRep returns a reputation lookup that discloses the queried address to the provider.
 
@@ -563,7 +557,7 @@ Username enumeration (Maigret, Sherlock, Blackbird, browser services such as Nam
 
 ---
 
-## Phone Number Investigation
+### Phone Number Investigation
 
 The `phonenumbers` library checks whether a number is possible and valid and reports its region, original carrier allocation, time zones and number type. It reads numbering-plan metadata, so it cannot confirm that a number is assigned or reachable, and the carrier may be wrong after porting. PhoneInfoga is unmaintained. Truecaller and reverse-lookup sites such as free-lookup.net are manual checks whose results need corroboration.
 
@@ -571,7 +565,7 @@ The `phonenumbers` library checks whether a number is possible and valid and rep
 
 ---
 
-## Geolocation & Mapping
+### Geolocation & Mapping
 
 IP geolocation estimates a network's area, not a person's or device's location. MaxMind GeoLite2 (`.mmdb`, read with `mmdblookup`) needs an account, a license key and EULA compliance. `geoiplookup` reads only the legacy `.dat` format, which on Debian and Kali now holds country-level data. Address mapping with folium and the public Nominatim geocoder must follow the Nominatim usage policy: an identifying User-Agent and at most one request per second.
 
@@ -579,39 +573,38 @@ IP geolocation estimates a network's area, not a person's or device's location. 
 
 ---
 
-## Image & Metadata Analysis
+### Image & Metadata Analysis
 
 Work on a hashed working copy. ExifTool extracts all metadata or only the GPS tags, works recursively across a folder, and strips metadata only from files you are about to release. A Pillow script records hashes, format and EXIF, including the Exif and GPS sub-IFDs. Reverse image search needs an uploaded file or a public image URL, gives the image to the provider, and returns leads rather than proof. The triage script does not detect steganography or editing.
 
 **Canonical reference:** [Image Metadata (ExifTool)](OSINT/OSINT_GUIDE.md#image-metadata-exiftool) — this section is a summary.
 
----
-
-# REAL-WORLD ATTACK CASE STUDIES
+<a id="real-world-attack-case-studies"></a>
+## ⚔️ Real-World ATTACK Case Studies
 
 | Resource | Description |
 |---|---|
 | [Case Studies Index](./CaseStudies/README.md) | Historical incident references and hardware research, with links to related defensive guides |
 
-## Stuxnet Analysis
+### Stuxnet Analysis
 
 ![Windows propagation reaches an engineering host, then a matching PLC, where concealed code changes can affect physical equipment](./assets/diagrams/stuxnet-it-to-physical-process.svg)
 
 *Original conceptual mechanism summary based on [Symantec's W32.Stuxnet Dossier, version 1.4, pages 2–3 and 36 onward](https://nsarchive.gwu.edu/sites/default/files/documents/2700124/Document-44.pdf), cross-checked against [MITRE ATT&CK's Stuxnet profile](https://attack.mitre.org/software/S0603/). Not every infected Windows host reached the industrial-payload stage. Removable-media propagation is documented; this summary does not establish the original ingress path into the target environment.*
 
-### Overview
+#### Overview
 **Target:** Iranian nuclear facilities (specifically Natanz)  
 **Year:** 2010 (discovered)  
 **Type:** Nation-state cyberweapon  
 **Attribution:** US & Israel (alleged)
 
-### Attack Vector
+#### Attack Vector
 1. **Propagation:** Removable media and network mechanisms; original target ingress is not established by this summary
 2. **Exploitation:** Multiple Windows flaws supported propagation and privilege escalation
 3. **Lateral Movement:** Network propagation
 4. **Payload Delivery:** PLC (Programmable Logic Controller) manipulation
 
-### Technical Details
+#### Technical Details
 
 ```
 Stuxnet Attack Chain:
@@ -629,7 +622,7 @@ Stuxnet Attack Chain:
     └── Centrifuge manipulation
 ```
 
-### Key Techniques
+#### Key Techniques
 ```bash
 # Stuxnet used multiple attack vectors:
 
@@ -646,7 +639,7 @@ Stuxnet Attack Chain:
 # Target-specific PLC logic changed drive behavior while falsifying monitoring views
 ```
 
-### Lessons Learned
+#### Lessons Learned
 - **Isolated networks still have transfer paths** - removable-media propagation is documented, but the original ingress route into the target environment is not established here
 - **Target-specific payloads** - activation depended on matching industrial equipment and process conditions
 - **Defense in depth** - Multiple layers of compromise required
@@ -656,19 +649,19 @@ Stuxnet Attack Chain:
 
 ---
 
-## WannaCry Breakdown
+### WannaCry Breakdown
 
 ![A worm spreads through reachable vulnerable SMBv1 hosts, while its ransomware payload encrypts files locally](./assets/diagrams/wannacry-worm-and-ransomware.svg)
 
 *Original conceptual diagram based on [Microsoft's May 2017 analysis](https://www.microsoft.com/en-us/security/blog/2017/05/12/wannacrypt-ransomware-worm-targets-out-of-date-systems/). Read propagation and encryption as separate functions. The diagram omits variant-specific domain checks and does not establish the initial entry point of every outbreak.*
 
-### Overview
+#### Overview
 **Target:** Global ransomware attack  
 **Year:** May 2017  
 **Impact:** 200,000+ computers, 150+ countries  
 **Ransom:** $300-600 in Bitcoin  
 
-### Attack Mechanism
+#### Attack Mechanism
 
 ```
 WannaCry Kill Chain:
@@ -678,13 +671,13 @@ WannaCry Kill Chain:
 └── Kill Switch: Hardcoded domain registration
 ```
 
-### Technical Analysis
+#### Technical Analysis
 
 - **Worm propagation:** WannaCry used SMBv1 remote-code-execution flaws, including the vulnerability addressed by [Microsoft security bulletin MS17-010](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010), to reach vulnerable Windows systems over SMB. Network reachability and patch state shaped propagation.
 - **Ransomware payload:** The malware encrypted files on infected systems and displayed a ransom demand. This payload is distinct from the worm's network-spread behavior.
 - **Evidence limit:** These behaviors describe the campaign, not the initial entry point of every affected organization or every variant.
 
-### Prevention & Mitigation
+#### Prevention & Mitigation
 
 - Apply the security update appropriate to each supported Windows version and verify status using Microsoft's [MS17-010 guidance](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010). Unsupported systems require an approved replacement or isolation plan.
 - Disable SMBv1 where it is not required, after checking dependencies and planning the required system restart.
@@ -695,19 +688,19 @@ WannaCry Kill Chain:
 
 ---
 
-## EternalBlue Exploitation
+### EternalBlue Exploitation
 
 ![The SMBv1 vulnerability, EternalBlue exploit, resulting code execution and chosen payload are distinct layers](./assets/diagrams/eternalblue-vulnerability-exploit-payload.svg)
 
 *Original conceptual diagram based on [Microsoft's MS17-010 bulletin](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010) and [WannaCry analysis](https://www.microsoft.com/en-us/security/blog/2017/05/12/wannacrypt-ransomware-worm-targets-out-of-date-systems/). The bulletin covers multiple flaws. EternalBlue is an exploit, not the ransomware itself; port reachability alone does not prove exploitability.*
 
-### Vulnerability Details
+#### Vulnerability Details
 **CVE:** CVE-2017-0144  
 **Affected:** Microsoft Windows SMBv1 server on the versions listed in the advisories  
 **Type:** Remote code execution  
 **CVSS:** 8.8 (High, CVSS 3.1 per [NIST NVD](https://nvd.nist.gov/vuln/detail/CVE-2017-0144))
 
-### Defensive Exposure Review
+#### Defensive Exposure Review
 
 - **Patch status:** Check the managed asset and update inventory against the exact operating-system versions and security updates in [Microsoft bulletin MS17-010](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010). Unsupported systems need an approved isolation or replacement plan.
 - **Protocol exposure:** Confirm whether SMBv1 is required. Where it is not, follow Microsoft's [version-specific SMBv1 removal guidance](https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3), including dependency review and any required restart.
@@ -718,19 +711,19 @@ WannaCry Kill Chain:
 
 ---
 
-## SolarWinds Attack
+### SolarWinds Attack
 
 ![A malicious Orion binary passes through legitimate signing and distribution; only selected environments receive follow-on attacker activity](./assets/diagrams/solarwinds-update-trust-and-follow-on.svg)
 
 *Original conceptual diagram based on [CISA's AA20-352A advisory](https://content.govdelivery.com/accounts/USDHSCISA/bulletins/2b1b32d) and [SolarWinds' investigation updates](https://www.solarwinds.com/blog/an-investigative-update-of-the-cyberattack). Delivery, backdoor communications, and interactive follow-on activity require separate evidence. A valid signature does not demonstrate harmless code, and receiving an affected update does not establish the same outcome for every organization.*
 
-### Overview
+#### Overview
 
 **Target:** SolarWinds Orion software supply chain  
 **Disclosure:** FireEye notified SolarWinds on December 12, 2020; the incident became public the following day  
 **Attribution:** The U.S. government attributed the campaign to Russia's Foreign Intelligence Service (SVR); see CISA's advisory for scope and attribution context
 
-### Attack Timeline
+#### Attack Timeline
 
 | Period | Evidence-based summary |
 |---|---|
@@ -740,7 +733,7 @@ WannaCry Kill Chain:
 | March–June 2020 | Trojanized Orion updates were released. |
 | December 2020 | FireEye notified SolarWinds on December 12; FireEye and SolarWinds made public disclosures on December 13. |
 
-### Attack Chain
+#### Attack Chain
 
 - **Build compromise:** The attackers inserted SUNBURST into the Orion build process, outside the ordinary source-code repository workflow described by SolarWinds.
 - **Signed distribution:** Affected updates were digitally signed and distributed through the vendor channel. The signature established the signing identity and file integrity after signing, not the safety of the build contents.
@@ -748,13 +741,13 @@ WannaCry Kill Chain:
 - **Different outcome by environment:** SolarWinds initially said up to 18,000 customers could potentially have been vulnerable, based on downloads of affected Orion versions. It later estimated that fewer than 100 customers were hacked through SUNBURST. These are different stages: a download does not establish installation or backdoor activation, and the vendor's estimate of customers hacked is not a count of all affected downloads.
 - **Multiple initial-access paths:** CISA also documented initial-access vectors beyond Orion. Do not attribute every compromise associated with the broader campaign to SUNBURST alone.
 
-### Detection & Response
+#### Detection & Response
 
 - Use the affected-version list, indicators, and response steps in [CISA AA20-352A](https://content.govdelivery.com/accounts/USDHSCISA/bulletins/2b1b32d) and the vendor's [security advisory](https://www.solarwinds.com/sa-overview/securityadvisory/faq). Confirm asset versions and update status from trusted inventory.
 - The SHA-256 value `d0d626deb3f9484e649294a8dfa814c5568f846d5aa02d4cdad5d041a29d5600` was published for a known trojanized Orion installer. Treat it as one historical indicator, not a complete detector or a clearance test.
 - Correlate DNS, proxy, endpoint, and identity telemetry with the exact indicators and time windows in the advisory. SUNBURST used subdomains under `avsvmcloud.com`; a domain match needs context, and the absence of a match does not prove a clean environment.
 
-### Lessons Learned
+#### Lessons Learned
 
 - **Build integrity:** Protect and independently monitor source, build agents, signing keys, release pipelines, and artifact provenance.
 - **Code signing:** A valid signature is necessary evidence about the signed artifact, not evidence that the build process was uncompromised.
@@ -764,19 +757,19 @@ WannaCry Kill Chain:
 [Return to Table of Contents](#table-of-contents---enhanced-edition)
 
 ---
-## Carbanak APT Campaign
+### Carbanak APT Campaign
 
 ![Spear-phishing establishes access, observation reveals bank workflows, and lateral movement can enable financial fraud](./assets/diagrams/carbanak-intrusion-to-financial-fraud.svg)
 
 *Original conceptual campaign summary based on [Kaspersky's 2015 investigation](https://securelist.com/the-great-bank-robbery-the-carbanak-apt/68732/). It connects technical intrusion with business-process abuse. Payment and ATM methods varied across cases; the boxes are not one measured timeline or a universal sequence.*
 
-### Overview
+#### Overview
 **Target:** Financial institutions worldwide  
 **Year:** 2013-2015 (primary activity)  
 **Type:** Advanced Persistent Threat  
 **Impact estimate:** Kaspersky's 2015 report described up to 100 targets and potential cumulative losses of up to $1 billion, based on information from victims and law enforcement. These were estimates, not a final audited total; the report identified affected institutions across several regions.
 
-### Attack Methodology
+#### Attack Methodology
 
 ```
 Carbanak Attack Lifecycle:
@@ -802,7 +795,7 @@ Carbanak Attack Lifecycle:
     └── Fraudulent transfers
 ```
 
-### Technical Details
+#### Technical Details
 
 ```bash
 # Carbanak malware capabilities
@@ -823,7 +816,7 @@ Carbanak Attack Lifecycle:
 # Inject code into legitimate processes
 ```
 
-### Defensive Tabletop Exercise
+#### Defensive Tabletop Exercise
 
 This scenario is a discussion exercise, not a runnable attack simulation. Use fictional event cards and synthetic records only. Do not create persistence, contact external hosts, inspect user histories, scan networks, collect credentials, or archive real data.
 
@@ -854,27 +847,27 @@ flowchart LR
 
 ---
 
-## NotPetya Ransomware
+### NotPetya Ransomware
 
 ![A compromised update seeds infection; SMB exploitation and stolen-credential remote execution provide separate propagation routes](./assets/diagrams/notpetya-parallel-propagation-paths.svg)
 
 *Original conceptual diagram based on [Mandiant's June 2017 analysis](https://cloud.google.com/blog/topics/threat-intelligence/petya-ransomware-spreading-via-eternalblue-exploit/) and [Microsoft's technical analysis](https://www.microsoft.com/en-us/security/blog/2017/06/27/new-ransomware-old-techniques-petya-adds-worm-capabilities/). The parallel routes matter: patching an SMB flaw does not remove credential-based movement. This is a summary, not an executable attack or recovery procedure.*
 
-### Overview
+#### Overview
 
 **Target:** Ukraine was the primary initial impact; infections caused global collateral damage  
 **Year:** June 2017  
 **Type:** Destructive wiper disguised as ransomware  
 **Impact:** Billions of dollars in estimated damage worldwide; the U.S. government described the damage as billions, while higher precise figures are estimates
 
-### Technical Analysis
+#### Technical Analysis
 
 - **Initial infection:** Investigations identified a compromised update mechanism for the Ukrainian M.E.Doc accounting software as a campaign entry route.
 - **Later propagation:** NotPetya used the EternalBlue and EternalRomance SMB exploits addressed by MS17-010, and also reused harvested credentials through WMI and PsExec. These were separate routes for lateral movement.
 - **Destructive behavior:** The malware modified the Master Boot Record (MBR), encrypted the Master File Table (MFT), and rebooted the system. Microsoft reported that it lacked the normal victim-specific key registration needed for a dependable ransomware recovery service; treat affected systems as destructive incidents, not as systems recoverable by paying.
 - **Recovery limits:** Forensic recovery may depend on disk and incident state and is not guaranteed. “Decryption impossible” is too broad; preserve affected media and use qualified incident-response support before attempting recovery.
 
-### Key Differences from WannaCry
+#### Key Differences From WannaCry
 
 | Feature | WannaCry | NotPetya |
 |---|---|---|
@@ -883,7 +876,8 @@ flowchart LR
 | Propagation | SMBv1-based worm behavior; see [WannaCry analysis](#wannacry-breakdown) | SMB exploits plus stolen-credential WMI/PsExec routes |
 | Response | Apply supported updates and follow current incident guidance | Isolate, preserve evidence, rebuild from trusted media, and restore verified backups |
 
-### Impact and Defensive Analysis
+<a id="impact-and-defensive-analysis"></a>
+#### Impact & Defensive Analysis
 
 NotPetya's boot and file-system changes disrupted system availability and impeded recovery. The diagram below is a conceptual response flow, not an implementation guide.
 
@@ -900,21 +894,21 @@ For a tabletop, use synthetic records only. Discuss detection of unexpected raw-
 
 **Canonical reference:** [Ransomware incident playbook](PlayBooks/cybersecurity_playbooks.md#playbook-2-ransomware-incident) and the [Backup & Restore Recovery Lab](IncidentResponse/Recovery/labs/backup-restore/README.md) — this section is a summary; restore-test procedure and observed evidence live there.
 
-### Detection & Response
+#### Detection & Response
 
 - Treat historical file hashes and domains as time-bounded indicators, not a complete detector or a clearance test. Consult current vendor and government advisories for the environment under investigation.
 - Correlate endpoint, authentication, SMB, WMI, PsExec, and update-service evidence to distinguish initial delivery from later movement.
 - Preserve affected systems and logs, isolate confirmed incidents, and recover from known-good images and verified offline backups. Do not rely on ransom payment to restore data.
 - Review credential exposure and restrict remote administration paths to approved systems and operators.
 
-### Prevention Measures
+#### Prevention Measures
 
 - Apply the security update appropriate to each supported Windows version in [Microsoft bulletin MS17-010](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010).
 - Disable SMBv1 where it is not required after checking dependencies and planning for any required restart; follow [Microsoft's version-specific guidance](https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3).
 - Restrict SMB, WMI, and remote-execution access to required management systems and segments.
 - Maintain tested offline or immutable backups and a recovery plan that can operate if directory, deployment, or backup-management systems are affected.
 
-### Sources
+#### Sources
 
 - [Mandiant — Petya-like malware campaign analysis](https://cloud.google.com/blog/topics/threat-intelligence/petya-ransomware-spreading-via-eternalblue-exploit/)
 - [Microsoft — New ransomware, old techniques: Petya adds worm capabilities](https://www.microsoft.com/en-us/security/blog/2017/06/27/new-ransomware-old-techniques-petya-adds-worm-capabilities/)
@@ -924,19 +918,20 @@ For a tabletop, use synthetic records only. Discuss detection of unexpected raw-
 [Return to Table of Contents](#table-of-contents---enhanced-edition)
 
 ---
-## Edward Snowden Revelations
+### Edward Snowden Revelations
 
 ![Historical PRISM provider delivery and upstream backbone collection are separate acquisition pathways](./assets/diagrams/snowden-prism-vs-upstream.svg)
 
 *Original conceptual diagram of the [PCLOB's July 2014 Section 702 report, printed pages 32–35](https://www.intelligence.gov/assets/documents/702-documents/702-Report-2_OCR.pdf). PRISM involved compelled provider delivery associated with tasked selectors; upstream collection occurred as communications transited the backbone. The figure covers these historical pathways, not every disclosure or today's legal framework.*
 
-### Overview
+#### Overview
 
 **Discloser:** Edward Snowden, an NSA contractor  
 **Public disclosures began:** June 2013  
 **Document count:** In February 2014, Director of National Intelligence James Clapper described 1.77 million as an estimate of documents Snowden had looked at, explicitly distinguishing it from the unknown number actually taken. “Accessed,” “removed,” and “published” are different counts; the exact number taken remains uncertain.
 
-### Programs and Collection Pathways
+<a id="programs-and-collection-pathways"></a>
+#### Programs & Collection Pathways
 
 | Program or system | Evidence-based description |
 |---|---|
@@ -947,7 +942,8 @@ For a tabletop, use synthetic records only. Discuss detection of unexpected raw-
 | MYSTIC / RETRO | Contemporary reporting described a 30-day rolling call buffer in the Bahamas and a second country whose name The Intercept withheld. WikiLeaks later identified that country as Afghanistan; keep that identification attributed to WikiLeaks rather than presenting it as part of the original reporting. These were reported deployments, not a claim that every MYSTIC target had all calls recorded. |
 | BULLRUN | A reported NSA effort to obtain access to encrypted communications through technical operations and other means. The disclosures do not establish that all modern encryption was broken or that every commercial product contained a backdoor. |
 
-### Technical Capabilities and Evidence Limits
+<a id="technical-capabilities-and-evidence-limits"></a>
+#### Technical Capabilities & Evidence Limits
 
 A leaked NSA ANT catalog, reported in 2013, described examples of hardware and software implants. A catalog listing documents capability or design; by itself, it does not prove that a particular implant was deployed against a named person or device.
 
@@ -955,14 +951,15 @@ The Snowden-era reporting on **Dual_EC_DRBG** raised a serious concern that its 
 
 The exact number and scope of files remain disputed. Treat official damage estimates, Snowden's account, and the set of documents journalists published as separate claims with different provenance.
 
-### Privacy and Security Lessons
+<a id="privacy-and-security-lessons"></a>
+#### Privacy & Security Lessons
 
 - End-to-end encryption can protect message content in transit, but it does not protect a compromised endpoint or hide all metadata.
 - Minimize sensitive data collection and retention, and review what providers and devices can access.
 - Use layered protections and evaluate implementations, key management, endpoints, and backups; a product label or an open-source license alone does not establish security.
 - Preserve the legal and historical context of each program. A collection capability does not, by itself, explain its authorization, oversight, or use in every case.
 
-### Sources
+#### Sources
 
 - [PCLOB — July 2014 Section 702 report](https://www.intelligence.gov/assets/documents/702-documents/702-Report-2_OCR.pdf), including PRISM and upstream collection.
 - [PCLOB — 2023 Section 702 report](https://documents.pclob.gov/prod/Documents/OversightReport/8ca320e5-01d3-4d6a-8106-3384aad6ff31/2023%20PCLOB%20702%20Report%20-%20Nov%2017%202023%20-%201446.pdf), describing current terminology for downstream and upstream pathways.
@@ -976,12 +973,12 @@ The exact number and scope of files remain disputed. Treat official damage estim
 
 [Return to Table of Contents](#table-of-contents---enhanced-edition)
 
----
-# TEAM PLAYBOOKS
+<a id="team-playbooks"></a>
+## 👥 Team Playbooks
 
-## Purple Team Playbook (Simple)
+### Purple Team Playbook (Simple)
 
-### Purple Team Overview
+#### Purple Team Overview
 
 **Purpose:** Combine red-team simulation and blue-team monitoring to improve defensive controls.
 
@@ -991,7 +988,7 @@ The exact number and scope of files remain disputed. Treat official damage estim
 3. Share evidence and assumptions between teams.
 4. Measure coverage, alert quality, and response time.
 
-### Simple Purple Team Exercise
+#### Simple Purple Team Exercise
 
 Use a tabletop card or a preapproved benign event in an isolated lab. Do not scan production systems or unspecified targets.
 
@@ -1020,7 +1017,7 @@ flowchart LR
     Improve --> Cleanup[Remove temporary lab state and close out]
 ```
 
-### Purple Team Meeting Agenda
+#### Purple Team Meeting Agenda
 
 ```text
 1. Pre-Exercise (30 min)
@@ -1048,9 +1045,9 @@ flowchart LR
 [Return to Table of Contents](#table-of-contents---enhanced-edition)
 
 ---
-## Purple Team Playbook (Detailed)
+### Purple Team Playbook (Detailed)
 
-### Comprehensive Purple Team Framework
+#### Comprehensive Purple Team Framework
 
 This maturity scale is an **illustrative planning aid**, not an industry certification or standardized assessment.
 
@@ -1062,7 +1059,7 @@ This maturity scale is an **illustrative planning aid**, not an industry certifi
 | 4 — Integrated | Exercise findings inform engineering, operations, and incident-response improvements. |
 | 5 — Adaptive | Teams regularly reassess priorities and verify that completed changes work as intended. |
 
-### Detailed Exercise Template
+#### Detailed Exercise Template
 
 Use this template for a tabletop or a contained simulation that produces **synthetic telemetry only**. Do not send real phishing messages, execute credential-dumping or evasion tools, collect credentials, or access production systems as part of this example.
 
@@ -1112,7 +1109,7 @@ exercise:
     - "cleanup confirmation"
 ```
 
-### Exercise Lifecycle
+#### Exercise Lifecycle
 
 ```mermaid
 flowchart LR
@@ -1126,7 +1123,7 @@ flowchart LR
 
 The diagram is a planning flow. It does not prescribe executing the mapped behavior.
 
-### MITRE ATT&CK Mapping
+#### MITRE ATT&CK Mapping
 
 Use ATT&CK IDs to label the behavior being evaluated, then name the telemetry and expected defensive evidence. A mapping is a taxonomy reference, not authorization to run a test.
 
@@ -1142,13 +1139,13 @@ Do not use this playbook to execute phishing, AMSI bypass, process injection, cr
 [Return to Table of Contents](#table-of-contents---enhanced-edition)
 
 ---
-## Blue Team Playbook (Generic)
+### Blue Team Playbook (Generic)
 
-### Blue Team Fundamentals
+#### Blue Team Fundamentals
 
 A blue team monitors security signals, validates suspected incidents, coordinates authorized response, and improves controls. Follow the organization's escalation paths and incident-response plan.
 
-### Daily Operations Review
+#### Daily Operations Review
 
 Use the team's approved dashboards, evidence sources, and review schedule. These checks are a review guide, not a script that assumes a particular SIEM, log format, operating system, or patch-management tool.
 
@@ -1160,7 +1157,7 @@ Use the team's approved dashboards, evidence sources, and review schedule. These
 | Backup and recovery | Last successful backup, isolation/immutability status, and recovery-test results | A required recovery point is missing or a backup control is unhealthy |
 | Change and service health | Approved configuration changes, critical service availability, and monitoring gaps | A change is unowned, unexpected, or affects incident-response readiness |
 
-### Incident Response Quick Reference
+#### Incident Response Quick Reference
 
 Use the organization's current incident plan and authority matrix. NIST SP 800-61 Rev. 3 integrates incident response with CSF 2.0 risk management; CISA's playbook provides an operational sequence for preparation, detection and analysis, containment, eradication and recovery, and post-incident work.
 
@@ -1181,7 +1178,7 @@ flowchart TD
 
 Containment and recovery can disrupt services. Use preapproved actions and the incident lead's authority; preserve evidence and coordinate business owners before changes when circumstances allow.
 
-### Response References
+#### Response References
 
 - [NIST SP 800-61 Rev. 3 — Incident Response Recommendations and Considerations for Cybersecurity Risk Management](https://csrc.nist.gov/pubs/sp/800/61/r3/final)
 - [CISA Federal Government Cybersecurity Incident and Vulnerability Response Playbooks](https://www.cisa.gov/sites/default/files/2024-08/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf)
@@ -1189,11 +1186,11 @@ Containment and recovery can disrupt services. Use preapproved actions and the i
 [Return to Table of Contents](#table-of-contents---enhanced-edition)
 
 ---
-## Blue Team Playbook (Detailed)
+### Blue Team Playbook (Detailed)
 
-### Advanced Detection Strategies
+#### Advanced Detection Strategies
 
-#### Behavioral Analytics
+##### Behavioral Analytics
 
 Behavioral analytics can prioritize review, but an anomaly score is not proof of compromise. Use approved telemetry and a documented baseline, then corroborate alerts with context.
 
@@ -1204,7 +1201,7 @@ Behavioral analytics can prioritize review, but an anomaly score is not proof of
 | Can an analyst explain the alert? | Source records, rule/model version, threshold, and disposition | An alert without supporting fields cannot be reliably reproduced or audited |
 | Is sensitive data protected? | Approved access, retention period, and data-minimization controls | Security telemetry can contain personal or confidential information |
 
-#### Threat Hunting Procedures
+##### Threat Hunting Procedures
 
 Start with a written hypothesis, a named owner, an approved data set, and a time window. Use the organization's maintained query tools; avoid broad, unbounded host searches or access to personal data. A hunt produces a lead for validation, not a verdict.
 
@@ -1222,7 +1219,7 @@ flowchart LR
 
 Examples of defensive hypotheses include an unexpected privileged sign-in, an unusual remote-administration session, or a security control changing outside an approved maintenance window. Define the expected evidence and benign explanations before querying. Escalate through the approved incident path; do not attempt containment or credential changes without the appropriate authority.
 
-### Security Metrics Dashboard
+#### Security Metrics Dashboard
 
 Choose a fixed population, time range, and timestamp source before comparing periods. Define the terms locally; “MTTR” can mean response, repair, resolution, or recovery in different organizations.
 
@@ -1235,7 +1232,7 @@ Choose a fixed population, time range, and timestamp source before comparing per
 | Test detection coverage | In-scope synthetic cases detected ÷ in-scope synthetic cases performed | State which cases were run and which data sources were available; this is not proof against all attacks |
 | Vulnerability remediation time | Verified remediation time minus validated finding time | Report by severity, asset cohort, and exception status |
 
-### Blue Team Detection References
+#### Blue Team Detection References
 
 - [Network Detection & Packet Analysis](Tradecraft/network-detection.md) — network telemetry and protocol analysis.
 - [AV/EDR Evasion — Detection & Defense](Tradecraft/av-edr-evasion.md) — defensive indicators and endpoint evidence.
@@ -1243,11 +1240,11 @@ Choose a fixed population, time range, and timestamp source before comparing per
 - [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) — incident response within CSF 2.0 risk management.
 
 ---
-## Detection Rule Pipelines
+### Detection Rule Pipelines
 
 A detection rule is a hypothesis about observable behavior, not proof that an event is malicious. The examples below are starting points for controlled validation. They are not production-ready rules and should not trigger automatic containment without a reviewed response process.
 
-### Rule development lifecycle
+#### Rule Development Lifecycle
 
 ```mermaid
 flowchart LR
@@ -1262,7 +1259,7 @@ flowchart LR
     H --> C
 ```
 
-### Candidate Sigma rule
+#### Candidate Sigma Rule
 
 This illustrative Sigma rule looks for process-creation events whose image or command line mentions Mimikatz-related names or command strings. Those strings can also occur in documentation, security products, or authorized testing; the rule can miss renamed or modified tools. Treat the rule as `experimental` until it has been parsed, mapped to the local event schema, and tested against representative benign and synthetic events. Sigma's status field communicates rule maturity; it does not certify a rule for your environment. Do not deploy this example as an automatic containment trigger.
 
@@ -1320,11 +1317,11 @@ References: [Sigma rule specification](https://sigmahq.io/sigma-specification/sp
 
 ---
 
-## SIEM Ingestion
+### SIEM Ingestion
 
 This is a vendor-neutral design guide, not a deployable Elastic Stack configuration. Collector options and field names depend on product versions, enabled auditing, and local policy. Select one documented route for each data source and validate the complete route in a test environment before rollout.
 
-### Ingestion flow
+#### Ingestion Flow
 
 ```mermaid
 flowchart LR
@@ -1341,7 +1338,7 @@ flowchart LR
     Q -. rejected or malformed .-> X[Quarantine and pipeline health alerts]
 ```
 
-### Choose sources by use case
+#### Choose Sources By Use Case
 
 | Source | Useful telemetry | Planning notes |
 | --- | --- | --- |
@@ -1351,7 +1348,8 @@ flowchart LR
 | Firewall, DNS, proxy, and IDS/IPS | Connection metadata, name lookups, web requests, and network alerts | Record sensor location, clock source, address translation context, and data retention. Do not treat an alert as a confirmed compromise. |
 | EDR and cloud audit feeds | Endpoint activity and control-plane/API actions | Use scoped read-only collection credentials, vendor-supported integrations, and explicit tenant/account coverage. |
 
-### Design and validation controls
+<a id="design-and-validation-controls"></a>
+#### Design & Validation Controls
 
 1. **Choose and document one route per source.** A collector may send directly to the SIEM or through a broker/processor. Do not configure both routes for the same events unless duplication is intentional and measured.
 2. **Preserve event time and ingestion time separately.** Normalize the event's original timestamp to the SIEM's expected field, retain the collector's arrival time separately, and monitor clock skew and parse failures.
@@ -1364,15 +1362,14 @@ The earlier sample files combined different collection routes and incomplete par
 
 [Return to Table of Contents](#table-of-contents---enhanced-edition)
 
----
+<a id="custom-scripts--automation"></a>
+## 💻 Custom Scripts & Automation
 
-# CUSTOM SCRIPTS & AUTOMATION
-
-## Black Hat Bash Lab Build
+### Black Hat Bash Lab Build
 
 This section describes a lab layout, not an installation script. The previous shell block changed host networking, enabled forwarding, added a NAT rule, downloaded unverified files, and started vulnerable guests with default credentials and an unspecified VNC listener. Those actions did not establish the “isolated” environment claimed by the generated lab README.
 
-### Isolation-first topology
+#### Isolation-First Topology
 
 ```mermaid
 flowchart TB
@@ -1395,7 +1392,7 @@ flowchart TB
 
 The virtual switch should have no bridge to a physical adapter and no NAT or routed egress when the exercise does not require it. NAT still permits guest-initiated traffic beyond the lab; it should not be described as offline isolation. A hypervisor's “isolated” network mode may still permit guest-to-host communication, so verify the exact host and guest reachability for the chosen platform and version. See the [libvirt network model](https://www.libvirt.org/formatnetwork.html).
 
-### Before starting vulnerable guests
+#### Before Starting Vulnerable Guests
 
 - Use a dedicated, patched host or a disposable environment. Do not run deliberately vulnerable guests on a work, household, or production network.
 - Keep the lab network disconnected from physical interfaces. Verify that guests cannot reach the LAN or internet and that untrusted networks cannot reach the guests.
@@ -1407,9 +1404,9 @@ The virtual switch should have no bridge to a physical adapter and no NAT or rou
 
 DVWA is intentionally vulnerable. Its maintainers warn against placing it on an internet-facing server and recommend a virtual machine for controlled use; their current setup guidance also uses a loopback-only port binding as the safe default for local container access. Follow the [official DVWA README](https://github.com/digininja/DVWA/blob/master/README.md) and [current compose file](https://github.com/digininja/DVWA/blob/master/compose.yml) for the version you choose, and verify that published services remain limited to the intended lab.
 
-## Network Automation Scripts
+### Network Automation Scripts
 
-### Automated Network Mapping
+#### Automated Network Mapping
 
 A network map should distinguish **observed inventory** from **verified connectivity**. This subsection is a review workflow, not a scanner. Any active discovery must have written authorization, an explicit target list, an approved time window, rate limits, and an owner for handling service impact.
 
@@ -1435,9 +1432,9 @@ The previous Python example scanned an arbitrary /24, then ran service/version a
 
 Before sharing a generated inventory or diagram, remove credentials, sensitive hostnames, public addresses where unnecessary, and personal data. Store exports in an access-controlled location, record the collection date and source, and set a retention period.
 
-## System Administration Scripts
+### System Administration Scripts
 
-### Automated System Hardening
+#### Automated System Hardening
 
 There is no safe, universal hardening script for every Linux host. The previous root-level script changed package state, firewall policy, SSH access, PAM, IPv6, kernel parameters, file permissions, and audit rules without validating the distribution version, existing policy, recovery access, or rollback. It then wrote a report claiming every change succeeded. Do not treat those commands or that report as an applied or verified baseline.
 
@@ -1479,9 +1476,9 @@ flowchart LR
 
 ---
 
-## Python Security Toolkits
+### Python Security Toolkits
 
-### Complete Security Toolkit
+#### Complete Security Toolkit
 
 The former Python example bundled active port scanning, service probing, web requests, DNS queries, packet capture, and password-hash guessing without a target-scope gate or consistent rate limits. Its simple checks could also mislabel results: an HTTP 200 response does not establish a vulnerability, an error-page mention of “SQL” does not prove injection, and digest length cannot identify arbitrary password-hash formats. The HTML report inserted untrusted values without escaping and overwrote its output path by default.
 
@@ -1511,9 +1508,9 @@ NIST's [SP 800-115](https://csrc.nist.gov/pubs/sp/800/115/final) describes plann
 
 ---
 
-## PowerShell Security Tools
+### PowerShell Security Tools
 
-### PowerShell Security Toolkit
+#### PowerShell Security Toolkit
 
 This subsection should support local, read-only Windows inventory and carefully governed assessment work. The previous script mixed local inventory with active TCP probing, service requests, DNS enumeration, broad registry traversal, and a remote credential test. It did not enforce target scope or safe handling, and its HTML report interpolated host- and process-derived values without encoding them.
 
@@ -1543,20 +1540,17 @@ For a real assessment, define the systems, permitted methods, time window, conta
 
 [Return to Table of Contents](#table-of-contents---enhanced-edition)
 
----
+<a id="part-6-operational-tradecraft"></a>
+## 🔄 Part 6: Operational Tradecraft
 
 ---
- 
-# PART 6: OPERATIONAL TRADECRAFT
- 
----
- 
-## Tradecraft Overview
- 
+
+### Tradecraft Overview
+
 Operational tradecraft references covering C2, evasion, living-off-the-land, OSINT, network detection, and Active Directory. Use the defensive material to understand behavior, evidence, and mitigations. Any active testing must have written authorization, a defined target scope, and agreed rules of engagement; the presence of a tool or technique in this index is not authorization to use it.
- 
-### File Index
- 
+
+#### File Index
+
 | File | What's Inside | Primary Use |
 |---|---|---|
 | [c2-frameworks.md](Tradecraft/c2-frameworks.md) | Cobalt Strike, Sliver, Havoc, malleable C2, redirectors, OpSec, JA3/YARA detection | Red/Blue |
@@ -1565,8 +1559,8 @@ Operational tradecraft references covering C2, evasion, living-off-the-land, OSI
 | [osint-threat-intel.md](Tradecraft/osint-threat-intel.md) | OSINT methodology, Maltego, SpiderFoot, Shodan, amass, trufflehog, MISP, OpenCTI, IOC lifecycle, investigator OPSEC | OSINT/CTI |
 | [network-detection.md](Tradecraft/network-detection.md) | Zeek, Suricata, Wireshark, pktmon, Defender for Endpoint KQL, C2 beacon detection, DNS tunneling, network forensics | Blue/NSM |
 | [active-directory.md](Tradecraft/active-directory.md) | BloodHound, PowerView, Rubeus, Mimikatz, Impacket, Kerberos attacks, domain persistence, Sigma rules, hardening | Red/Blue |
- 
-### MITRE ATT&CK Coverage
+
+#### MITRE ATT&CK Coverage
 
 The diagram maps the tactics named in this section to the reference files where their defensive context appears. It is an index, not a complete ATT&CK coverage claim.
 
@@ -1589,16 +1583,16 @@ flowchart LR
 ```
 
 [Return to Table of Contents](#table-of-contents---enhanced-edition)
- 
+
 ---
- 
-## C2 Frameworks
+
+### C2 Frameworks
 
 *Related reference: [Tradecraft/c2-frameworks.md](Tradecraft/c2-frameworks.md). This overview is written for detection and response. Framework names and traffic patterns are leads for investigation, not proof of compromise.*
 
 Command and control (C2) traffic can use common application protocols. A useful investigation links endpoint process context with network observations and the organization's normal traffic. Do not rely on a single port, timing pattern, certificate age, or TLS fingerprint.
 
-### Defensive monitoring flow
+#### Defensive Monitoring Flow
 
 ```mermaid
 flowchart LR
@@ -1610,7 +1604,7 @@ flowchart LR
     A --> R[Document, contain,<br/>or close per response plan]
 ```
 
-### Signals to investigate
+#### Signals To Investigate
 
 | Signal | Why it can help | Limitation |
 | --- | --- | --- |
@@ -1621,24 +1615,23 @@ flowchart LR
 
 MITRE ATT&CK's [Application Layer Protocol technique](https://attack.mitre.org/techniques/T1071/) recommends looking at suspicious protocol use together with process context, outbound volume, ports, and beacon-like intervals. The previous fixed JA3 value is removed: a fingerprint is not a stable, unique identifier for a particular framework or implant. Research on [JA3 fingerprint reliability](https://www.fit.vut.cz/research/publication-file/12307/matousek-2021-OnReliability.pdf) documents that fingerprints can be shared across applications and change across versions and operating systems.
 
-### Detection-rule notes
+#### Detection-Rule Notes
 
 The previous YAML was not a valid self-contained Sigma rule. It mixed a single-event detection with aggregation and a made-up `aggregate: stddev(interval)` field. Sigma correlations are defined separately from single-event rules, and backend support for grouping and time windows must be checked. See the [Sigma correlation specification](https://sigmahq.io/sigma-specification/specification/sigma-correlation-rules-specification.html).
 
 Build correlation in the SIEM or supported Sigma workflow using the fields that actually exist in your telemetry. Test against a representative benign baseline, record the selected time window and grouping fields, and tune before alerting. Treat results as investigative leads; do not automatically block or isolate based only on a timing match.
 
-
 [Return to Table of Contents](#table-of-contents---enhanced-edition)
- 
+
 ---
- 
-## AV/EDR Evasion - Recognition & Defense
+
+### AV/EDR Evasion - Recognition & Defense
 
 *Related reference: [Tradecraft/av-edr-evasion.md](Tradecraft/av-edr-evasion.md). This overview focuses on defensive interpretation and safe analysis.*
 
 An isolated alert or memory pattern does not prove an evasion attempt. Validate telemetry coverage, correlate events by process identity and time, and compare the behavior with the host's role and expected software.
 
-### Defensive analysis workflow
+#### Defensive Analysis Workflow
 
 ```mermaid
 flowchart LR
@@ -1651,7 +1644,8 @@ flowchart LR
     R --> S[Revert or dispose of<br/>the analysis VM]
 ```
 
-### Telemetry and interpretation
+<a id="telemetry-and-interpretation"></a>
+#### Telemetry & Interpretation
 
 | Evidence | What it can show | Limitations |
 | --- | --- | --- |
@@ -1662,7 +1656,7 @@ flowchart LR
 
 The former example incorrectly labeled the return value `0x80070057` from `AmsiScanBuffer` as a “clean” result. Microsoft documents that function as returning an HRESULT; the actual scan result is written through its separate output parameter. The prior string list and byte-level examples also risked treating context-dependent indicators as proof, so they have been replaced with evidence-quality guidance. See [AmsiScanBuffer](https://learn.microsoft.com/en-us/windows/win32/api/amsi/nf-amsi-amsiscanbuffer), [PowerShell script-block logging](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_windows), and [Sysmon event descriptions](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events).
 
-### Analysis environments
+#### Analysis Environments
 
 Use a disposable VM with a snapshot, restricted host/guest sharing, and network access disabled unless a documented exercise requires controlled egress. Do not install a malware-analysis toolkit on a daily-use host or disable host protections to make an exercise work.
 
@@ -1671,12 +1665,11 @@ Use a disposable VM with a snapshot, restricted host/guest sharing, and network 
 
 Analysis artifacts and logs can contain malicious content, credentials, or personal data. Store them with access controls, record provenance and hashes, redact reports, and follow the organization's retention process.
 
-
-## Living Off the Land - LOLBins & LOLBAs
+### Living Off The Land - LOLBins & LOLBAs
 
 Living-off-the-land binaries and scripts are legitimate operating-system or administrative tools that can be misused for unexpected behavior. They are not all present on every Windows device, and a valid signature does not mean an execution is expected or approved. Review process context, user role, host purpose, and policy before treating a match as malicious.
 
-### Defensive detection workflow
+#### Defensive Detection Workflow
 
 ```mermaid
 flowchart LR
@@ -1696,7 +1689,7 @@ flowchart LR
 | Credential-access indicators | Process access to protected credential processes and unusual registry, backup, or snapshot activity | These events may also come from security, backup, recovery, and administration products. Validate against approved software and correlate multiple signals. |
 | Vulnerable signed drivers | Driver inventory, signer/version, installation source, policy status, and related security events | A valid signature identifies signing provenance; it does not establish that a driver is safe or approved. Use an organization-maintained block/allow policy. |
 
-### Attack Surface Reduction planning
+#### Attack Surface Reduction Planning
 
 The previous PowerShell snippet described ASR rule 3b576869-a4ec-4529-8536-b80a7769e899 as blocking downloaded JavaScript/VBScript content. Microsoft's current reference says this rule blocks Office applications from creating executable content. The separate rule for JavaScript or VBScript launching downloaded executable content is d3e037e1-3eb8-44c8-a917-57927947596d.
 
@@ -1711,15 +1704,14 @@ These controls can disrupt legitimate workflows. Review the [ASR rules reference
 
 Microsoft's [AppLocker and App Control overview](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol-and-applocker-overview) explains that policy can evaluate signer, file metadata, path, and process context. See also Microsoft's [WMIC lifecycle guidance](https://learn.microsoft.com/en-us/windows/desktop/wmisdk/wmic) and [ASR rules overview](https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-overview).
 
+### OSINT & Threat Intelligence
 
-## OSINT & Threat Intelligence
- 
 *Full reference: [Tradecraft/osint-threat-intel.md](Tradecraft/osint-threat-intel.md)*
- 
-### OSINT Methodology Cycle
- 
+
+#### OSINT Methodology Cycle
+
 Use a defined question and approved scope to guide collection. A source that is public can still log a query, expose an investigator's interest, or contain personal information.
- 
+
 ```mermaid
 flowchart LR
     Q[Define intelligence question<br/>and authorized scope] --> C[Choose sources and<br/>collection method]
@@ -1729,31 +1721,32 @@ flowchart LR
     D --> F[Review usefulness,<br/>retention, and gaps]
     F --> Q
 ```
- 
-### Collection method and tool categories
- 
+
+<a id="collection-method-and-tool-categories"></a>
+#### Collection Method & Tool Categories
+
 Classify how a source is accessed before collecting. “Passive” usually means no direct request to the target service; it does not mean invisible to the search provider or free of privacy, terms-of-service, or data-handling concerns.
- 
+
 | Collection type | Examples | Boundary to record |
 | --- | --- | --- |
 | Third-party and public records | Search engines, certificate-transparency indexes, public filings, published threat reports | Query providers may log searched names, domains, or IPs; record source and retrieval time. |
 | Public-source reputation and inventory | VirusTotal, GreyNoise, Shodan, Censys, OTX | Data may be delayed, incomplete, or submitted by other parties. Check sharing terms before uploading an artifact or identifier. |
 | Organization-owned exposure review | Approved company domains, repositories, cloud accounts, and brand-monitoring feeds | Confirm ownership and scope; treat exposed credentials as a security incident and never test them. |
 | Direct interaction | DNS brute force, zone-transfer attempts, web crawling, SMTP checks, port scans | These can contact target infrastructure. Require explicit written scope, rate limits, and stop conditions first. |
- 
+
 Tools such as Amass, Subfinder, TruffleHog, and dnstwist have different modes and data sources. Review the selected command, configuration, and provider behavior for the specific run; a tool name alone does not make a collection passive or authorized.
- 
-### Threat Intelligence Platforms
- 
+
+#### Threat Intelligence Platforms
+
 | Platform | Typical role | Handling note |
 | --- | --- | --- |
 | VirusTotal, OTX, AbuseIPDB, GreyNoise, Shodan | External reputation or observation sources | Validate recency, coverage, and disclosure terms before submitting sensitive data. |
 | MISP, OpenCTI | Internal curation, relationship analysis, and sharing workflows | Apply access controls, source markings, sharing rules, and retention policy. |
- 
-### IOC Lifecycle
- 
+
+#### IOC Lifecycle
+
 An indicator is a lead, not a verdict. Keep provenance and confidence with each item; correlate it with local telemetry before taking action.
- 
+
 ```mermaid
 flowchart LR
     I[Receive indicator<br/>with source and timestamp] --> V[Validate syntax,<br/>context, and recency]
@@ -1765,19 +1758,19 @@ flowchart LR
     A --> M[Monitor outcomes,<br/>false positives, and expiry]
     M --> R[Revalidate or retire]
 ```
- 
+
 Record source reliability, confidence, first/last seen, context, potential false positives, sharing restrictions, and an expiry or review date. A reputation match by itself does not establish compromise or actor attribution. NIST's [SP 800-150, Guide to Cyber Threat Information Sharing](https://csrc.nist.gov/pubs/sp/800/150/final) covers scoping, source selection, sharing rules, and effective use of cyber threat information.
- 
+
 [Return to Table of Contents](#table-of-contents---enhanced-edition)
- 
+
 ---
- 
-## Network Detection & Packet Analysis
- 
+
+### Network Detection & Packet Analysis
+
 *Full reference: [Tradecraft/network-detection.md](Tradecraft/network-detection.md)*
- 
+
 Network monitoring produces leads that need context. Capture or analyze only traffic you are authorized to handle, define a time and storage limit, and protect packet captures and logs as potentially sensitive evidence.
- 
+
 ```mermaid
 flowchart LR
     S[Authorized sensor or<br/>approved capture] --> C[Preserve time, scope,<br/>filters, and provenance]
@@ -1786,11 +1779,11 @@ flowchart LR
     X --> H[Analyst reviews competing<br/>benign explanations]
     H --> R[Document finding,<br/>confidence, and retention]
 ```
- 
-### NSM Stack - Linux
- 
+
+#### NSM Stack - Linux
+
 Zeek and Suricata provide complementary network telemetry. Zeek logs are metadata, not a complete view of encrypted application content; available fields depend on protocol visibility and configuration.
- 
+
 | Zeek log | Common use | Limitation |
 | --- | --- | --- |
 | `conn.log` | Connection endpoints, bytes, duration, and state | Sensor placement, loss, and asymmetric traffic affect coverage. |
@@ -1798,11 +1791,11 @@ Zeek and Suricata provide complementary network telemetry. Zeek logs are metadat
 | `http.log` | Visible HTTP metadata | HTTPS content is not decoded as HTTP without authorized decryption. |
 | `ssl.log` | TLS version, negotiated parameters, server name, and certificate details when observed | JA3/JA3S fields require compatible packages/configuration; fingerprints are not unique identifiers. |
 | `files.log` | File observations and analysis metadata | A log entry does not mean file content was extracted to disk; extraction must be configured. |
- 
+
 For setup and fields, use the official [Zeek documentation](https://docs.zeek.org/en/current/reference/logs/index.html) and [Suricata documentation](https://docs.suricata.io/). `zeek -r capture.pcap` and `suricata -r capture.pcap -l /tmp/logs/` are offline examples for an approved capture; update and validate rules against the installed version and local policy before using them operationally.
- 
-### Packet Capture - Windows (No Install Required)
- 
+
+#### Packet Capture - Windows (No Install Required)
+
 ```powershell
 # Example only: capture a bounded, authorized diagnostic window.
 pktmon start --capture --file-name C:\Temp\capture.etl
@@ -1816,13 +1809,13 @@ netsh trace stop
 # Microsoft documents pktmon and conversion options:
 # https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/pktmon
 ```
- 
+
 Pktmon is an in-box cross-component diagnostic tool. Its pcapng conversion can discard packet-drop and component-path context, so retain the original ETL when those details matter. Capture files can contain credentials, personal data, and internal hostnames; restrict access, encrypt storage, and follow retention rules. See Microsoft's [pktmon conversion notes](https://learn.microsoft.com/en-us/windows-server/networking/technologies/pktmon/pktmon-pcapng-support).
- 
-### C2 Beacon Detection
- 
+
+#### C2 Beacon Detection
+
 The following pseudocode illustrates one timing heuristic over connection timestamps. Regularity alone is not proof of command-and-control; scheduled tasks, monitoring agents, software updates, and load balancers can look similar. Validate the time range, event count, process identity, destinations, and host role before escalating.
- 
+
 ```python
 import statistics
 from collections import defaultdict
@@ -1849,11 +1842,11 @@ for (src, dst, dport), timestamps in connections.items():
         print(f"[REVIEW] {src} -> {dst}:{dport} "
               f"interval={mean_i:.1f}s jitter={jitter:.3f}")
 ```
- 
-### Defender for Endpoint KQL - Key Queries
- 
+
+#### Defender For Endpoint KQL - Key Queries
+
 This example calculates a coarse connection-rate candidate and guards against a zero-duration division. It is a triage aid, not a beacon verdict. Microsoft notes that `ConnectionSuccess` can appear even when a later network-protection decision blocks the application request, so correlate with alerts and other telemetry.
- 
+
 ```kusto
 DeviceNetworkEvents
 | where Timestamp > ago(1h) and ActionType == "ConnectionSuccess"
@@ -1864,11 +1857,11 @@ DeviceNetworkEvents
 | extend ConnPerMin = Count * 60.0 / DurationSec
 | where ConnPerMin between (0.5 .. 5.0)
 ```
- 
+
 A long DNS label is not an entropy calculation and does not establish tunneling. Use length only as one review signal, then inspect query patterns, resolver context, process lineage, volume, and approved application behavior.
- 
-### Detection Priorities
- 
+
+#### Detection Priorities
+
 | Signal | Evidence to correlate | Caveat |
 | --- | --- | --- |
 | Process access to LSASS (Sysmon Event 10) | Process signer, user, host role, access rights, and related alerts | Security, backup, and support tools can access protected processes. |
@@ -1876,17 +1869,17 @@ A long DNS label is not an entropy calculation and does not establish tunneling.
 | Repeated outbound connections | Process, destination history, timing, DNS, proxy, and asset role | Regular traffic also comes from legitimate automation and keepalives. |
 | Unusual DNS TXT volume or response size | Client process, resolver, domain history, and baseline | TXT records and large responses have legitimate uses. |
 | Recently observed domains or unusual certificates | Registration and certificate context, destination, process, and threat-intel provenance | Age and self-signing are triage signals, not verdicts. |
- 
+
 [Return to Table of Contents](#table-of-contents---enhanced-edition)
- 
+
 ---
- 
-## Active Directory - Attacks & Defense
- 
+
+### Active Directory - Attacks & Defense
+
 *Full reference: [Tradecraft/active-directory.md](Tradecraft/active-directory.md)*
- 
+
 This overview maps common identity attack paths to defensive control points. The stages are illustrative; environments differ, and a single event or tool result does not establish compromise.
- 
+
 ```mermaid
 flowchart LR
     I[Initial access or<br/>exposed workstation] --> L[Local admin or<br/>credential exposure]
@@ -1898,11 +1891,12 @@ flowchart LR
     P2[Managed service accounts,<br/>least privilege, and tiering] -. reduce .-> A
     P3[Replication-right review,<br/>monitoring, and recovery plan] -. detect / contain .-> R
 ```
- 
-### Assessment and Investigation
- 
+
+<a id="assessment-and-investigation"></a>
+#### Assessment & Investigation
+
 Use approved directory and endpoint assessment methods to inventory privileged users, service accounts, delegated access, replication rights, interactive logons, and changes to protected groups. Collection scope matters: directory graph exports and endpoint telemetry can expose sensitive identity relationships. Store them with access controls and a retention period.
- 
+
 | Review area | Defensive questions |
 | --- | --- |
 | Privileged identities | Are administrative accounts separate from daily-use accounts? Which hosts may they sign in to? |
@@ -1910,11 +1904,11 @@ Use approved directory and endpoint assessment methods to inventory privileged u
 | Delegation and ACLs | Which principals can change sensitive objects, group membership, service configuration, or replication permissions? |
 | Credential exposure | Are privileged sign-ins isolated from lower-trust devices, and are credential protections supported and monitored? |
 | Recovery | Are domain-controller backups and forest-recovery procedures current and periodically validated? |
- 
-### Key Detection Events
- 
+
+#### Key Detection Events
+
 These events are review pivots, not one-to-one attack labels. Validate audit policy, event fields, domain-controller coverage, normal administration, and platform version before using them as detections.
- 
+
 | Event or signal | Investigation focus | Caveat |
 | --- | --- | --- |
 | 4769 with RC4 encryption (0x17) | Unusual service-ticket volume, requesting account, target service, and baseline | RC4 use may be legacy or policy-driven; the event alone does not establish Kerberoasting. |
@@ -1922,11 +1916,11 @@ These events are review pivots, not one-to-one attack labels. Validate audit pol
 | 4662 with replication rights on a domain naming context | Subject account, source host, granted rights, and whether the source is an approved domain controller | Legitimate directory replication and authorized backup products can produce related activity. |
 | 4624 network logons using NTLM | Source/destination relationship, account, process, and NTLM policy context | NTLM network logons do not prove pass-the-hash; correlate with other host evidence. |
 | 7045 service installation and 5136 directory changes | Initiating process, actor, target object, change window, and approved change record | Both events have legitimate administrative uses; tune to known management systems and sensitive objects. |
- 
-### Hardening Checklist
- 
+
+#### Hardening Checklist
+
 Apply identity controls in stages and validate impact for the organization's Windows Server versions, authentication dependencies, and recovery procedures.
- 
+
 | Control | Defensive use | Rollout consideration |
 | --- | --- | --- |
 | Separate privileged identities and hardened admin workstations | Reduce credential exposure and constrain where high-privilege accounts sign in | Inventory dependencies and emergency access before enforcing tier boundaries. |
@@ -1935,32 +1929,32 @@ Apply identity controls in stages and validate impact for the organization's Win
 | Windows LAPS and managed service accounts | Rotate local administrator passwords and reduce static service-account secrets | Use current supported deployment guidance and restrict who can read managed passwords. |
 | Review delegation, group membership, and replication rights | Remove unnecessary paths to privileged control and domain replication | Record approved exceptions and alert on sensitive changes. |
 | Forest recovery and krbtgt procedures | Recover from domain-level credential compromise | Follow Microsoft's recovery guide; resetting the password twice requires healthy replication and a wait based on configured ticket lifetimes (10 hours is the default minimum interval in the documented default configuration). Do not use an archived script as a substitute for the current runbook. |
- 
+
 Useful primary references: Microsoft's [Protected Users group](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group), [additional LSA protection](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection), and [krbtgt forest-recovery procedure](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-reset-the-krbtgt-password).
- 
+
 **Assessment tools:** [BloodHound](https://github.com/SpecterOps/BloodHound), [PingCastle](https://www.pingcastle.com/), and [Purple Knight](https://www.semperis.com/purple-knight/) can help organize findings. Review each tool's current collection behavior, permissions, data handling, and intended assessment scope before deployment.
- 
+
 [Return to Table of Contents](#table-of-contents---enhanced-edition)
- 
+
 ---
- 
-## Analysis Environments
- 
+
+### Analysis Environments
+
 *Full reference: [Tradecraft/av-edr-evasion.md - Analysis Environments & Tooling Reference](Tradecraft/av-edr-evasion.md#analysis-environments--tooling-reference)*
- 
-### Windows - FLARE VM (Mandiant)
+
+#### Windows - FLARE VM (Mandiant)
 
 Use FLARE-VM only in a disposable Windows virtual machine. The project changes its package list and requirements over time; follow the current [official FLARE-VM README](https://github.com/mandiant/flare-vm) and installer instructions rather than copying commands from an older guide. Take a clean snapshot before installation and keep the analysis VM isolated from production and personal networks.
 
 The installed tool set depends on the current configuration and package availability. Use the repository's current configuration as the source of truth; older tool names or package lists should not be treated as guaranteed to install.
 
-### Linux - REMnux
+#### Linux - REMnux
 
 REMnux is an Ubuntu-based malware-analysis distribution. Its current documentation supports x86/amd64 and specifies the supported Ubuntu release. For a lab, the prebuilt [virtual appliance](https://docs.remnux.org/install-distro/get-virtual-appliance) is the simplest route. For a from-scratch install, follow the [official installation steps](https://docs.remnux.org/install-distro/install-from-scratch), including comparing the installer’s SHA-256 value with the value published in those instructions before running it. Do not rely on an unverified download or a comment that says verification was performed.
 
 **Tooling note:** Installed analysis tools and package names change. Check the chosen distribution's current requirements and project documentation, and record the image version and source.
 
-### Cross-Platform Tool Reference
+#### Cross-Platform Tool Reference
 
 Prefer current project documentation and supported package sources over copied installation commands. Platform support and command names can change; the table is a starting point for research, not an installation recipe.
 
@@ -1976,7 +1970,7 @@ Prefer current project documentation and supported package sources over copied i
 | Hashcat | Approved password-storage audits | Use the [official documentation](https://hashcat.net/wiki/) and an approved, controlled dataset; never test real user credentials outside an authorized audit. |
 | Impacket | Windows protocol research and assessment | Use the [project documentation](https://github.com/fortra/impacket); tools can make active network requests and require explicit authorization. |
 
-### Quick Environment Selection
+#### Quick Environment Selection
 
 - Static analysis of a Windows sample: use a disposable FLARE-VM image and consult current Mandiant setup guidance.
 - Static analysis of Linux or Windows artifacts: use a maintained REMnux appliance or another approved analysis environment; verify platform compatibility first.
@@ -2002,6 +1996,7 @@ Prefer current project documentation and supported package sources over copied i
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Repo index and navigation
 - [ultimate_cybersecurity_master_guide.md](ultimate_cybersecurity_master_guide.md) - Foundational guide this enhances
 - [SPECIALIZED_TOPICS_GUIDE.md](SPECIALIZED_TOPICS_GUIDE.md) - Third guide: specialized/emerging domains

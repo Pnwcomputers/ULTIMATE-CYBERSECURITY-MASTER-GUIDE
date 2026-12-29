@@ -1,6 +1,10 @@
-# Existing scripts and programs by purpose and language
+# 💻 Existing Scripts & Programs By Purpose & Language
 
 [CLI Programming](./README.md) · [Script collection](../../Scripts/README.md) · [Tool pinning policy](../../Scripts/PINNING.md)
+
+## 🎯 Purpose
+
+Help readers find an existing script by purpose, and check it before use.
 
 For every script in the repository grouped by purpose and language, see the generated [Script & Program Index](../../Programming/script-index.md). This is a reader's map, not a blanket runtime or safety endorsement. Existing entries are indexed by purpose and point straight to their code or lab instructions. Some run only on certain platforms, and some historic entries are retired. New examples are local-only and covered by [verification](./worked-labs.md#verify-the-examples).
 
@@ -22,13 +26,22 @@ For every script in the repository grouped by purpose and language, see the gene
 
 Find adjacent guidance: [Bash patterns](../../Scripts/Bash/bash_scripting_cheat-sheet.md) · [CLI field reference](../../Documentation/devhints-cli-field-reference.md) · [Security data feeds](../../Documentation/security-public-api-catalog.md) · [Supply-chain verification](../../ContainerSecurity/software-supply-chain-assessment.md).
 
-## Before using an existing script
+<a id="before-using-an-existing-script"></a>
+## 💻 Before Using An Existing Script
 
 1. Identify what it reads, writes, starts and contacts. Do not run examples just because their filename looks benign.
 2. Check runtime, supported OS/architecture, required privileges and dependencies.
 3. Inspect how credentials and records are handled. Test on synthetic artifacts before exercising rights in a real environment.
 4. Compare output to expected results and examine exit status. Record the commit or tool version used.
 5. If a script is retired or the original runtime is unsupported, do not revive it to make the catalog look complete. Add a new, bounded, offline alternative when appropriate.
+
+## 📎 See Also
+
+- [Tool Pinning Policy](../../Scripts/PINNING.md)
+- [Worked Labs: Local Inventory, Backup Review & Saved HTML](worked-labs.md)
+- [Bash Scripting Cheat Sheet](../../Scripts/Bash/bash_scripting_cheat-sheet.md)
+- [CLI Field Cheat Sheet: Devhints-Informed Quick Reference](../../Documentation/devhints-cli-field-reference.md)
+- [Security API Catalog & Integration Cookbook](../../Documentation/security-public-api-catalog.md)
 
 ---
 

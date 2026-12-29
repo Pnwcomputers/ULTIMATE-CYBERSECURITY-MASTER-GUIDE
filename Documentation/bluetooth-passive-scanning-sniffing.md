@@ -1,4 +1,4 @@
-# Passive Bluetooth & BLE Scanning, Packet Sniffing & Privacy
+# 🕶️ Passive Bluetooth & BLE Scanning, Packet Sniffing & Privacy
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](README.md)
@@ -6,10 +6,17 @@
 
 _Reviewed: 2026-11-21. Commands are local-tool examples, not evidence of a completed hardware test._
 
+**⚡ Jump to:** [Troubleshooting & Detection](#-troubleshooting--detection)
+
 > [!CAUTION]
 > **Authorized reception & privacy first.** A Bluetooth discovery scan can reveal bystanders' devices. Use an owned BLE peripheral in a defined lab, avoid retaining third-party identifiers and obtain consent before monitoring connections. Passive radio reception is not permission to track people, infer identity or decode private communications. See [Legal Notice](../LEGAL.md).
 
-## Purpose & Key Distinctions
+<a id="purpose--key-distinctions"></a>
+## 🎯 Purpose
+
+Observe Bluetooth and BLE activity passively, and understand what each capture method can and cannot show.
+
+## 🔀 Key Distinctions
 
 A Bluetooth device can be **discovered**, its controller's **HCI events** can be logged, or its **over-the-air link-layer frames** can be captured. These are different levels of visibility. Bluetooth Classic (BR/EDR) and Bluetooth Low Energy (LE or BLE) also have different procedures.
 
@@ -24,7 +31,8 @@ A Bluetooth device can be **discovered**, its controller's **HCI events** can be
 
 **Important correction:** Running `bluetoothctl scan on` is a convenient discovery command, **not proof that the radio is operating in passive LE scan mode**. BlueZ and the controller determine scan parameters; inspect HCI commands (for example with `btmon`), the driver and controller features before making passive-collection claims. Setting `transport le` selects **LE**, not "passive scan."
 
-## BLE Advertising vs Scan Responses
+<a id="ble-advertising-vs-scan-responses"></a>
+## 🚨 BLE Advertising vs Scan Responses
 
 ![An owned BLE advertiser sends an advertising packet in both panels. Only the active scanner sends a scan request and may receive a scan response.](../assets/diagrams/ble-passive-and-active-scan-evidence.svg)
 
@@ -40,7 +48,8 @@ BLE advertisements carry information such as supported service UUIDs, flags, opt
 | Device disappears | Receiver stopped seeing reports | Device powered off or left the area |
 | GATT details appear after connecting | Local host performed an additional procedure | A passive advertisement contained those attributes |
 
-## Linux: Observe Your Own BLE Peripheral
+<a id="linux-observe-your-own-ble-peripheral"></a>
+## 📡 Linux: Observe Your Own BLE Peripheral
 
 Start with a Linux host, an ordinary supported Bluetooth controller and a fictional/owned test BLE beacon. The examples are not a universal recipe for forcing passive HCI scan mode.
 
@@ -92,7 +101,8 @@ sudo btmon
 
 Look for HCI scan-parameter commands and events; an `LE Set Scan Parameters` / extended scanning configuration can show scan type. Bluetooth controller firmware, kernel and BlueZ may abstract, offload or use newer commands, so don't infer a specific operating mode solely from the appearance of device updates. `btmon` is not an independent 2.4 GHz air sniffer.
 
-## Capturing Raw BLE with Dedicated Hardware
+<a id="capturing-raw-ble-with-dedicated-hardware"></a>
+## 📡 Capturing Raw BLE With Dedicated Hardware
 
 [Nordic's nRF Sniffer for Bluetooth LE](https://academy.nordicsemi.com/courses/bluetooth-low-energy-fundamentals/lessons/lesson-6-bluetooth-le-sniffer/topic/nrf-sniffer-for-bluetooth-le/) uses selected supported nRF development hardware and matching sniffer firmware/software. **The board is not automatically a sniffer just because it contains an nRF52 radio.**
 
@@ -109,7 +119,8 @@ A development-kit sniffer commonly hops among advertising channels, missing some
 
 For technical comparisons, see [Novel Bits: BLE Sniffer Basics & Comparison Guide (2026)](https://novelbits.io/bluetooth-low-energy-ble-sniffer-tutorial/), [Novel Bits: nRF52840 & Wireshark](https://novelbits.io/nordic-ble-sniffer-guide-using-nrf52840-wireshark/) and [Nordic's official sniffer lesson](https://academy.nordicsemi.com/courses/bluetooth-low-energy-fundamentals/lessons/lesson-6-bluetooth-le-sniffer/).
 
-## Why Bluetooth Addresses May Change
+<a id="why-bluetooth-addresses-may-change"></a>
+## 📡 Why Bluetooth Addresses May Change
 
 BLE can use **public**, **random static**, **resolvable private** and **non-resolvable private** addresses. Privacy-enabled devices can periodically rotate addresses, reducing simple long-term tracking by address. Known peers may be able to resolve certain private addresses using an Identity Resolving Key (IRK); that does **not** give public observers the same capability.
 
@@ -126,7 +137,8 @@ A changing address is **not** proof that two sightings represent different devic
 
 Do not build person-tracking profiles from these fields. Keep anonymized aggregate counts where possible.
 
-## Lab: Verify Passive vs Active Behavior Safely
+<a id="lab-verify-passive-vs-active-behavior-safely"></a>
+## ✅ Lab: Verify Passive vs Active Behavior Safely
 
 1. Place one **owned BLE beacon/peripheral** near the receiver in a physically controlled test area; configure a clearly fictional advertised name.
 2. Record controller chipset, firmware, BlueZ version, interface, antenna and selected LE discovery policy.
@@ -137,7 +149,8 @@ Do not build person-tracking profiles from these fields. Keep anonymized aggrega
 
 **Success criteria:** Identify (a) which command initiated an RF scan, (b) whether active scan requests were sent, (c) whether the capture was HCI or raw link-layer, and (d) how uncertain packet coverage remains. No other device's location or identity is a valid lab target.
 
-## Troubleshooting & Detection
+<a id="troubleshooting--detection"></a>
+## 🩹 Troubleshooting & Detection
 
 | Symptom | Check |
 |---|---|

@@ -1,4 +1,4 @@
-# Small-Business Security Program
+# 🛡️ Small-Business Security Program
 
 *Part of [Hardening & Defensive Baselines](./README.md) · [Master Guide](../README.md)*
 
@@ -12,7 +12,8 @@ _Last reviewed: 2026-12-10_
 
 Pull the rest of this section into one program a business with 1–50 staff can run, using the NIST CSF 2.0 Small Business Quick-Start Guide ([NIST SP 1300](https://csrc.nist.gov/pubs/sp/1300/final)) as the frame.
 
-## The Program On One Page
+<a id="the-program-on-one-page"></a>
+## 💻 The Program On One Page
 
 | CSF 2.0 Function | What A Small Business Does | Guide |
 |---|---|---|
@@ -23,7 +24,8 @@ Pull the rest of this section into one program a business with 1–50 staff can 
 | **Respond** | One-page incident plan with phone numbers; know your notification deadlines | [Incident Response](../IncidentResponse/README.md) |
 | **Recover** | Backups that are offline or immutable, and restored as a test | [Backup Isolation & Restore Testing](../IncidentResponse/Recovery/backup-isolation-and-restore-testing.md) |
 
-## The First 30 Days
+<a id="the-first-30-days"></a>
+## 🚀 The First 30 Days
 
 | Week | Actions |
 |---|---|
@@ -32,7 +34,8 @@ Pull the rest of this section into one program a business with 1–50 staff can 
 | 3 | Backups: 3 copies, 2 media types, 1 offline or immutable; test a restore |
 | 4 | Publish SPF/DKIM/DMARC; write the payment-change callback rule; one-page incident contact list |
 
-## What Cyber Insurers Commonly Ask For
+<a id="what-cyber-insurers-commonly-ask-for"></a>
+## 💼 What Cyber Insurers Commonly Ask For
 
 Applications vary by carrier, but 2026 questionnaires consistently focus on a core set, and increasingly want **evidence** rather than a yes/no answer ([Duo overview](https://duo.com/learn/cyber-insurance-requirements)):
 
@@ -48,7 +51,8 @@ Applications vary by carrier, but 2026 questionnaires consistently focus on a co
 
 Answer applications accurately: a "yes" that turns out to be untrue can jeopardize a claim. If unsure how a control is implemented (for example, whether your IT provider's remote tool uses MFA), check before signing.
 
-## Rules That Often Apply To Small Firms
+<a id="rules-that-often-apply-to-small-firms"></a>
+## 💡 Rules That Often Apply To Small Firms
 
 ### FTC Safeguards Rule (Tax Preparers, Accountants, Lenders, Auto Dealers)
 
@@ -69,13 +73,22 @@ The Gramm-Leach-Bliley Act Safeguards Rule (16 CFR Part 314) treats many small b
 
 Every U.S. state has its own law; a breach affecting customers in several states triggers several sets of rules. HIPAA, PCI DSS and contracts can add more. See [Compliance & GRC](../Compliance/README.md).
 
-## Yearly Calendar
+<a id="yearly-calendar"></a>
+## 🗺️ Yearly Calendar
 
 | Month | Activity |
 |---|---|
 | Quarterly | Access review (staff and vendors); restore test |
 | Twice a year | Re-run endpoint audit scripts; review DMARC reports |
 | Yearly | Update the WISP/policy; tabletop exercise; vendor reviews; insurance renewal evidence pack |
+
+<a id="sources"></a>
+## 📚 References
+
+- [NIST SP 1300: CSF 2.0 Small Business Quick-Start Guide](https://csrc.nist.gov/pubs/sp/1300/final) · [NIST Small Business Cybersecurity Corner](https://www.nist.gov/itl/smallbusinesscyber)
+- [FTC: Safeguards Rule notification amendment](https://www.ftc.gov/node/85367) · [IRS: WISP reminder & Publication 5708](https://www.irs.gov/newsroom/irs-security-summit-remind-tax-pros-they-need-a-written-information-security-plan-to-protect-client-data)
+- [Washington AG: breach notification laws](https://atg.wa.gov/washington-s-data-breach-notification-laws) · [RCW 19.255.010](https://app.leg.wa.gov/RCW/default.aspx?cite=19.255.010) · [DWT: Oregon summary](https://www.dwt.com/gcp/states/oregon)
+- [Duo: cyber insurance requirements](https://duo.com/learn/cyber-insurance-requirements)
 
 <a id="related-guides"></a>
 ## 📎 See Also
@@ -85,14 +98,6 @@ Every U.S. state has its own law; a breach affecting customers in several states
 - [Legal, insurance & regulatory decision records](../IncidentResponse/Recovery/decision-records-legal-insurance-regulatory.md)
 - [Compliance Regulations](../Compliance/regulations.md)
 - [CMMC (Cybersecurity Maturity Model Certification)](../Compliance/cmmc.md)
-
-<a id="sources"></a>
-## 📚 References
-
-- [NIST SP 1300: CSF 2.0 Small Business Quick-Start Guide](https://csrc.nist.gov/pubs/sp/1300/final) · [NIST Small Business Cybersecurity Corner](https://www.nist.gov/itl/smallbusinesscyber)
-- [FTC: Safeguards Rule notification amendment](https://www.ftc.gov/node/85367) · [IRS: WISP reminder & Publication 5708](https://www.irs.gov/newsroom/irs-security-summit-remind-tax-pros-they-need-a-written-information-security-plan-to-protect-client-data)
-- [Washington AG: breach notification laws](https://atg.wa.gov/washington-s-data-breach-notification-laws) · [RCW 19.255.010](https://app.leg.wa.gov/RCW/default.aspx?cite=19.255.010) · [DWT: Oregon summary](https://www.dwt.com/gcp/states/oregon)
-- [Duo: cyber insurance requirements](https://duo.com/learn/cyber-insurance-requirements)
 
 ---
 

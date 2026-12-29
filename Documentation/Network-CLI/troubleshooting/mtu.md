@@ -1,4 +1,4 @@
-# MTU & Fragmentation Troubleshooting Playbook
+# 🩹 MTU & Fragmentation Troubleshooting Playbook
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,14 +6,19 @@
 
 _Last reviewed: 2026-12-11_
 
-[Playbook index](README.md) · [Network CLI library](../README.md) · [Protocol library](../protocols/README.md) · [Field cheat sheet](../cheat-sheet.md)
-
-Use this when small packets work and large ones do not: a ping succeeds and a file transfer stalls, a web page connects and never finishes loading, SSH logs in and hangs on the first screenful, or an OSPF adjacency sticks in ExStart.
+**⚡ Jump to:** [Decision Path](#-decision-path) · [Step By Step](#-step-by-step) · [Commands By Platform](#️-commands-by-platform)
 
 > [!NOTE]
 > Commands in the tables display state. The sized pings are **active** tests that send a few packets with fragmentation prohibited. Nothing here was executed on production devices.
 
-## Why It Fails
+[Playbook index](README.md) · [Network CLI library](../README.md) · [Protocol library](../protocols/README.md) · [Field cheat sheet](../cheat-sheet.md)
+
+## 🎯 Purpose
+
+Use this when small packets work and large ones do not: a ping succeeds and a file transfer stalls, a web page connects and never finishes loading, SSH logs in and hangs on the first screenful, or an OSPF adjacency sticks in ExStart.
+
+<a id="why-it-fails"></a>
+## ❓ Why It Fails
 
 Every link has a maximum transmission unit. A sender learns the smallest MTU on a path through path MTU discovery: it sends packets that may not be fragmented, and a router that cannot forward one replies with an ICMP "fragmentation needed" message (IPv4 type 3 code 4) or "packet too big" (ICMPv6 type 2) naming the size that would fit. If that ICMP message is filtered anywhere on the way back, the sender never learns, keeps sending packets that are too large, and they vanish. That is a path MTU black hole.
 
@@ -28,7 +33,8 @@ Every link has a maximum transmission unit. A sender learns the smallest MTU on 
 
 TCP's maximum segment size is the MTU minus 40 bytes for IPv4 and 60 for IPv6 without options.
 
-## Decision Path
+<a id="decision-path"></a>
+## 🔀 Decision Path
 
 ```text
 Does a full-size, do-not-fragment ping to the destination succeed?
@@ -40,7 +46,8 @@ Does a full-size, do-not-fragment ping to the destination succeed?
            no  -> an interface MTU is misconfigured somewhere; compare both ends of each link
 ```
 
-## Step by Step
+<a id="step-by-step"></a>
+## 🔄 Step By Step
 
 1. **Test with do-not-fragment pings** from the sender, at full size and then smaller. The largest payload that passes, plus 28 bytes of IPv4 and ICMP header (48 for IPv6), is the path MTU.
 2. **Test the other direction.** Paths and filters are often asymmetric.
@@ -49,7 +56,8 @@ Does a full-size, do-not-fragment ping to the destination succeed?
 5. **Check what the firewalls do with ICMP.** Type 3 code 4 and ICMPv6 type 2 have to be allowed back to senders. Blocking all ICMP breaks this by design.
 6. **Check for MSS clamping** on tunnel and PPPoE edges. It hides the problem for TCP and does nothing for UDP.
 
-## Commands by Platform
+<a id="commands-by-platform"></a>
+## ⌨️ Commands By Platform
 
 **Active** sized pings, a few packets each:
 
@@ -83,7 +91,8 @@ Interface and tunnel MTU, read-only:
 
 The sized-ping options are standard operating-system tools and were not part of the vendor-documentation review. Network devices have their own sized-ping syntax; use the vendor reference rather than guessing.
 
-## Reading the Evidence
+<a id="reading-the-evidence"></a>
+## 🧾 Reading The Evidence
 
 | Observation | Likely Cause | Next |
 |---|---|---|
@@ -99,7 +108,8 @@ The sized-ping options are standard operating-system tools and were not part of 
 | Jumbo frames work to some hosts and not others | A switch or NIC in the path is not configured for jumbo frames | Check every hop; all must match |
 | Works on the LAN, fails only through a virtual switch or overlay | Hypervisor bridge, bond or VXLAN MTU lower than the guests' | Bridge and uplink MTU on the host |
 
-## In a Capture
+<a id="in-a-capture"></a>
+## 🌐 In A Capture
 
 Capture at the sender. The useful evidence is ICMP coming **back**. See [IPv4 & ICMP](../protocols/ipv4-icmp.md) and [IPv6 & Neighbor Discovery](../protocols/ipv6-ndp.md).
 
@@ -112,7 +122,8 @@ Capture at the sender. The useful evidence is ICMP coming **back**. See [IPv4 & 
 | `tcp.flags.syn == 1 and tcp.options.mss_val < 1460` | Connections where a device has clamped the MSS |
 | `tcp.analysis.retransmission and frame.len > 1400` | Full-size segments being retransmitted while small ones get through |
 
-## Changes That Need Approval
+<a id="changes-that-need-approval"></a>
+## 🆕 Changes That Need Approval
 
 - Changing any interface, tunnel, bridge or bond MTU. On many platforms this bounces the interface.
 - Adding or changing MSS clamping.

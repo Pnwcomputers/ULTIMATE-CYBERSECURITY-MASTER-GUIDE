@@ -1,6 +1,8 @@
-# Advanced Programming Patterns
+# 💻 Advanced Programming Patterns
 
 [Handbook](README.md) · [Programming techniques](../development-techniques.md) · [Algorithms](../../Algorithms/README.md)
+
+## 🎯 Purpose
 
 | Pattern | Useful for | Tradeoff |
 |---|---|---|
@@ -19,7 +21,8 @@
 
 Choose the simplest pattern that satisfies a real requirement. Do not dynamically evaluate untrusted strings.
 
-## Streaming
+<a id="streaming"></a>
+## 💻 Streaming
 
 ~~~python
 from itertools import islice
@@ -35,7 +38,8 @@ assert list(islice(nonempty_lines(["", "alpha", "beta"]), 1)) == ["alpha"]
 
 Generators defer work until iteration, not individual record size. Apply limits at the source; explicitly manage resource lifetime.
 
-## Decorators and extension points
+<a id="decorators-and-extension-points"></a>
+## 💻 Decorators & Extension Points
 
 ~~~python
 from functools import wraps
@@ -71,7 +75,8 @@ assert format_value("upper", "ok") == "OK"
 
 Python importlib.metadata entry points can advertise independently installed plugins. Loading them can execute package code. Review origin and version; run untrusted extensions in a separate restricted process or VM rather than importing in a privileged host.
 
-## Event-driven architecture
+<a id="event-driven-architecture"></a>
+## 🏗️ Event-Driven Architecture
 
 ~~~mermaid
 flowchart LR
@@ -85,7 +90,8 @@ flowchart LR
 
 Use versioned schemas, stable event IDs, bounded retries, explicit acknowledgment and observability. A crash after a side effect but before acknowledgment may cause redelivery: use idempotency keys or reconciliation. Do not claim exactly-once without proving the end-to-end contract. Restrict dead-letter retention and access.
 
-## Generation and reflection
+<a id="generation-and-reflection"></a>
+## 📡 Generation & Reflection
 
 Generate typed clients or documentation from reviewed schemas. Pin the generator version, keep handwritten code separate, regenerate and diff in CI. Reflection cannot replace interface tests. Compile-time generation and macros may reduce runtime work but increase build costs and complexity; measure. Prefer structured syntax analysis to text substitution for refactors. Self-modification is unnecessary for ordinary automation.
 

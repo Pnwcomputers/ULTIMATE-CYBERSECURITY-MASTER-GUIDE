@@ -1,4 +1,4 @@
-# OPNsense — CLI, PF and API Reference
+# 🛡️ OPNsense — CLI, PF & API Reference
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
@@ -6,9 +6,14 @@
 
 [Library](README.md) · [Cross-vendor cheat sheet](cheat-sheet.md) · [Network automation](python-network-automation.md) · [Legal Notice](../../LEGAL.md)
 
+## 🎯 Purpose
+
+Give inspection commands and a safe approach to configuration changes for OPNsense.
+
 Reviewed 2026-12-11 and re-checked 2026-12-12; documentation review, no device execution. The re-check read the console menu script and the configd action definitions in the public opnsense/core repository (development branch) and the FreeBSD manual sources; a given release can differ. Scope: OPNsense community and business installations; verify actual release and installed plugins. Do not assume pfSense's PHP developer shell, console numbering or API compatibility.
 
-## Access and inspection
+<a id="access-and-inspection"></a>
+## 🔑 Access & Inspection
 
 Use the local console or approved SSH access. Choose the shell option from the displayed menu, and use the web UI for normal persistent changes. In the console menu source read for this review, 8 is Shell, 9 is pfTop, 10 is Firewall log and 13 is Restore a backup; read the displayed menu rather than relying on the numbers. The following FreeBSD/PF commands are inspection-oriented, except `ping`, which sends traffic.
 
@@ -38,7 +43,8 @@ Use the local console or approved SSH access. Choose the shell option from the d
 
 The Firewall > Diagnostics pages expose rule statistics, states and other PF observations. Main rules and states alone do not establish the complete intended policy. DHCP service and lease location depend on backend. Review actual service configuration in the UI.
 
-## configd, configctl and supported APIs
+<a id="configd-configctl-and-supported-apis"></a>
+## ⚙️ configd, configctl & Supported APIs
 
 configd is OPNsense's service/action and template-generation backend. configctl invokes registered actions; some restart services or regenerate configuration. Check the installed action definition and official documentation before invocation, and never treat an arbitrary configctl command as read-only.
 
@@ -59,7 +65,8 @@ The same files define actions that change state, including `configctl filter flu
 
 OPNsense API uses key/secret credentials tied to local user privileges. Consult the version-specific module/controller/command documentation and HTTP method. Some read searches use POST; do not infer safety from the method alone. Use a scoped service identity, verified TLS and timeouts. Do not disable certificate verification.
 
-## Backup, change and rollback
+<a id="backup-change-and-rollback"></a>
+## ♻️ Backup, Change & Rollback
 
 Use System > Configuration > Backups for configuration export and restore. Preserve encrypted off-device copies and verify recovery. Local configuration history may be limited by backup retention settings. Console restore is an emergency workflow, not normal configuration management. Avoid direct PF rule loading or config.xml edits except when following an approved vendor recovery procedure.
 

@@ -1,43 +1,46 @@
-# Living Off the Land - LOLBins, LOLBAs, LOLScripts
+# ⚔️ Living Off The Land - LOLBins, LOLBAs, LOLScripts
 
 > [!CAUTION]
 > **Defensive scope:** This guide describes signals and controls for investigating LOLBin abuse. Use routine administrative tools only under delegated authority and change policy; active testing requires an owner-approved scope. Legal consequences depend on conduct, authorization, and applicable rules. See [LEGAL.md](../LEGAL.md).
 
 > **Scope:** Defensive triage and detection for abuse of legitimate Windows binaries, libraries, and scripts. This guide does not provide copy-ready payload execution, transfer, credential dumping, or persistence commands.
 
+## 🎯 Purpose
+
+Defensive overview of how legitimate Windows binaries can be abused, what telemetry may reveal that abuse, and which application controls reduce risk.
+
 ✅ **Quick-reference checklists:** [AppLocker Bypass](../Checklists/AppLocker.md) · [Environment Breakout](../Checklists/Environment-Breakout-Checklist.md)
 
----
+## ⚙️ Function
+
+Covers LOLBin behavior categories, defensive telemetry, LOLDrivers, hunting ideas, and application-control mitigations. Pair with the [application-control checklist](../Checklists/AppLocker.md) and [AV/EDR detection guide](av-edr-evasion.md).
+
+## 🏆 Goal
+
+A defender can recognize abnormal use of trusted binaries and correlate process, file, registry, network, and identity evidence.
+
+## 📋 When To Use
+
+When triaging suspicious signed binaries, reviewing application-control coverage, or building detection logic.
 
 <a id="table-of-contents"></a>
 ## 📑 Table Of Contents
 
-1. [What is LOLB?](#what-is-lolb)
-2. [Execution Techniques](#execution-techniques)
-3. [Download & Transfer](#download--transfer)
-4. [Lateral Movement](#lateral-movement)
-5. [Persistence via LOLBins](#persistence-via-lolbins)
-6. [Credential Harvesting](#credential-harvesting)
-7. [Reconnaissance LOLBins](#reconnaissance-lolbins)
-8. [LOLDrivers](#loldrivers)
-9. [Detection & Hunting](#detection--hunting)
-10. [Defensive Controls](#defensive-controls)
+- [What Is LOLB?](#-what-is-lolb)
+- [Execution Techniques](#️-execution-techniques)
+- [Download & Transfer](#️-download--transfer)
+- [Lateral Movement](#️-lateral-movement)
+- [Persistence Via LOLBins](#️-persistence-via-lolbins)
+- [Credential Harvesting](#-credential-harvesting)
+- [Reconnaissance LOLBins](#️-reconnaissance-lolbins)
+- [LOLDrivers](#️-loldrivers)
+- [Detection & Hunting](#-detection--hunting)
+- [Defensive Controls](#️-defensive-controls)
+- [References](#-references)
+- [See Also](#-see-also)
 
----
-
-## 🎯 Purpose
-Defensive overview of how legitimate Windows binaries can be abused, what telemetry may reveal that abuse, and which application controls reduce risk.
-
-## ⚙️ Function
-Covers LOLBin behavior categories, defensive telemetry, LOLDrivers, hunting ideas, and application-control mitigations. Pair with the [application-control checklist](../Checklists/AppLocker.md) and [AV/EDR detection guide](av-edr-evasion.md).
-
-## 🏆 Goal
-A defender can recognize abnormal use of trusted binaries and correlate process, file, registry, network, and identity evidence.
-
-## 📋 When To Use
-When triaging suspicious signed binaries, reviewing application-control coverage, or building detection logic.
-
-## What is LOLB?
+<a id="what-is-lolb"></a>
+## ❓ What Is LOLB?
 
 Living Off the Land Binaries and Scripts (LOLBins/LOLBAs) are legitimate or commonly available system utilities that can be abused for unintended purposes. Some are Microsoft-signed; verify the exact file, signer, version, and path.
 
@@ -51,9 +54,8 @@ Living Off the Land Binaries and Scripts (LOLBins/LOLBAs) are legitimate or comm
 - [LOLBAS Project](https://lolbas-project.github.io/) - comprehensive catalog
 - [GTFOBins](https://gtfobins.org/) - Linux equivalents
 
----
-
-## Execution Techniques
+<a id="execution-techniques"></a>
+## ⚔️ Execution Techniques
 
 | Binary family | Defensive signal | Investigation focus |
 |---|---|---|
@@ -64,25 +66,30 @@ Living Off the Land Binaries and Scripts (LOLBins/LOLBAs) are legitimate or comm
 
 These signed tools are not automatically trusted for every action. For example, regsvr32 has historically been abused to load scriptlets, but success depends on operating-system version and current application-control policy; do not describe it as a reliable AppLocker bypass.
 
-## Download & Transfer
+<a id="download--transfer"></a>
+## ⚔️ Download & Transfer
 
 Look for utilities that create files from remote or encoded content. Correlate process creation with proxy/DNS logs, file creation, signature, prevalence, and subsequent execution. A download event alone does not prove maliciousness.
 
 **Evidence to preserve:** process tree, full command line where policy permits, DNS/TLS/proxy record, file hash and signer, destination path, and relevant change ticket. Avoid opening or executing recovered files during initial triage.
 
-## Lateral Movement
+<a id="lateral-movement"></a>
+## ⚔️ Lateral Movement
 
 Unexpected remote service creation, administrative share access, WMI/WinRM activity, or remote process creation can indicate lateral movement. Validate the source account, destination asset, time window, management tool, and approved change record. Do not treat an admin tool's presence alone as malicious.
 
-## Persistence via LOLBins
+<a id="persistence-via-lolbins"></a>
+## ⚔️ Persistence Via LOLBins
 
 Review unexpected scheduled tasks, Run-key changes, service registrations, WMI subscriptions, and startup-folder writes. Compare creator identity, file signer, path, and change history against the approved baseline. Preserve task/service metadata before containment.
 
-## Credential Harvesting
+<a id="credential-harvesting"></a>
+## 🔑 Credential Harvesting
 
 Unexpected access to LSASS, registry hives, credential stores, or volume-shadow data can indicate credential theft. Review EDR telemetry and privileges, protect domain-controller backups, enable credential protections, rotate affected secrets, and preserve evidence under the incident plan. This guide does not include dump or extraction commands.
 
-## Reconnaissance LOLBins
+<a id="reconnaissance-lolbins"></a>
+## ⚔️ Reconnaissance LOLBins
 
 Host inventory, domain queries, share enumeration, and network discovery may be part of legitimate administration or suspicious activity. Compare command origin and rate with known management tools, account roles, and approved assessment scope. Correlate with authentication and endpoint telemetry.
 
@@ -95,7 +102,9 @@ flowchart LR
     D -- No --> F[Preserve evidence and investigate]
     F --> G[Contain under incident response plan]
 ```
-## LOLDrivers
+
+<a id="loldrivers"></a>
+## ⚔️ LOLDrivers
 
 Vulnerable signed drivers can be used to execute code in kernel mode (BYOVD - Bring Your Own Vulnerable Driver).
 
@@ -118,11 +127,10 @@ Vulnerable signed drivers can be used to execute code in kernel mode (BYOVD - Br
 - [LOLDrivers Project](https://www.loldrivers.io/)
 - [KDMapper](https://github.com/TheCruZ/kdmapper) - unsigned driver mapper using vulnerable driver
 
----
+<a id="detection--hunting"></a>
+## 🚨 Detection & Hunting
 
-## Detection & Hunting
-
-### High-Priority Process Relationships to Alert On
+### High-Priority Process Relationships To Alert On
 
 | Parent | Child | Suspicion |
 |---|---|---|
@@ -194,7 +202,7 @@ level: critical
 | 11 | Sysmon | FileCreate |
 | 12/13 | Sysmon | Registry create/modify |
 
-### Hunting Queries (Defender for Endpoint / KQL)
+### Hunting Queries (Defender For Endpoint / KQL)
 
 ```kusto
 // Hunt for LSASS access by non-standard processes
@@ -213,9 +221,8 @@ DeviceNetworkEvents
 | project Timestamp, DeviceName, InitiatingProcessFileName, RemoteUrl
 ```
 
----
-
-## Defensive Controls
+<a id="defensive-controls"></a>
+## 🛡️ Defensive Controls
 
 ### Application Control (WDAC / AppLocker)
 
@@ -258,8 +265,6 @@ Add-MpPreference -AttackSurfaceReductionRules_Ids "d1e49aac-8f56-4280-b9ba-993a6
     -AttackSurfaceReductionRules_Actions Enabled
 ```
 
----
-
 <a id="references"></a>
 ## 📚 References
 
@@ -274,6 +279,7 @@ Add-MpPreference -AttackSurfaceReductionRules_Ids "d1e49aac-8f56-4280-b9ba-993a6
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Tradecraft section index
 - [av-edr-evasion.md](av-edr-evasion.md) - LOLBins as a component of broader evasion strategy
 - [active-directory.md](active-directory.md) - LOLBins used in AD lateral movement

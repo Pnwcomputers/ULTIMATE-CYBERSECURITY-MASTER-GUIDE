@@ -1,16 +1,19 @@
-# AppLocker Policy Validation
+# ✅ AppLocker Policy Validation
+
 _A defensive checklist for reviewing application-control policy effectiveness. Historical external references are provided for context; their examples may not apply to current Windows builds or policy configurations._
 
-**Purpose:** Evaluate whether the effective AppLocker policy matches the system owner's intended application-control boundaries. A policy being enabled does not establish that it blocks every unwanted execution path.
+**⚡ Jump to:** [Checklist](#️-checklist)
 
-**Function:** Record the effective policy, enforcement mode, rule collections, exceptions, and relevant event logs. The legacy references below describe historical bypass classes; they are not a complete, current, or universally applicable list.
+## 🎯 Purpose
 
-**Goal:** Produce a defensible control review with configuration evidence, approved test outcomes, and explicit limits.
+Evaluate whether the effective AppLocker policy matches the system owner's intended application-control boundaries. A policy being enabled does not establish that it blocks every unwanted execution path.
 
-**When & How to use this:** Use during an authorized configuration review or a controlled defensive validation. Begin with `Get-AppLockerPolicy -Effective` and the applicable event logs. Prefer vendor-supported simulators or benign test files; do not execute arbitrary code or payloads to prove a policy gap. Validate WDAC separately because its policy and enforcement behavior differ.
+## 📋 When To Use
 
+Use during an authorized configuration review or a controlled defensive validation. Begin with `Get-AppLockerPolicy -Effective` and the applicable event logs. Prefer vendor-supported simulators or benign test files; do not execute arbitrary code or payloads to prove a policy gap. Validate WDAC separately because its policy and enforcement behavior differ.
 
-### Review and rollout path
+<a id="review-and-rollout-path"></a>
+## 🖼️ Review & Rollout Path
 
 Use a staged policy review. Audit-only evaluates policy and records events without blocking, so review actual usage before enforcing any collection.
 
@@ -30,16 +33,19 @@ flowchart LR
 
 Treat this as a review sequence, not a guarantee that all executable content is controlled. Policy merge precedence, collection configuration and the target Windows release affect the effective result. A collection shown as `Not configured` can still enforce existing rules in some configurations; inspect the effective policy and set each collection to the intended Audit only or Enforce mode explicitly.
 
-### Current Microsoft references
+<a id="current-microsoft-references"></a>
+## 📚 Current Microsoft References
 
 - [AppLocker overview](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/applocker/applocker-overview)
 - [Configure an AppLocker policy for audit only](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/applocker/configure-an-applocker-policy-for-audit-only)
 - [Monitor application usage with AppLocker](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/applocker/monitor-application-usage-with-applocker)
 - [Deploy AppLocker rules](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/applocker/deploy-the-applocker-policy-into-production)
 
-#### Further reading: [Tradecraft LOLBins/LOLBAS overview](../Tradecraft/lolbins-lolbas.md)
+<a id="further-reading-tradecraft-lolbinslolbas-overview"></a>
 
----
+**Further reading:** [Tradecraft LOLBins/LOLBAS overview](../Tradecraft/lolbins-lolbas.md)
+
+## ☑️ Checklist
 
 * [AL-01 - InstallUtil](https://pentestlab.blog/2017/05/08/applocker-bypass-installutil/)
 * [AL-02 - Regsvr32](https://pentestlab.blog/2017/05/11/applocker-bypass-regsvr32/)
@@ -57,7 +63,19 @@ Treat this as a review sequence, not a guarantee that all executable content is 
 * [AL-14 - CreateRestrictedToken](https://pentestlab.blog/2017/07/07/applocker-bypass-createrestrictedtoken/)
 * [AL-15 - Cmstp](https://pentestlab.blog/2018/05/10/applocker-bypass-cmstp/)
 
----
+## ⚙️ Function
+
+Record the effective policy, enforcement mode, rule collections, exceptions, and relevant event logs. The legacy references below describe historical bypass classes; they are not a complete, current, or universally applicable list.
+
+## 🏆 Goal
+
+Produce a defensible control review with configuration evidence, approved test outcomes, and explicit limits.
+
+<a id="related-files"></a>
+## 📎 See Also
+
+- [README.md](README.md) - Checklists section index
+- [Environment Breakout](./Environment-Breakout-Checklist.md)
 
 <div align="center">
 
@@ -80,10 +98,6 @@ Treat this as a review sequence, not a guarantee that all executable content is 
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
-<a id="related-files"></a>
-## 📎 See Also
-- [README.md](README.md) - Checklists section index
-- [Environment Breakout](./Environment-Breakout-Checklist.md)
 
 ---
 

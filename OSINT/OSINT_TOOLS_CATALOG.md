@@ -2,19 +2,22 @@
 
 **Additional OSINT catalogue:** [Bellingcat Toolkit and evidence verification](bellingcat-source-verification.md) helps select research tools and distinguish independent sources from reposts; listed providers are not automatically vetted.
 
-
 **Source expansion:** [Awesome OSINT List curated workflows](awesome-osint-list-curated.md) add ICIJ/OCCRP records, geolocation/imagery, ADS-B/maritime context and verification tools not already in this install-focused catalog.
 
 ## 🎯 Purpose
+
 Reference catalog of OSINT tools relevant to the Investigator Playbook. The current shell menu is a **prototype** and does not automatically run or integrate these tools; verify each tool's current support, license and installation guidance separately.
 
 ## ⚙️ Function
+
 Documents each tool in the OSINT toolkit: theHarvester, Maltego, Shodan CLI, Recon-ng, SpiderFoot, OSINT Framework, Sherlock, Holehe, PhotonCrawler, and domain/IP/email/phone-specific tools - with installation commands and primary use cases.
 
 ## 🏆 Goal
+
 Serve as a starting point for manual tool selection and verification. Listing installation examples does not certify current compatibility, enabled APIs or an automated investigator workflow.
 
 ## 📋 When To Use
+
 - Installing the OSINT toolkit on a new system
 - Looking up the purpose and usage of a specific OSINT tool
 - Deciding which tool to use for a specific data type during an investigation
@@ -65,8 +68,6 @@ The catalog lists the following tools for manual selection and review. Their pre
 | [**ExifTool**](https://exiftool.org/) | Metadata | Metadata extraction from downloaded media. |
 | [**Argus**](https://github.com/divinelabio/Argus) | Recon | A python-based toolkit for Information Gathering & Reconnaissance |
 
----
-
 ## 🔑 Configuration & APIs
 
 **Additional provider references:** [Security API Catalog and Integration Cookbook](../Documentation/security-public-api-catalog.md) maps documented services to authorized OSINT, incident response and vulnerability workflows. The upstream directory's free-tier tags may be stale; verify official access and rate limits. In particular, [URLhaus documents Auth-Key requirements](https://urlhaus-api.abuse.ch/); the threat-feed script sends `URLHAUS_AUTH_KEY` as the `Auth-Key` header and skips the feed when it is unset.
@@ -74,10 +75,10 @@ The framework leverages several high-authority databases. Ensure your API keys a
 
 ### API-Key Providers — _Free Only_
 
-##### SpiderFoot 
+#### SpiderFoot
 Third-party services mainline SpiderFoot (`smicallef/spiderfoot`) can query on a **free** tier — every entry is a module flagged `apikey` whose access model is free. Commercial-only and private/invite providers are excluded. Tags: **key** = free tier needs a key · **key optional** = works without one, a key raises limits.
 
-#### 1. INTERNET SCANNING & ATTACK SURFACE
+#### 1. Internet Scanning & ATTACK Surface
 * [**SHODAN**](https://www.shodan.io/): Obtain information from SHODAN about identified IP addresses. *(Free tier · key)*
 * [**Censys**](https://censys.com/): Obtain host information from Censys.io. *(Free tier · key)*
 * **BinaryEdge (legacy)**: The old app URL no longer resolves to the service. Check [Coalition’s transition FAQ](https://help.coalitioninc.com/?article=binaryedge-transition-faq-34383910057371) for availability and account changes.
@@ -88,7 +89,7 @@ Third-party services mainline SpiderFoot (`smicallef/spiderfoot`) can query on a
 * [**ProjectDiscovery**](https://projectdiscovery.io/): Nuclei & Cloud Automation
 * [**Netlas**](https://netlas.io/): Internet Scanning Data
 
-#### 2. DNS, DOMAIN, WHOIS & CERTIFICATES
+#### 2. DNS, Domain, WHOIS & Certificates
 * [**SecurityTrails**](https://securitytrails.com/): Obtain Passive DNS and other information from SecurityTrails. *(Free tier · key)*
 * [**DNSDB**](https://www.domaintools.com/products/farsight-dnsdb/): Query Farsight DNSDB for historical and passive DNS data. *(Farsight Security was acquired by DomainTools in 2021; the old farsightsecurity.com domain no longer resolves.)* *(Free tier · key)*
 * [**CIRCL.LU**](https://www.circl.lu/): Obtain information from CIRCL.LU's Passive DNS and Passive SSL databases. *(Free · key)*
@@ -104,7 +105,7 @@ Third-party services mainline SpiderFoot (`smicallef/spiderfoot`) can query on a
 * [**DNSDumpster**](https://dnsdumpster.com/): DNS Mapping
 * [**URLScan.io**](https://urlscan.io/): Website Analysis
 
-#### 3. THREAT INTELLIGENCE & IP/DOMAIN REPUTATION
+#### 3. Threat Intelligence & IP/DOMAIN Reputation
 * [**VirusTotal**](https://www.virustotal.com/): Obtain information from VirusTotal about identified IP addresses. *(Free tier · key)*
 * [**AbuseIPDB**](https://www.abuseipdb.com): Check if an IP address is malicious according to AbuseIPDB.com blacklist. *(Free tier · key)*
 * [**AlienVault OTX**](https://otx.alienvault.com/): Obtain information from AlienVault Open Threat Exchange (OTX). *(Free tier · key)*
@@ -126,7 +127,7 @@ Third-party services mainline SpiderFoot (`smicallef/spiderfoot`) can query on a
 * [**Criminal IP**](https://www.criminalip.io/): CTI & IP Scoring
 * [**Google SafeBrowsing**](https://developers.google.com/safe-browsing/v4/lookup-api): Check if the URL is included on any of the Safe Browsing lists. *(Free · key)*
 
-#### 4. IP GEOLOCATION & NETWORK DATA
+#### 4. IP Geolocation & Network Data
 * [**IPInfo.io**](https://ipinfo.io): Identifies the physical location of IP addresses identified using ipinfo.io. *(Free tier · key)*
 * [**ipstack**](https://ipstack.com/): Identifies the physical location of IP addresses identified using ipstack.com. *(Free tier · key)*
 * [**ipapi.com**](https://ipapi.com/): Queries ipapi.com to identify geolocation of IP Addresses using ipapi.com API. *(Free tier · key)*
@@ -134,7 +135,7 @@ Third-party services mainline SpiderFoot (`smicallef/spiderfoot`) can query on a
 * [**Focsec**](https://focsec.com/): Look up IP address information from Focsec. *(Free tier · key)*
 * [**Google Maps**](https://cloud.google.com/maps-platform/): Identifies potential physical addresses and latitude/longitude coordinates. *(Free tier · key)*
 
-#### 5. EMAIL, BREACH & CREDENTIAL INTELLIGENCE
+#### 5. Email, Breach & Credential Intelligence
 * [**Leak-Lookup**](https://leak-lookup.com/): Searches Leak-Lookup.com's database of breaches. *(Free · key)*
 * [**IntelligenceX**](https://intelx.io/): Obtain information from IntelligenceX about identified IP addresses, domains, e-mail addresses and phone numbers. *(Free tier · key)*
 * [**PasteBin**](https://pastebin.com/): PasteBin search (via Google Search API) to identify related content. *(Depends on the Google Custom Search JSON API, which is closed to new customers and ends January 1, 2027.)*
@@ -151,7 +152,7 @@ Third-party services mainline SpiderFoot (`smicallef/spiderfoot`) can query on a
 * [**Intelligence X**](https://intelx.io/): Deep Web & Archive Search
 * [**LeakLookup**](https://leak-lookup.com/): Credential Breach Search
 
-#### 6. WEB TECH, COMPANY & SEARCH
+#### 6. Web Tech, Company & Search
 * [**BuiltWith**](https://builtwith.com/): Query BuiltWith.com's Domain API for information about your target's web technology stack, e-mail addresses and more. *(Free tier · key)*
 * [**WhatCMS**](https://whatcms.org/): Check web technology using WhatCMS.org API. *(Free tier · key)*
 * [**Bing**](https://www.bing.com/): Obtain information from bing to identify sub-domains and links. *(Retired: Microsoft [retired the public Bing Search APIs on August 11, 2025](https://learn.microsoft.com/en-us/lifecycle/announcements/bing-search-api-retirement); this module no longer has a supported key source.)*
@@ -161,7 +162,7 @@ Third-party services mainline SpiderFoot (`smicallef/spiderfoot`) can query on a
 * [**StackOverflow**](https://www.stackexchange.com): Search StackOverflow for any mentions of a target domain. Returns potentially related information. *(Free · key optional)*
 * [**Ahmia**](https://ahmia.fi/): Search the Tor network for onion services mentioning the target. *(Replaces the defunct Onion.link / "Onion City" Tor2web gateway — most Tor2web services shut down after the Tor Project deprecated Tor2web in 2019.)* *(Free)*
 
-#### 7. PHONE NUMBER INTELLIGENCE
+#### 7. Phone Number Intelligence
 * [**numverify**](https://numverify.com/): Lookup phone number location and carrier information from numverify.com. *(Free tier · key)*
 * [**Twilio**](https://www.twilio.com/): Obtain information from Twilio about phone numbers. Ensure you have the Caller Name add-on installed in Twilio. *(Free tier · key)*
 * [**TextMagic**](https://www.textmagic.com/): Obtain phone number type from TextMagic API. *(Free tier · key)*
@@ -169,18 +170,18 @@ Third-party services mainline SpiderFoot (`smicallef/spiderfoot`) can query on a
 * [**AbstractAPI**](https://app.abstractapi.com/): Look up domain, phone and IP address information from AbstractAPI. *(Free · key optional)*
 * [**Veriphone**](https://veriphone.io/): Global Phone Lookup
 
-#### 8. SOCIAL MEDIA & IDENTITY
+#### 8. Social Media & Identity
 * [**Social Media Profile Finder**](https://developers.google.com/custom-search): Tries to discover the social media profiles for human names identified. *(Depends on the Google Custom Search JSON API, which is closed to new customers and ends January 1, 2027.)*
 
 * [**Blackbird**](https://github.com/antoniaci/blackbird): Public username/email association research; verify every identity match manually and respect site terms. *(Open source)*
 
-#### 9. CRYPTOCURRENCY & BLOCKCHAIN
+#### 9. Cryptocurrency & Blockchain
 * [**Etherscan**](https://etherscan.io): Queries etherscan.io to find the balance of identified ethereum wallet addresses. *(Free · key optional)*
 * [**BitcoinAbuse**](https://www.bitcoinabuse.com/): Legacy Bitcoin abuse-report database. [TRM Labs acquired it in October 2023](https://www.globenewswire.com/news-release/2023/10/11/2758400/0/en/TRM-Labs-Acquires-Bitcoinabuse-com.html) to fold its reports into [Chainabuse](https://www.chainabuse.com/); use Chainabuse for current reports.
 * [**Bitcoin Who's Who**](https://bitcoinwhoswho.com/): Check for Bitcoin addresses against the Bitcoin Who's Who database of suspect/malicious addresses. *(Free tier · key)*
 * [**BlockCypher**](https://www.blockcypher.com/): Multi-chain Crypto Data
 
-#### 10. TORRENT, P2P & WIRELESS
+#### 10. Torrent, P2P & Wireless
 * [**Iknowwhatyoudownload.com**](https://iknowwhatyoudownload.com/en/peer/): Check iknowwhatyoudownload.com for IP addresses that have been using torrents. *(Free tier · key)*
 * [**WiGLE**](https://wigle.net/): Query WiGLE to identify nearby WiFi access points. *(Free · key)*
 * [**OUI Master Database**](https://github.com/Ringmast4r/OUI-Master-Database): Enrich observed MAC addresses with vendor prefixes; randomized/local MACs are unreliable for attribution. Use with [authorized surveying](../Wardriving/README.md). *(Open source)*
@@ -194,6 +195,14 @@ Third-party services mainline SpiderFoot (`smicallef/spiderfoot`) can query on a
 - [argus_osint.md](argus_osint.md) - Argus toolkit installation
 - [Core OSINT Toolkit](./Playbook/tools_api.md)
 - [Sherlock: Username OSINT, Verification & Ethical Investigation](./sherlock-guide.md)
+
+## 📎 See Also
+
+- [Bellingcat Toolkit & OSINT Source Verification](bellingcat-source-verification.md)
+- [Awesome OSINT List — Curated Tools & Verification Workflows](awesome-osint-list-curated.md)
+- [Security API Catalog & Integration Cookbook](../Documentation/security-public-api-catalog.md)
+- [Comprehensive OSINT Investigator Cheat Sheet](OSINT_CHEATSHEET.md)
+- [Argus Recon Toolkit - Installation Guide](argus_osint.md)
 
 ---
 

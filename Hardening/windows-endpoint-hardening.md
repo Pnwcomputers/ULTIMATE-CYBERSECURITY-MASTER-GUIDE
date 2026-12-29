@@ -1,8 +1,10 @@
-# Windows Endpoint Hardening
+# 🛡️ Windows Endpoint Hardening
 
 *Part of [Hardening & Defensive Baselines](./README.md) · [Master Guide](../README.md)*
 
 _Last reviewed: 2026-12-10_
+
+**⚡ Jump to:** [Quick Audit Script](#-quick-audit-script)
 
 > [!CAUTION]
 > Test every baseline on a pilot group before broad deployment. Settings such as attack surface reduction (ASR) rules, Administrator protection and SMB signing can break line-of-business apps, scanners and older printers. Start ASR rules in **Audit** mode.
@@ -12,7 +14,8 @@ _Last reviewed: 2026-12-10_
 
 Apply a known-good configuration to Windows 11 and Windows Server so that common attacks (phishing payloads, credential theft, lateral movement with shared admin passwords) fail by default.
 
-## Start From A Published Baseline
+<a id="start-from-a-published-baseline"></a>
+## 📊 Start From A Published Baseline
 
 Do not invent settings from scratch. Pick one baseline, apply it, then document deviations.
 
@@ -27,7 +30,8 @@ Current Microsoft baselines as of this review: Windows 11 **26H2** (September 20
 > [!WARNING]
 > Windows 10 reached end of support on October 14, 2025. Devices still on Windows 10 without a paid Extended Security Updates arrangement no longer get security fixes; plan replacement or upgrade.
 
-## Core Controls
+<a id="core-controls"></a>
+## 🛡️ Core Controls
 
 | Control | Why | Check (Read-Only) |
 |---|---|---|
@@ -43,7 +47,8 @@ Current Microsoft baselines as of this review: Windows 11 **26H2** (September 20
 | **Application control** (App Control for Business / AppLocker) | Only approved software runs | See [AppLocker checklist](../Checklists/AppLocker.md) |
 | **PowerShell logging** | Script-block logging gives defenders visibility | Check policy `Turn on PowerShell Script Block Logging` |
 
-## ASR Rules To Start With
+<a id="asr-rules-to-start-with"></a>
+## 💡 ASR Rules To Start With
 
 Deploy in Audit (value `2`), review events (Event ID 1121/1122 in *Microsoft-Windows-Windows Defender/Operational*), then switch to Block (`1`).
 
@@ -63,7 +68,8 @@ Add-MpPreference -AttackSurfaceReductionRules_Ids 9e6c4e1f-7d60-472f-ba1a-a39ef6
 
 In managed environments, set ASR rules through Intune or Group Policy instead, so they do not drift.
 
-## Quick Audit Script
+<a id="quick-audit-script"></a>
+## 📜 Quick Audit Script
 
 Read-only snapshot you can run on a client PC during an assessment:
 
@@ -83,7 +89,8 @@ Read-only snapshot you can run on a client PC during an assessment:
 }
 ```
 
-## Rollout Order For A Small Business
+<a id="rollout-order-for-a-small-business"></a>
+## 💼 Rollout Order For A Small Business
 
 | Step | Action |
 |---|---|
@@ -95,7 +102,8 @@ Read-only snapshot you can run on a client PC during an assessment:
 | 6 | Disable SMBv1, enforce SMB signing, review firewall rules |
 | 7 | Re-run the audit script and record exceptions |
 
-## Validation
+<a id="validation"></a>
+## ✅ Validation
 
 | Test | Pass Criterion |
 |---|---|
@@ -104,6 +112,13 @@ Read-only snapshot you can run on a client PC during an assessment:
 | Two PCs compared | Different LAPS passwords |
 | [Windows Build Review Checklist](../Checklists/Windows-Build-Review-Checklist.md) run against a hardened image | Fewer findings than the unhardened image |
 
+<a id="sources"></a>
+## 📚 References
+
+- [Microsoft: Windows 11 26H2 security baseline](https://techcommunity.microsoft.com/blog/microsoft-security-baselines/windows-11-version-26h2-security-baseline/4560382) · [25H2 baseline](https://techcommunity.microsoft.com/blog/microsoft-security-baselines/windows-11-version-25h2-security-baseline/4456231) · [23H2 baseline (Windows LAPS inbox)](https://techcommunity.microsoft.com/blog/microsoft-security-baselines/windows-11-version-23h2-security-baseline/3967618)
+- [ASD: Hardening Microsoft Windows 11 Workstations](https://www.cyber.gov.au/business-government/protecting-devices-systems/hardening-systems-applications/system-hardening/hardening-microsoft-windows-11-workstations)
+- [Microsoft Learn: ASR rules reference](https://learn.microsoft.com/defender-endpoint/attack-surface-reduction-rules-reference)
+
 <a id="related-guides"></a>
 ## 📎 See Also
 
@@ -111,13 +126,6 @@ Read-only snapshot you can run on a client PC during an assessment:
 - [Windows Build Review Checklist](../Checklists/Windows-Build-Review-Checklist.md)
 - [LOLBins & LOLBAS](../Tradecraft/lolbins-lolbas.md)
 - [Wazuh SIEM](../IncidentResponse/SIEM/wazuh.md)
-
-<a id="sources"></a>
-## 📚 References
-
-- [Microsoft: Windows 11 26H2 security baseline](https://techcommunity.microsoft.com/blog/microsoft-security-baselines/windows-11-version-26h2-security-baseline/4560382) · [25H2 baseline](https://techcommunity.microsoft.com/blog/microsoft-security-baselines/windows-11-version-25h2-security-baseline/4456231) · [23H2 baseline (Windows LAPS inbox)](https://techcommunity.microsoft.com/blog/microsoft-security-baselines/windows-11-version-23h2-security-baseline/3967618)
-- [ASD: Hardening Microsoft Windows 11 Workstations](https://www.cyber.gov.au/business-government/protecting-devices-systems/hardening-systems-applications/system-hardening/hardening-microsoft-windows-11-workstations)
-- [Microsoft Learn: ASR rules reference](https://learn.microsoft.com/defender-endpoint/attack-surface-reduction-rules-reference)
 
 ---
 

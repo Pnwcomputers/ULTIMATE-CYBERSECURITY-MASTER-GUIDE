@@ -95,7 +95,8 @@ def inspection_commands(markdown: str) -> list[str]:
     for line in markdown.splitlines():
         heading = HEADING.match(line)
         if heading:
-            in_section = heading.group(2).strip().lower() == SECTION
+            # Page headings start with an emoji, which is not part of the name.
+            in_section = re.sub(r"^\W+", "", heading.group(2)).lower() == SECTION
             continue
         if not in_section or not line.lstrip().startswith("|"):
             continue

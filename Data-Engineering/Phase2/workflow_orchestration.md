@@ -16,49 +16,45 @@
 
 </div>
 
----
-
 _Reviewed: 2026-09-11. The local lab was executed with Python 3.12.14 and SQLite 3.53.1. External systems and optional integrations were not exercised; see the Verification Record._
-
-
----
-
-<a id="purpose"></a>
-
-## 🎯 Purpose, Function & Goal
-
-**Purpose:** Explain how schedules and dependencies turn processing code into a repeatable operational workflow.
-
-**Function:** Separate scheduling from transformation logic, define logical intervals and task state, bound retries and concurrency, parameterize runs, and plan backfills. Demonstrate these concepts with a small local dependency runner.
-
-**Goal:** Be able to answer which interval a job processed, what it depended on, which attempts ran, why publication was allowed or blocked, and how to retry safely.
-
-**When to use:** Replacing ad hoc scripts, coordinating multiple source extracts, preventing overlapping runs, or rebuilding historical data.
 
 **Prerequisites:** [ETL & ELT](../Phase1/etl_elt_pipeline_design.md), [Quality & Contracts](../Phase1/data_quality_schema_contracts.md), and [API & File Ingestion](./api_file_ingestion.md).
 
----
+<a id="purpose"></a>
+<a id="-purpose-function--goal"></a>
+## 🎯 Purpose
+
+Explain how schedules and dependencies turn processing code into a repeatable operational workflow.
+
+## ⚙️ Function
+
+Separate scheduling from transformation logic, define logical intervals and task state, bound retries and concurrency, parameterize runs, and plan backfills. Demonstrate these concepts with a small local dependency runner.
+
+## 🏆 Goal
+
+Be able to answer which interval a job processed, what it depended on, which attempts ran, why publication was allowed or blocked, and how to retry safely.
+
+## 📋 When To Use
+
+Replacing ad hoc scripts, coordinating multiple source extracts, preventing overlapping runs, or rebuilding historical data.
 
 <a id="contents"></a>
-
 ## 📑 Table Of Contents
 
-- [🧩 1. Orchestration Is Separate from Processing](#separation)
-- [🕐 2. Schedules, Timezones & Logical Intervals](#schedules)
-- [🔗 3. Dependencies & Publication Gates](#dependencies)
-- [🔁 4. Retries, Timeouts & Side Effects](#retry)
-- [🚦 5. Concurrency & Ownership](#concurrency)
-- [♻️ 6. Parameters, Backfills & Reproducibility](#backfills)
-- [🧪 7. Lab: Dependency Runner with Failure Gates](#lab)
-- [📊 8. Operate the Workflow](#operations)
-- [✅ Verification Record](#verification)
-- [Contributing & Related Guides](#related)
-
----
+- [1. Orchestration Is Separate From Processing](#-1-orchestration-is-separate-from-processing)
+- [2. Schedules, Timezones & Logical Intervals](#-2-schedules-timezones--logical-intervals)
+- [3. Dependencies & Publication Gates](#-3-dependencies--publication-gates)
+- [4. Retries, Timeouts & Side Effects](#-4-retries-timeouts--side-effects)
+- [5. Concurrency & Ownership](#-5-concurrency--ownership)
+- [6. Parameters, Backfills & Reproducibility](#️-6-parameters-backfills--reproducibility)
+- [7. Lab: Dependency Runner With Failure Gates](#-7-lab-dependency-runner-with-failure-gates)
+- [8. Operate The Workflow](#-8-operate-the-workflow)
+- [Verification Record](#-verification-record)
+- [Contributing & Related Guides](#-contributing--related-guides)
+- [See Also](#-see-also)
 
 <a id="separation"></a>
-
-## 🧩 1. Orchestration Is Separate from Processing
+## 🧩 1. Orchestration Is Separate From Processing
 
 ![Data workflow orchestration from an explicit logical time interval through parallel extraction, dependent transformation, validation and publication, showing blocked and accepted outcomes](../../assets/diagrams/data-orchestrator-interval-dependency-publish-gates.svg)
 
@@ -79,10 +75,7 @@ Avoid passing entire datasets through scheduler metadata. Pass an immutable inpu
 
 An illustrative job contract might contain `job`, `interval_start`, `interval_end`, `source_snapshot`, `code_version`, `schema_version`, and `output_version`. Record the actual resolved values, not only the configuration template.
 
----
-
 <a id="schedules"></a>
-
 ## 🕐 2. Schedules, Timezones & Logical Intervals
 
 The execution time is when a worker ran. The logical interval is which data the work covers. A job launched Friday may process Wednesday's missing data.
@@ -100,10 +93,7 @@ Airflow models scheduled work with data intervals and distinguishes the logical 
 
 Do not calculate the target day from `now()` inside every task. Resolve the interval once, record it, and pass it to all tasks. Decide explicitly whether missed intervals should be caught up, skipped, or queued for review.
 
----
-
 <a id="dependencies"></a>
-
 ## 🔗 3. Dependencies & Publication Gates
 
 A dependency graph is useful when independent extracts can run together but later tasks need both results.
@@ -123,10 +113,7 @@ Define trigger rules intentionally. A final cleanup task may run after failure, 
 
 The local lab waits for each ready wave before scheduling the next. It demonstrates dependencies clearly but is not an efficient general-purpose scheduler for large graphs.
 
----
-
 <a id="retry"></a>
-
 ## 🔁 4. Retries, Timeouts & Side Effects
 
 Retry a temporary source outage; do not repeatedly retry an invalid schema as if time would fix it. Establish attempt count, delay, total elapsed budget, and escalation policy.
@@ -139,10 +126,7 @@ Set both task-level and operation-level deadlines. A future timeout does not nec
 
 Choose worker isolation and termination behavior appropriate to the platform. When a task can outlive its lease, use ownership checks or fencing at the destination so an old attempt cannot overwrite a newer result.
 
----
-
 <a id="concurrency"></a>
-
 ## 🚦 5. Concurrency & Ownership
 
 Concurrency is a budget, not just a performance setting.
@@ -161,10 +145,7 @@ For production multi-host work, use the scheduler's durable coordination mechani
 
 The lab uses exclusive local file creation to reject an already-claimed interval and caps its thread pool at two workers. A process crash can leave its lock behind; operator recovery is required. It provides no distributed lock, lease renewal, task heartbeat, fencing, or automatic restart recovery.
 
----
-
 <a id="backfills"></a>
-
 ## ♻️ 6. Parameters, Backfills & Reproducibility
 
 Parameterize the logical interval and immutable source version. Include the code/schema version in output metadata so two transformations of the same day remain distinguishable.
@@ -183,11 +164,8 @@ Do not use today's mutable source as though it were yesterday's snapshot. If the
 
 The lab's run identity combines day and code version, and its two backfill days run sequentially. Each task writes a deterministic fixture artifact. A production identity should also pin source/configuration versions and publication semantics. Repeating an interval can be safe without skipping it; skipping requires a trusted success record plus confirmation that its output still exists and is valid.
 
----
-
 <a id="lab"></a>
-
-## 🧪 7. Lab: Dependency Runner with Failure Gates
+## 🧪 7. Lab: Dependency Runner With Failure Gates
 
 This local runner executes two independent extract tasks, retries one synthetic transient error, waits for dependencies, blocks publication on a quality failure, and refuses a preclaimed interval. Its tasks write metadata fixtures rather than processing real datasets.
 
@@ -331,11 +309,8 @@ On Windows, use `py -3 orchestration_lab.py` if that is how Python is installed.
 PASS: dependencies; retry=2 attempts; concurrency=2; 2 backfill days; repeatable outputs; quality blocks publish; overlap refused
 ```
 
----
-
 <a id="operations"></a>
-
-## 📊 8. Operate the Workflow
+## 📊 8. Operate The Workflow
 
 Record run ID, logical interval, source/output versions, task state, attempt count, queue wait, execution time, row counts, quality results, and final publication identity. Route alerts by ownership and severity. A failed historical experiment should not page the same way as a production freshness breach.
 
@@ -351,10 +326,7 @@ Choose an orchestration system based on durable state, deployment model, depende
 
 **Self-check:** Which date does a rerun use? What proves upstream completion? Does retry repeat an external side effect? What prevents overlapping publishers? Can a stale worker still write?
 
----
-
 <a id="verification"></a>
-
 ## ✅ Verification Record
 
 | Check | Result |
@@ -370,10 +342,7 @@ Choose an orchestration system based on durable state, deployment model, depende
 
 The runner keeps task states in memory and records its final event list locally. It is an educational example, not a replacement for a production orchestrator. Its local lock is intentionally left for explicit recovery after a hard process crash.
 
----
-
 <a id="related"></a>
-
 ## 🤝 Contributing & Related Guides
 
 For a correction, include the section, a synthetic reproducer, your runtime versions, expected behavior, and observed output. Update the Verification Record only for checks you actually perform. Keep credentials and customer records out of examples.
@@ -389,6 +358,14 @@ For a correction, include the section, a synthetic reproducer, your runtime vers
 - [Repository Home](../../README.md)
 
 **[⬆ Back to Contents](#contents)**
+
+## 📎 See Also
+
+- [ETL & ELT Pipeline Design](../Phase1/etl_elt_pipeline_design.md)
+- [Data Quality & Schema Contracts](../Phase1/data_quality_schema_contracts.md)
+- [API & File Ingestion](api_file_ingestion.md)
+- [Data Storage & File Formats](data_storage_file_formats.md)
+- [Streaming & Change Data Capture](streaming_cdc.md)
 
 ---
 

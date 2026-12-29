@@ -1,15 +1,17 @@
-# Hexadecimal & Binary Data Analysis
+# 🗄️ Hexadecimal & Binary Data Analysis
 
 *Part of the [Algorithms & Computational Foundations](./README.md) section.*
 
 > [!CAUTION]
 > Work only with authorized captures, firmware, binaries and lab fixtures. Preserve original evidence and modify copies. See [LEGAL.md](../LEGAL.md).
 
-## Purpose & Learning Outcomes
+<a id="purpose--learning-outcomes"></a>
+## 🎯 Purpose
 
 Hexadecimal (hex) is base 16, a compact way of representing numbers and raw bytes. Security practitioners use it to read data that does not have a meaningful text representation: packet headers, executable files, memory, firmware, hashes and binary protocol messages. Hex is not a programming language, encryption or a file format by itself.
 
-## Number Systems & Byte Representation
+<a id="number-systems--byte-representation"></a>
+## 📊 Number Systems & Byte Representation
 
 | Decimal | Binary (8 Bits) | Hex | ASCII Meaning |
 |---:|---|---|---|
@@ -26,15 +28,14 @@ Digits are 0–9 and A–F (values 10–15). Four bits form a nibble; two nibble
 
 Common notation: `0x41` is a numeric literal, `41` is a pair of hex digits, and `\x41` is a byte escape in languages that support that syntax. Literal text "41" consists of bytes 34 31, whereas decoding it as hex yields a single byte 41.
 
-## Reading A Hex Dump
+<a id="reading-a-hex-dump"></a>
+## 📚 Reading A Hex Dump
 
 ```text
 Offset    Bytes (hex)                                       ASCII
 00000000  4c 41 42 31 01 00 04 00 54 45 53 54 0d 0a 00 ff   LAB1....TEST....
           | magic   | |flags/len| | payload  | | trailer |
 ```
-
-
 
 ```mermaid
 flowchart LR
@@ -53,7 +54,8 @@ The offset is the zero-based byte position (not necessarily a memory address). E
 
 In a typical editor, selecting a byte highlights its position in both views. Use a data inspector to interpret a selection as a signed/unsigned integer, float or text; correct interpretation depends on width, byte order and the actual format specification.
 
-## Endianness, Addresses & Bit Fields
+<a id="endianness-addresses--bit-fields"></a>
+## 🧮 Endianness, Addresses & Bit Fields
 
 | Interpretation | Bytes | Result |
 |---|---|---|
@@ -67,7 +69,8 @@ Big endian stores the most significant byte first; little endian stores the leas
 
 Flags: for 0xA5 (binary 10100101), mask 0x04 tests bit 2 when the least significant bit is bit 0. `value & 0x04` is nonzero; `value | 0x02` sets bit 1 and `value & ~0x04` clears bit 2. Interpret reserved bits and field widths using the format's specification.
 
-## File Signatures & Structural Analysis
+<a id="file-signatures--structural-analysis"></a>
+## 🔐 File Signatures & Structural Analysis
 
 | Format | Typical Initial Bytes | Qualification |
 |---|---|---|
@@ -80,7 +83,8 @@ Flags: for 0xA5 (binary 10100101), mask 0x04 tests bit 2 when the least signific
 
 Signatures are clues, not proof of validity or maliciousness. Use format parsers, sizes, offsets, checksums and corroborating metadata. Compressed and encrypted data may both look random; entropy cannot reliably distinguish them alone.
 
-## Tools & Practical Selection
+<a id="tools--practical-selection"></a>
+## 🛠️ Tools & Practical Selection
 
 | Tool | Platform & Purpose |
 |---|---|
@@ -98,7 +102,8 @@ Signatures are clues, not proof of validity or maliciousness. Use format parsers
 
 Install from official packages or releases. For sensitive data use local tools, not public web converters; verify downloaded executables and review permissions.
 
-## GUI Workflow: Inspect, Search & Edit
+<a id="gui-workflow-inspect-search--edit"></a>
+## 🔍 GUI Workflow: Inspect, Search & Edit
 
 1. Create the synthetic file in the [field lab](./hex-ascii-field-reference.md). Keep the original untouched, record a SHA-256 digest, and open the working copy in ImHex, HxD or Hex Fiend.
 2. Inspect the offset, hex and text columns. Jump to offset 0x08 (check whether the dialog expects decimal or hex). Select four bytes and search for hex `54 45 53 54` or text TEST. Confirm the match offset.
@@ -108,7 +113,8 @@ Install from official packages or releases. For sensitive data use local tools, 
 
 Insert mode shifts subsequent offsets; overwrite preserves length when replacing equal-length data. Real formats may contain length fields, offsets, CRCs, digital signatures and compressed regions. A change can break them, and a valid checksum does not authenticate a file. Do not patch production executables, live memory, disks or firmware with this exercise.
 
-## CLI & Python Workflows
+<a id="cli--python-workflows"></a>
+## 💻 CLI & Python Workflows
 
 Run the following on the invented fixture in a dedicated lab folder. `xxd` may require a Vim/xxd package; `sha256sum` is GNU/Linux, while macOS commonly has `shasum -a 256`.
 
@@ -137,7 +143,8 @@ print(f"Offset 0x08: {raw[8]:02X}")
 
 In the struct format above, the prefix specifies little endian; H is an unsigned 16-bit value under this standard-size format. Check buffer length before parsing untrusted data.
 
-## Cybersecurity & Penetration Testing Applications
+<a id="cybersecurity--penetration-testing-applications"></a>
+## 🧪 Cybersecurity & Penetration Testing Applications
 
 | Task | Practical Use & Interpretation |
 |---|---|

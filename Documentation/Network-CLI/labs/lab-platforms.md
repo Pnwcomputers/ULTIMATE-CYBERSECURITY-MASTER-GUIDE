@@ -1,4 +1,4 @@
-# Network Lab Platforms Compared
+# 🧪 Network Lab Platforms Compared
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,14 +6,21 @@
 
 _Last reviewed: 2026-12-11_
 
-[Practice labs](README.md) · [Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md)
-
-Seven ways to build a practice network, compared on the points that decide which one fits: what it actually runs, what it costs, where the device images come from, and how it connects to the outside world.
+**⚡ Jump to:** [At A Glance](#-at-a-glance)
 
 > [!NOTE]
 > Compiled from each project's own documentation and release pages on 2026-12-11. Versions, prices and limits change; check the linked source before relying on a figure. None of the platforms was installed or run for this comparison. Cisco Modeling Labs details and two GNS3 pages were read through a summarizing fetch and are less certain than the rest. A second pass on 2026-12-12 filled some gaps for EVE-NG, Packet Tracer and Cisco Modeling Labs from search-engine extracts of the vendors' pages and cookbooks; those items are marked in the last section.
 
-## At a Glance
+[Practice labs](README.md) · [Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md)
+
+## 🎯 Purpose
+
+Compare practice-network platforms, so readers can pick one that fits their hardware, budget and goals.
+
+Seven ways to build a practice network, compared on the points that decide which one fits: what it actually runs, what it costs, where the device images come from, and how it connects to the outside world.
+
+<a id="at-a-glance"></a>
+## ⚡ At A Glance
 
 | Platform | What It Runs | Cost | Device Images | Topology as Text |
 |---|---|---|---|---|
@@ -25,7 +32,8 @@ Seven ways to build a practice network, compared on the points that decide which
 | [Mininet](https://mininet.org/walkthrough/) | Linux network namespaces and software switches on one kernel | Free, BSD-3-Clause | None needed | Python API and the `mn` command |
 | [Kathará](https://www.kathara.org/) | Docker containers on virtual collision domains; Kubernetes for large labs | Free, GPL-3.0 | `kathara/*` images provided | `lab.conf` directory; Python API |
 
-## Requirements & Fit
+<a id="requirements--fit"></a>
+## 🖨️ Requirements & Fit
 
 | Platform | Host Needs | Good For | Less Suited To |
 |---|---|---|---|
@@ -37,13 +45,15 @@ Seven ways to build a practice network, compared on the points that decide which
 | Mininet | Linux and root | Switching, SDN and protocol experiments at scale on one machine | Software that needs its own kernel or operating system |
 | Kathará | Docker on Linux, macOS or Windows | Teaching labs and routing exercises that must run on any desktop | Vendor operating systems, unless wrapped as VM-in-container images |
 
-## Simulation, Emulation & Why It Matters
+<a id="simulation-emulation--why-it-matters"></a>
+## 🧪 Simulation, Emulation & Why It Matters
 
 A **simulator** such as Packet Tracer models device behavior in its own code. Commands that the model does not implement are simply absent, and timing, bugs and defaults are the model's, not the product's. An **emulator** runs the vendor's real software image on virtual hardware, so behavior matches the product, at the cost of memory, CPU and the need for a licensed image. **Namespace and container** tools such as Mininet, Kathará and Containerlab run real Linux networking and real open-source routing daemons at very low cost, and can wrap vendor virtual machines when needed.
 
 Evidence from a simulator shows that a design is plausible. Evidence that a specific command or version behaves a certain way needs an emulator or the real device.
 
-## Outside Connectivity
+<a id="outside-connectivity"></a>
+## 🌐 Outside Connectivity
 
 This is the property to check first. A lab that can reach your real network can leak routes, answer DHCP, or expose default credentials.
 
@@ -59,14 +69,16 @@ This is the property to check first. A lab that can reach your real network can 
 
 For Containerlab, set `network-mode: none` as a topology default to remove the management interface entirely, as the [OSPF lab](containerlab-ospf/nclab-ospf.clab.yml) here does, or define a management network with masquerading disabled.
 
-## Licensing & Images
+<a id="licensing--images"></a>
+## ⚖️ Licensing & Images
 
 - Vendor images are licensed software. GNS3 and EVE-NG do not supply them; download them only from the vendor under an entitlement that covers lab use.
 - EVE-NG's free tier is licensed for personal learning and non-commercial testing.
 - Cisco Modeling Labs' free tier needs a Cisco account to download and no licence to apply. Unmanaged switches and external connectors do not count against its node limits.
 - Open-source network operating systems avoid the question: FRRouting, VyOS, SONiC virtual switch images, OpenWrt and plain Linux all run under Containerlab, Kathará or Mininet.
 
-## Choosing
+<a id="choosing"></a>
+## 🔀 Choosing
 
 | If You Need | Start With |
 |---|---|
@@ -78,7 +90,8 @@ For Containerlab, set `network-mode: none` as a topology default to remove the m
 | Many vendors' real images with a graphical canvas | GNS3 or EVE-NG |
 | An introduction to networking concepts | Packet Tracer |
 
-## Not Verified
+<a id="not-verified"></a>
+## ⚠️ Not Verified
 
 - EVE-NG: the comparison page lists both a 7-node per-instance and a 63-node per-lab figure for the free tier. The 2026 Professional cookbook and the 7.0 release notes both say 7 nodes per instance, which is the figure used above. The billing period for paid tiers was not found. The cloud-to-interface mapping comes from search extracts of the cookbooks, not a full reading.
 - Packet Tracer: any API, and command coverage. The file types and the Multiuser feature come from search extracts of Networking Academy pages. That no bridge to a real network was found is an absence in those extracts, not a statement by Cisco.

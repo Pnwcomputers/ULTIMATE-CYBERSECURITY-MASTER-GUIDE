@@ -36,18 +36,18 @@ Checked against authoritative references, not executed.
 | [Hugging Face: Model Hub, Datasets & Secure AI Development](../AI/hugging-face-guide.md) | "CLI and Python snippets are instructional, not runtime-tested in this contribution" |
 | [Machine Learning Systems (MLSysBook): Security Reading Map & Handbook Crosswalk](../AI/mlsysbook-machine-learning-systems.md) | "No TinyTorch module, MLSys·im model, lab or hardware kit was installed or run for this page" |
 | [Unsloth & Training Your Own AI Models](../AI/unsloth-model-training.md) | "source-reviewed instructional examples, not GPU-tested or certified configurations" |
-| [Strength & Reinforcement for Printed Enclosures](../CAD/Enclosure-Design/01-strength-and-reinforcement.md) | "source-reviewed; stiffness figures marked *our arithmetic* are beam theory, not measurements" |
+| [Strength & Reinforcement For Printed Enclosures](../CAD/Enclosure-Design/01-strength-and-reinforcement.md) | "source-reviewed; stiffness figures marked *our arithmetic* are beam theory, not measurements" |
 | [Fit & Function: Boards, Ports, Lids & Fasteners](../CAD/Enclosure-Design/02-fit-and-function.md) | "source-reviewed. The clearances are starting points until you print a gauge on your own machine" |
 | [Simple Design, Easy Printing](../CAD/Enclosure-Design/03-simple-design-easy-printing.md) | "the design advice is checked on the starter enclosure in software only" |
 | [Edges, Feel & Handling](../CAD/Enclosure-Design/04-edges-feel-and-handling.md) | "source-reviewed. Edge sizes come from human-factors standards written for metal and flight hardware" |
 | [Looks: Proportion, Seams & Finish](../CAD/Enclosure-Design/05-looks-proportion-and-finish.md) | "mostly design judgment, tied to published teaching where it exists" |
 | [Enclosure & Case Design Reference](../CAD/Enclosure-Design/README.md) | "source-reviewed and checked in software, not print-tested" |
 | [Identity Incident Response](../Cloud/Identity/identity-incident-response.md) | "procedure assembled from provider documentation; not exercised against a real tenant, account or organization" |
-| [Docker Operations, Diagnostics and Hardening Cheat Sheet](../ContainerSecurity/docker-cli-operations-reference.md) | "Inspection and run examples were checked against current primary documentation, not executed" |
+| [Docker Operations, Diagnostics & Hardening Cheat Sheet](../ContainerSecurity/docker-cli-operations-reference.md) | "Inspection and run examples were checked against current primary documentation, not executed" |
 | [JN-25: The Japanese Navy's Enciphered Code](../Cryptography/Classical/jn-25.md) | "the practice codebook is invented and its arithmetic was run; no historical JN-25 traffic was decrypted" |
 | [Military Ciphers & Codes: Enigma, Lorenz, PURPLE, SIGABA & More](../Cryptography/Classical/military-ciphers.md) | "no machine was simulated and no historical traffic was decrypted" |
-| [Encrypted Drives, Removable Storage, and Key Protection](../Cryptography/encrypted-storage.md) | "primary-source and visual review; no hardware, mount, key, or encryption operations performed" |
-| [Localhost, 127.0.0.1 & 0.0.0.0 — Loopback vs. the Unspecified Address](../Documentation/localhost-127-0-0-1-vs-0-0-0-0.md) | "the commands were not executed on Linux, Windows or macOS hosts for this page" |
+| [Encrypted Drives, Removable Storage & Key Protection](../Cryptography/encrypted-storage.md) | "primary-source and visual review; no hardware, mount, key, or encryption operations performed" |
+| [Localhost, 127.0.0.1 & 0.0.0.0 — Loopback vs. The Unspecified Address](../Documentation/localhost-127-0-0-1-vs-0-0-0-0.md) | "the commands were not executed on Linux, Windows or macOS hosts for this page" |
 | [Corporate & Enterprise Networks — Architecture & Configuration Profiles](../Documentation/Network-Architecture/corporate.md) | "Design references reviewed; examples are illustrative and not executed on hardware" |
 | [Large Networks — Architecture & Configuration Profiles](../Documentation/Network-Architecture/large.md) | "Design references reviewed; examples are illustrative and not executed on hardware" |
 | [Medium Networks — Architecture & Configuration Profiles](../Documentation/Network-Architecture/medium.md) | "Design references reviewed; examples are illustrative and not executed on hardware" |
@@ -64,7 +64,7 @@ Checked against authoritative references, not executed.
 | [Dell SmartFabric OS10 CLI](../Documentation/Network-CLI/dell-os10.md) | "Commands were read on the cited Dell pages and were not executed on switches" |
 | [Fortinet FortiGate — FortiOS CLI](../Documentation/Network-CLI/fortios.md) | "Documentation-based reference, reviewed 2026-12-11 and re-checked 2026-12-12; not executed on devices" |
 | [Juniper Junos OS — CLI Reference](../Documentation/Network-CLI/juniper-junos.md) | "vendor documentation reviewed, no live tests" |
-| [Linux Networking — iproute2, nftables and Namespaces](../Documentation/Network-CLI/linux-networking.md) | "Documentation-based reference, reviewed 2026-12-11; not executed on devices" |
+| [Linux Networking — iproute2, nftables & Namespaces](../Documentation/Network-CLI/linux-networking.md) | "Documentation-based reference, reviewed 2026-12-11; not executed on devices" |
 | [MikroTik RouterOS v7 CLI Instructions & Reference](../Documentation/Network-CLI/mikrotik-routeros.md) | "examples not executed against RouterOS" |
 | [OpenWrt CLI Instructions & Reference](../Documentation/Network-CLI/openwrt.md) | "Commands have not been executed against a router" |
 | [Palo Alto Networks PAN-OS CLI](../Documentation/Network-CLI/palo-alto-pan-os.md) | "Commands were read on the cited pages and were not executed on firewalls" |
@@ -74,13 +74,13 @@ Checked against authoritative references, not executed.
 | [SONiC CLI](../Documentation/Network-CLI/sonic.md) | "Commands were not executed on switches" |
 | [SonicWall SonicOS CLI](../Documentation/Network-CLI/sonicwall-sonicos.md) | "Commands were read in those PDFs and were not executed on firewalls" |
 | [TP-Link Omada CLI](../Documentation/Network-CLI/tp-link-omada.md) | "Commands were read in those documents and were not executed on devices" |
-| [VyOS — Routing and Firewall CLI](../Documentation/Network-CLI/vyos.md) | "Documentation-based reference, reviewed 2026-12-11; not executed on devices" |
-| [Windows Networking — PowerShell and CMD](../Documentation/Network-CLI/windows-networking.md) | "Documentation-based reference, reviewed 2026-12-11; not executed on devices" |
+| [VyOS — Routing & Firewall CLI](../Documentation/Network-CLI/vyos.md) | "Documentation-based reference, reviewed 2026-12-11; not executed on devices" |
+| [Windows Networking — PowerShell & CMD](../Documentation/Network-CLI/windows-networking.md) | "Documentation-based reference, reviewed 2026-12-11; not executed on devices" |
 | [Nmap: Network Discovery, Service Inventory & Defensive Validation](../Documentation/nmap-guide.md) | "Examples are illustrative; no live scan was executed for this guide" |
 | [Deliberately Vulnerable Systems & Practice Ranges — Turnkey, DIY & Logging](../Documentation/vulnerable-lab-targets.md) | "No range was deployed, exploited or log-validated here" |
 | [Identity & DNS Recovery](../IncidentResponse/Recovery/identity-and-dns-recovery.md) | "summarized from Microsoft Learn pages dated as shown; not exercised against a real forest or tenant" |
 | [HackRF RF Audit: Engagement Run Sheet](../PlayBooks/HackRFAuditPlayBook.md) | "No HackRF hardware was available to execute them during authoring" |
-| [HACKRF RF SPECTRUM & WIRELESS SECURITY AUDIT PLAYBOOK](../SDR/hackrf.md) | "Command syntax was checked against upstream documentation/source; no HackRF hardware was available to execute these procedures during authoring" |
+| [HackRF RF Spectrum & Wireless Security Audit Playbook](../SDR/hackrf.md) | "Command syntax was checked against upstream documentation/source; no HackRF hardware was available to execute these procedures during authoring" |
 
 ---
 

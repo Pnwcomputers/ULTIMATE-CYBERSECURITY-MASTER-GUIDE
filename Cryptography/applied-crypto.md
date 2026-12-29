@@ -35,27 +35,25 @@ authentication without falling into well-known security traps.
 **Source and visual review:** November 20, 2026. Diagrams are conceptual;
 no live TLS, identity-provider, hardware-key, or key-management testing was performed.
 
----
-
 ## 📑 Table Of Contents
 
-- [Transport Security (TLS)](#transport-security-tls)
-- [Password Storage](#password-storage)
-- [Multi-Factor Authentication (MFA/2FA)](#multi-factor-authentication-mfa2fa)
-- [Hardware Security Keys](#hardware-security-keys)
-- [Key Management](#key-management)
-- [Randomness](#randomness)
-- [Common Mistakes](#common-mistakes)
+- [Transport Security (TLS)](#️-transport-security-tls)
+- [Password Storage](#-password-storage)
+- [Multi-Factor Authentication (MFA/2FA)](#-multi-factor-authentication-mfa2fa)
+- [Hardware Security Keys](#️-hardware-security-keys)
+- [Key Management](#-key-management)
+- [Randomness](#-randomness)
+- [Common Mistakes](#-common-mistakes)
 - [Resources](#-resources)
+- [Applied Encryption Hardware Research](#-applied-encryption-hardware-research)
+- [See Also](#-see-also)
 
----
-
-## Transport Security (TLS)
+<a id="transport-security-tls"></a>
+## 🛡️ Transport Security (TLS)
 
 ![Original conceptual TLS 1.3 algorithm pipeline: certificate authentication, key agreement, HKDF and AEAD protection](../assets/diagrams/algorithms-tls13-cryptographic-pipeline.svg)
 
 *Conceptual algorithm-role diagram; not a packet-accurate handshake sequence. For step-by-step parallels with search, trust graphs, entropy and constant-time execution, see [Algorithmic Parallels To Cryptography](../Algorithms/cryptography-parallels.md#4-cryptography-as-a-multi-algorithm-pipeline).*
-
 
 - **Prefer TLS 1.3**; retain TLS 1.2 only with current secure configuration and a
   compatibility need. Disable TLS 1.0/1.1 and SSLv3.
@@ -96,9 +94,8 @@ This is a documentation example, not a recorded connection test.
 *Conceptual TLS boundaries. Based on [RFC 9325](https://www.rfc-editor.org/rfc/rfc9325);
 this depicts the ordinary server-authenticated case, not a complete handshake or packet capture.*
 
----
-
-## Password Storage
+<a id="password-storage"></a>
+## 🔑 Password Storage
 
 - Use a dedicated **password-hashing** API. Argon2id and scrypt are memory-hard;
   bcrypt is a different password-hashing design and should not be described as
@@ -118,9 +115,8 @@ this depicts the ordinary server-authenticated case, not a complete handshake or
 - Never use reversible encryption as a substitute for password hashing.
 - Don't count leet substitutions (`P@55w0rd`) as added strength; cracking tools apply them automatically ([details](Classical/security.md#leet-in-passwords)).
 
----
-
-## Multi-Factor Authentication (MFA/2FA)
+<a id="multi-factor-authentication-mfa2fa"></a>
+## 🔑 Multi-Factor Authentication (MFA/2FA)
 
 Multi-factor authentication requires proof from at least two **different**
 authentication-factor categories:
@@ -236,7 +232,8 @@ protected key storage, and rejection of an already accepted OTP.
 [TOTP](https://www.rfc-editor.org/rfc/rfc6238), and [WebAuthn credential records](https://www.w3.org/TR/webauthn-3/#credential-record).
 Backup, logging, and access controls must cover each record type.*
 
-### Recovery and Factor Replacement
+<a id="recovery-and-factor-replacement"></a>
+### Recovery & Factor Replacement
 
 Account recovery must not become an easier way to bypass MFA.
 
@@ -252,9 +249,8 @@ Account recovery must not become an easier way to bypass MFA.
 - Notify users immediately when recovery is attempted or completed.
 - Never use security questions as an authentication or recovery factor.
 
----
-
-## Hardware Security Keys
+<a id="hardware-security-keys"></a>
+## 🛡️ Hardware Security Keys
 
 For a dedicated current overview of **FIDO2, WebAuthn, passkeys, L1/L2/L3 certification levels** and SoloKeys, see [Security Keys and Passkeys](./security-keys-passkeys.md) and [SoloKeys](./solokeys-guide.md). Hardware FIDO authentication is not itself a removable-drive encryption method; see [Encrypted Storage](./encrypted-storage.md).
 
@@ -268,7 +264,7 @@ key, identifier, and relevant metadata, rather than a shared signing secret.
 Authentication signs a fresh service challenge and binds the result to the
 relying party. The service must validate the complete assertion.
 
-### Why Use a Hardware Security Key?
+### Why Use A Hardware Security Key?
 
 - **Phishing resistance:** FIDO2/WebAuthn credentials are bound to the legitimate
   website or application and cannot be used on a look-alike phishing domain.
@@ -304,7 +300,8 @@ platform, FIPS, and interface requirements before purchasing or deploying keys.
 
 ### Supported Protocols
 
-#### FIDO2 and WebAuthn
+<a id="fido2-and-webauthn"></a>
+#### FIDO2 & WebAuthn
 
 FIDO2 combines the FIDO Client to Authenticator Protocol (CTAP) with the W3C
 Web Authentication API.
@@ -338,7 +335,8 @@ second factor for compatible legacy applications.
 Prefer FIDO2/WebAuthn for new deployments, but retain U2F compatibility when
 required by older services.
 
-#### OATH-TOTP and HOTP
+<a id="oath-totp-and-hotp"></a>
+#### OATH-TOTP & HOTP
 
 Some multi-protocol keys can store OATH-TOTP or HOTP secrets and generate codes
 through an authenticator application.
@@ -379,7 +377,7 @@ key may have an offline backup; a non-exportable, hardware-generated key may not
 Test the documented recovery design using disposable credentials rather than
 assuming a private key can later be exported.
 
-### Selecting a Security Key
+### Selecting A Security Key
 
 Consider the following requirements:
 
@@ -474,7 +472,7 @@ infrastructure access.
 - Verify the exact FIPS certificate, hardware model, and firmware version when
   compliance requires a validated cryptographic module.
 
-### Lost, Stolen, or Damaged Keys
+### Lost, Stolen, Or Damaged Keys
 
 1. Use a registered backup key or approved recovery method.
 2. Revoke the missing key from every associated account.
@@ -488,7 +486,7 @@ must request it and reject assertions without the required UV flag. Merely
 setting a PIN on the key does not ensure that every service requires it. Treat a
 lost key as potentially compromised and revoke its registered credentials.
 
-### Resetting or Reassigning a Key
+### Resetting Or Reassigning A Key
 
 Resetting a security key can permanently delete its stored credentials.
 
@@ -541,9 +539,8 @@ this is not a claim that a particular key or service enforces them.*
 | Assuming the key protects authenticated sessions | Continue protecting endpoints, cookies, tokens, and session lifetimes |
 | Reusing one key for every risk level | Consider separate authenticators for privileged administration |
 
----
-
-## Key Management
+<a id="key-management"></a>
+## 🔑 Key Management
 
 Key management includes authorization, recovery, versioning, and eventual key
 destruction, not just algorithm selection. See
@@ -573,9 +570,8 @@ Exact migration operations depend on the service. Rewrapping cannot undo exposur
 of a stolen data key; compromise response may require new data keys and payload
 re-encryption. Copies already obtained by an attacker remain exposed.*
 
----
-
-## Randomness
+<a id="randomness"></a>
+## 🔐 Randomness
 
 - Use a **cryptographically secure PRNG**:
   - Linux OS randomness through an appropriate library or [`getrandom(2)`](https://man7.org/linux/man-pages/man2/getrandom.2.html);
@@ -596,9 +592,8 @@ See [Python's secrets documentation](https://docs.python.org/3/library/secrets.h
 for security-sensitive randomness and [libsodium's AEAD limits](https://doc.libsodium.org/secret-key_cryptography/aead)
 for construction-specific nonce and message constraints.
 
----
-
-## Common Mistakes
+<a id="common-mistakes"></a>
+## 🚫 Common Mistakes
 
 | Mistake | Fix |
 |---|---|
@@ -628,7 +623,8 @@ combining algorithms does not by itself establish security.
 
 ## 📚 Resources
 
-### Cryptography and TLS
+<a id="cryptography-and-tls"></a>
+### Cryptography & TLS
 
 - [OWASP Cryptographic Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html)
 - [OWASP Transport Layer Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html)
@@ -640,7 +636,8 @@ combining algorithms does not by itself establish security.
 - [RFC 9106 - Argon2](https://www.rfc-editor.org/rfc/rfc9106)
 - [NIST IR 8547 - PQC Transition](https://csrc.nist.gov/pubs/ir/8547/final)
 
-### MFA and Authentication
+<a id="mfa-and-authentication"></a>
+### MFA & Authentication
 
 - [NIST SP 800-63B-4 - Authentication and Authenticator Management](https://pages.nist.gov/800-63-4/sp800-63b.html)
 - [OWASP Multifactor Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html)
@@ -648,6 +645,7 @@ combining algorithms does not by itself establish security.
 - [Web Authentication: WebAuthn Level 3](https://www.w3.org/TR/webauthn-3/)
 - [RFC 6238 - Time-Based One-Time Password Algorithm](https://datatracker.ietf.org/doc/html/rfc6238)
 
+<a id="hardware-security-keys-1"></a>
 ### Hardware Security Keys
 
 - [FIDO Alliance](https://fidoalliance.org/) - FIDO standards, certification, and deployment resources
@@ -656,9 +654,8 @@ combining algorithms does not by itself establish security.
 - [YubiKey Protocols and Applications](https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps-index.html)
 - [Yubico Hardware-Backed Passkey Guidance](https://docs.yubico.com/hardware/yubikey-guidance/best-practices/all-faq-passkeys.html)
 
----
-
-## Applied encryption hardware research
+<a id="applied-encryption-hardware-research"></a>
+## 🔐 Applied Encryption Hardware Research
 
 See [Encrypted Drives and Removable Storage](./encrypted-storage.md) for production tool categories and recovery controls. [PhantomDrive](./phantomdrive-guide.md) is a separate CH569W hidden-volume experiment with configurable AES-XTS/CTR builds; use only synthetic test files. This guide does not establish an independent security validation of either DIY project; do not present them as validated client-data storage products.
 

@@ -1,4 +1,4 @@
-# IPsec — IKEv2, ESP & NAT Traversal
+# 🌐 IPsec — IKEv2, ESP & NAT Traversal
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,11 +6,18 @@
 
 _Last reviewed: 2026-12-11_
 
+**⚡ Jump to:** [At A Glance](#-at-a-glance) · [Wireshark Display Filters](#-wireshark-display-filters) · [What To Check](#-what-to-check)
+
 [Protocol library](README.md) · [Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md) · [Wireshark cheat sheet](../../wireshark-cheatsheet.md)
+
+## 🎯 Purpose
+
+Explain how IPsec tunnels are negotiated and protected, and what to look for in a capture.
 
 IKE negotiates keys and policy on UDP; ESP carries the protected traffic. Troubleshooting is mostly a matter of finding which of the two stopped, and at which exchange.
 
-## At a Glance
+<a id="at-a-glance"></a>
+## ⚡ At A Glance
 
 | Item | Value |
 |---|---|
@@ -21,7 +28,8 @@ IKE negotiates keys and policy on UDP; ESP carries the protected traffic. Troubl
 | Overhead | Roughly 50 to 73 bytes in tunnel mode depending on cipher, integrity and NAT traversal |
 | Standards | RFC 7296 (IKEv2), RFC 4303 (ESP), RFC 3948 (UDP encapsulation), RFC 4301 (architecture) |
 
-## IKEv2 Header
+<a id="ikev2-header"></a>
+## 🌐 IKEv2 Header
 
 ```text
  0                   1                   2                   3
@@ -59,7 +67,8 @@ Flags: Initiator marks who started the IKE SA, Response marks a reply. The Messa
 | 24 | AUTHENTICATION_FAILED | Pre-shared key, certificate or identity mismatch |
 | 38 | TS_UNACCEPTABLE | Traffic selectors (protected subnets) do not match |
 
-## ESP Packet
+<a id="esp-packet"></a>
+## 🌐 ESP Packet
 
 ```text
  0                   1                   2                   3
@@ -93,7 +102,8 @@ Initiator                                   Responder
   |<=============================================>|
 ```
 
-## Wireshark Display Filters
+<a id="wireshark-display-filters"></a>
+## 🌐 Wireshark Display Filters
 
 | Filter | Shows |
 |---|---|
@@ -111,7 +121,8 @@ Initiator                                   Responder
 
 Everything after IKE_SA_INIT is encrypted. Without keys the capture still answers the most useful questions: did both directions arrive, on which port, and did ESP start flowing.
 
-## What To Check
+<a id="what-to-check"></a>
+## ❓ What To Check
 
 - IKE_SA_INIT sent and never answered: UDP 500 filtered, wrong peer address, or the responder has no matching gateway. Follow the [VPN playbook](../troubleshooting/vpn.md).
 - IKE completes and ESP flows one way only: a filter on protocol 50 or UDP 4500, asymmetric routing, or mismatched traffic selectors and routes.
@@ -127,6 +138,12 @@ Everything after IKE_SA_INIT is encrypted. Without keys the capture still answer
 - [RFC 3948](https://www.rfc-editor.org/rfc/rfc3948)
 - [IANA IKEv2 parameters](https://www.iana.org/assignments/ikev2-parameters/ikev2-parameters.xhtml)
 - [Wireshark ISAKMP display filter reference](https://www.wireshark.org/docs/dfref/i/isakmp.html)
+
+## 📎 See Also
+
+- [Wireshark Field Cheat Sheet](../../wireshark-cheatsheet.md)
+- [VPN Troubleshooting Playbook](../troubleshooting/vpn.md)
+- [MTU & Fragmentation Troubleshooting Playbook](../troubleshooting/mtu.md)
 
 ---
 

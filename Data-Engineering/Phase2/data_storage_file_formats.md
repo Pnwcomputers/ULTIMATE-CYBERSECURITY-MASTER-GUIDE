@@ -16,49 +16,45 @@
 
 </div>
 
----
-
 _Reviewed: 2026-09-11. The local lab was executed with Python 3.12.14 and SQLite 3.53.1. External systems and optional integrations were not exercised; see the Verification Record._
-
-
----
-
-<a id="purpose"></a>
-
-## 🎯 Purpose, Function & Goal
-
-**Purpose:** Explain how to choose the storage system and representation that fit a dataset's consumers, update patterns, and recovery needs.
-
-**Function:** Compare relational, object, and analytical storage; describe CSV, JSON Lines, and Parquet; design partitions, compression, publication, and retention; then demonstrate a local round trip with integrity checks.
-
-**Goal:** Be able to justify where a dataset lives, what its bytes mean, how readers discover a complete version, and how it can be restored or rebuilt.
-
-**When to use:** Designing a landing zone, replacing spreadsheet exports, preparing telemetry for analytics, investigating small-file overhead, or defining data retention.
 
 **Prerequisites:** [Fundamentals](../Phase1/data_engineering_fundamentals.md), [SQL & Data Modeling](../Phase1/sql_data_modeling.md), and [Data Quality & Schema Contracts](../Phase1/data_quality_schema_contracts.md).
 
----
+<a id="purpose"></a>
+<a id="-purpose-function--goal"></a>
+## 🎯 Purpose
+
+Explain how to choose the storage system and representation that fit a dataset's consumers, update patterns, and recovery needs.
+
+## ⚙️ Function
+
+Compare relational, object, and analytical storage; describe CSV, JSON Lines, and Parquet; design partitions, compression, publication, and retention; then demonstrate a local round trip with integrity checks.
+
+## 🏆 Goal
+
+Be able to justify where a dataset lives, what its bytes mean, how readers discover a complete version, and how it can be restored or rebuilt.
+
+## 📋 When To Use
+
+Designing a landing zone, replacing spreadsheet exports, preparing telemetry for analytics, investigating small-file overhead, or defining data retention.
 
 <a id="contents"></a>
-
 ## 📑 Table Of Contents
 
-- [🧭 1. Choose Storage by the Workload](#storage)
-- [📄 2. CSV, JSON Lines & Parquet](#formats)
-- [🗂️ 3. Partitioning & Compression](#layout)
-- [📦 4. Publish Complete Versions](#publication)
-- [🗓️ 5. Retention, Recovery & Access](#retention)
-- [🧪 6. Lab: Round Trips, Partitions & Integrity](#lab)
-- [🧩 7. Optional Parquet Extension — Not Executed](#parquet)
-- [💥 8. Failure Drills & Self-Check](#failures)
-- [✅ Verification Record](#verification)
-- [Contributing & Related Guides](#related)
-
----
+- [1. Choose Storage By The Workload](#-1-choose-storage-by-the-workload)
+- [2. CSV, JSON Lines & Parquet](#-2-csv-json-lines--parquet)
+- [3. Partitioning & Compression](#️-3-partitioning--compression)
+- [4. Publish Complete Versions](#-4-publish-complete-versions)
+- [5. Retention, Recovery & Access](#️-5-retention-recovery--access)
+- [6. Lab: Round Trips, Partitions & Integrity](#-6-lab-round-trips-partitions--integrity)
+- [7. Optional Parquet Extension — Not Executed](#-7-optional-parquet-extension--not-executed)
+- [8. Failure Drills & Self-Check](#-8-failure-drills--self-check)
+- [Verification Record](#-verification-record)
+- [Contributing & Related Guides](#-contributing--related-guides)
+- [See Also](#-see-also)
 
 <a id="storage"></a>
-
-## 🧭 1. Choose Storage by the Workload
+## 🧭 1. Choose Storage By The Workload
 
 A storage service, file format, query engine, and table format are different decisions. Parquet is a file format; object storage stores those files; an analytical engine queries them. A table format can coordinate versions and metadata across many files. A folder full of Parquet files does not automatically provide transactional table updates.
 
@@ -75,10 +71,7 @@ For an asset inventory, use keyed transactional state for the current device rec
 
 Record the expected data volume, ingest frequency, query filters, concurrent writers, required recovery point, and acceptable restore time. Benchmark a representative workload before making a scale or cost claim.
 
----
-
 <a id="formats"></a>
-
 ## 📄 2. CSV, JSON Lines & Parquet
 
 | Format | Strengths | Limitations | Contract decisions |
@@ -89,22 +82,19 @@ Record the expected data volume, ingest frequency, query filters, concurrent wri
 
 Parquet organizes data by columns and supports encodings and compression; it is designed for bulk data access. It is not a row-by-row update protocol. Verify that the readers used by your consumers support the writer's chosen features. [Apache Parquet overview](https://parquet.apache.org/docs/overview/)
 
-### CSV needs a declared null policy
+### CSV Needs A Declared Null Policy
 
 The Python CSV writer turns `None` into an empty field. Without an additional convention, an empty string and a missing value can become indistinguishable. The lab explicitly interprets an empty CPU field as null; that convention is valid for this numeric field, not a universal rule for every CSV column. Use `newline=""` with Python's CSV reader/writer and let the parser handle quoting. [Python CSV documentation](https://docs.python.org/3/library/csv.html)
 
-### JSON Lines is not a JSON array
+### JSON Lines Is Not A JSON Array
 
 Read one complete line, parse its JSON value, validate it, and continue. A newline embedded inside a string must be escaped in serialized JSON. A top-level `[{...}, {...}]` document requires an array-aware parser instead. Python accepts some nonstandard numeric values unless configured otherwise; this lab uses `allow_nan=False` when writing.
 
-### Preserve business meaning across formats
+### Preserve Business Meaning Across Formats
 
 Use integer minor units or declared decimals for exact monetary values. Preserve identifiers such as `00123` as strings. Distinguish zero, null, empty, and unknown. Normalize timestamps under an explicit policy while preserving source metadata when it matters. Test a round trip that includes boundary values rather than only ordinary rows.
 
----
-
 <a id="layout"></a>
-
 ## 🗂️ 3. Partitioning & Compression
 
 Partitioning places subsets of data into separate physical groups so suitable queries can skip unrelated data. Choose fields commonly used as filters and stable enough for the intended write pattern.
@@ -124,10 +114,7 @@ Compression exchanges CPU work for reduced bytes. Gzip is convenient for sequent
 
 Partitioning and sorting solve different problems. A date partition limits candidate files; sorting within those files can help supported readers skip smaller regions. Neither replaces an index for every workload.
 
----
-
 <a id="publication"></a>
-
 ## 📦 4. Publish Complete Versions
 
 A reader must be able to distinguish a completed dataset from a partially written one.
@@ -151,10 +138,7 @@ Use a cryptographic digest to compare exact bytes. A checksum detects corruption
 
 The lab writes one local version and reads only the files its manifest names. It deliberately corrupts a file after successful reading and checks that its recorded hash no longer matches.
 
----
-
 <a id="retention"></a>
-
 ## 🗓️ 5. Retention, Recovery & Access
 
 Define retention separately for raw inputs, rejected records, transformed datasets, logs, temporary files, and backups. A derived table may be rebuildable only while its source inputs and transformation version remain available.
@@ -172,10 +156,7 @@ Keep retention decisions explicit; this guide supplies no universal day count. T
 
 Make the first retention job a report of proposed deletions. Verify it against manifests and active references before implementing deletion. A database or file being old does not prove that it is unused, and an object lifecycle rule is not a substitute for a backup strategy.
 
----
-
 <a id="lab"></a>
-
 ## 🧪 6. Lab: Round Trips, Partitions & Integrity
 
 This lab writes four synthetic records as CSV and partitioned gzip JSON Lines, restores their types, loads SQLite, and checks counts, null handling, an aggregate, and corruption detection.
@@ -279,10 +260,7 @@ On Windows, use `py -3 storage_lab.py` if that is how Python is installed. The W
 PASS: CSV and JSONL round trips; 2 partitions; 4 rows; 3 measured; mean 30.0; corruption detected
 ```
 
----
-
 <a id="parquet"></a>
-
 ## 🧩 7. Optional Parquet Extension — Not Executed
 
 The core lab intentionally needs no third-party package. The following extension is separate and **was not executed in this revision** because PyArrow was not installed in the test environment.
@@ -310,10 +288,7 @@ with TemporaryDirectory() as folder:
 
 The example demonstrates explicit schema, a null value, and column projection using Arrow's documented Parquet API. It does not test partition discovery, predicate pruning, multi-engine interoperability, encryption, or performance. [Arrow Parquet reading and writing](https://arrow.apache.org/docs/python/parquet/)
 
----
-
 <a id="failures"></a>
-
 ## 💥 8. Failure Drills & Self-Check
 
 | Symptom | Investigate | Useful proof |
@@ -326,10 +301,7 @@ The example demonstrates explicit schema, a null value, and column projection us
 
 **Self-check:** Why is a manifest useful? Why is a checksum not an authenticity guarantee? Which partition would a late record update? How does your null policy survive a CSV round trip? Can your largest consumer read the exact Parquet schema you publish?
 
----
-
 <a id="verification"></a>
-
 ## ✅ Verification Record
 
 | Check | Result |
@@ -343,10 +315,7 @@ The example demonstrates explicit schema, a null value, and column projection us
 
 The fixture is deliberately small and uses in-memory lists. It is a correctness exercise, not a scalable partition writer or benchmark.
 
----
-
 <a id="related"></a>
-
 ## 🤝 Contributing & Related Guides
 
 For a correction, include the section, a synthetic reproducer, your runtime versions, expected behavior, and observed output. Update the Verification Record only for checks you actually perform. Keep credentials and customer records out of examples.
@@ -360,6 +329,14 @@ For a correction, include the section, a synthetic reproducer, your runtime vers
 - [Repository Home](../../README.md)
 
 **[⬆ Back to Contents](#contents)**
+
+## 📎 See Also
+
+- [Data Engineering Fundamentals](../Phase1/data_engineering_fundamentals.md)
+- [SQL & Data Modeling](../Phase1/sql_data_modeling.md)
+- [Data Quality & Schema Contracts](../Phase1/data_quality_schema_contracts.md)
+- [API & File Ingestion](api_file_ingestion.md)
+- [Workflow Orchestration](workflow_orchestration.md)
 
 ---
 

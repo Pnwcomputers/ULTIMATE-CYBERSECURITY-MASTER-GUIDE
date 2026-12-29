@@ -1,6 +1,6 @@
-<a id="top"></a>
+# 📐 02 — RF Fundamentals & Display Formats
 
-# 📐 02 — RF Fundamentals and Display Formats
+<a id="top"></a>
 
 <div align="center">
 
@@ -13,8 +13,6 @@
 ![Chapter](https://img.shields.io/badge/Chapter-02_of_12-orange?style=for-the-badge)
 
 </div>
-
----
 
 [← NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
@@ -35,27 +33,23 @@ Read a sweep with a clear understanding of what it establishes and what it does 
 - Learning to interpret SWR, LOGMAG, or the Smith chart.
 - Choosing a display format or checking sweep resolution.
 
----
-
 ## 📑 Table Of Contents
 
-- [2.1 The core idea: reflection](#21-the-core-idea-reflection)
-- [2.1a What a reflection sweep does and does not answer](#21a-what-a-reflection-sweep-does-and-does-not-answer)
-- [2.2 S-parameters](#22-s-parameters)
-- [2.3 LOGMAG — return loss and insertion loss](#23-logmag--return-loss-and-insertion-loss)
-- [2.4 SWR / VSWR](#24-swr--vswr)
-- [2.5 The Smith chart](#25-the-smith-chart)
-- [2.6 Phase](#26-phase)
-- [2.7 Group delay](#27-group-delay)
-- [2.8 The remaining formats](#28-the-remaining-formats)
-- [2.9 Sweep points and resolution](#29-sweep-points-and-resolution)
-- [2.10 Reading the status bar](#210-reading-the-status-bar)
+- [2.1 The Core Idea: Reflection](#-21-the-core-idea-reflection)
+- [2.1a What A Reflection Sweep Does & Does Not Answer](#️-21a-what-a-reflection-sweep-does--does-not-answer)
+- [2.2 S-parameters](#️-22-s-parameters)
+- [2.3 LOGMAG — Return Loss & Insertion Loss](#-23-logmag--return-loss--insertion-loss)
+- [2.4 SWR / VSWR](#-24-swr--vswr)
+- [2.5 The Smith Chart](#-25-the-smith-chart)
+- [2.6 Phase](#-26-phase)
+- [2.7 Group Delay](#-27-group-delay)
+- [2.8 The Remaining Formats](#-28-the-remaining-formats)
+- [2.9 Sweep Points & Resolution](#-29-sweep-points--resolution)
+- [2.10 Reading The Status Bar](#-210-reading-the-status-bar)
+- [See Also](#-see-also)
 
----
-
----
-
-## 2.1 The core idea: reflection
+<a id="21-the-core-idea-reflection"></a>
+## 📡 2.1 The Core Idea: Reflection
 
 Send a signal down a 50 Ω transmission line into a load. If the load is exactly
 50 Ω resistive, **all** the energy is absorbed and nothing comes back. If the
@@ -78,9 +72,8 @@ resistance, reactance — is just a different way of drawing that same complex �
 They are not separate measurements. They are the same number in different
 clothes.
 
----
-
-## 2.1a What a reflection sweep does and does not answer
+<a id="21a-what-a-reflection-sweep-does-and-does-not-answer"></a>
+## ⚠️ 2.1a What A Reflection Sweep Does & Does Not Answer
 
 Before any of the display formats mean anything, be clear about the scope of the
 measurement. An antenna has several independent properties, and one S11 sweep
@@ -105,9 +98,8 @@ Keep this table in mind when reporting results to a customer. "SWR is 1.2:1" is
 a true and useful statement about the input match. It is not a statement that
 the antenna works.
 
----
-
-## 2.2 S-parameters
+<a id="22-s-parameters"></a>
+## ⚙️ 2.2 S-parameters
 
 **S11** — reflection at port 1. Measured on **CH0**. "How much of what I sent
 into this thing came back at me?"
@@ -123,13 +115,12 @@ those, physically reverse the device under test and sweep again.
 | **S11** | Antennas, antenna systems, cable faults, filter input match, any one-port device |
 | **S21** | Filters, duplexers, attenuators, cable loss, amplifier gain, coupling between two antennas, shielding effectiveness |
 
----
-
-## 2.3 LOGMAG — return loss and insertion loss
+<a id="23-logmag--return-loss-and-insertion-loss"></a>
+## 📡 2.3 LOGMAG — Return Loss & Insertion Loss
 
 **LOGMAG** displays magnitude in dB.
 
-### On CH0 (S11), LOGMAG is the reflection magnitude in dB
+### On CH0 (S11), LOGMAG Is The Reflection Magnitude In dB
 
 Two quantities get muddled constantly, including in a lot of published material.
 They are not the same thing and they have opposite signs:
@@ -166,7 +157,7 @@ difference between 1.1:1 and 1.3:1 is visually tiny. On LOGMAG it is −26 dB
 versus −18 dB — 8 dB of clearly visible movement. **Tune on LOGMAG, report on
 SWR.**
 
-### On CH1 (S21), LOGMAG = insertion loss / gain
+### On CH1 (S21), LOGMAG = Insertion Loss / Gain
 
 - **0 dB** → perfect pass-through
 - **−3 dB** → half the power lost (this is the classic filter "corner")
@@ -174,9 +165,8 @@ SWR.**
 - **positive dB** → gain (an amplifier — but see the power warning in
   [06](06-cables-filters-other-uses.md) before you connect one)
 
----
-
-## 2.4 SWR / VSWR
+<a id="24-swr--vswr"></a>
+## 📡 2.4 SWR / VSWR
 
 **Voltage Standing Wave Ratio** is the ratio of maximum to minimum voltage along
 the transmission line caused by the interference of forward and reflected waves.
@@ -189,7 +179,7 @@ It runs from 1.0:1 (perfect) to infinity (total reflection). It's the traditiona
 number because it's what analog cross-needle meters read, and it's what
 transmitter specs are written against.
 
-### Conversion table — print this
+### Conversion Table — Print This
 
 | VSWR | S11 LOGMAG (screen) | Return loss | \|Γ\| | Power reflected | Mismatch loss |
 |---|---|---|---|---|---|
@@ -211,7 +201,7 @@ Mismatch loss is `−10 · log₁₀(1 − |Γ|²)` — the share of incident po
 accepted at the reference plane. Accepted power is not automatically *radiated*
 power; it can equally become heat.
 
-### The thing nobody tells you about VSWR
+### The Thing Nobody Tells You About VSWR
 
 Look at the mismatch loss column. **A 2:1 VSWR costs you half a dB.** That is
 inaudible, invisible, and irrelevant to link performance.
@@ -233,14 +223,13 @@ hanger can show 1.5:1 and radiate poorly. This is exactly why the Smith chart
 matters — it tells you the *character* of the impedance, which is what lets you
 distinguish a real antenna from a lossy one.
 
----
-
-## 2.5 The Smith chart
+<a id="25-the-smith-chart"></a>
+## 📡 2.5 The Smith Chart
 
 This is the single most useful display on the instrument and the one most people
 ignore. Ten minutes of understanding it will save you hours.
 
-### The layout
+### The Layout
 
 ![A Smith chart plots 25, 50 and 100 ohms on the real axis and shows positive and negative reactance above and below it.](../../assets/diagrams/nanovna-smith-chart-marker-positions.svg)
 
@@ -255,7 +244,7 @@ ignore. Ten minutes of understanding it will save you hours.
 - **Horizontal centerline** = pure resistance, no reactance — this is the
   **resonance line**
 
-### Reading it in practice
+### Reading It In Practice
 
 Touch a marker onto the Smith trace. The NanoVNA reports the impedance at that
 point as **R + jX** at the top of the screen, e.g. `43.2Ω −12.4pF` or
@@ -263,7 +252,7 @@ point as **R + jX** at the top of the screen, e.g. `43.2Ω −12.4pF` or
 or inductance at that frequency, which is genuinely helpful when you're
 designing a matching network.)
 
-### The four diagnoses
+### The Four Diagnoses
 
 | Marker position | Impedance | What it means | Fix |
 |---|---|---|---|
@@ -275,7 +264,7 @@ designing a matching network.)
 
 Apply the length suggestions to a simple antenna near the resonance you are tuning. Verify the resonance and feed-line reference plane before interpreting the sign. See [antenna tuning](05-antenna-tuning.md) and the [Keysight Smith chart reference](https://www.keysight.com/us/en/assets/9018-40046/installation-guides/9018-40046.pdf).
 
-### The loop trick
+### The Loop Trick
 
 When you sweep an antenna across a wide span, the Smith trace draws a path. A
 **tight loop that crosses the centerline** is a resonant antenna. The frequency
@@ -290,9 +279,8 @@ distinct loop, often indicates a **lossy** system — you're seeing coax loss, n
 antenna performance. This is the classic "my antenna has great SWR" trap on a
 long run of old RG-58 at UHF.
 
----
-
-## 2.6 Phase
+<a id="26-phase"></a>
+## 🔄 2.6 Phase
 
 **PHASE** displays the phase angle of S11 or S21, from −180° to +180°.
 
@@ -310,9 +298,8 @@ they agree.
 > **Phase wrapping:** the display jumps from +180° to −180°. That's a display
 > artifact, not a discontinuity in the device.
 
----
-
-## 2.7 Group delay
+<a id="27-group-delay"></a>
+## 📡 2.7 Group Delay
 
 **DELAY** shows group delay — the derivative of phase with respect to frequency,
 expressed in seconds (usually ns or ps).
@@ -329,9 +316,8 @@ Uses:
   **DISPLAY → SCALE** lets you mathematically "remove" a length of cable from the
   measurement — see [03-calibration.md](03-calibration.md).
 
----
-
-## 2.8 The remaining formats
+<a id="28-the-remaining-formats"></a>
+## 📡 2.8 The Remaining Formats
 
 | Format | Shows | When you'd use it |
 |---|---|---|
@@ -351,7 +337,7 @@ Uses:
 > swings in computed impedance — treat impedance readings near the Smith chart's
 > right-hand rim with suspicion.
 
-### The reactance zero-crossing trick
+### The Reactance Zero-Crossing Trick
 
 Set trace 0 to **REACTANCE** on CH0. Sweep your antenna. The frequency where the
 trace crosses **zero going from negative to positive** is the true series
@@ -362,9 +348,8 @@ minimum can be pulled off resonance by the resistance mismatch. Use the reactanc
 zero-crossing to determine *length*, and the resistance value at that point to
 determine *what matching you need*.
 
----
-
-## 2.9 Sweep points and resolution
+<a id="29-sweep-points-and-resolution"></a>
+## 📡 2.9 Sweep Points & Resolution
 
 Your frequency resolution per data point is:
 
@@ -388,9 +373,8 @@ For high-Q devices — crystal filters, cavity resonators, small magnetic loops 
 at 401 points, or use NanoVNA-Saver's segmented sweep for effectively thousands
 of points (see [08](08-pc-software-and-firmware.md)).
 
----
-
-## 2.10 Reading the status bar
+<a id="210-reading-the-status-bar"></a>
+## 📚 2.10 Reading The Status Bar
 
 Across the top of the screen you'll see something like:
 
@@ -422,6 +406,14 @@ most common source of bad data is an uncalibrated sweep.
 [↑ Back to Top](#top) · [NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 </div>
+
+## 📎 See Also
+
+- [06 — Cables, Filters & Other Measurements](06-cables-filters-other-uses.md)
+- [05 — Antenna Tuning & Matching](05-antenna-tuning.md)
+- [03 — Calibration & Reference Planes](03-calibration.md)
+- [08 — PC Software, Data Export & Firmware](08-pc-software-and-firmware.md)
+- [01 — Hardware, Controls & Setup](01-hardware-and-setup.md)
 
 ---
 

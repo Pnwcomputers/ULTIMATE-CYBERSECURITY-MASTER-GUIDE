@@ -1,15 +1,21 @@
-# Network Detection & Packet Analysis - Deep Dive
+# 🚨 Network Detection & Packet Analysis - Deep Dive
 
 ## 🎯 Purpose
+
 Network-based threat detection deep-dive - covering packet capture, Zeek/Suricata deployment, protocol anomaly detection, C2 traffic signatures, lateral movement network indicators, encrypted traffic analysis, and network forensics methodology.
 
+**Integrated observability:** [Wazuh + Snort 3 + nzyme + Kismet + NetAlertX](../IncidentResponse/IDS%26IPS/unified-network-visibility-architecture.md) separates wired packet signatures, wireless management frames, endpoint logs and device-presence changes. Place monitoring interfaces correctly with [LAN TAPs, SPAN & packet mirrors](../Documentation/network-taps-and-packet-visibility.md), validate with [Wireshark's cross-domain playbook](../Documentation/wireshark-defensive-investigations.md), and treat [NetAlertX](../Documentation/netalertx-device-discovery-monitoring.md) as asset inventory—not a passive packet recorder.
+
 ## ⚙️ Function
+
 Covers: sensor placement strategy, tcpdump/tshark/Wireshark workflow, Zeek log analysis (conn.log, dns.log, ssl.log, JA3/JA3S), Suricata rule writing, DNS/HTTP/TLS anomaly detection, C2 beacon detection, lateral movement network patterns, and PCAP forensics at scale.
 
 ## 🏆 Goal
+
 Enable blue team practitioners to build an effective network detection stack, write actionable detection rules, and perform network forensics investigation on captured traffic.
 
 ## 📋 When To Use
+
 - Deploying Zeek + Suricata in a SOC or homelab NSM stack
 - Writing Suricata rules or Zeek scripts for specific threat detection
 - Investigating suspicious network traffic during an incident
@@ -19,30 +25,28 @@ Enable blue team practitioners to build an effective network detection stack, wr
 
 ✅ **Related offensive-side checklists:** [Lateral Movement](../Checklists/Lateral-Movement.md) · [Command and Control](../Checklists/command-and-control.md)
 
----
-
 <a id="table-of-contents"></a>
 ## 📑 Table Of Contents
 
-1. [Detection Architecture](#detection-architecture)
-2. [Packet Capture Fundamentals](#packet-capture-fundamentals)
-3. [Wireshark Analysis](#wireshark-analysis)
-4. [tcpdump Field Reference](#tcpdump-essentials)
-5. [Zeek (Bro) for Detection](#zeek-bro-for-detection)
-6. [Suricata IDS/IPS](#suricata-idsips)
-7. [Protocol Anomaly Detection](#protocol-anomaly-detection)
-8. [C2 Traffic Detection](#c2-traffic-detection)
-9. [Lateral Movement Detection](#lateral-movement-detection)
-10. [DNS-Based Detection](#dns-based-detection)
-11. [Encrypted Traffic Analysis](#encrypted-traffic-analysis)
-12. [Network Forensics](#network-forensics)
-13. [Baselining & Anomaly Detection](#baselining--anomaly-detection)
+- [Detection Architecture](#️-detection-architecture)
+- [Packet Capture Fundamentals](#-packet-capture-fundamentals)
+  - [tcpdump Essentials](#tcpdump-essentials)
+- [Wireshark Analysis](#-wireshark-analysis)
+- [Zeek (Bro) For Detection](#-zeek-bro-for-detection)
+- [Suricata IDS/IPS](#-suricata-idsips)
+- [Protocol Anomaly Detection](#-protocol-anomaly-detection)
+- [C2 Traffic Detection](#️-c2-traffic-detection)
+- [Lateral Movement Detection](#️-lateral-movement-detection)
+- [DNS-Based Detection](#-dns-based-detection)
+- [Encrypted Traffic Analysis](#-encrypted-traffic-analysis)
+- [Network Forensics](#-network-forensics)
+- [Baselining & Anomaly Detection](#-baselining--anomaly-detection)
+- [Windows-Native Network Detection Tools](#-windows-native-network-detection-tools)
+- [References](#-references)
+- [See Also](#-see-also)
 
----
-
-**Integrated observability:** [Wazuh + Snort 3 + nzyme + Kismet + NetAlertX](../IncidentResponse/IDS%26IPS/unified-network-visibility-architecture.md) separates wired packet signatures, wireless management frames, endpoint logs and device-presence changes. Place monitoring interfaces correctly with [LAN TAPs, SPAN & packet mirrors](../Documentation/network-taps-and-packet-visibility.md), validate with [Wireshark's cross-domain playbook](../Documentation/wireshark-defensive-investigations.md), and treat [NetAlertX](../Documentation/netalertx-device-discovery-monitoring.md) as asset inventory—not a passive packet recorder.
-
-## Detection Architecture
+<a id="detection-architecture"></a>
+## 🏗️ Detection Architecture
 
 ![Network monitoring diagram distinguishing edge, DMZ and east-west capture points, source packet evidence, Zeek/Suricata event processing and SIEM review](../assets/diagrams/network-detection-sensor-coverage-and-evidence.svg)
 
@@ -80,9 +84,8 @@ Common stacks:
 - **Arkime (Moloch)** - Full packet capture + search
 - **ntopng** - Flow analysis and visualization
 
----
-
-## Packet Capture Fundamentals
+<a id="packet-capture-fundamentals"></a>
+## 🌐 Packet Capture Fundamentals
 
 ### tcpdump Essentials
 
@@ -157,9 +160,8 @@ tshark -r capture.pcap -q -z io,phs
 tshark -r large.pcap -Y "ip.addr == 10.0.0.1" -w filtered.pcap
 ```
 
----
-
-## Wireshark Analysis
+<a id="wireshark-analysis"></a>
+## 🌐 Wireshark Analysis
 
 ### Essential Display Filters
 
@@ -235,9 +237,8 @@ tcp.time_relative > 300 && tcp.len < 100     # Long idle connection with small d
    → Visualize traffic patterns, identify beacon timing
 ```
 
----
-
-## Zeek (Bro) for Detection
+<a id="zeek-bro-for-detection"></a>
+## 🚨 Zeek (Bro) For Detection
 
 Zeek generates high-fidelity protocol logs from network traffic - far more useful than raw PCAPs for detection at scale.
 
@@ -256,7 +257,7 @@ Zeek generates high-fidelity protocol logs from network traffic - far more usefu
 | `weird.log` | Protocol anomalies |
 | `dpd.log` | Dynamic Protocol Detection - protocol mismatches |
 
-### Zeek Log Analysis with zeek-cut
+### Zeek Log Analysis With zeek-cut
 
 ```bash
 # Extract columns from Zeek logs
@@ -337,9 +338,8 @@ ja3 -a capture.pcap
 cat ssl.log | zeek-cut ja3 id.orig_h server_name | grep "51c64c77e60f3980eea90869b68c58a8"
 ```
 
----
-
-## Suricata IDS/IPS
+<a id="suricata-idsips"></a>
+## 🚨 Suricata IDS/IPS
 
 ### Rule Structure
 
@@ -437,9 +437,8 @@ af-packet:
     ring-size: 200000
 ```
 
----
-
-## Protocol Anomaly Detection
+<a id="protocol-anomaly-detection"></a>
+## 🚨 Protocol Anomaly Detection
 
 ### HTTP Anomalies
 
@@ -495,9 +494,8 @@ cat kerberos.log | zeek-cut id.orig_h request_type cipher service \
 # Detect via Windows Event ID 4769 + ticket options analysis
 ```
 
----
-
-## C2 Traffic Detection
+<a id="c2-traffic-detection"></a>
+## ⚔️ C2 Traffic Detection
 
 ### Beacon Interval Analysis
 
@@ -601,9 +599,8 @@ with open('dns.log') as f:
             print(f"[DGA?] {query}")
 ```
 
----
-
-## Lateral Movement Detection
+<a id="lateral-movement-detection"></a>
+## ⚔️ Lateral Movement Detection
 
 ### Network Indicators
 
@@ -625,7 +622,6 @@ cat conn.log | zeek-cut id.orig_h id.resp_h id.resp_p service \
 ```
 
 ### Windows Event Log Correlation
-
 
 ```powershell
 # Review NTLM network logons; these events do not prove pass-the-hash.
@@ -653,9 +649,8 @@ Get-WinEvent -FilterHashtable @{LogName='System'; Id=7045; StartTime=(Get-Date).
     Select-Object TimeCreated, Message
 ```
 
----
-
-## DNS-Based Detection
+<a id="dns-based-detection"></a>
+## 🚨 DNS-Based Detection
 
 ### DNS Tunneling Detection
 
@@ -692,7 +687,7 @@ cat dns.log | zeek-cut qtype_name | sort | uniq -c | sort -rn
 # Alert: unusually high NULL, TXT, or MX query counts
 ```
 
-### DNS RPZ (Blocking at Resolver)
+### DNS RPZ (Blocking At Resolver)
 
 ```bash
 # Configure Response Policy Zone in Unbound/BIND
@@ -710,9 +705,8 @@ curl -s https://urlhaus.abuse.ch/downloads/rpz/ > /etc/unbound/rpz.zone
 unbound-control reload
 ```
 
----
-
-## Encrypted Traffic Analysis
+<a id="encrypted-traffic-analysis"></a>
+## 🔐 Encrypted Traffic Analysis
 
 Even without decryption, encrypted traffic metadata reveals a lot.
 
@@ -751,9 +745,8 @@ tshark -r capture.pcap -T fields -e ip.src -e ip.dst -e tcp.dstport -e frame.len
   | awk '{print $1"->"$2":"$3, $4}' | sort
 ```
 
----
-
-## Network Forensics
+<a id="network-forensics"></a>
+## 🌐 Network Forensics
 
 ### Incident Response Packet Capture
 
@@ -820,9 +813,8 @@ port.dst == 4444
 curl --digest -u USER "http://arkime:8005/api/sessions/pcap/session.pcap?date=-1&ids=SESSIONID" -o session.pcap
 ```
 
----
-
-## Baselining & Anomaly Detection
+<a id="baselining--anomaly-detection"></a>
+## 🚨 Baselining & Anomaly Detection
 
 ### Establish Normal Behavior
 
@@ -871,9 +863,8 @@ for ip, count in today_counts.most_common():
         print(f"[ANOMALY] {ip}: {count} connections (threshold: {threshold:.0f})")
 ```
 
----
-
-## Windows-Native Network Detection Tools
+<a id="windows-native-network-detection-tools"></a>
+## 🚨 Windows-Native Network Detection Tools
 
 The sections above are Linux/NSM-stack heavy. This section covers the native Windows toolset - what you use when you're on a Windows endpoint or domain without a full Security Onion deployment.
 
@@ -958,7 +949,7 @@ winget install Microsoft.Sysinternals.TCPView
 # - Short-lived connections at regular intervals (beacon pattern)
 ```
 
-### Defender for Endpoint - Network Telemetry (KQL)
+### Defender For Endpoint - Network Telemetry (KQL)
 
 Microsoft Defender for Endpoint captures network events per-process. Hunt via the Advanced Hunting console in the M365 Defender portal.
 
@@ -1044,7 +1035,7 @@ unzip NetworkMiner.zip
 mono NetworkMiner.exe
 ```
 
-### Event Tracing for Windows (ETW) - Direct Consumer
+### Event Tracing For Windows (ETW) - Direct Consumer
 
 Beyond what EDRs collect, you can subscribe to ETW providers directly for custom detection pipelines on Windows.
 
@@ -1156,8 +1147,6 @@ foreach ($event in $events) {
 | **ntopng** | ✅ installer | ✅ packages available | Flow analysis dashboard |
 | **ja3** | ✅ Python/pip | ✅ Python/pip | TLS fingerprinting |
 
----
-
 <a id="references"></a>
 ## 📚 References
 
@@ -1179,6 +1168,7 @@ foreach ($event in $events) {
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Tradecraft section index
 - [c2-frameworks.md](c2-frameworks.md) - C2 framework traffic signatures to detect
 - [active-directory.md](active-directory.md) - AD lateral movement patterns visible at network layer

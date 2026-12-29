@@ -1,18 +1,23 @@
-
 # 🐧 Linux Auditd & Syslog Hardening Guide
+
+**⚡ Jump to:** [Part 10: Troubleshooting](#-part-10-troubleshooting) · [Quick Reference](#-quick-reference)
 
 **Section index:** [Endpoint Visibility (Edr / Telemetry)](../README.md)
 
 ## 🎯 Purpose
+
 Linux Auditd and Syslog hardening and configuration guide - covering kernel-level auditing rules, syslog aggregation, and log forwarding for Linux endpoint visibility in a SOC or IR context.
 
 ## ⚙️ Function
+
 Covers: auditd rule syntax (syscall auditing, file access monitoring, user session tracking), pre-built rule sets (STIG, CIS), rsyslog/syslog-ng configuration, log forwarding to SIEM, auditd log parsing (ausearch, aureport), and common detection use cases.
 
 ## 🏆 Goal
+
 Configure Linux endpoints with comprehensive audit logging that feeds a SIEM, enabling detection of privilege escalation, lateral movement, persistence, and data exfiltration on Linux hosts.
 
 ## 📋 When To Use
+
 - Hardening a new Linux server for a production environment
 - Setting up endpoint visibility before a purple team exercise
 - Investigating a Linux compromise and needing to understand available audit trails
@@ -24,9 +29,25 @@ This guide covers configuring both systems for security monitoring and forwardin
 
 ![Audit records pass through local collection and configured forwarding stages; verify each hop for loss](../../../assets/diagrams/linux-audit-event-flow.svg)
 
----
+## 📑 Table Of Contents
 
-## 🎯 Auditd vs Syslog: Understanding the Difference
+- [Auditd vs Syslog: Understanding The Difference](#-auditd-vs-syslog-understanding-the-difference)
+- [Prerequisites](#-prerequisites)
+- [Part 1: Auditd Installation & Configuration](#️-part-1-auditd-installation--configuration)
+- [Part 2: Auditd Rules Configuration](#-part-2-auditd-rules-configuration)
+- [Part 3: Auditd Daemon Configuration](#️-part-3-auditd-daemon-configuration)
+- [Part 4: Forward Audit Logs To SIEM](#-part-4-forward-audit-logs-to-siem)
+- [Part 5: Rsyslog Configuration](#-part-5-rsyslog-configuration)
+- [Part 6: Forward Syslog To SIEM](#-part-6-forward-syslog-to-siem)
+- [Part 7: Security Hardening](#-part-7-security-hardening)
+- [Part 8: Analyzing Audit Logs](#-part-8-analyzing-audit-logs)
+- [Part 9: Important Log Files Reference](#-part-9-important-log-files-reference)
+- [Part 10: Troubleshooting](#-part-10-troubleshooting)
+- [Part 11: Additional Resources](#-part-11-additional-resources)
+- [Quick Reference](#-quick-reference)
+- [See Also](#-see-also)
+
+## 🎯 Auditd vs Syslog: Understanding The Difference
 
 | Feature | Auditd | Syslog |
 |---------|--------|--------|
@@ -37,13 +58,11 @@ This guide covers configuring both systems for security monitoring and forwardin
 | **Compliance** | PCI-DSS, HIPAA, SOX | General logging |
 | **Log Location** | `/var/log/audit/audit.log` | `/var/log/syslog`, `/var/log/messages` |
 
-### When to Use Each
+### When To Use Each
 
 - **Auditd:** Security monitoring, compliance, forensics, detecting unauthorized access
 - **Syslog:** General system health, application debugging, service monitoring
 - **Both:** Comprehensive visibility (recommended for security)
-
----
 
 ## 🧰 Prerequisites
 
@@ -62,9 +81,8 @@ This guide covers configuring both systems for security monitoring and forwardin
 - SIEM server configured to receive logs
 - Network connectivity to SIEM (port 514 or custom)
 
----
-
-## 🛠️ Part 1: Auditd Installation and Configuration
+<a id="️-part-1-auditd-installation-and-configuration"></a>
+## 🛠️ Part 1: Auditd Installation & Configuration
 
 ### Step 1.1: Install Auditd
 
@@ -83,7 +101,8 @@ sudo yum install -y audit audit-libs audispd-plugins
 sudo dnf install -y audit audispd-plugins
 ```
 
-### Step 1.2: Enable and Start Auditd
+<a id="step-12-enable-and-start-auditd"></a>
+### Step 1.2: Enable & Start Auditd
 
 ```bash
 sudo systemctl enable auditd
@@ -104,8 +123,6 @@ sudo auditctl -l
 | `/etc/audit/rules.d/*.rules` | Audit rules (what to monitor) |
 | `/etc/audit/audit.rules` | Compiled rules (auto-generated) |
 | `/etc/audit/plugins.d/` | Dispatcher plugins - auditd 3.x and later (Ubuntu 22.04+, RHEL 8+); auditd 2.x (Ubuntu 18.04/20.04, RHEL 7) uses `/etc/audisp/plugins.d/` |
-
----
 
 ## 📜 Part 2: Auditd Rules Configuration
 
@@ -327,7 +344,7 @@ Create `/etc/audit/rules.d/99-security.rules`:
 
 These rules capture configured `execve` syscall events; they do not reproduce every field or event in Sysmon Event ID 1. Confirm syscall names and architecture support on the target host. The ruleset includes distribution-dependent paths and legacy watches, so run `augenrules --check`, review any warnings, and verify the loaded rules before relying on it.
 
-### Step 2.2: Load the Rules
+### Step 2.2: Load The Rules
 
 ```bash
 # Check rules syntax
@@ -360,8 +377,6 @@ The upstream rules are a multi-file bundle, not a standalone file: `30-stig.rule
 # Laurel turns auditd events into enriched JSON (parent-process context, process labels)
 # https://github.com/threathunters-io/laurel
 ```
-
----
 
 ## ⚙️ Part 3: Auditd Daemon Configuration
 
@@ -440,9 +455,7 @@ sudo service auditd restart
 sudo auditctl -s
 ```
 
----
-
-## 📤 Part 4: Forward Audit Logs to SIEM
+## 📤 Part 4: Forward Audit Logs To SIEM
 
 ### Option 1: Audisp Syslog Plugin
 
@@ -481,7 +494,7 @@ port = 60
 transport = tcp
 ```
 
-### Option 3: Filebeat auditd module
+### Option 3: Filebeat auditd Module
 
 For current Filebeat releases, use the auditd module rather than the deprecated `log` input. The module groups multiline audit records and parses them as audit events. Enable the module and set the path for your distribution in `modules.d/auditd.yml`:
 
@@ -512,8 +525,6 @@ If the audit package was installed before the Wazuh agent, the agent's default c
     <location>/var/log/audit/audit.log</location>
 </localfile>
 ```
-
----
 
 ## 📊 Part 5: Rsyslog Configuration
 
@@ -575,9 +586,7 @@ mail.*                          -/var/log/mail.log
 user.*                          -/var/log/user.log
 ```
 
----
-
-## 📤 Part 6: Forward Syslog to SIEM
+## 📤 Part 6: Forward Syslog To SIEM
 
 ### Step 6.1: Configure Remote Forwarding
 
@@ -613,7 +622,7 @@ template(name="ForwardFormat" type="string"
 # kern.* @@<SIEM-IP>:514
 ```
 
-### Step 6.2: Forward Audit Logs via Rsyslog
+### Step 6.2: Forward Audit Logs Via Rsyslog
 
 For a separate audit feed, create `/etc/rsyslog.d/61-audit.conf`. If you enable both examples, exclude the audit facility from the general rule to avoid duplicate delivery. Make sure the collector listens on the configured transport and port.
 
@@ -655,8 +664,6 @@ tail /var/log/syslog | grep TEST
 # Check your SIEM for the test message
 ```
 
----
-
 ## 🔒 Part 7: Security Hardening
 
 ### Harden Rsyslog
@@ -697,8 +704,6 @@ Edit `/etc/logrotate.d/rsyslog`:
     endscript
 }
 ```
-
----
 
 ## 🔍 Part 8: Analyzing Audit Logs
 
@@ -772,8 +777,6 @@ type=SYSCALL msg=audit(1641234567.123:456): arch=c000003e syscall=59 success=yes
 | `exe` | Full executable path |
 | `key` | Rule key that triggered this |
 
----
-
 ## 📋 Part 9: Important Log Files Reference
 
 ### Authentication Logs
@@ -807,8 +810,6 @@ type=SYSCALL msg=audit(1641234567.123:456): arch=c000003e syscall=59 success=yes
 | `/var/log/nginx/` | Nginx web server |
 | `/var/log/mysql/` | MySQL database |
 | `/var/log/postgresql/` | PostgreSQL database |
-
----
 
 ## ❗ Part 10: Troubleshooting
 
@@ -864,8 +865,6 @@ sudo logrotate -f /etc/logrotate.conf
 sudo journalctl --vacuum-time=7d
 ```
 
----
-
 ## 📚 Part 11: Additional Resources
 
 ### Documentation
@@ -881,7 +880,6 @@ sudo journalctl --vacuum-time=7d
 - [Upstream augenrules manual](https://github.com/linux-audit/audit-userspace/blob/master/docs/augenrules.8) explains `/etc/audit/rules.d`, how fragments are merged, and the effect of `augenrules --load`.
 - [Red Hat syscall audit guidance](https://access.redhat.com/solutions/36278) - describes the architecture field in syscall rules.
 
-
 - [STIG Audit Rules](https://github.com/linux-audit/audit-userspace/tree/master/rules)
 - [Neo23x0 Auditd Rules](https://github.com/Neo23x0/auditd)
 - [Florian Roth's Best Practices](https://github.com/Neo23x0/auditd/blob/master/audit.rules)
@@ -890,8 +888,6 @@ sudo journalctl --vacuum-time=7d
 
 - [Laurel](https://github.com/threathunters-io/laurel) - auditd plugin that writes enriched JSON audit logs
 - [go-audit](https://github.com/slackhq/go-audit) - Alternative audit daemon with JSON output
-
----
 
 <a id="️-quick-reference"></a>
 ## ⚡ Quick Reference
@@ -945,6 +941,7 @@ sudo journalctl --vacuum-time=7d
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [../../../README.md](../../../README.md) - IncidentResponse section index
 - [osquery.md](osquery.md) - Complementary Linux endpoint visibility via SQL-based queries
 - [../Windows/sysmon.md](../Windows/sysmon.md) - Windows equivalent: Sysmon for event logging

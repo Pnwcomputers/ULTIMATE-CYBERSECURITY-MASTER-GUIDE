@@ -103,7 +103,7 @@ The easiest way to compile DuckyScript payloads.
 4. **Click** "Compile"
 5. **Download** the `inject.bin` file
 
-### Method 2: Legacy Offline Encoders (Model-specific)
+### Method 2: Legacy Offline Encoders (Model-Specific)
 
 Some original USB Rubber Ducky generations used the Java-based `duckencoder.jar`. This is **not** a general installer for all models and may not compile modern DuckyScript features. For any legacy device, get the correct encoder from a verified vendor-maintained release and check its checksum, language/layout support and documentation. Use the official [Hak5 Payload Studio](https://payloadstudio.hak5.org/) for contemporary devices.
 
@@ -164,7 +164,7 @@ _Reviewed November 11, 2026. Popularity means **GitHub stars**, not a safety aud
 
 **Popularity criteria:** prioritize originals rather than forks, verify the upstream README **and actual repository ownership**, inspect GitHub archived status and most recent code push, and account for stars without using them as a security-quality rating. An active GitHub discussion or newly updated star count does **not** prove the payload code has been maintained. The highest-star community example in this table targets a **different device**, which is why direct compatibility is displayed independently from popularity.
 
-#### Inspect Before Selecting a Payload
+#### Inspect Before Selecting A Payload
 
 1. **Inventory:** record project owner, URL, fixed commit hash, actual file path, license and whether the folder targets DuckyScript 1, 2, 3, Flipper BadUSB, O.MG, Arduino or an unknown dialect.
 2. **Classify every action:** harmless text marker; authorized inventory; endpoint configuration; external download; file collection; credential/session access; security-control modification; persistence. **Do not install or run the latter categories as a routine first test.**
@@ -174,7 +174,7 @@ _Reviewed November 11, 2026. Popularity means **GitHub stars**, not a safety aud
 6. **Decide evidence status:** label **source reviewed**, **syntax compiled**, **lab tested on model/firmware**, or **rejected/unsupported** separately. Never describe a link or successful compilation as proof of deployment success.
 7. **Retain provenance:** store only your assessment notes, pin/URL, original license attribution and a safe test fixture; **link to third-party source** instead of copying copyrighted collections wholesale.
 
-#### Safe Assessment Examples Inspired By the Collections
+#### Safe Assessment Examples Inspired By The Collections
 
 | Exercise | Test Fixture | What It Actually Demonstrates |
 |---|---|---|

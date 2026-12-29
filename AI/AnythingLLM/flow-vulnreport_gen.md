@@ -1,4 +1,6 @@
-# VulnReportGenerator AgentFlow
+# 🤖 VulnReportGenerator AgentFlow
+
+**⚡ Jump to:** [Quality Checklist](#️-quality-checklist) · [Troubleshooting](#-troubleshooting)
 
 <a id="purpose"></a>
 ## 🎯 Purpose
@@ -7,7 +9,31 @@ Draft a report section from **human-reviewed, minimized finding evidence**. The 
 
 Treat the output as a draft. A qualified reviewer must confirm every claim, severity, remediation step, affected asset, and recipient before delivery.
 
-## Scope and safeguards
+<a id="when-to-use"></a>
+## 📋 When To Use
+
+- Drafting a report section after evidence has been collected under written scope.
+- Standardizing structure and wording for findings already reviewed by an analyst.
+- Producing a first draft with explicit gaps and limitations for technical and client review.
+
+## 📑 Table Of Contents
+
+- [Scope & Safeguards](#-scope--safeguards)
+- [Flow Variables](#️-flow-variables)
+- [Suggested Flow Blocks](#-suggested-flow-blocks)
+- [Example Input](#-example-input)
+- [Example Draft Excerpt](#-example-draft-excerpt)
+- [Severity & Scoring](#-severity--scoring)
+- [Evidence & Privacy](#-evidence--privacy)
+- [Quality Checklist](#️-quality-checklist)
+- [Integration With Other Flows](#-integration-with-other-flows)
+- [Troubleshooting](#-troubleshooting)
+- [References](#-references)
+- [Version History](#️-version-history)
+- [See Also](#-see-also)
+
+<a id="scope-and-safeguards"></a>
+## 🔭 Scope & Safeguards
 
 - Use findings only from an authorized assessment or an owner-approved defensive review.
 - Provide asset aliases and evidence references instead of unnecessary hostnames, IP addresses, client names, personal data, credentials, or raw logs.
@@ -22,14 +48,8 @@ Treat the output as a draft. A qualified reviewer must confirm every claim, seve
 
 *Conceptual workflow. The model drafts language; it does not validate a finding or authorize testing or publication.*
 
-<a id="when-to-use"></a>
-## 📋 When To Use
-
-- Drafting a report section after evidence has been collected under written scope.
-- Standardizing structure and wording for findings already reviewed by an analyst.
-- Producing a first draft with explicit gaps and limitations for technical and client review.
-
-## Flow variables
+<a id="flow-variables"></a>
+## ⚙️ Flow Variables
 
 | Variable | Description |
 |---|---|
@@ -49,9 +69,10 @@ Treat the output as a draft. A qualified reviewer must confirm every claim, seve
 
 Do not pass raw logs, personal data, credentials, exploit payloads, or unredacted screenshots in these variables. Put evidence in the approved restricted evidence store and reference it by ID.
 
-## Suggested flow blocks
+<a id="suggested-flow-blocks"></a>
+## 🔄 Suggested Flow Blocks
 
-### Block 1: Draft the executive summary
+### Block 1: Draft The Executive Summary
 
 **Instruction:**
 
@@ -76,7 +97,7 @@ supplied one.
 
 **Result Variable:** `exec_summary`
 
-### Block 2: Draft the technical finding
+### Block 2: Draft The Technical Finding
 
 **Instruction:**
 
@@ -108,7 +129,7 @@ a test result, CVE, CWE, score, vector, severity, or affected system.
 
 **Result Variable:** `technical_section`
 
-### Block 3: Draft remediation options
+### Block 3: Draft Remediation Options
 
 **Instruction:**
 
@@ -132,7 +153,7 @@ fully eliminates risk.
 
 **Result Variable:** `remediation`
 
-### Block 4: Assemble a draft
+### Block 4: Assemble A Draft
 
 **Instruction:**
 
@@ -172,7 +193,8 @@ is not present in the supplied fields. Do not send or publish the report.
 
 Return the Markdown draft for human review. Publication and client delivery happen outside the AgentFlow after approval.
 
-## Example input
+<a id="example-input"></a>
+## 🧪 Example Input
 
 ```text
 @agent use VulnReportGenerator flow
@@ -189,7 +211,8 @@ client_alias: Example Lab
 
 This synthetic example does not describe a public target, confirmed vulnerability, or tested access.
 
-## Example draft excerpt
+<a id="example-draft-excerpt"></a>
+## 🧪 Example Draft Excerpt
 
 ```text
 # Finding: Database service observed during an authorized lab review
@@ -212,7 +235,8 @@ exposure through administrative records. Any additional test requires a separate
 approved plan.
 ```
 
-## Severity and scoring
+<a id="severity-and-scoring"></a>
+## 📊 Severity & Scoring
 
 - Use the organization's approved severity rubric when one is supplied; cite it and preserve the inputs.
 - If a CVSS score is supplied, report the exact CVSS version, score, vector string, and source. Do not infer missing metrics or silently convert between versions.
@@ -221,7 +245,8 @@ approved plan.
 - A CVE is an identifier for a reported vulnerability record; it does not prove that the affected product, version, configuration, or deployment is present.
 - If no assessment exists, write "not assessed" rather than guessing.
 
-## Evidence and privacy
+<a id="evidence-and-privacy"></a>
+## 🧾 Evidence & Privacy
 
 - Keep raw evidence, screenshots, logs, and sensitive data in the approved evidence store.
 - Include only redacted summaries and evidence identifiers in the LLM context.
@@ -229,7 +254,8 @@ approved plan.
 - Do not include payloads that expose data or access results as report text. Refer to protected evidence without reproducing it.
 - Confirm client labels, asset names, and recipients before sharing.
 
-## Quality checklist
+<a id="quality-checklist"></a>
+## ☑️ Quality Checklist
 
 Before delivery, a qualified reviewer confirms:
 
@@ -243,7 +269,8 @@ Before delivery, a qualified reviewer confirms:
 8. Client identity, asset labels, recipients, and release status are correct.
 9. Any verification or retest has separate authorization and an approved test plan.
 
-## Integration with other flows
+<a id="integration-with-other-flows"></a>
+## 🔄 Integration With Other Flows
 
 - **NmapAnalyzer** can organize scan observations; it does not confirm vulnerabilities.
 - **CVELookup** can research candidate identifiers against authoritative sources; applicability still needs asset/build evidence.
@@ -272,7 +299,8 @@ Use these flows as separate evidence inputs. The report generator does not autom
 - [MITRE CWE](https://cwe.mitre.org/) — weakness classification.
 - Use the affected product's current vendor advisory and release notes to establish applicability and remediation.
 
-## Version history
+<a id="version-history"></a>
+## 🕰️ Version History
 
 - **v2.0** — Evidence-first report draft with explicit verification status, source attribution, and human approval.
 - Purpose: Standardize draft reporting without inventing validation results or business impact.

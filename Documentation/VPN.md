@@ -2,11 +2,12 @@
 
 _Last reviewed: 2026-11-18_
 
-A VPN changes which network can observe your connection. It does not make activity anonymous, authorize testing, or protect traffic after it reaches the VPN exit. Use this guide to choose controls for a defined threat model and verify the behavior on your own device.
+**⚡ Jump to:** [11. Verification & Checklist](#-11-verification--checklist)
 
 **Related:** [Proxy types and DNS leak limitations](../OPSEC/proxy-reference-froxy.md) · [Tor Browser guide](TOR.md)
 
-## Purpose and scope
+<a id="purpose-and-scope"></a>
+## 🎯 Purpose
 
 This guide covers VPN trust boundaries, provider evaluation, app kill-switch behavior, DNS, split tunneling, browser checks, Tor combinations, and safe use during authorized security work. Mullvad appears as an example because this guide previously contained Mullvad-specific commands and settings; it is not a blanket product recommendation.
 
@@ -14,25 +15,27 @@ A VPN may protect traffic from local network observers on untrusted Wi-Fi, mask 
 
 > **Do not assume that a VPN is required or permitted for every OSINT, incident-response, or penetration-test task.** Confirm the approved network path with the system owner or engagement lead. Never access a client network or test target outside written authorization.
 
+A VPN changes which network can observe your connection. It does not make activity anonymous, authorize testing, or protect traffic after it reaches the VPN exit. Use this guide to choose controls for a defined threat model and verify the behavior on your own device.
+
 <a id="table-of-contents"></a>
 ## 📑 Table Of Contents
 
-1. [How a VPN changes visibility](#1-how-a-vpn-changes-visibility)
-2. [Evaluate a provider](#2-evaluate-a-provider)
-3. [Mullvad as a documented example](#3-mullvad-as-a-documented-example)
-4. [Kill switch and firewall behavior](#4-kill-switch-and-firewall-behavior)
-5. [DNS handling](#5-dns-handling)
-6. [Multi-hop](#6-multi-hop)
-7. [Split tunneling](#7-split-tunneling)
-8. [Browser privacy](#8-browser-privacy)
-9. [VPN and Tor](#9-vpn-and-tor)
-10. [Authorized security work](#10-authorized-security-work)
-11. [Verification and checklist](#11-verification-and-checklist)
-12. [Further reading](#12-further-reading)
+- [1. How A VPN Changes Visibility](#-1-how-a-vpn-changes-visibility)
+- [2. Evaluate A Provider](#-2-evaluate-a-provider)
+- [3. Mullvad As A Documented Example](#-3-mullvad-as-a-documented-example)
+- [4. Kill Switch & Firewall Behavior](#️-4-kill-switch--firewall-behavior)
+- [5. DNS Handling](#-5-dns-handling)
+- [6. Multi-Hop](#-6-multi-hop)
+- [7. Split Tunneling](#-7-split-tunneling)
+- [8. Browser Privacy](#️-8-browser-privacy)
+- [9. VPN & Tor](#️-9-vpn--tor)
+- [10. Authorized Security Work](#️-10-authorized-security-work)
+- [11. Verification & Checklist](#-11-verification--checklist)
+- [12. Further Reading](#-12-further-reading)
+- [See Also](#-see-also)
 
----
-
-## 1. How a VPN changes visibility
+<a id="1-how-a-vpn-changes-visibility"></a>
+## 🚨 1. How A VPN Changes Visibility
 
 ![Conceptual VPN trust-boundary diagram showing what the local network, VPN provider, and destination can observe](../assets/diagrams/vpn-trust-boundaries.svg)
 
@@ -49,9 +52,8 @@ A VPN encrypts traffic between the device and a VPN server. It moves trust from 
 
 A VPN can reduce exposure to a local network, but it can still be correlated through account activity, cookies, browser fingerprints, endpoint telemetry, timing, or information deliberately sent to a service. HTTPS remains necessary.
 
----
-
-## 2. Evaluate a provider
+<a id="2-evaluate-a-provider"></a>
+## 📌 2. Evaluate A Provider
 
 Treat provider statements as claims to verify, not guarantees. Compare current documentation and independent evidence for the specific service, app version, platform, and plan.
 
@@ -68,9 +70,8 @@ Country membership labels alone are not a useful provider score (see [Five, Nine
 
 A free service is not automatically malicious, and a paid service is not automatically private. Evaluate funding, data practices, independent review, and technical behavior.
 
----
-
-## 3. Mullvad as a documented example
+<a id="3-mullvad-as-a-documented-example"></a>
+## 🧪 3. Mullvad As A Documented Example
 
 Mullvad's current desktop app uses WireGuard. The provider completed its announced OpenVPN removal on **2026-01-15**; old guides or router profiles that depend on Mullvad OpenVPN should be migrated and verified before use. See [Mullvad's OpenVPN retirement notice](https://mullvad.net/en/blog/removing-openvpn-from-the-mullvad-vpn-app).
 
@@ -90,9 +91,8 @@ mullvad disconnect
 
 Use `disconnect` only when disconnecting is intended by the task and the chosen safety mode. Do not kill the daemon to test leakage: that can leave the machine in an unexpected state and does not validate the complete firewall policy.
 
----
-
-## 4. Kill switch and firewall behavior
+<a id="4-kill-switch-and-firewall-behavior"></a>
+## 🛡️ 4. Kill Switch & Firewall Behavior
 
 A kill switch is a traffic-blocking policy that should prevent unintended direct internet access if the VPN tunnel fails. The exact behavior varies by app, operating system, startup state, and split-tunnel configuration.
 
@@ -104,9 +104,8 @@ A kill switch is a traffic-blocking policy that should prevent unintended direct
 
 **Do not use a generic UFW “kill switch” recipe.** Rules depend on interface names, VPN endpoint addresses, transport ports, DNS, IPv6, boot ordering, and the existing firewall. A blanket reset or default-deny policy can remove existing protections and cut off SSH or other access. If a manually maintained firewall is required, derive a least-privilege policy from the current provider configuration and the host's existing firewall, save a rollback plan, and review it with the system owner before applying it. Never mix manual rules with an app-managed firewall without understanding which component owns them.
 
----
-
-## 5. DNS handling
+<a id="5-dns-handling"></a>
+## 🌐 5. DNS Handling
 
 A DNS request can reveal the queried hostname to the resolver even though HTTPS protects page content. A VPN may route DNS through its tunnel, but custom DNS, browser DNS-over-HTTPS, split tunneling, IPv6, or OS resolver policy can create a different path.
 
@@ -118,9 +117,8 @@ A DNS request can reveal the queried hostname to the resolver even though HTTPS 
 
 Do not assign DNS manually to a guessed interface such as `wg0` or hard-code a provider address without verifying that the interface exists and that the provider supports this configuration. A command that explicitly queries a public resolver (for example, `dig @resolver.example`) tests that resolver; it does not establish which resolver ordinary applications use.
 
----
-
-## 6. Multi-hop
+<a id="6-multi-hop"></a>
+## 🌐 6. Multi-Hop
 
 With multi-hop, traffic passes through two VPN relays before reaching the destination:
 
@@ -132,9 +130,8 @@ The entry relay receives the source address; the exit relay handles traffic towa
 
 Use it only when the threat model explains what additional separation is gained. Confirm that the product actually supports the chosen route and understand whether the first and last relays are operated by the same provider.
 
----
-
-## 7. Split tunneling
+<a id="7-split-tunneling"></a>
+## 🌐 7. Split Tunneling
 
 Split tunneling deliberately sends selected apps or destinations outside the VPN. Those paths can expose the ordinary public IP and use a different DNS resolver. Some apps may continue bypassing the VPN even when a “lockdown” mode is enabled.
 
@@ -144,9 +141,8 @@ Split tunneling deliberately sends selected apps or destinations outside the VPN
 - Recheck exceptions after app updates and when switching networks.
 - Use the VPN application's supported split-tunnel feature when appropriate; do not paste generic policy-routing or cgroup rules without a specific, reviewed design.
 
----
-
-## 8. Browser privacy
+<a id="8-browser-privacy"></a>
+## 🕶️ 8. Browser Privacy
 
 A VPN does not prevent cookies, account logins, browser fingerprinting, malicious extensions, WebRTC behavior, or endpoint compromise from identifying or exposing the user.
 
@@ -159,25 +155,25 @@ A VPN does not prevent cookies, account logins, browser fingerprinting, maliciou
 
 Extensions and browser internals change. Check the browser's current documentation before applying specific settings. Fingerprint spoofing can make a browser more distinctive rather than less.
 
----
-
-## 9. VPN and Tor
+<a id="9-vpn-and-tor"></a>
+## 🕶️ 9. VPN & Tor
 
 The Tor Project generally does **not** recommend combining Tor Browser with a VPN unless the user understands both systems and configures them correctly. VPN→Tor changes what the ISP and Tor entry relay observe; it does not automatically strengthen anonymity. Tor→VPN is a separate, advanced routing design and should not be represented as a normal Tor Browser setting or a way to “make Tor anonymous.”
 
 Use Tor Browser as documented by the Tor Project for the intended threat model. If a VPN is required by local policy or a specific access constraint, consult the [Tor Project guidance on using Tor Browser with a VPN](https://support.torproject.org/tor-browser/general/vpn-with-tor/) and assess the resulting trust and correlation risks. Do not treat a VPN/Tor stack as a shortcut around identity separation, endpoint safety, or authorization.
 
----
+<a id="10-authorized-security-work"></a>
+## ⚠️ 10. Authorized Security Work
 
-## 10. Authorized security work
-
-### OSINT and external lookups
+<a id="osint-and-external-lookups"></a>
+### OSINT & External Lookups
 
 Before accessing a third-party service, consider what the service sees and retains: source IP, account, query, timing, and identifiers in the request. A VPN changes the network address observed by that service; it does not prevent the service from seeing the query or associating it with an account. Use an approved research account, isolated environment, and network path. Keep evidence and timestamps according to the case procedure.
 
 Do not rotate exit locations merely to evade rate limits, access controls, or attribution. Match a source region only when required by a legitimate, documented test plan; unexpected geography can trigger fraud controls or make findings less representative.
 
-### Penetration testing and red-team work
+<a id="penetration-testing-and-red-team-work"></a>
+### Penetration Testing & Red-Team Work
 
 - Confirm in writing that the source IP, VPN provider, and test path are allowed by the engagement scope.
 - Coordinate with the customer on allowlists and monitoring expectations. A consumer VPN may be prohibited or may obscure evidence needed by defenders.
@@ -185,17 +181,16 @@ Do not rotate exit locations merely to evade rate limits, access controls, or at
 - Test only the specified assets and methods. A VPN does not expand authorization.
 - If a proxy is required by a tool, verify that the tool's DNS and traffic paths also use it; do not assume that `proxychains` captures every protocol or child process.
 
-### Incident response
+### Incident Response
 
 Use the incident plan's approved egress and evidence-handling procedures. Public threat-intelligence services may retain submitted indicators, account identifiers, and query history; evaluate those risks before uploading client data. Do not send confidential indicators to a third party without authorization, and do not connect to suspected command-and-control infrastructure as a “VPN-protected” lookup.
 
----
-
-## 11. Verification and checklist
+<a id="11-verification-and-checklist"></a>
+## ✅ 11. Verification & Checklist
 
 Leak tests are useful observations, not a guarantee. Run them only on a device and session where sending test requests to those services is acceptable. The VPN operator's own status page is useful, but it is not independent verification.
 
-### Session check
+### Session Check
 
 1. Confirm the VPN app reports the expected connected state and relay.
 2. Check the visible public IP with a service approved for the activity.
@@ -204,7 +199,7 @@ Leak tests are useful observations, not a guarantee. Run them only on a device a
 5. If the network changes or the VPN reconnects, repeat relevant checks.
 6. For a kill-switch test, use a disposable system or non-sensitive test session and follow the vendor's test procedure. Do not terminate production daemons or alter firewall rules as an ad-hoc test.
 
-### Before work
+### Before Work
 
 - [ ] Written scope/policy allows the selected egress path.
 - [ ] Correct device, VM, browser profile, and account are in use.
@@ -213,7 +208,8 @@ Leak tests are useful observations, not a guarantee. Run them only on a device a
 - [ ] Kill-switch/lockdown behavior and exceptions are understood.
 - [ ] Third-party lookups are approved for the data being submitted.
 
-### During and after work
+<a id="during-and-after-work"></a>
+### During & After Work
 
 - [ ] Keep target requests and evidence within the approved scope.
 - [ ] Record timestamps, source path, and relevant egress details as required by the case.
@@ -221,9 +217,8 @@ Leak tests are useful observations, not a guarantee. Run them only on a device a
 - [ ] Preserve notes and evidence before closing or reverting a lab VM.
 - [ ] Disconnect or keep the VPN connected according to the device's operating procedure; verify the expected state afterward.
 
----
-
-## 12. Further reading
+<a id="12-further-reading"></a>
+## 📚 12. Further Reading
 
 - [Mullvad desktop app guide](https://mullvad.net/en/help/using-mullvad-vpn-app)
 - [Mullvad Linux installation](https://mullvad.net/en/download/vpn/linux)

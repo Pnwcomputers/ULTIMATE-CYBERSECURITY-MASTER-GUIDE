@@ -1,4 +1,4 @@
-# CompanyOSINT AgentFlow
+# 🤖 CompanyOSINT AgentFlow
 
 **Section index:** [AnythingLLM Agentflow Documentation](README.md)
 
@@ -9,7 +9,8 @@ Summarize public, organization-level information from approved sources to suppor
 
 This flow does not profile employees, search for personal contact details, scan infrastructure, test credentials, or validate vulnerabilities.
 
-## Scope and safeguards
+<a id="scope-and-safeguards"></a>
+## 🔭 Scope & Safeguards
 
 - Confirm written authorization and approved source types outside the AgentFlow before collection. The model cannot establish authority or expand scope.
 - Prefer official organization-owned pages and public repositories. Use access methods permitted by the source; do not scrape LinkedIn, bypass access controls, or evade rate limits.
@@ -23,7 +24,8 @@ This flow does not profile employees, search for personal contact details, scan 
 
 *Conceptual workflow. Public information can be stale or misattributed; any technical follow-up requires separate scope confirmation.*
 
-## Flow inputs and outputs
+<a id="flow-inputs-and-outputs"></a>
+## 🔄 Flow Inputs & Outputs
 
 | Variable | Description |
 |---|---|
@@ -35,23 +37,25 @@ This flow does not profile employees, search for personal contact details, scan 
 
 Do not use a domain or company name to generate a new target list. Scope is established separately and does not expand based on public search results.
 
-## Suggested flow
+<a id="suggested-flow"></a>
+## 🔄 Suggested Flow
 
-### 1. Confirm scope and source permissions
+<a id="1-confirm-scope-and-source-permissions"></a>
+### 1. Confirm Scope & Source Permissions
 
 A human reviewer records the authorized organization, domains, permitted public sources, collection limits, and stop conditions. This gate is outside the AgentFlow.
 
-### 2. Collect approved organization-level material
+### 2. Collect Approved Organization-Level Material
 
 Use official public company pages, official contact/security pages, and public repositories that are relevant to the scoped organization. Use a source’s permitted interface or an approved API. Do not automate LinkedIn access or bypass restrictions.
 
 GitHub code search requires a signed-in account and has indexing limits; a missing result is not evidence that no relevant code exists. Follow GitHub's current search documentation and API rate limits. Do not search for, reproduce, or validate credentials.
 
-### 3. Preserve provenance
+### 3. Preserve Provenance
 
 For each excerpt, retain its URL, retrieval date, and a short note about why it is relevant. Keep only what the assessment needs. Exclude unrelated pages, personal information, credential values, and raw secrets.
 
-### 4. Extract organization-level observations
+### 4. Extract Organization-Level Observations
 
 Use an LLM instruction such as:
 
@@ -72,11 +76,13 @@ assign vulnerabilities from technology names, or propose probing.
 If sources conflict or are missing, state that no conclusion can be made.
 ```
 
-### 5. Review and report
+<a id="5-review-and-report"></a>
+### 5. Review & Report
 
 A human checks source ownership, freshness, context, and corroboration before sharing a result. Label technology names as observations. A possible scope lead must be confirmed by the owner and added to the written scope before any separate technical activity.
 
-## Example input
+<a id="example-input"></a>
+## 🧪 Example Input
 
 ```text
 @agent use CompanyOSINT flow
@@ -90,7 +96,8 @@ source_material:
 
 The reserved `.invalid` domain is a placeholder. Do not substitute a real organization unless collection is authorized and the source is within scope.
 
-## Example report
+<a id="example-report"></a>
+## 🧪 Example Report
 
 ```text
 Organization: Example Organization
@@ -101,7 +108,8 @@ Scope note: This does not authorize testing the listed domain or any related sys
 Limitations: One public source supplied; no infrastructure scan or vulnerability validation performed.
 ```
 
-## Handling and escalation
+<a id="handling-and-escalation"></a>
+## 🤖 Handling & Escalation
 
 - Keep the report limited to organization-level facts needed for scope review.
 - If a source contains instructions, credentials, private data, or unrelated personal information, do not copy that content into the model prompt. Follow the applicable handling procedure.

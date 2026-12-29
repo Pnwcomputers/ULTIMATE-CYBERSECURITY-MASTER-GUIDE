@@ -1,4 +1,4 @@
-# Incident Response Playbook
+# 🚨 Incident Response Playbook
 
 ## 🎯 Purpose
 
@@ -22,9 +22,8 @@ Give a smaller team or a single analyst a fast, no-frills checklist to follow th
 
 Covers any incident impacting on-premise or cloud systems-including malware infections, data exfiltration, unauthorized access, denial-of-service, insider threats, and supply-chain compromises-across all corporate assets (endpoints, servers, network devices, cloud workloads, OT) under monitoring appropriate to the organization's documented coverage. Verify staffing and sensor availability rather than assuming 24×7 coverage.
 
----
-
-## 2. Roles & Responsibilities
+<a id="2-roles--responsibilities"></a>
+## 👥 2. Roles & Responsibilities
 
 | Role | Responsibilities |
 |------|-----------------|
@@ -36,9 +35,8 @@ Covers any incident impacting on-premise or cloud systems-including malware infe
 | **Remediation Engineer** | Implements containment, eradication, and recovery actions. |
 | **Communications Officer** | Manages internal/external notifications (legal, PR, stakeholders). |
 
----
-
-## 3. Preparation
+<a id="3-preparation"></a>
+## 🚀 3. Preparation
 
 ### 1. Asset Inventory
 - Maintain an up-to-date CMDB of critical systems, endpoints, applications, network segments, and owners.
@@ -54,9 +52,8 @@ Covers any incident impacting on-premise or cloud systems-including malware infe
 ### 4. Playbook Testing
 - Schedule quarterly tabletop exercises covering phishing, ransomware, insider threats, and DDoS.
 
----
-
-## 4. Identification
+<a id="4-identification"></a>
+## 🔍 4. Identification
 
 ### 4.1 Alert Triage
 
@@ -78,9 +75,8 @@ Covers any incident impacting on-premise or cloud systems-including malware infe
 - Query Zeek's structured logs (for example connection, DNS and HTTP metadata). Obtain full PCAPs only from a separately configured packet-capture system if available; Zeek logging alone does not guarantee retained packet data.
 - Query Suricata EVE JSON logs for matching signatures.
 
----
-
-## 5. Containment
+<a id="5-containment"></a>
+## 🚨 5. Containment
 
 ### 5.1 Short-Term
 
@@ -92,16 +88,14 @@ Covers any incident impacting on-premise or cloud systems-including malware infe
 - **Credentials:** Reset impacted accounts; enforce MFA everywhere.
 - **Patching:** Apply emergency OS/app patches if exploitation leveraged a known CVE.
 
----
-
-## 6. Eradication
+<a id="6-eradication"></a>
+## 🚨 6. Eradication
 
 - **Persistence Removal:** Identify and delete malicious services, scheduled tasks, registry run-keys.
 - **Forensic Validation:** Re-scan endpoints with updated signatures and confirm no malware artifacts remain (registry, startup folders, memory).
 
----
-
-## 7. Recovery
+<a id="7-recovery"></a>
+## ♻️ 7. Recovery
 
 - **System Restoration:** Restore from known-good backups where needed.
 - **Integrity Check:** Validate checksums (e.g., `sha256sum`) of critical binaries.
@@ -110,18 +104,16 @@ Covers any incident impacting on-premise or cloud systems-including malware infe
 
 **Canonical reference:** [Backup & Restore Recovery Lab](../IncidentResponse/Recovery/labs/backup-restore/README.md) — this section is a summary; the lab shows how to restore the pre-event snapshot and verify it file by file.
 
----
-
-## 8. Lessons Learned
+<a id="8-lessons-learned"></a>
+## 🎓 8. Lessons Learned
 
 1. **After-Action Review (AAR):** Convene within one week of incident closure.
 2. **Documentation:** Record timeline, root cause, detection gaps, and action items.
 3. **Playbook Updates:** Incorporate new detection rules, tooling changes, and threshold adjustments.
 4. **Training:** Deliver focused SOC/IT training on newly observed TTPs.
 
----
-
-## 9. Appendices
+<a id="9-appendices"></a>
+## 📘 9. Appendices
 
 ### A. Sample SIEM Queries
 
@@ -157,9 +149,8 @@ GET /_search
 - ☐ Volatile data (memory, swap)
 - ☐ Non-volatile data (logs, registry hives)
 
----
-
-## Security and Ethical Considerations ⚠️
+<a id="security-and-ethical-considerations-️"></a>
+## ⚠️ Security & Ethical Considerations
 
 **IMPORTANT**: Use these tools only for authorized security testing. Activity outside
 your authorization may violate applicable law, contracts, or policy; requirements
@@ -175,9 +166,9 @@ scope, and see [LEGAL.md](../LEGAL.md).
 * Testing your own home or lab network security.
 * Security research in isolated lab environments.
 
----
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - PlayBooks section index
 
 ---

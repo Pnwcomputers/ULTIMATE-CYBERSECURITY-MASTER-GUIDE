@@ -1,20 +1,15 @@
-# PNWC WinPE: Offline Recovery & Triage
+# 🚨 PNWC WinPE: Offline Recovery & Triage
 
 <p align="center">
   <img src="../../assets/pnwc-winpe-builder-header.webp" alt="PNWC WinPE Builder banner with Pacific Northwest mountains and a Windows recovery USB drive" width="900">
 </p>
 
-See [Drive Assessment & Forensic Write Blocking](./Disks/drive-assessment-write-blocking.md) for source identification, failing-drive stop conditions and recording image verification.
-
 _Integration prepared: 2026-11-23 · Boot & hardware validation: not performed._
 
-[PNWC WinPE Builder](https://github.com/Pnwcomputers/PNWC-WinPE-Builder) is the
-companion source repository for building a customized x64 Windows
-Preinstallation Environment (WinPE) with a technician launcher and locally
-supplied tools. Use its README for current prerequisites, parameters, build
-instructions, known limitations and validation status.
+**⚡ Jump to:** [Field Procedure](#-field-procedure)
 
-## Purpose & Scope
+<a id="purpose--scope"></a>
+## 🎯 Purpose
 
 Use the image for authorized Windows deployment and recovery, including access
 to an unbootable installation and offline inspection needed for a recovery
@@ -33,7 +28,16 @@ that a third-party application works in WinPE.
 > state. Preserve required live evidence before rebooting, and protect source
 > disks using a validated acquisition process when evidentiary integrity matters.
 
-## Choose The Right Workflow
+See [Drive Assessment & Forensic Write Blocking](./Disks/drive-assessment-write-blocking.md) for source identification, failing-drive stop conditions and recording image verification.
+
+[PNWC WinPE Builder](https://github.com/Pnwcomputers/PNWC-WinPE-Builder) is the
+companion source repository for building a customized x64 Windows
+Preinstallation Environment (WinPE) with a technician launcher and locally
+supplied tools. Use its README for current prerequisites, parameters, build
+instructions, known limitations and validation status.
+
+<a id="choose-the-right-workflow"></a>
+## 🔀 Choose The Right Workflow
 
 Use the evidence and operational goal to choose the path before booting another environment:
 
@@ -67,7 +71,8 @@ The sequence follows the evidence-preservation principles in
 record actions and preserve collected material. Recovery changes and forensic
 acquisition are different decisions; document which is authorized for the case.
 
-## Build Inputs & Distribution
+<a id="build-inputs--distribution"></a>
+## 🛠️ Build Inputs & Distribution
 
 | Input | Handling |
 | --- | --- |
@@ -82,7 +87,8 @@ The builder's source-code license does not replace Microsoft or tool-vendor
 terms. Do not assume that a free download permits business use or redistribution.
 Review the relevant vendor terms for the exact package and use.
 
-## Field Procedure
+<a id="field-procedure"></a>
+## 🔄 Field Procedure
 
 1. Record authorization, asset identity, recovery objective and the evidence
    that must survive the intervention. Use the
@@ -105,7 +111,8 @@ Review the relevant vendor terms for the exact package and use.
    Preserve original evidence; perform analysis and recovery trials on copies
    where practicable.
 
-## Validation Record
+<a id="validation-record"></a>
+## ✅ Validation Record
 
 Before field use, retain evidence for the exact image and target platform:
 

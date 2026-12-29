@@ -1,12 +1,19 @@
-# Hardware Security Keys, FIDO2, Passkeys, and Certification Levels
-
-**Historical authentication trust case:** [RSA SecurID breach (2011)](../CaseStudies/rsa-securid-breach-2011.md) explains vendor dependency and the limits of shared-secret authentication; [Mitnick investigation](../CaseStudies/kevin-mitnick-investigation.md) illustrates independent identity verification.
-
-_Last reviewed: 2026-11-20 (standards and official documentation reviewed; no device testing performed)_
+# 🔑 Hardware Security Keys, FIDO2, Passkeys & Certification Levels
 
 Part of [Cryptography](./README.md). Related: [SoloKeys hands-on guide](./solokeys-guide.md), [Encrypted Storage](./encrypted-storage.md), and [Applied Cryptography](./applied-crypto.md).
 
-## What is a security key?
+_Last reviewed: 2026-11-20 (standards and official documentation reviewed; no device testing performed)_
+
+**⚡ Jump to:** [Enterprise Security-Key/Passkey Audit Checklist](#️-enterprise-security-keypasskey-audit-checklist)
+
+**Historical authentication trust case:** [RSA SecurID breach (2011)](../CaseStudies/rsa-securid-breach-2011.md) explains vendor dependency and the limits of shared-secret authentication; [Mitnick investigation](../CaseStudies/kevin-mitnick-investigation.md) illustrates independent identity verification.
+
+## 🎯 Purpose
+
+Explain security keys, passkeys and FIDO certification, and help readers choose and enroll a key safely.
+
+<a id="what-is-a-security-key"></a>
+## 🛡️ What Is A Security Key?
 
 ![FIDO2/WebAuthn registration and challenge-response sign-in across service, browser and authenticator](../assets/fido2-passkey-authentication-flow.svg)
 
@@ -16,7 +23,8 @@ A **hardware security key** (roaming authenticator) can hold or derive cryptogra
 
 A key's **touch/user presence** is not necessarily the same as **user verification** (PIN or biometric). Confirm what the service enforces. A hardware key is not inherently a general-purpose encrypted flash drive.
 
-## Protocol and term reference
+<a id="protocol-and-term-reference"></a>
+## 🌐 Protocol & Term Reference
 
 | Term | What it means | Main use |
 |---|---|---|
@@ -35,7 +43,7 @@ A key's **touch/user presence** is not necessarily the same as **user verificati
 
 A reported **AAGUID alone is not proof of device origin**. A relying party that restricts models must validate applicable attestation evidence against trusted metadata and its policy; self-reported identifiers do not establish certification. See the [WebAuthn attestation requirements](https://www.w3.org/TR/webauthn-3/#sctn-attestation).
 
-### Passkeys: synced vs device-bound
+### Passkeys: Synced vs Device-Bound
 
 **Synced passkeys:** credential material is protected and synchronized by a passkey provider across user devices. They improve usability and are phishing-resistant, but organizational assurance depends on provider account security, recovery, device enrollment and sharing controls.
 
@@ -43,7 +51,8 @@ A reported **AAGUID alone is not proof of device origin**. A relying party that 
 
 **AAL2/AAL3 are not FIDO certification levels.** NIST SP 800-63B-4 defines authenticator assurance requirements. For **AAL3**, credentials must meet non-exportability, phishing resistance and applicable cryptographic validation requirements; syncable passkeys cannot satisfy AAL3. A FIDO label by itself does **not** certify a complete deployment to NIST AAL3.
 
-## FIDO Authenticator Certification Levels (not protocol versions)
+<a id="fido-authenticator-certification-levels-not-protocol-versions"></a>
+## 🎓 FIDO Authenticator Certification Levels (Not Protocol Versions)
 
 L1 is the baseline; L1+ addresses software hardening, while L2 through L3+ add hardware isolation and physical-attack assurance. These are not five interchangeable steps for every authenticator type. A device's **specific model, firmware and certification entry** determine its verified level.
 
@@ -61,7 +70,8 @@ L1 is the baseline; L1+ addresses software hardening, while L2 through L3+ add h
 
 See the [FIDO Authenticator Security Levels](https://fidoalliance.org/security-certification-authenticator-security-levels/) for the current detailed requirements.
 
-## Comparing devices and approaches
+<a id="comparing-devices-and-approaches"></a>
+## 🔀 Comparing Devices & Approaches
 
 | Device / family | Typical roles | Selection notes |
 |---|---|---|
@@ -74,7 +84,8 @@ See the [FIDO Authenticator Security Levels](https://fidoalliance.org/security-c
 
 Avoid assuming each vendor or product supports the same features, certification level, firmware lifecycle or storage capacity.
 
-## Practical enrollment: two-key policy
+<a id="practical-enrollment-two-key-policy"></a>
+## 🔑 Practical Enrollment: Two-Key Policy
 
 1. Confirm the service supports **FIDO2/WebAuthn** and whether it permits security-key-only sign-in or passkey sign-in.
 2. Obtain **two trusted, independently identified keys** per high-value account where permitted: a daily key and a separately secured backup.
@@ -92,7 +103,8 @@ Avoid assuming each vendor or product supports the same features, certification 
 
 *Recovery planning: the second key gets its own credential enrollment. A fallback or help-desk reset follows the service's recovery policy and needs separate scrutiny; possessing two physical keys does not establish that both are registered.*
 
-## Enterprise security-key/passkey audit checklist
+<a id="enterprise-security-keypasskey-audit-checklist"></a>
+## ☑️ Enterprise Security-Key/Passkey Audit Checklist
 
 - [ ] Inventory high-risk accounts (admin, email, IdP, source control, financial portals)
 - [ ] Record enrollment method: password + FIDO2 second factor, passkey, or synced passkey
@@ -105,7 +117,7 @@ Avoid assuming each vendor or product supports the same features, certification 
 - [ ] Test lost-key, replaced-phone and terminated-employee scenarios on **test accounts**
 - [ ] Review sign-in logs, access policy, revocation and training
 
-### Optional: Linux read-only FIDO inventory
+### Optional: Linux Read-Only FIDO Inventory
 
 On a Linux test workstation with the appropriate package installed:
 
@@ -116,7 +128,8 @@ fido2-token -L
 
 This enumerates supported authenticators. It does **not** verify certification, credential protection, enrollment correctness or suitability for all target services.
 
-## Security keys and disk/file encryption
+<a id="security-keys-and-diskfile-encryption"></a>
+## 🛡️ Security Keys & Disk/File Encryption
 
 Standard WebAuthn sign-in uses a signed challenge; a normal account credential is not automatically a disk-unlock method. However, **FIDO2 extensions can support storage-unlock integrations**. For example, [systemd-cryptenroll](https://www.freedesktop.org/software/systemd/man/latest/systemd-cryptenroll.html) supports **LUKS2** enrollment with compatible FIDO2 tokens implementing **hmac-secret**. Host software uses the extension output in the unlock process; the token does not store the user's files.
 

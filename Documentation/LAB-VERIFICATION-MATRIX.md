@@ -1,18 +1,27 @@
-# Lab, SIEM/EDR & Hardware Verification Matrix
+# ✅ Lab, SIEM/EDR & Hardware Verification Matrix
 
 _Opened: November 11, 2026 · This is an evidence ledger and reproducible acceptance plan, **not** proof that these deployments work in a current environment._
 
-## Interpretation & Evidence Tiers
+**⚡ Jump to:** [Initial Procedure Inventory](#-initial-procedure-inventory)
+
+## 🎯 Purpose
+
+Track which lab, SIEM and hardware procedures have been tested, with what evidence, and what is still open.
+
+<a id="interpretation--evidence-tiers"></a>
+## 🧾 Interpretation & Evidence Tiers
 
 **Static only** means syntax, documentation or a specific isolated fixture may be checked; **lab blocked** means no real device/SIEM/provider outcome has been provided; **external provider required** means an authorized API tenant, version and credentials are required. Do not copy a successful source parser status onto network coverage, a physical radio, a live endpoint agent or a customer device.
 
 This matrix inventories high-use **canonical guides** and separates observed, supported evidence from still-required experiments. Dates below refer to *inventory review*, not runtime verification. For a live test to count, use the record template below and link the sanitized evidence **only** if it contains no private deployment details. Keep client names, internal IPs, raw alerts and credentials in secure engagement records.
 
-## Repeatable Positive/Negative Assessment Tool
+<a id="repeatable-positivenegative-assessment-tool"></a>
+## 🛠️ Repeatable Positive/Negative Assessment Tool
 
 The [Offline Canary Detection Evidence Validator](CANARY-DETECTION-VALIDATOR.md) now provides a JSONL input contract, positive/benign-negative fixtures, and machine-readable true-positive/true-negative/false-positive/false-negative/unassessable outcomes. It checks case IDs, source, timezones, duplicate/missing telemetry, rule IDs and latency. The [Python tool](../tools/lab_detection_validator.py) **never contacts any SIEM**, and its `real_siem_validated` flag remains false even when user-supplied exports are accepted. It is a building block for **future** authorized hardware/manager evidence, not a substitute for that test.
 
-## Observed Automated Fixture Evidence — November 11, 2026
+<a id="observed-automated-fixture-evidence--november-11-2026"></a>
+## 🧾 Observed Automated Fixture Evidence — November 11, 2026
 
 The [Wireless IDS CI workflow](../.github/workflows/wids-lab-tests.yml) and [Guide Fixture CI workflow](../.github/workflows/guide-tests.yml) exercise **offline Python unit tests, synthetic event normalization, a localhost-only HTTP decoy/webhook, and structural/regex-only Wazuh rule contracts** on an ephemeral GitHub-hosted Ubuntu runner. The full [PR #195 CI results](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/pull/195/checks) are the record for the actual commit, runner and success/failure outcomes; do not transfer these claims to a different Wazuh version or device.
 
@@ -26,7 +35,8 @@ The audit identified and corrected malformed Wazuh XML: rule `100340` had been p
 
 **Observed detection score:** Not available. A passing code fixture demonstrates test-contract consistency, not actual sensor visibility, analyst detection, low false-positive rates, or an approved deployment. Log the real manager's match/level and non-match results with `wazuh-logtest` on a separately authorized Wazuh 4.x environment; record the exact installed release and ruleset commit, then check event ingestion and dashboard alert correlation. **Do not deploy candidate rules directly to production from CI.**
 
-## Initial Procedure Inventory
+<a id="initial-procedure-inventory"></a>
+## 🔄 Initial Procedure Inventory
 
 | Canonical Procedure | Evidence Available | Unverified Condition / Acceptance Experiment | Current Status |
 |---|---|---|---|
@@ -54,7 +64,8 @@ The audit identified and corrected malformed Wazuh XML: rule `100340` had been p
 | [Data Engineering Fixtures](../Data-Engineering/README.md) | Five local Phase 1 walkthroughs and eight synthetic Phase 2/3 labs ran with Python and SQLite. [PR #601](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/pull/601) and [PR #597](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/pull/597) | External broker/store and real telemetry behavior, ingestion latency, security of credentials and rollback | Local execution and fixtures only |
 | [uConsole CM5 setup](../uConsole/CM5-SETUP.md) | Verified the Raspberry Pi source and ran fixture tests for read-only EEPROM reporting. [PR #609](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/pull/609) | Confirm the carrier revision, firmware, EEPROM settings, image and recovery media, then verify NVMe boot on the device | Source and fixtures only; hardware blocked |
 
-## Offline Matrix Consistency Check
+<a id="offline-matrix-consistency-check"></a>
+## 🔀 Offline Matrix Consistency Check
 
 From the repository root, run the standard-library-only check:
 
@@ -77,7 +88,8 @@ This check reads files only: it does not rerun labs, verify GitHub remotely, tes
 hardware or contact providers. Blocked and **Not run** records remain valid;
 passing this consistency check cannot close issue #190 or grant deployment approval.
 
-## Repeatable Test Sequence
+<a id="repeatable-test-sequence"></a>
+## 🧪 Repeatable Test Sequence
 
 1. **Approve scope:** record named operator, authorization window, written owner approval, isolated lab network, allowed simulated activity, stop conditions, and emergency contact. A fixture is not approval for external or production targeting.
 2. **Baseline:** record OS/kernel, device model and revision, firmware/build, SIEM/EDR release, ruleset ID/revision, time sync, listening interfaces, monitoring points, target host, and expected sensor visibility. Use artificial IDs and RFC 5737 documentation addresses in public examples.
@@ -86,7 +98,8 @@ passing this consistency check cannot close issue #190 or grant deployment appro
 5. **Score:** score separately for **sensor visibility**, **telemetry completeness**, **rule trigger**, **correlation/context**, **latency**, and **false-positive behavior**. Use `observed/failed/not-tested` for every dimension instead of manufacturing a composite detection percentage.
 6. **Cleanup & sign-off:** record final state, disable test accounts, stop temporary listeners, delete synthetic artifacts per retention policy, roll back agent/rule changes, and have a human approve deployment or mark it blocked.
 
-## Copyable Per-Test Record (Fill Privately For Client Systems)
+<a id="copyable-per-test-record-fill-privately-for-client-systems"></a>
+## 🧪 Copyable Per-Test Record (Fill Privately For Client Systems)
 
 | Field | Operator Entry |
 |---|---|
@@ -108,7 +121,8 @@ For a client-facing write-up of these records, the [detection validation report 
 
 **Canonical reference:** [Detection Validation Report Template](../Templates/detection-validation-report.md) — this section is a summary.
 
-## Evidence & Publication Policy
+<a id="evidence--publication-policy"></a>
+## 🧾 Evidence & Publication Policy
 
 Only anonymized fixture outputs, SHA-256 checksums of synthetic data, public documentation references, scoped test commands and non-sensitive summarized outcomes belong in this repository. Do not publish client log streams, telemetry containing personal data, deployment-specific addresses, tokens, proprietary SIEM rules or detailed exploitation output.
 

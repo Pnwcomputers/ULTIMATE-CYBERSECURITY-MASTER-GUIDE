@@ -1,12 +1,20 @@
-# Public/Private Separation & Publication Checklist
+# ☑️ Public/Private Separation & Publication Checklist
+
+**⚡ Jump to:** [Pre-Publication Checklist](#️-pre-publication-checklist)
 
 [Cyberdeck Home](../README.md) · [Status Matrix](HARDWARE_AND_STATUS.md)
 
-## Release Intent
+## 🎯 Purpose
+
+Keep private implementation details out of the public edition, and check each release before it is published.
+
+<a id="release-intent"></a>
+## 🆕 Release Intent
 
 This directory is a **public reference companion**. The original `PNWC-Cyberdeck` is a separate, private and proprietary prototype. Do **not** change that repository's visibility or mirror its commit history to publish a community edition. This public version was drafted as new summary documentation, fictional templates and an offline-only helper—not a mass copy of proprietary files.
 
-## Exclusion Rules
+<a id="exclusion-rules"></a>
+## 💡 Exclusion Rules
 
 | Never Export Without Specific Review | Safe Public Alternative |
 | --- | --- |
@@ -17,7 +25,8 @@ This directory is a **public reference companion**. The original `PNWC-Cyberdeck
 | Internal operational schedules, inventory serials and confidential device registrations | Hardware categories and explicitly unverified role descriptions |
 | Photos or logs containing GPS, EXIF, private SSIDs or MAC addresses | Redrawn generic diagrams, no embedded site metadata |
 
-## Pre-Publication Checklist
+<a id="pre-publication-checklist"></a>
+## ☑️ Pre-Publication Checklist
 
 ![Cyberdeck publication keeps the private prototype separate, prepares a fresh public tree, reviews its files and publishes only the verified output](./images/cyberdeck-safe-publication.svg)
 
@@ -32,7 +41,8 @@ This directory is a **public reference companion**. The original `PNWC-Cyberdeck
 | 7. Security review | No network-facing administrative interface, unsafe default collector or auto-execution in public samples |
 | 8. Publication | Link the final **verified** public URL from the Guide after the files exist; never link to an inaccessible private repo |
 
-## Standalone GitHub Repository Handoff
+<a id="standalone-github-repository-handoff"></a>
+## 💻 Standalone GitHub Repository Handoff
 
 If you later create a separate public repository, a suggested name is `PNWC-Cyberdeck-Public`. Initialize it as an **empty repository** and copy only the vetted files in this `Cyberdeck/` directory—not the private `.git` directory, its branch history or proprietary app source. Resolve each relative link from its own Markdown file in the standalone tree. For example,
 `../README.md` from this file still points to the copied Cyberdeck home. A link to

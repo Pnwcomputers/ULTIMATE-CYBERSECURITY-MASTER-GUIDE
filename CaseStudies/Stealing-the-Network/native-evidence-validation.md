@@ -1,4 +1,4 @@
-# Native Evidence Validation and Offline Restoration
+# 🧾 Native Evidence Validation & Offline Restoration
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](./README.md)
@@ -6,7 +6,12 @@
 
 _Reviewed: 2026-12-16. Native checks added; new run evidence pending. PR #905 was merged and all 11 workflows on corrected head ac3908866d31070574f0c32f17cf87fc8037ef1b passed, including its two detection jobs. That prior evidence does not certify the additional checks here._
 
-## Native Snort 3 and Expanded Detection Regressions
+## 🎯 Purpose
+
+Describe the checks that run lab evidence through native tools, and how to restore archived material offline.
+
+<a id="native-snort-3-and-expanded-detection-regressions"></a>
+## 🚨 Native Snort 3 & Expanded Detection Regressions
 
 The [native regression runner](./labs/expanded-evidence/regression_cases.py) uses the existing benign health marker and adds independently selectable controls. The [detection workflow](../../.github/workflows/detection-lab.yml) now includes a separate Snort 3 job and additional core regression cases. No packets are transmitted.
 
@@ -34,7 +39,8 @@ python -B CaseStudies/Stealing-the-Network/labs/expanded-evidence/regression_cas
 
 The core runner uses the same isolated Wazuh manager and pinned Python engines as the previous lab. Truncated payloads are well-formed packets with shorter application data; do not call them malformed PCAP headers. Malformed rule and JSON checks are explicitly separate. Counts measure these tiny synthetic cases, not production false-positive rates.
 
-## Independent Filesystem Recovery
+<a id="independent-filesystem-recovery"></a>
+## ♻️ Independent Filesystem Recovery
 
 The [Sleuth Kit runner](./labs/expanded-evidence/verify_tsk.py) generates the existing FAT12 image in a temporary directory, reads it through native fls and icat, verifies both active and deleted file bytes against the known fixture content and checks the image remained unchanged. It requires the installed Sleuth Kit, not the fixture's own recovery routine.
 
@@ -46,7 +52,8 @@ For independent inspection by a second analyst, generate a new fixture directory
 
 Autopsy uses The Sleuth Kit; it is a separate GUI workflow and analyst check, not necessarily an independent parser implementation. The native TSK CI job is automatic; the graphical Autopsy check is still manual and unexecuted. References: [fls](https://wiki.sleuthkit.org/fls/), [icat](https://sleuthkit.org/sleuthkit/man/icat.html), [Autopsy data sources](https://sleuthkit.org/autopsy/docs/user-docs/4.21.0/ds_page.html).
 
-## Genuine Operating-System Memory
+<a id="genuine-operating-system-memory"></a>
+## 🗄️ Genuine Operating-System Memory
 
 The [Volatility Foundation upstream test workflow](https://github.com/volatilityfoundation/volatility3/blob/develop/.github/workflows/test.yaml) identifies a genuine Windows 10 build 19041 dump and its matching symbols, as well as Linux and Windows XP samples. The [CFReDS portal](https://cfreds.nist.gov/all/) is an additional catalog. These are source references, not files newly acquired or redistributed by this repository.
 
@@ -65,7 +72,8 @@ python -B CaseStudies/Stealing-the-Network/labs/expanded-evidence/verify_memory.
 
 Replace REVIEWED_IMAGE_SHA256 with the independently recorded 64-character digest of the **uncompressed** image. The expected System process is a narrow positive control for the Windows sample; it does not establish complete process enumeration. The runner records output hashes, and verifies the source image before and after analysis. Use a dedicated offline VM, restrictive permissions and separate output storage; memory can contain passwords and private material. Never execute anything extracted from a sample. See [Volatility offline and symbol options](https://volatility3.readthedocs.io/en/v2.28.0/vol-cli.html) and [Windows tutorial](https://volatility3.readthedocs.io/en/v2.26.2/getting-started-windows-tutorial.html). The 4 KiB synthetic buffer remains a separate byte-level exercise. Neither a genuine image download nor Volatility native execution has been observed for this new workflow.
 
-## Archive and Restore
+<a id="archive-and-restore"></a>
+## ♻️ Archive & Restore
 
 The [explicit archive workflow](../../.github/workflows/stn-dependency-archive.yml) and [runtime Dockerfile](./labs/expanded-evidence/archive-runtime.Dockerfile) preserve full installed amd64 container layers for a reviewed Ubuntu runtime, Wazuh, Zeek and Snort. The runtime includes Suricata, TShark, TSK, Volatility, Python detector dependencies and an archived transitive wheelhouse. Upstream packages are resolved during creation; the resulting image IDs, inventories, source commit and archive hashes are retained. The restore job uses a different GitHub-hosted runner, checks it has none of the archived images, loads the archive, verifies image IDs and runs containers with no network or additional pulls. It checks native FAT12 recovery, wheelhouse reinstall and package inventory, and vendor version commands.
 

@@ -1,8 +1,10 @@
-# OT, ICS & SCADA Security
+# 🛡️ OT, ICS & SCADA Security
 
 *Part of [Hardening & Defensive Baselines](./README.md) · [Master Guide](../README.md)*
 
 _Last reviewed: 2026-12-10_
+
+**⚡ Jump to:** [Assessment Checklist (Passive First)](#️-assessment-checklist-passive-first)
 
 > [!CAUTION]
 > **Safety first.** Industrial systems control physical processes. Active scanning, password changes or patches on a live PLC, HMI or safety system can stop production or cause harm. Coordinate every change with the operator and the system integrator, use maintenance windows, and prefer passive monitoring. Test only with written authorization; see [LEGAL.md](../LEGAL.md).
@@ -12,7 +14,8 @@ _Last reviewed: 2026-12-10_
 
 Explain how operational technology (OT) differs from IT, which standards apply, and the short list of controls that stop most real-world OT intrusions. Written for IT consultants who support small utilities, manufacturers, building systems or agriculture.
 
-## OT Is Not IT
+<a id="ot-is-not-it"></a>
+## 💼 OT Is Not IT
 
 | | IT | OT / ICS |
 |---|---|---|
@@ -24,7 +27,8 @@ Explain how operational technology (OT) differs from IT, which standards apply, 
 
 Terms: **PLC** (programmable logic controller), **HMI** (human-machine interface), **SCADA** (supervisory control and data acquisition), **SIS** (safety instrumented system), **historian** (process data store).
 
-## Reference Model
+<a id="reference-model"></a>
+## 🤖 Reference Model
 
 ```mermaid
 flowchart TB
@@ -37,7 +41,8 @@ flowchart TB
 
 *Original conceptual diagram of the Purdue model. No direct path should exist from Level 4–5 to Level 0–2; traffic passes through the DMZ.*
 
-## Standards & Guidance
+<a id="standards--guidance"></a>
+## 💡 Standards & Guidance
 
 | Source | Use It For |
 |---|---|
@@ -47,7 +52,8 @@ flowchart TB
 | [MITRE ATT&CK for ICS](https://attack.mitre.org/matrices/ics/) | Adversary behavior; ICS ATT&CK gained sub-techniques in the April 2026 v19 release |
 | [CISA ICS advisories](https://www.cisa.gov/news-events/cybersecurity-advisories/ics-advisories) | Vendor vulnerabilities |
 
-## The Five Primary Mitigations (CISA, FBI, EPA, DOE — May 2025)
+<a id="the-five-primary-mitigations-cisa-fbi-epa-doe--may-2025"></a>
+## 🛡️ The Five Primary Mitigations (CISA, FBI, EPA, DOE — May 2025)
 
 Recent attacks on water, energy and other sectors have mostly used basic weaknesses: internet-exposed HMIs and default or guessable passwords ([CISA](https://www.cisa.gov/resources-tools/resources/primary-mitigations-reduce-cyber-threats-operational-technology), [WaterISAC](https://www.waterisac.org/tlpclear-cisa-fact-sheet-primary-mitigations-reduce-cyber-threats-operational-technology)).
 
@@ -59,7 +65,8 @@ Recent attacks on water, energy and other sectors have mostly used basic weaknes
 | 4 | Segment IT and OT | Firewall between them; an industrial DMZ for shared services |
 | 5 | Practice operating manually | Be able to run the process by hand if control systems go down |
 
-## Assessment Checklist (Passive First)
+<a id="assessment-checklist-passive-first"></a>
+## ☑️ Assessment Checklist (Passive First)
 
 | Area | Question | Method |
 |---|---|---|
@@ -74,13 +81,22 @@ Recent attacks on water, energy and other sectors have mostly used basic weaknes
 > [!WARNING]
 > Do not run Nmap or vulnerability scanners against live controllers without operator approval. Some older devices crash under scan traffic. Use passive monitoring or scan a test bench.
 
-## Notable Incidents To Study
+<a id="notable-incidents-to-study"></a>
+## 🎓 Notable Incidents To Study
 
 | Incident | Lesson | Read |
 |---|---|---|
 | Stuxnet (discovered 2010) | Software can damage physical equipment; air gaps can be crossed by USB and contractors | [Enhanced Master Guide](../ENHANCED_MASTER_GUIDE.md#stuxnet-analysis) |
 | Unitronics PLC defacements at U.S. water utilities (November 2023) | Internet-exposed HMI with default password | [CISA advisory AA23-335A](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a) |
 | Pro-Russia hacktivists against U.S. and global OT (2024–2025) | Exposed VNC and weak passwords are enough | [CISA/partners advisory via ASD](https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/pro-russia-hacktivists-conduct-opportunistic-attacks-against-us-and-global-critical-infrastructure) |
+
+<a id="sources"></a>
+## 📚 References
+
+- [CISA: Primary Mitigations to Reduce Cyber Threats to OT (May 2025)](https://www.cisa.gov/resources-tools/resources/primary-mitigations-reduce-cyber-threats-operational-technology) · [fact sheet PDF](https://www.cisa.gov/sites/default/files/2025-05/fact-sheet-primary-mitigations-to-reduce-cyber-threats-to-operational-technology-508c.pdf)
+- [NIST SP 800-82 Rev. 3](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
+- [EPA/CISA: internet-exposed HMIs at water systems](https://www.epa.gov/system/files/documents/2024-12/joint-factsheet-epa-cisa-internet-exposed-human-machine-interfaces-508c.pdf)
+- [MITRE ATT&CK v19 release notes](https://attack.mitre.org/resources/updates/updates-april-2026/)
 
 <a id="related-guides"></a>
 ## 📎 See Also
@@ -92,14 +108,6 @@ Recent attacks on water, energy and other sectors have mostly used basic weaknes
 - [Automotive & CAN Bus Security](../HardwareHacking/automotive-can-bus-security.md), another safety-critical embedded network without built-in authentication
 - [Medical Device Security](../HardwareHacking/medical-device-security.md)
 - [Specialized Industry Network Architectures](../Documentation/Network-Architecture/specialized-industries.md)
-
-<a id="sources"></a>
-## 📚 References
-
-- [CISA: Primary Mitigations to Reduce Cyber Threats to OT (May 2025)](https://www.cisa.gov/resources-tools/resources/primary-mitigations-reduce-cyber-threats-operational-technology) · [fact sheet PDF](https://www.cisa.gov/sites/default/files/2025-05/fact-sheet-primary-mitigations-to-reduce-cyber-threats-to-operational-technology-508c.pdf)
-- [NIST SP 800-82 Rev. 3](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
-- [EPA/CISA: internet-exposed HMIs at water systems](https://www.epa.gov/system/files/documents/2024-12/joint-factsheet-epa-cisa-internet-exposed-human-machine-interfaces-508c.pdf)
-- [MITRE ATT&CK v19 release notes](https://attack.mitre.org/resources/updates/updates-april-2026/)
 
 ---
 

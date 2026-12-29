@@ -1,10 +1,17 @@
-# Tactics, Techniques & Defensive Controls
+# 🛡️ Tactics, Techniques & Defensive Controls
 
 _Reviewed: 2026-12-15. Independent contemporary interpretation, not a verified chapter-by-chapter attack reconstruction._
 
+**⚡ Jump to:** [Defensive Review Procedure](#️-defensive-review-procedure)
+
 **Control verification:** [Explicit trust-boundary model and reproducible tests](./reproducible-labs.md) and [comparative incident evidence](./foundational-reading-and-incidents.md) provide independent exercises and illustrations.
 
-## A Framework for Reading Fiction Critically
+## 🎯 Purpose
+
+Match the tactics shown in the series to the defensive controls that address them today.
+
+<a id="a-framework-for-reading-fiction-critically"></a>
+## 🏗️ A Framework For Reading Fiction Critically
 
 ![Conceptual defense-in-depth model linking exposed information, configuration weaknesses and trust-boundary failures to independent preventive and detective controls and recovery evidence](../../assets/diagrams/stealing-network-defense-in-depth.svg)
 
@@ -33,25 +40,29 @@ The [MITRE ATT&CK enterprise matrix](https://attack.mitre.org/matrices/enterpris
 
 A tactic is not a technique or procedure. Assign a technique identifier only when an actual observed behavior matches the technique definition; record framework version and evidence locator. Do not label an event malicious based on a tactic name alone.
 
-## Network and Telecommunications Security
+<a id="network-and-telecommunications-security"></a>
+## 🛡️ Network & Telecommunications Security
 
 Network designs must document routing ownership, remote-access trust, management planes, allowed paths, independent power and recovery. A firewall at the WAN edge does not automatically enforce inter-VLAN policy when routing occurs elsewhere. Voice and telecommunications infrastructure introduces identity, billing, availability and privacy dependencies; isolate voice/control services where appropriate and verify approved SIP/RTP flows with the service owner. Do not intercept other people's communications.
 
 See [network architecture](../../Documentation/Network-Architecture/README.md), [segmentation](../../Documentation/network-segmentation-dmz-acl-vlan.md), [WAN/5G redundancy](../../Documentation/redundant-network-architecture.md), and [network visibility](../../Documentation/network-taps-and-packet-visibility.md).
 
-## Identity, Social Engineering and Physical Security
+<a id="identity-social-engineering-and-physical-security"></a>
+## 👥 Identity, Social Engineering & Physical Security
 
 Treat identity claims as distinct from authorization. Verify sensitive requests through an independently established contact path, separate approval from execution, use phishing-resistant authentication where supported and remove stale permissions. Audit account enrollment, recovery, helpdesk overrides and badge issuance/revocation. A badge identifier is not proof of personhood or permission; physical-access records require corroboration. Avoid collecting real personal records for exercises.
 
 See [OSINT](../../OSINT/README.md), [cloud security](../../Cloud/README.md), [OPSEC](../../OPSEC/README.md), [hardware security](../../HardwareHacking/README.md), and [hardening](../../Hardening/README.md).
 
-## Software, Malware and Evidence
+<a id="software-malware-and-evidence"></a>
+## 🧾 Software, Malware & Evidence
 
 Unknown binaries require controlled handling. Prefer static examination of approved inert fixtures, then isolate any authorized dynamic analysis. Rootkits can undermine confidence in host observations; independent telemetry and known-good recovery media may be appropriate. Preserve originals, hash authorized evidence, record the tool version and collection context, distinguish observed facts from hypotheses, and limit data retention according to applicable policy. Encryption protects confidentiality only within its actual key and trust model.
 
 See [reverse engineering](../../ReverseEngineering/README.md), [web security](../../WebAppSecurity/README.md), [cryptography](../../Cryptography/README.md) and [incident response](../../IncidentResponse/README.md).
 
-## Defensive Review Procedure
+<a id="defensive-review-procedure"></a>
+## 🛡️ Defensive Review Procedure
 
 1. Define scope, assets, owner and permitted testing.
 2. Collect approved configuration and telemetry baselines.

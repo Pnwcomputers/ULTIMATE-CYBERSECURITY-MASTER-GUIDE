@@ -1,4 +1,4 @@
-# DIY Minimal HTTP Honeypot: Raspberry Pi, VM and Mini PC
+# 🍯 DIY Minimal HTTP Honeypot: Raspberry Pi, VM & Mini PC
 
 _Last reviewed: 2026-10-31 · Python 3.10+ · Low-interaction, lab-only_
 
@@ -11,7 +11,8 @@ Use [OpenCanary](./opencanary.md) instead for multiple believable simulated serv
 
 > **Rule integrity correction (2026-11-11):** Previously a Wazuh `<rule>` was inadvertently nested inside a `<group>` label. The source files are repaired and covered by offline structural/synthetic-fixture tests. If you deployed an earlier copy, review your manager's installed rule files. Offline tests **do not** prove Wazuh manager success. Use the [Wazuh Synthetic Rule Validation Runbook](../../Documentation/WAZUH-SYNTHETIC-RULE-VALIDATION.md) before approved deployment.
 
-## Isolation
+<a id="isolation"></a>
+## 🚨 Isolation
 
 ![Minimal Python HTTP honeypot with approved test traffic, loopback-by-default listener, query-free bounded JSONL metadata and optional separately verified Wazuh agent forwarding](../../assets/diagrams/diy-http-honeypot-jsonl-wazuh-safe-path.svg)
 
@@ -19,7 +20,8 @@ Use [OpenCanary](./opencanary.md) instead for multiple believable simulated serv
 
 Never advertise the decoy as a real production service or put it on a network from which it can reach confidential clients, PVE management or NAS. **Deny outbound** by default and narrowly allow the enrolled Wazuh-agent channel and approved management updates. Firewall segmentation, not the Python program, supplies network confinement.
 
-## Run it
+<a id="run-it"></a>
+## 🚀 Run It
 
 From a cloned repo root on an **isolated** Linux host:
 
@@ -41,7 +43,8 @@ Expect HTTP **404** and one JSON object with **honeypot.integration = diy_http**
 
 Only after your firewall has been tested, replace --bind with **the actual IP address of the isolated decoy NIC** to permit a second approved test machine to connect. Do not bind to 0.0.0.0, forward the port through a home router, or give the process root/privileged capabilities. For permanent operation, use a locked-down systemd service account, a dedicated restricted log directory and log rotation; monitor free space and service health. This simple threaded prototype has no production DoS protections or durable event queue.
 
-## Wazuh integration
+<a id="wazuh-integration"></a>
+## 🚨 Wazuh Integration
 
 Use the [Wazuh honeypot integration guide](./wazuh-honeypot-integration.md) and the custom [honeypot rules](./lab/honeypot_rules.xml). On the **Linux decoy** move the event output path into an agent-readable, private persistent directory, such as /var/log/honeypot/http.jsonl, and place the corresponding localfile element in the **existing** Wazuh agent configuration:
 
@@ -54,7 +57,8 @@ Use the [Wazuh honeypot integration guide](./wazuh-honeypot-integration.md) and 
 
 On the **Wazuh manager**, the base rule 100400 classifies connection metadata at level 3 and the child rule 100401 flags POST/PUT/PATCH/DELETE at level 7. Every such alert is **an investigation lead**, not automatic evidence of an attacker: an asset scanner, health check or controlled exercise may be responsible. Use an authorized test curl invocation before evaluating real traffic.
 
-## Tests and audit
+<a id="tests-and-audit"></a>
+## 🧪 Tests & Audit
 
 ~~~bash
 python3 -m unittest discover \

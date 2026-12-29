@@ -10,15 +10,11 @@
 > **Reviewed October 31, 2026.** Menu names and features vary by Marauder firmware, ESP32 variant, display/Flipper companion and radio support. See [upstream ESP32 Marauder](https://github.com/justcallmekoko/ESP32Marauder) and the repo's [hardware-specific Wardriving guide](../Wardriving/esp32-marauder.md). Start with an isolated test AP and verify scan/channel/GPS/logging functionality before use. The following *active* functions require separate explicit authorization and cause interference.
 
 ## 🎯 Purpose
+
 On-device command reference for ESP32 Marauder firmware - the pocket-sized WiFi and Bluetooth security testing platform. Covers the capture workflow (on-device) and the post-capture processing pipeline (on Kali/Linux).
 
-## ⚙️ Function
-Organized in two phases: on-device capture using the Marauder menu system (AP scanning, handshake/PMKID capture, deauth, beacon spam, GPS wardriving), and post-capture processing using hcxpcapngtool to convert `.pcapng` files to Hashcat mode 22000 format for cracking. See [WiFiMarauder_Guide.md](WiFiMarauder_Guide.md) for the full guide with hardware selection, installation, and advanced scenarios.
-
-## 🏆 Goal
-Capture WPA2 handshakes and PMKIDs from target networks (authorized testing only), transfer the `.pcapng` to a Linux workstation, and crack the pre-shared key with Hashcat.
-
 ## 📋 When To Use
+
 - Authorized WiFi security assessments requiring a small, portable capture device
 - On-site handshake capture when a Kali laptop would be conspicuous
 - Wardriving with GPS-tagged AP discovery
@@ -35,62 +31,64 @@ The Marauder handles the packet capture and attack functions directly via its me
 ```text
 CLI: channel -s <channel>
 ```
-### v1.21.0 has no on-device "Set Channel" menu item; set the channel over the serial CLI (`channel [-s <channel>]`) to match the target AP's channel.
+### v1.21.0 Has No On-Device "Set Channel" Menu Item; Set The Channel Over The Serial CLI (`channel [-s <channel>]`) To Match The Target AP's Channel.
 
 **2. Scan for Networks (Reconnaissance)**
 ```text
 Menu: WiFi -> Sniffers -> Scan AP/STA
 ```
-### Find BSSID (AP MAC) and Channel of the target network.
+<a id="find-bssid-ap-mac-and-channel-of-the-target-network"></a>
+### Find BSSID (AP MAC) & Channel Of The Target Network.
 
 **3. Capture Handshakes & PMKID (Saved to SD Card)**
 ```text
 Menu: WiFi -> Sniffers -> EAPOL/PMKID Scan
 ```
-### Primary capture mode: May collect some WPA2-PSK PMKID/EAPOL evidence, depending on AP, client and firmware. **WPA3-SAE is not equivalent to a WPA2-PSK handshake and cannot simply be cracked as Hashcat 22000.**
-### Verify actual file naming, storage path and PCAP/PCAPNG format in your firmware build before processing.
+<a id="primary-capture-mode-may-collect-some-wpa2-psk-pmkideapol-evidence-depending-on-ap-client-and-firmware-wpa3-sae-is-not-equivalent-to-a-wpa2-psk-handshake-and-cannot-simply-be-cracked-as-hashcat-22000"></a>
+### Primary Capture Mode: May Collect Some WPA2-PSK PMKID/EAPOL Evidence, Depending On AP, Client & Firmware. **WPA3-SAE Is Not Equivalent To A WPA2-PSK Handshake & Cannot Simply Be Cracked As Hashcat 22000.**
+<a id="verify-actual-file-naming-storage-path-and-pcappcapng-format-in-your-firmware-build-before-processing"></a>
+### Verify Actual File Naming, Storage Path & PCAP/PCAPNG Format In Your Firmware Build Before Processing.
 
 **4. Deauth Attack (Force Handshake Capture)**
 ```text
 Menu: WiFi -> Attacks -> Deauth Flood
 ```
-### Choose the target AP(s) and target mode (e.g. Broadcast / All Stations / Pick Stations) when prompted.
-### This forces clients to re-authenticate, which triggers a handshake capture (Step 3).
+<a id="choose-the-target-aps-and-target-mode-eg-broadcast--all-stations--pick-stations-when-prompted"></a>
+### Choose The Target AP(s) & Target Mode (e.g. Broadcast / All Stations / Pick Stations) When Prompted.
+### This Forces Clients To Re-Authenticate, Which Triggers A Handshake Capture (Step 3).
 
----
-
-## Advanced On-Device Techniques
+<a id="advanced-on-device-techniques"></a>
+## 🔌 Advanced On-Device Techniques
 
 **Beacon Spam / Reconnaissance**
 ```text
 Menu: WiFi -> Attacks -> Beacon Spam List / Beacon Spam Random
 ```
-### Broadcasts many fake APs (used for client probe request collection or DoS).
-### `Funny SSID Beacon` (same menu) is the 'Funny SSIDs' mode for social engineering tests.
+### Broadcasts Many Fake APs (Used For Client Probe Request Collection Or DoS).
+### `Funny SSID Beacon` (Same Menu) Is The 'Funny SSIDs' Mode For Social Engineering Tests.
 
 **AirTag/BLE Tracking Device Detection (Defensive)**
 ```text
 Menu: Bluetooth -> Sniffers -> FindMy Monitor
 ```
-### v1.21.0 label (older builds: "AirTag Monitor"). Lists Apple Find My-style advertisements; check the installed build for which fields (e.g. 'Last-Seen' time) it shows.
+### v1.21.0 Label (Older Builds: "AirTag Monitor"). Lists Apple Find My-Style Advertisements; Check The Installed Build For Which Fields (e.g. 'Last-Seen' Time) It Shows.
 
 **Quick Network Triaging**
 ```text
 Menu: WiFi -> Scanners -> ARP Scan / SSH Scan / Telnet Scan
 ```
-### Quickly probe devices on a known local network to assess active services.
+### Quickly Probe Devices On A Known Local Network To Assess Active Services.
 
 **GPS-Tagged Site Survey (Wardriving)**
 ```text
 Menu: WiFi -> Sniffers -> Wardrive   (shown only when a GPS is attached)
 Menu: GPS -> GPS POI -> Mark POI
 ```
-### Logs all captured data with GPS coordinates to the SD card for mapping.
-### POI (Points of Interest) marks specific locations for later review.
+### Logs All Captured Data With GPS Coordinates To The SD Card For Mapping.
+### POI (Points Of Interest) Marks Specific Locations For Later Review.
 
----
-
-## Post-Capture Workflow (Requires Linux/Kali)
+<a id="post-capture-workflow-requires-linuxkali"></a>
+## 🌐 Post-Capture Workflow (Requires Linux/Kali)
 
 After capturing the `.pcapng` file on the Marauder's SD card, transfer it to a Linux machine to process it for cracking.
 
@@ -125,14 +123,15 @@ hcxpcapngtool --csv=aps.csv /path/to/marauder/capture.pcapng
 hcxhashtool -i marauder_hash.hc22000 --info=stdout
 ```
 
-### Merge multiple capture files before conversion
+### Merge Multiple Capture Files Before Conversion
 ```bash
 mergecap -w merged.pcapng capture-*.pcapng
 ```
 
 *****
 
-## Security and Ethical Considerations ⚠️
+<a id="security-and-ethical-considerations-️"></a>
+## ⚠️ Security & Ethical Considerations
 
 **IMPORTANT**: Use these tools only for authorized security testing. Activity outside
 your authorization may violate applicable law, contracts, or policy; requirements
@@ -148,10 +147,17 @@ scope, and see [LEGAL.md](../LEGAL.md).
 * Testing your own home or lab network security.
 * Security research in isolated lab environments.
 
----
+## ⚙️ Function
+
+Organized in two phases: on-device capture using the Marauder menu system (AP scanning, handshake/PMKID capture, deauth, beacon spam, GPS wardriving), and post-capture processing using hcxpcapngtool to convert `.pcapng` files to Hashcat mode 22000 format for cracking. See [WiFiMarauder_Guide.md](WiFiMarauder_Guide.md) for the full guide with hardware selection, installation, and advanced scenarios.
+
+## 🏆 Goal
+
+Capture WPA2 handshakes and PMKIDs from target networks (authorized testing only), transfer the `.pcapng` to a Linux workstation, and crack the pre-shared key with Hashcat.
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Documentation section index: all guides and cheat sheets in this directory
 - [WiFiMarauder_Guide.md](WiFiMarauder_Guide.md) - Full Marauder guide: hardware selection, firmware installation, advanced attack scenarios
 - [hcxtoolshashcat.md](hcxtoolshashcat.md) - Complete hcxtools + Hashcat mode 22000 cracking workflow

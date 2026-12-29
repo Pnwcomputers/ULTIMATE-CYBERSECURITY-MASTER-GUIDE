@@ -1,12 +1,17 @@
-# Multi-Agent Orchestration, Delegation & Conflict Resolution
-
-**Advanced developer handbook:** [Multi-agent development](../Programming/Handbook/multi-agent-development.md).
+# 🤖 Multi-Agent Orchestration, Delegation & Conflict Resolution
 
 _Last reviewed: 2026-11-24_
 
+**Advanced developer handbook:** [Multi-agent development](../Programming/Handbook/multi-agent-development.md).
+
+## 🎯 Purpose
+
+Split work between specialist agents safely, with clear task contracts, isolation and conflict handling.
+
 Multi-agent systems can split work into specialist roles, but create new failure modes: inconsistent context, duplicate actions, privilege amplification, handoff errors and uncertain ownership. Use multiple agents **only when a single bounded process is insufficient**; additional agents are not automatically more accurate.
 
-## 1. Choose an Orchestration Pattern
+<a id="1-choose-an-orchestration-pattern"></a>
+## 🤖 1. Choose An Orchestration Pattern
 
 ![Coordinator delegates separate bounded researcher and builder lanes, read-only verifier independently checks results, and integration plus owner approval gates side effects](../assets/diagrams/ai-multi-agent-fanout-review-integration.svg)
 
@@ -28,7 +33,8 @@ Use **one orchestrator, separate scoped workers, an evidence verifier, and a hum
 
 When roles use models of different capabilities, compare strong-first, lightweight-first cascades and policy-based hybrid routing in [Model Orchestration Patterns](model-routing-and-cost-management.md#model-orchestration-patterns). A formatting worker must not become the authority for technical facts or release approval.
 
-## 2. Define a Task Contract Before Delegation
+<a id="2-define-a-task-contract-before-delegation"></a>
+## 💼 2. Define A Task Contract Before Delegation
 
 ```yaml
 task_id: AI-024
@@ -48,7 +54,8 @@ handoff: ["diff", "evidence refs", "failed cases", "next safe action"]
 
 Inputs must be immutable or version-pinned where feasible. The worker cannot mark itself independently reviewed.
 
-## 3. Split Work Without Race Conditions
+<a id="3-split-work-without-race-conditions"></a>
+## 🤖 3. Split Work Without Race Conditions
 
 1. **Inventory dependencies.** Represent tasks as a DAG (directed acyclic graph); reject circular dependencies.
 2. **Choose ownership granularity:** separate branches, files, directories or isolated lab resources.
@@ -75,13 +82,15 @@ APPROVAL: [who / required next action]
 NEXT SAFE ACTION: [one bounded step]
 ```
 
-## 4. Agent Identity, Isolation & Trust
+<a id="4-agent-identity-isolation--trust"></a>
+## 🔑 4. Agent Identity, Isolation & Trust
 
 Each agent should have a distinct **service identity or delegated permission boundary** if it calls sensitive tools. Do not let a researcher inherit production deployment credentials merely because it is in the same conversation. Treat all model-generated subtask instructions and inter-agent messages as potentially fallible: the orchestrator validates references, resource IDs and permission boundaries.
 
 Never accept a worker's assertion that another agent or human approved a request. Query a trusted approval record. A worker may supply a candidate finding; only validated evidence can move project status.
 
-## 5. Conflict Resolution
+<a id="5-conflict-resolution"></a>
+## 🤖 5. Conflict Resolution
 
 | Conflict | Example | Resolution |
 |---|---|---|
@@ -97,7 +106,8 @@ Never accept a worker's assertion that another agent or human approved a request
 
 A PR or patch that passes isolated worker tests still needs **integrated verification**. Track exact base commit, final commit, changed files, merge conflicts and new tests. Re-running a test after integration is not optional for changed behavior.
 
-## 6. Review & Verification Lane
+<a id="6-review--verification-lane"></a>
+## ✅ 6. Review & Verification Lane
 
 Use a dedicated verifier that has **read-only access** to expected criteria and actual outputs. Independence requires independently obtained evidence or reproducible checks; different prompts against the same model do not magically create independent data.
 
@@ -110,7 +120,8 @@ NOT TESTED for each criterion, identify contradictions and suggest
 minimal safe fixes. Do not write, release, send, delete, or self-approve.
 ```
 
-## 7. Test a Small Multi-Agent Pipeline
+<a id="7-test-a-small-multi-agent-pipeline"></a>
+## 🧪 7. Test A Small Multi-Agent Pipeline
 
 **Synthetic example:** Wazuh lab alert → Researcher verifies event structure → Builder drafts a rule/documentation change on a branch → Verifier runs synthetic fixtures → Owner approves merge.
 

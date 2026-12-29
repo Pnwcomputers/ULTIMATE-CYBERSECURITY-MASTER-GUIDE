@@ -1,4 +1,4 @@
-# VPN Troubleshooting Playbook
+# 🩹 VPN Troubleshooting Playbook
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,14 +6,19 @@
 
 _Last reviewed: 2026-12-11_
 
-[Playbook index](README.md) · [Network CLI library](../README.md) · [Protocol library](../protocols/README.md) · [Field cheat sheet](../cheat-sheet.md)
-
-Use this for site-to-site and remote-access tunnels, IPsec or WireGuard, that will not establish, establish and pass no traffic, pass traffic one way, or drop periodically.
+**⚡ Jump to:** [Decision Path](#-decision-path) · [Step By Step](#-step-by-step) · [Commands By Platform](#️-commands-by-platform)
 
 > [!NOTE]
 > Every command in the tables displays state. Nothing here was executed on production devices. Pre-shared keys, private keys and full security-association dumps are secrets: never paste them into a ticket or chat.
 
-## Decision Path
+[Playbook index](README.md) · [Network CLI library](../README.md) · [Protocol library](../protocols/README.md) · [Field cheat sheet](../cheat-sheet.md)
+
+## 🎯 Purpose
+
+Use this for site-to-site and remote-access tunnels, IPsec or WireGuard, that will not establish, establish and pass no traffic, pass traffic one way, or drop periodically.
+
+<a id="decision-path"></a>
+## 🔀 Decision Path
 
 ```text
 Can the two endpoints reach each other on the outer addresses?
@@ -28,7 +33,8 @@ Can the two endpoints reach each other on the outer addresses?
                              both          -> MTU, or a problem beyond the tunnel
 ```
 
-## Step by Step
+<a id="step-by-step"></a>
+## 🔄 Step By Step
 
 1. **Outer reachability.** Each endpoint must reach the other's public address on the right protocol and port. A ping that works proves little, because the firewalls in between treat UDP 500, UDP 4500, ESP and ICMP separately.
 2. **Phase one.** Find the negotiation state and the last error on both sides. The responder's log is the useful one: an initiator often sees only a timeout.
@@ -37,7 +43,8 @@ Can the two endpoints reach each other on the outer addresses?
 5. **Routing and policy.** Traffic has to be routed into the tunnel and permitted by policy, and it must not be translated by a NAT rule that fires before the tunnel does.
 6. **MTU.** If small packets pass and large ones do not, go to [MTU](mtu.md).
 
-## Commands by Platform
+<a id="commands-by-platform"></a>
+## ⌨️ Commands By Platform
 
 | Platform | Tunnel & Association State |
 |---|---|
@@ -55,7 +62,8 @@ Can the two endpoints reach each other on the outer addresses?
 
 `wg show` prints the latest handshake time and transfer counters per peer, and prints private and preshared keys as `(hidden)` unless `WG_HIDE_KEYS=never` is set. The `dump`, `private-key` and `preshared-keys` forms of `wg show`, and `wg showconf`, print the keys. `ip xfrm state` prints key material, `ipsecctl -k` does on OpenBSD, and `setkey -D` can on FreeBSD; do not capture that output into a ticket. The `wg` and `swanctl` commands are standard tools for those implementations and were not part of the vendor-documentation review.
 
-## Reading the Evidence
+<a id="reading-the-evidence"></a>
+## 🧾 Reading The Evidence
 
 | Observation | Likely Cause | Next |
 |---|---|---|
@@ -73,7 +81,8 @@ Can the two endpoints reach each other on the outer addresses?
 | WireGuard: handshake fine, no traffic | Allowed-IPs do not cover the traffic, or two peers claim the same range | Compare allowed-IP lists with the routes |
 | Works for small packets only | Tunnel overhead exceeds the path MTU | [MTU](mtu.md) |
 
-## In a Capture
+<a id="in-a-capture"></a>
+## 🌐 In A Capture
 
 Capture on the outside interface of each endpoint. Negotiation after the first exchange is encrypted, so the capture answers "did it arrive and on which port" rather than "what did it say". See [IPsec](../protocols/ipsec-ike.md) and [Tunnels](../protocols/tunnels.md).
 
@@ -87,7 +96,8 @@ Capture on the outside interface of each endpoint. Negotiation after the first e
 | `wg.type == 1 or wg.type == 2` | WireGuard handshake initiations and responses |
 | `icmp.type == 3 and icmp.code == 4` | "Fragmentation needed" messages that must reach the sender for path MTU discovery to work |
 
-## Changes That Need Approval
+<a id="changes-that-need-approval"></a>
+## 🆕 Changes That Need Approval
 
 - Changing proposals, lifetimes, identities, keys, selectors or allowed-IPs.
 - Resetting or clearing a tunnel or its security associations. Every flow through it is interrupted.

@@ -1,8 +1,10 @@
-# Notable Hackers, Phreakers & Security Researchers
+# 👥 Notable Hackers, Phreakers & Security Researchers
 
 *Part of the [Cybersecurity Case Studies](./README.md) · [History of Cybersecurity & Landmark Investigations](./history-of-cybersecurity.md)*
 
 **Source review:** December 10, 2026 (Ormandy, Tabriz & Krebs added the same day). Each profile was checked against court records, government releases, institutional pages, the person's own publications or contemporary reporting, linked under each entry. Profiles summarize the public record; they are not biographies, endorsements or legal findings beyond what the cited sources state.
+
+**⚡ Jump to:** [Quick Reference](#-quick-reference) · [Career Paths At A Glance](#-career-paths-at-a-glance)
 
 > [!NOTE]
 > These profiles separate **convictions and pleas** (court outcomes) from **allegations** (charges never tried) and from **self-reported or retrospective claims** (memoirs, interviews, later popular retellings). The "Status" row in each profile says which applies. Labels such as "white hat," "hero" or "whistleblower" are interpretations; this page uses them only as section groupings and describes conduct instead.
@@ -12,7 +14,23 @@
 
 Give readers a companion to the [Kevin Mitnick Investigation](./kevin-mitnick-investigation.md) that covers his contemporaries, the people who pursued or followed him, and the researchers whose work changed how defenders disclose, patch and test. Every profile ends with a defensive lesson you can apply to a current environment.
 
-## How To Use This Page
+## 📑 Table Of Contents
+
+- [How To Use This Page](#-how-to-use-this-page)
+- [Quick Reference](#-quick-reference)
+- [Career Paths At A Glance](#-career-paths-at-a-glance)
+- [The "White Hat" Pioneers](#-the-white-hat-pioneers)
+- [Disclosure & Defensive Research Pioneers](#️-disclosure--defensive-research-pioneers)
+- [Investigative Reporting](#-investigative-reporting)
+- [Early Phreakers & Classic Era Hackers](#️-early-phreakers--classic-era-hackers)
+- [Ideology, Curiosity & Disclosure Controversies](#️-ideology-curiosity--disclosure-controversies)
+- [Youthful Offenders & Second Acts](#-youthful-offenders--second-acts)
+- [Cautionary Case: The Informant Who Ran The Ring](#️-cautionary-case-the-informant-who-ran-the-ring)
+- [Discussion Questions](#-discussion-questions)
+- [See Also](#-see-also)
+
+<a id="how-to-use-this-page"></a>
+## 🔄 How To Use This Page
 
 | If You Want To… | Start With |
 |---|---|
@@ -51,7 +69,8 @@ Give readers a companion to the [Kevin Mitnick Investigation](./kevin-mitnick-in
 | [Samy Kamkar](#samy-kamkar) | 2005–present | The Samy MySpace worm | Felony plea, probation |
 | [Albert Gonzalez](#albert-gonzalez) | 2005–2010 | TJX & Heartland card thefts while a Secret Service informant | Guilty pleas, 20 years |
 
-## Career Paths At A Glance
+<a id="career-paths-at-a-glance"></a>
+## ⚡ Career Paths At A Glance
 
 ```mermaid
 flowchart LR
@@ -67,9 +86,8 @@ flowchart LR
 
 *Original conceptual diagram. It groups the routes these profiles took; it is not a model of how people become attackers or defenders, and no route is implied to be typical.*
 
----
-
-## The "White Hat" Pioneers
+<a id="the-white-hat-pioneers"></a>
+## 📰 The "White Hat" Pioneers
 
 These people are best known for work that helped defenders. Only one of them, Marcus Hutchins, has a criminal record; the others came to security through research, government service or as victims of an intrusion. Their paths were different, so read each profile on its own terms.
 
@@ -137,9 +155,8 @@ These people are best known for work that helped defenders. Only one of them, Ma
 
 **Sources:** [Moore, "Metasploit and Money," Black Hat DC 2010](https://blackhat.com/presentations/bh-dc-10/Moore_HD/BlackHat-DC-2010-Moore-Metasploit-and-Money-wp.pdf) · [Rapid7 acquisition announcement (2009)](https://blog.rapid7.com/2009/10/21/metasploit-rising/) · [Dark Reading profile (2023)](https://www.darkreading.com/cybersecurity-operations/hd-moore-discovery-journey)
 
----
-
-## Disclosure & Defensive Research Pioneers
+<a id="disclosure--defensive-research-pioneers"></a>
+## 🛡️ Disclosure & Defensive Research Pioneers
 
 These researchers shaped how vulnerabilities are reported, fixed and paid for. None of them has a criminal record from the work described.
 
@@ -243,9 +260,8 @@ These researchers shaped how vulnerabilities are reported, fixed and paid for. N
 
 **Sources:** [Chrome Dev Insider: "The Year That Was" (Tabriz, 2022)](https://developer.chrome.com/blog/insider-dec-22?hl=en) · [Fortune 40 Under 40 (2019)](https://fortune.com/40-under-40/2019/parisa-tabriz) · [Code.org leadership page](https://code.org/about/leadership/parisa_tabriz)
 
----
-
-## Investigative Reporting
+<a id="investigative-reporting"></a>
+## 🔍 Investigative Reporting
 
 Journalists have identified criminals that investigators had not yet charged. Their work is a form of open-source intelligence and carries legal and personal risk.
 
@@ -263,9 +279,8 @@ Journalists have identified criminals that investigators had not yet charged. Th
 
 **Sources:** [KrebsOnSecurity: "Hit With Record DDoS" (2016)](https://krebsonsecurity.com/2016/09/krebsonsecurity-hit-with-record-ddos/) · [KrebsOnSecurity: Project Shield (2016)](https://krebsonsecurity.com/?p=36451) · [KrebsOnSecurity: Mirai co-authors plead guilty (2017)](https://krebsonsecurity.com/2017/12/mirai-iot-botnet-co-authors-plead-guilty/) · [About the author](https://krebsonsecurity.com/about/) · [Cloudflare retrospective on Mirai](https://blog.cloudflare.com/inside-mirai-the-infamous-iot-botnet-a-retrospective-analysis)
 
----
-
-## Early Phreakers & Classic Era Hackers
+<a id="early-phreakers--classic-era-hackers"></a>
+## 🕰️ Early Phreakers & Classic Era Hackers
 
 These contemporaries of Mitnick targeted the telephone network and early networked computers in the 1970s through the early 1990s.
 
@@ -331,9 +346,8 @@ These contemporaries of Mitnick targeted the telephone network and early network
 
 **Sources:** [RISKS Digest on the sentence (1993)](https://cypherpunks.venona.com/date/1993/11/msg00134.html) · [Village Voice, "The Prisoner" (1994), EFF archive](https://w2.eff.org/Net_culture/Hackers/phiber_jailed.article) · [New York Times (1995), MIT mirror](https://groups.csail.mit.edu/mac/classes/6.805/articles/computer-crime/abene-1-14-95.txt)
 
----
-
-## Ideology, Curiosity & Disclosure Controversies
+<a id="ideology-curiosity--disclosure-controversies"></a>
+## ⚖️ Ideology, Curiosity & Disclosure Controversies
 
 Unlike Mitnick, whose accounts emphasize curiosity and challenge, these figures are linked to stated beliefs or to controversy over disclosure.
 
@@ -370,9 +384,8 @@ Unlike Mitnick, whose accounts emphasize curiosity and challenge, these figures 
 
 **Sources:** [Al Jazeera on the extradition block (2012)](https://www.aljazeera.com/news/europe/2012/10/20121016135643679848.html) · [Dark Reading on the CPS decision (2012)](https://darkreading.com/cyberattacks-data-breaches/britain-declines-to-prosecute-alleged-nasa-hacker) · [NBC News / Reuters (2012)](https://www.nbcnews.com/tech/tech-news/britain-blocks-hackers-extradition-us-flna1C6502371)
 
----
-
-## Youthful Offenders & Second Acts
+<a id="youthful-offenders--second-acts"></a>
+## 📰 Youthful Offenders & Second Acts
 
 ### Jonathan James (c0mrade)
 
@@ -402,9 +415,8 @@ Unlike Mitnick, whose accounts emphasize curiosity and challenge, these figures 
 
 **Sources:** [SC Media on the sentence (2007)](https://www.scworld.com/myspace-superworm-creator-sentenced-to-probation-community-service/article/34514/) · [Vice retrospective](https://www.vice.com/en/article/the-myspace-worm-that-changed-the-internet-forever)
 
----
-
-## Cautionary Case: The Informant Who Ran The Ring
+<a id="cautionary-case-the-informant-who-ran-the-ring"></a>
+## ⚠️ Cautionary Case: The Informant Who Ran The Ring
 
 ### Albert Gonzalez
 
@@ -420,9 +432,8 @@ Unlike Mitnick, whose accounts emphasize curiosity and challenge, these figures 
 
 **Sources:** [DOJ sentencing release (March 2010)](https://www.justice.gov/opa/pr/leader-hacking-ring-sentenced-massive-identity-thefts-payment-processor-and-us-retail) · [Network World on the sentence & losses](https://www.networkworld.com/article/727104/malware-cybercrime-20-years-for-notorious-tjx-hacker-gonzalez.html) · [Berkman Klein Center summary](https://cyber.harvard.edu/cybersecurity/Albert_Gonzalez)
 
----
-
-## Discussion Questions
+<a id="discussion-questions"></a>
+## ❓ Discussion Questions
 
 1. Which profiles show **authorized** research, and which involved unauthorized access before a later career change? What evidence would you need to tell them apart in a new case?
 2. Compare Kaminsky's coordinated DNS disclosure with the Miller & Valasek Jeep demonstration. What did each approach gain or risk?

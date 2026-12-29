@@ -1,10 +1,6 @@
-# ESP32 & Related Security Firmware Master Catalog
+# 🗃️ ESP32 & Related Security Firmware Master Catalog
 
-**Section index:** [Technical Documentation](README.md)
-
-[463N7 Signal Sleuth](./portable-device-checkouts.md#signal-sleuth) · [463N7 Cerberus and Sentinel](./portable-device-checkouts.md#cerberus-and-sentinel)
-
-[Portable Device Checkouts](./portable-device-checkouts.md#other-listed-platforms) · [SD Card Data & Resources](./portable-device-sd-data.md)
+_Last reviewed: 2026-11-07_
 
 > [!CAUTION]
 > **Authorized use only.** Use these projects for education, defensive research and
@@ -12,9 +8,51 @@
 > Read [LEGAL.md](../LEGAL.md). Permission to test a device does not authorize
 > interference with neighboring radio users or interception of their traffic.
 
-_Last reviewed: 2026-11-07_
+**Section index:** [Technical Documentation](README.md)
 
-## Dedicated Setup & Validation Guides
+[463N7 Signal Sleuth](./portable-device-checkouts.md#signal-sleuth) · [463N7 Cerberus and Sentinel](./portable-device-checkouts.md#cerberus-and-sentinel)
+
+[Portable Device Checkouts](./portable-device-checkouts.md#other-listed-platforms) · [SD Card Data & Resources](./portable-device-sd-data.md)
+
+<a id="purpose"></a>
+## 🎯 Purpose
+
+A source-verified reference for selecting ESP32 security firmware and closely
+related USB, Bluetooth, RFID and RF research platforms. This catalog identifies
+projects, supported target examples, legitimate use, activity signals and install
+routes. It is not a flashing tutorial or a claim of hardware testing.
+
+**Prerequisites:** Identify your exact MCU, board revision, flash/PSRAM size, USB
+port and peripherals. Start with the [hardware fundamentals](../HardwareHacking/Chapter2.md).
+HID means Human Interface Device; BLE means Bluetooth Low Energy; SDR means
+software-defined radio; RF means radio frequency.
+
+## 📑 Table Of Contents
+
+- [Dedicated Setup & Validation Guides](#-dedicated-setup--validation-guides)
+- [Device-First Selection & Coverage Review](#-device-first-selection--coverage-review)
+- [Navigation](#️-navigation)
+- [Compatibility Boundaries](#️-compatibility-boundaries)
+- [Common External Radio Examples](#-common-external-radio-examples)
+- [Reading Activity & Install Columns](#-reading-activity--install-columns)
+- [Multi-Function ESP32 Firmware](#-multi-function-esp32-firmware)
+- [Wi-Fi Surveying & Research](#-wi-fi-surveying--research)
+- [USB HID & Keyboard Research](#-usb-hid--keyboard-research)
+- [Bluetooth & BLE Capture](#-bluetooth--ble-capture)
+- [Sub-GHz RF & SDR](#-sub-ghz-rf--sdr)
+- [RFID NFC & Flipper Platforms](#-rfid-nfc--flipper-platforms)
+- [LoRa Mesh & Other Protocols](#-lora-mesh--other-protocols)
+- [Raspberry Pi Images & Companion Interfaces](#-raspberry-pi-images--companion-interfaces)
+- [Vendor Survey Ecosystems](#-vendor-survey-ecosystems)
+- [Unresolved Discovery Candidates](#-unresolved-discovery-candidates)
+- [Historical Projects & Exclusions](#️-historical-projects--exclusions)
+- [Safety & Flashing Review](#️-safety--flashing-review)
+- [Verification & Maintenance](#-verification--maintenance)
+- [Existing Repository Guides](#-existing-repository-guides)
+- [See Also](#-see-also)
+
+<a id="dedicated-setup--validation-guides"></a>
+## ✅ Dedicated Setup & Validation Guides
 
 | Resource | Role & Compatibility Boundary |
 |---|---|
@@ -41,7 +79,8 @@ _Last reviewed: 2026-11-07_
 
 *Conceptual selection and validation gates, not a device-support guarantee.* The [Espressif flashing guide](https://docs.espressif.com/projects/esptool/en/latest/esp32/esptool/flashing-firmware.html) documents that address/layout and bootloader requirements depend on the target. Board variant, RF modules, display, GPS/SD wiring and firmware release must be checked individually. A successful write cannot prove compatibility, safety, or a feature's availability.
 
-## Device-First Selection & Coverage Review
+<a id="device-first-selection--coverage-review"></a>
+## 🔀 Device-First Selection & Coverage Review
 
 | Resource | Description |
 |---|---|
@@ -59,20 +98,8 @@ Desk companions, e-readers and unrelated app categories are outside this securit
 catalog. Names not resolved to a primary project remain unverified rather than
 being silently mapped to a similarly named project. Coverage remains open-ended.
 
-<a id="purpose"></a>
-## 🎯 Purpose
-
-A source-verified reference for selecting ESP32 security firmware and closely
-related USB, Bluetooth, RFID and RF research platforms. This catalog identifies
-projects, supported target examples, legitimate use, activity signals and install
-routes. It is not a flashing tutorial or a claim of hardware testing.
-
-**Prerequisites:** Identify your exact MCU, board revision, flash/PSRAM size, USB
-port and peripherals. Start with the [hardware fundamentals](../HardwareHacking/Chapter2.md).
-HID means Human Interface Device; BLE means Bluetooth Low Energy; SDR means
-software-defined radio; RF means radio frequency.
-
-## Navigation
+<a id="navigation"></a>
+## 🗂️ Navigation
 
 | Resource | Description |
 |---|---|
@@ -89,7 +116,8 @@ software-defined radio; RF means radio frequency.
 | [Verification & Maintenance](#verification--maintenance) | Evidence, status definitions, limitations & updates |
 | [Existing Repository Guides](#existing-repository-guides) | Detailed workflows without duplicating this catalog |
 
-## Compatibility Boundaries
+<a id="compatibility-boundaries"></a>
+## ⚠️ Compatibility Boundaries
 
 | Check | Interpretation |
 |---|---|
@@ -136,7 +164,8 @@ flowchart LR
 
 *The diagram shows the usual high-level data paths; exact host software and antenna setup depend on the hardware and task.*
 
-## Common External Radio Examples
+<a id="common-external-radio-examples"></a>
+## 🧪 Common External Radio Examples
 
 These parts use different frequency ranges, physical interfaces and protocol families. A project mentioning a radio category does not prove that every module variant or carrier board is supported.
 
@@ -162,7 +191,8 @@ flowchart LR
   LORA --> FW
 ```
 
-## Reading Activity & Install Columns
+<a id="reading-activity--install-columns"></a>
+## 📦 Reading Activity & Install Columns
 
 **Recent push** means GitHub reported a push within 180 days of review; **Quiet**
 means older than 180 days; **Archived** means GitHub marks the repository read-only.
@@ -176,7 +206,8 @@ README, target details and build instructions. Target examples are not exhaustiv
 compatibility matrices. **No dedicated web flasher verified** means none was
 established from the reviewed primary sources, not proof that none exists.
 
-## Multi-Function ESP32 Firmware
+<a id="multi-function-esp32-firmware"></a>
+## 💻 Multi-Function ESP32 Firmware
 
 | Project / Upstream | Supported Targets & Extras | Authorized Use / Limits | Activity | Installation |
 |---|---|---|---|---|
@@ -191,11 +222,11 @@ established from the reviewed primary sources, not proof that none exists.
 | [HaleHound-CYD](https://github.com/JesseCHale/HaleHound-CYD) | Named CYD/NM-RF-Hat variants; external CC1101/NRF/NFC/GPS as required | Multi-radio toolkit; verify power budget, exact display and module configuration | Recent push: 2026-10-26 | [Official web flasher](https://flash.halehound.com/) |
 | [nyanBOX](https://github.com/jbohack/nyanBOX) | Dedicated ESP32 + triple NRF24/OLED hardware | Wireless research; distinct maintained nRFBox derivative; fingerprint claims need corroboration | Recent push: 2026-10-25 | [Project web flasher](https://nyandevices.com/flasher) |
 | [Dragon Detector](https://github.com/valleytechsolutions/Dragon-Detector) (Valley Tech Solutions) | ESP32-S3 display boards: Waveshare & LILYGO AMOLED, M5Stack Dial/StopWatch, CYD and others per the flasher board list | Wi-Fi/BLE detection, signal tracking, radar, logo watch faces, badge studio, Marauder-derived radio tools and BISCUIT/JCMK scan-node modes; confirm the exact display model | Recent push: 2026-12-26 | [Official web flasher](https://valleytechsolutions.github.io/Dragon-Detector-Flasher/) |
-
 | [ESP32-DIV](https://github.com/cifertech/ESP32-DIV) (CiferTech) | ESP32-S3 touchscreen handheld; external CC1101/NRF24/PN532/GPS/IR | Multi-band toolkit: Wi-Fi (monitor/scan/deauth/detector/captive/karma), BLE, 2.4 GHz, Sub-GHz, IR and RFID/NFC; the upstream that HaleHound-CYD forks | Recent push: 2026-09-01 | [Official web flasher](https://cifertech.github.io/ESP32-DIV) |
 | [HaleHound-CYD](https://github.com/JesseCHale/HaleHound-CYD) **(v4.1.6)** | Build targets `esp32-cyd` (ESP32-2432S028 2.8"), `esp32-e32r35t` (QDtech 3.5"), `esp32-e32r28t` and `esp32-cyd-hat` (NM-RF-Hat); external CC1101/NRF24+PA/PN532/GPS; assembled 4" and 3.5" units sold at halehound.com | 40+ WiFi/BLE/SubGHz/2.4GHz/NFC modules; PA modules need an independent 3.3 V supply; verify power budget, display and module wiring | Recent push: 2026-11-21 | [Official web flasher](https://flash.halehound.com/) |
 
-## Wi-Fi Surveying & Research
+<a id="wi-fi-surveying--research"></a>
+## 📡 Wi-Fi Surveying & Research
 
 | Project / Upstream | Supported Targets & Extras | Authorized Use / Limits | Activity | Installation |
 |---|---|---|---|---|
@@ -216,7 +247,8 @@ established from the reviewed primary sources, not proof that none exists.
 | [mesh-detect](https://github.com/colonelpanichacks/mesh-detect) (Colonel Panic) | Seeed XIAO ESP32-S3/C3 listener joined by PCB UART to a Heltec LoRa 32 V3 running Meshtastic | Drone Remote ID and surveillance-vendor detection relayed over a private Meshtastic LoRa channel; runs Mesh Detect Recon (OUI SPY modes + Remote ID) or the drone-mapper node builds; receive-only detection | Recent push: 2026-12-24 | [Mesh Detect Recon flasher](https://colonelpanichacks.github.io/mesh-detect-recon/flasher/) |
 | [463N7 CYD Wi-Fi Air Monitor](https://github.com/463N7/CYD_wifi_monitor) | Cheap Yellow Display (ESP32-WROOM + 2.8" ILI9341 + XPT2046) | Passive 2.4 GHz congestion monitor: async scan, weighted channel bar graph and RSSI SSID feed, tap to switch views; observation only, no attack features | Quiet: 2025-09-15 | Upstream Arduino/PlatformIO; no dedicated web flasher verified |
 
-## USB HID & Keyboard Research
+<a id="usb-hid--keyboard-research"></a>
+## 🔌 USB HID & Keyboard Research
 
 | Project / Upstream | Supported Targets & Extras | Authorized Use / Limits | Activity | Installation |
 |---|---|---|---|---|
@@ -226,7 +258,8 @@ established from the reviewed primary sources, not proof that none exists.
 | [P4wnP1 A.L.O.A.](https://github.com/RoganDawes/P4wnP1_aloa) | Raspberry Pi Zero W; legacy Linux image | USB gadget/HID & network interface research; Linux appliance, not ESP32 firmware | Quiet: 2023-10-26 | Write upstream SD image; no ESP web flasher |
 | [ESP32 BLE Keyboard](https://github.com/T-vK/ESP32-BLE-Keyboard) | BLE-capable ESP32 with compatible Arduino/NimBLE versions | BLE HID development library; pairing & host acceptance required; no USB HID | Quiet: 2024-08-07 | Library/example build; not a ready-made security firmware image |
 
-## Bluetooth & BLE Capture
+<a id="bluetooth--ble-capture"></a>
+## 📡 Bluetooth & BLE Capture
 
 | Project / Upstream | Supported Targets & Extras | Authorized Use / Limits | Activity | Installation |
 |---|---|---|---|---|
@@ -239,7 +272,8 @@ established from the reviewed primary sources, not proof that none exists.
 | [CatSniffer](https://github.com/ElectronicCats/CatSniffer) (Electronic Cats) | USB-stick board, RP2040 + TI CC1352 (v3.x); versions v1.2–v3.1 | Multiprotocol/multiband sniffing and research: BLE 5, IEEE 802.15.4(g), Zigbee, Thread, 6LoWPAN, Sub-1 GHz and LoRa; works with Sniffle, SmartRF and other third-party tools; per-version firmware in-repo | Recent push: 2026-10-13 | TI/board-specific flashing per version; not an ESP32 image |
 | [SquachWatch-CYD](https://github.com/skizzophrenic/SquachWatch-CYD) | CYD display variants; selected S3/C5/watch builds | Wireless signature detection; a heuristic match is not proof of a camera/tracker or operator | Recent push: 2026-11-07 | [Official web flasher](https://squachwatch.com/) |
 
-## Sub-GHz RF & SDR
+<a id="sub-ghz-rf--sdr"></a>
+## 📡 Sub-GHz RF & SDR
 
 | Project / Upstream | Supported Targets & Extras | Authorized Use / Limits | Activity | Installation |
 |---|---|---|---|---|
@@ -249,7 +283,8 @@ established from the reviewed primary sources, not proof that none exists.
 | [PortaPack Mayhem](https://github.com/portapack-mayhem/mayhem-firmware) | HackRF + supported PortaPack revisions; optional SD assets | Standalone SDR applications; verify hardware and SD/app version compatibility | Recent push: 2026-11-07 | Upstream release & documented update workflow; no dedicated web flasher verified |
 | [SmartRC CC1101 Driver](https://github.com/LSatan/SmartRC-CC1101-Driver-Lib) | CC1101 attached to supported Arduino/ESP32/ESP8266 platform | Driver/examples for narrowband RF experiments; library, not full security appliance | Recent push: 2026-05-18 | Source/build; no dedicated web flasher verified |
 
-## RFID NFC & Flipper Platforms
+<a id="rfid-nfc--flipper-platforms"></a>
+## 📡 RFID NFC & Flipper Platforms
 
 | Project / Upstream | Supported Targets & Extras | Authorized Use / Limits | Activity | Installation |
 |---|---|---|---|---|
@@ -259,7 +294,8 @@ established from the reviewed primary sources, not proof that none exists.
 | [Momentum](https://github.com/Next-Flip/Momentum-Firmware) | Flipper Zero; app/API compatibility tied to firmware | Community Flipper firmware; separate project, not vendor-supported | Recent push: 2026-08-18 | [Project web updater](https://momentum-fw.dev/update/) |
 | [Unleashed](https://github.com/DarkFlippers/unleashed-firmware) | Flipper Zero; separate firmware & app ecosystem | Community firmware; removal of a software restriction does not authorize transmission | Recent push: 2026-11-07 | [Project web installer](https://web.unleashedflip.com/) |
 
-## LoRa Mesh & Other Protocols
+<a id="lora-mesh--other-protocols"></a>
+## 📡 LoRa Mesh & Other Protocols
 
 | Project / Upstream | Supported Targets & Extras | Authorized Use / Limits | Activity | Installation |
 |---|---|---|---|---|
@@ -270,7 +306,8 @@ established from the reviewed primary sources, not proof that none exists.
 | [FlipperHTTP](https://github.com/jblanked/FlipperHTTP) | Target-specific ESP32/S2/S3/C3/C5/C6, BW16 and Pi/Pico implementations | Network bridge/library + device firmware; not Flipper OS or a universal scanner | Recent push: 2026-06-04 | Upstream target-directory instructions; companion app separately |
 | [MeshCore](https://github.com/meshcore-dev/MeshCore) | Supported Heltec/RAK/other LoRa boards; target and role specific | LoRa mesh testbeds; different protocol/roles from Meshtastic | Recent push: 2026-11-07 | [Official flasher](https://meshcore.io/flasher) |
 
-## Raspberry Pi Images & Companion Interfaces
+<a id="raspberry-pi-images--companion-interfaces"></a>
+## 💾 Raspberry Pi Images & Companion Interfaces
 
 These are related device software, not interchangeable ESP32 firmware. FancyGotchi
 theming does not turn off the underlying image's active wireless behavior.
@@ -283,7 +320,8 @@ theming does not turn off the underlying image's active wireless behavior.
 | [RaspyJack](https://github.com/7h30th3r0n3/Raspyjack) | Raspberry Pi Zero 2 W with compatible Waveshare LCD/Ethernet HAT; other upstream-supported Pi variants require separate setup | Portable Pi OS/Python assessment UI and web service; **privileged scripts not automatically approved for use** | README checked 2026-11-11; pushed_at not assessed | [Install wiki](https://github.com/7h30th3r0n3/Raspyjack/wiki/Installation); [isolated lab workflow](../Homelab/workflows/self-hosted_network_attacks.md#raspyjack--raspberry-pi-portable-assessment-workflow) |
 | [FancyGotchi CYD Port](https://github.com/Xombi3/Fancygotchi-cyd-port) | Independent ESP32-2432S028R project | Experimental capture firmware; active behavior and display/wiring claims need validation; not the Pi theme | Quiet: 2026-03-19 | Upstream build files; [project distinction](./fancygotchi-pwnagotchi.md) |
 
-## Vendor Survey Ecosystems
+<a id="vendor-survey-ecosystems"></a>
+## 💼 Vendor Survey Ecosystems
 
 These entries separate vendor firmware distributions from controller applications;
 neither is an interchangeable generic ESP32 binary.
@@ -294,7 +332,8 @@ neither is an interchangeable generic ESP32 binary.
 | [Scout Lite](https://github.com/pingequalab/scout-lite) | ESP32-C5 + GPS + microSD accessory; vendor docs last pushed 2026-10-24, not archived. [Vendor installer](https://flash.pingequa.com/devices/scout-lite) supplies target-specific firmware options. The documentation repository is not proof that all distributed firmware source is present. |
 | [SigRoam](https://github.com/pingequalab/sigroam-wardriving) | Flipper controller app, not an ESP32 image. Repository last pushed 2026-10-24, not archived. Pair the app with the documented Scout Lite firmware/mode; see the [existing pairing guide](../Wardriving/sigroam-scout-lite.md). |
 
-## Unresolved Discovery Candidates
+<a id="unresolved-discovery-candidates"></a>
+## 🔍 Unresolved Discovery Candidates
 
 These names are not verified firmware entries and are excluded from verified-project counts.
 
@@ -303,7 +342,8 @@ These names are not verified firmware entries and are excluded from verified-pro
 | WardriveSP / wardrivesp | No primary upstream resolved under the supplied spelling; not silently equated to wardriver.uk, Piglet or JCMK. |
 | Cheap YellowMonster / AxD / Sticks & Stones | Names observed in the [ESP Terminator library](https://espterminator.com/); primary ownership, exact targets, source/release provenance and support status still need verification. |
 
-## Historical Projects & Exclusions
+<a id="historical-projects--exclusions"></a>
+## 🕰️ Historical Projects & Exclusions
 
 | Resource | Disposition |
 |---|---|
@@ -312,7 +352,8 @@ These names are not verified firmware entries and are excluded from verified-pro
 | Payload packs & third-party firmware mirrors | Excluded as authoritative firmware sources. [HackStarterPack integration](../HardwareHacking/m5stickc-plus2-hackstarterpack.md) already covers source review and benign lab selection. |
 | Host-only software | Kismet, Wireshark, GNU Radio, rtl_433 and phone apps are valuable companions, not ESP32 firmware. Use the linked repository guides. |
 
-## Safety & Flashing Review
+<a id="safety--flashing-review"></a>
+## ⚠️ Safety & Flashing Review
 
 1. Record the exact board/chip/revision and current firmware. Back up permitted
    configuration, keys and logs; a full erase may destroy all of them.
@@ -333,7 +374,8 @@ These names are not verified firmware entries and are excluded from verified-pro
 7. Disconnect motors/propulsion from RC testbeds, use sacrificial cards/tags and
    confirm recovery procedures before writing firmware or testing disruptive modes.
 
-## Verification & Maintenance
+<a id="verification--maintenance"></a>
+## ✅ Verification & Maintenance
 
 Reviewed primary upstream READMEs, repository metadata, installer pages and the
 existing repository at commit
@@ -363,7 +405,8 @@ explicit labels; do not silently replace upstreams with similarly named mirrors.
 Installer checks and unresolved link limitations are recorded in the
 [web-flasher reference](./firmware-web-flashers.md#verification-notes).
 
-## Existing Repository Guides
+<a id="existing-repository-guides"></a>
+## 📌 Existing Repository Guides
 
 | Resource | Use This For |
 |---|---|
@@ -380,6 +423,14 @@ Installer checks and unresolved link limitations are recorded in the
 | [HackRF Guide](../SDR/hackrf.md) | RF survey planning, IQ evidence & bench validation |
 | [RFID](../SDR/rfid.md) | Dedicated RFID/NFC workflow |
 | [ESP32-S3 Honeypots](../IncidentResponse/HoneyPot/esp32-s3-honeypots.md) | Existing defensive sensor/decoy lab; separate from offensive firmware |
+
+## 📎 See Also
+
+- [Portable Security Device Field Checkouts](portable-device-checkouts.md)
+- [Portable Device SD Card Data & Resources](portable-device-sd-data.md)
+- [GhostESP Revival: Setup & Wireless Observation Lab](ghostesp-revival.md)
+- [WiFi Marauder Guide](WiFiMarauder_Guide.md)
+- [Flipper Zero: Ultimate Field Guide](flipper_zero_guide.md)
 
 ---
 

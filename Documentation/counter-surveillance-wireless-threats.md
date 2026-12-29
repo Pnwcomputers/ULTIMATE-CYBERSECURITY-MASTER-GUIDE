@@ -1,4 +1,4 @@
-# Counter-Surveillance, Rogue Wireless Devices & Defensive Field Tactics
+# 🕵️ Counter-Surveillance, Rogue Wireless Devices & Defensive Field Tactics
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](README.md)
@@ -6,10 +6,17 @@
 
 _Reviewed: 2026-11-21. This is a defensive threat-model and lab-validation guide, not evidence that a given device or network is compromised._
 
+**⚡ Jump to:** [Field Assessment & Incident Procedure](#-field-assessment--incident-procedure)
+
 > [!CAUTION]
 > **Authorized investigation only.** Identifying nearby devices, recording Wi-Fi/BLE frames, scanning a network or examining packet captures may expose private identifiers. Scope sensors and retention before collecting. Do not retaliate by deauthenticating, jamming, spoofing or attacking suspected equipment. See [Legal Notice](../LEGAL.md).
 
-## Purpose & Threat Model
+<a id="purpose--threat-model"></a>
+## 🎯 Purpose
+
+Help defenders recognize rogue wireless devices, collect evidence and respond without interfering with other people's equipment.
+
+## 🎯 Threat Model
 
 Small security-test devices are easy to conceal, but **a device's presence, branding or radio signature does not prove malicious use**. Focus on observable behavior and protected assets instead of trying to identify an operator by appearance. The same hardware can perform passive inventory, benign lab demonstrations or intrusive active operations depending on its firmware, setup and authorization.
 
@@ -34,7 +41,8 @@ Small security-test devices are easy to conceal, but **a device's presence, bran
 | AP/controller logs | Associations, PMF state, BSSID/channel and reason events | Proof of transmitter from spoofable radio identifiers |
 | DNS/IdP/EDR logs | Resolver changes, abnormal destinations, login and process events | Hidden encrypted DNS or air-layer-only activity without endpoint signals |
 
-## Countermeasures By Scenario
+<a id="countermeasures-by-scenario"></a>
+## 🛡️ Countermeasures By Scenario
 
 | Scenario | What to Inspect | Protection & Response |
 |---|---|---|
@@ -46,7 +54,8 @@ Small security-test devices are easy to conceal, but **a device's presence, bran
 | Repeated password attempts | SSH/SMB/IdP logs, source rate, authorization | MFA, account lockout design, conditional access and endpoint hardening |
 | DNS hijack symptoms | DHCP option 6, RA/RDNSS, gateway/resolver changes, certificate errors | Approved recursive resolvers, protective DNS, DHCP snooping and RA guard |
 
-## Wireshark Evidence Matrix
+<a id="wireshark-evidence-matrix"></a>
+## 🧾 Wireshark Evidence Matrix
 
 These are **display filters**, not capture BPF expressions. A match is a starting point for analysis, never confirmation of a malicious event. Capture only from a physically visible radio/TAP/mirror interface; ordinary Ethernet promiscuous mode does not grant wireless coverage.
 
@@ -76,7 +85,8 @@ sha256sum ./owned-lab.pcapng ./owned-wired-lab.pcapng
 
 The files and commands are examples. For missing files, create them from a controlled lab or use an official training dataset with suitable permission.
 
-## Field Assessment & Incident Procedure
+<a id="field-assessment--incident-procedure"></a>
+## 🚨 Field Assessment & Incident Procedure
 
 1. **Define scope & consent:** list approved APs, stations, VLANs, radio channels, buildings, dates and retention limit.
 2. **Establish baseline:** authorized BSSIDs, SSID/security/PMF, switchport inventory, expected DNS/gateway and normal login rate.
@@ -86,7 +96,8 @@ The files and commands are examples. For missing files, create them from a contr
 6. **Recover:** reset compromised credentials/sessions if warranted, update firmware, apply PMF/EAP-TLS/segmentation and validate monitoring.
 7. **Report:** clearly separate observed behavior, suspected mechanism, attribution confidence and untested hypotheses.
 
-## What Actually Blocks & What Merely Detects
+<a id="what-actually-blocks--what-merely-detects"></a>
+## 🚨 What Actually Blocks & What Merely Detects
 
 - **PMF / 802.11w** protects certain robust Wi-Fi management frames *after association* when both sides negotiate it. WPA3 normally requires PMF; some mixed WPA2/WPA3 transition deployments permit clients without full protection. PMF does **not stop radio jamming**, all pre-association spoofing, rogue SSIDs or every denial-of-service mechanism.
 - **WIDS** alerts on radio behavior; it does not create a protective RF shield. Automatic deauthentication-based "counterattacks" are not a recommended remedy.
@@ -94,7 +105,8 @@ The files and commands are examples. For missing files, create them from a contr
 - **TLS/certificate validation** protects application sessions against many MITM and DNS redirection attempts but cannot compensate for a user ignoring certificate errors or installing a malicious root CA.
 - **DNSSEC** authenticates eligible DNS answers when a validator and properly signed chain are used; **DoH/DoT encrypt the client–resolver path**. They address distinct problems.
 
-## Test Cases & Acceptance
+<a id="test-cases--acceptance"></a>
+## ✅ Test Cases & Acceptance
 
 | Test | Expected Observation | Acceptance |
 |---|---|---|
@@ -104,6 +116,33 @@ The files and commands are examples. For missing files, create them from a contr
 | Rogue device plugged into lab access port | NAC denies or quarantine VLAN assigned | No route to trusted management |
 | Alternate resolver offered to test client | Alert on DHCP/DNS configuration change | Trusted policy preserved |
 | BLE address rotates on owned beacon | Inventory retains uncertainty, no identity inference | Privacy-safe logging |
+
+<a id="portable-hardware--project-references"></a>
+## 🔌 Portable Hardware & Project References
+
+| Hardware or project | Defensive use and limits |
+| --- | --- |
+| [OUI-Spy Unified Blue](https://github.com/colonelpanichacks/oui-spy-unified-blue) | Compare known BLE fixtures and document false matches. Names, OUIs and RSSI are weak identification evidence. |
+| [Marauder V8](https://github.com/justcallmekoko/ESP32Marauder/wiki/Marauder-v8), [Kismet](https://www.kismetwireless.net/docs/) and [nzyme](https://www.nzyme.org/) | Compare an approved lab observation with known AP and sensor logs. Coverage depends on channel, band and time. |
+| [CardputerZero](../Cyberdeck/docs/CARDPUTERZERO.md) and [RaspyJack](https://github.com/7h30th3r0n3/Raspyjack) | A handheld Linux console can check its own network path and review saved evidence. |
+| [Flipper Zero](https://docs.flipper.net/zero) and [Biscuit/Piglet](../Wardriving/README.md) | Check exact hardware and firmware before interpreting results. Accessory radios and phone exports have separate capabilities. |
+| [Portable device checkout procedures](portable-device-checkouts.md) and [SD/export reference](portable-device-sd-data.md) | Verify which sensor produced the observation and where the evidence was written. |
+
+For a controlled survey comparison, [Signal Sleuth](portable-device-checkouts.md#signal-sleuth) can document whether the lab AP appears in the survey record, and [Cerberus with Sentinel](portable-device-checkouts.md#cerberus-and-sentinel) can cross-check the known channel. Compare with the AP controller before attributing an observation to a device. Neither workflow establishes camera ownership, recording, or retention from an RF observation.
+
+<a id="flock-safety-cameras--alpr-privacy-review"></a>
+## ⚠️ Flock Safety Cameras & ALPR Privacy Review
+
+Flock Safety automatic license plate readers (ALPRs) capture plate images and vehicle attributes together with time and camera location, according to the vendor. A plate read or vehicle description can be wrong. Repeated observations can reveal travel patterns even when a system collects no driver identity field. Flock's evidence policy describes a seven-day default and exceptions. Verify the actual operator's policy, contract and settings for the deployment under review.
+
+![ALPR collection, access, sharing and retention review](../assets/diagrams/alpr-privacy-review.svg)
+
+1. Establish the system and operator using the asset inventory, procurement records, program documentation or published transparency report. Identify the stated purpose, the data fields collected and whether other camera products are in scope.
+2. Ask for the operator's written retention and sharing policy, the recipient categories, access approval and revocation procedures, and the audit review schedule. Distinguish routine expiration from evidence holds and exported copies.
+3. With authorization, validate the controls using a synthetic record or a training environment. Have an approved reviewer check that the event has an accountable user, timestamp and reason. Verify deletion or expiry against approved test data and record any gaps.
+4. Summarize findings without publishing plate identifiers or images. A radio observation alone cannot establish the camera model, ownership, recording state, network path or data retention.
+
+[Flock data privacy and collection](https://www.flocksafety.com/trust/data-privacy) · [Flock evidence and retention policy](https://www.flocksafety.com/legal/flock-evidence-policy) · [Flock LPR policy](https://www.flocksafety.com/legal/lpr-policy)
 
 <a id="related-guides--primary-references"></a>
 ## 📎 See Also & Sources
@@ -121,31 +160,6 @@ The files and commands are examples. For missing files, create them from a contr
 ---
 
 [Documentation Index](./README.md) | [Incident Response](../IncidentResponse/README.md) | [Legal Notice](../LEGAL.md)
-
-## Portable Hardware & Project References
-
-| Hardware or project | Defensive use and limits |
-| --- | --- |
-| [OUI-Spy Unified Blue](https://github.com/colonelpanichacks/oui-spy-unified-blue) | Compare known BLE fixtures and document false matches. Names, OUIs and RSSI are weak identification evidence. |
-| [Marauder V8](https://github.com/justcallmekoko/ESP32Marauder/wiki/Marauder-v8), [Kismet](https://www.kismetwireless.net/docs/) and [nzyme](https://www.nzyme.org/) | Compare an approved lab observation with known AP and sensor logs. Coverage depends on channel, band and time. |
-| [CardputerZero](../Cyberdeck/docs/CARDPUTERZERO.md) and [RaspyJack](https://github.com/7h30th3r0n3/Raspyjack) | A handheld Linux console can check its own network path and review saved evidence. |
-| [Flipper Zero](https://docs.flipper.net/zero) and [Biscuit/Piglet](../Wardriving/README.md) | Check exact hardware and firmware before interpreting results. Accessory radios and phone exports have separate capabilities. |
-| [Portable device checkout procedures](portable-device-checkouts.md) and [SD/export reference](portable-device-sd-data.md) | Verify which sensor produced the observation and where the evidence was written. |
-
-For a controlled survey comparison, [Signal Sleuth](portable-device-checkouts.md#signal-sleuth) can document whether the lab AP appears in the survey record, and [Cerberus with Sentinel](portable-device-checkouts.md#cerberus-and-sentinel) can cross-check the known channel. Compare with the AP controller before attributing an observation to a device. Neither workflow establishes camera ownership, recording, or retention from an RF observation.
-
-## Flock Safety Cameras & ALPR Privacy Review
-
-Flock Safety automatic license plate readers (ALPRs) capture plate images and vehicle attributes together with time and camera location, according to the vendor. A plate read or vehicle description can be wrong. Repeated observations can reveal travel patterns even when a system collects no driver identity field. Flock's evidence policy describes a seven-day default and exceptions. Verify the actual operator's policy, contract and settings for the deployment under review.
-
-![ALPR collection, access, sharing and retention review](../assets/diagrams/alpr-privacy-review.svg)
-
-1. Establish the system and operator using the asset inventory, procurement records, program documentation or published transparency report. Identify the stated purpose, the data fields collected and whether other camera products are in scope.
-2. Ask for the operator's written retention and sharing policy, the recipient categories, access approval and revocation procedures, and the audit review schedule. Distinguish routine expiration from evidence holds and exported copies.
-3. With authorization, validate the controls using a synthetic record or a training environment. Have an approved reviewer check that the event has an accountable user, timestamp and reason. Verify deletion or expiry against approved test data and record any gaps.
-4. Summarize findings without publishing plate identifiers or images. A radio observation alone cannot establish the camera model, ownership, recording state, network path or data retention.
-
-[Flock data privacy and collection](https://www.flocksafety.com/trust/data-privacy) · [Flock evidence and retention policy](https://www.flocksafety.com/legal/flock-evidence-policy) · [Flock LPR policy](https://www.flocksafety.com/legal/lpr-policy)
 
 ---
 

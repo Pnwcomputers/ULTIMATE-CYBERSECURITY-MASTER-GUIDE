@@ -1,12 +1,17 @@
-# Visual Reference Notes and Original Captions
+# 📝 Visual Reference Notes & Original Captions
 
 _Technical captions corrected: 2026-11-18. Source-verified Kerberos terminology and conservative hardware safety procedures; no live testing performed._
 
-These legacy notes explain five illustrations now embedded in their relevant chapters. For complete image usage, including newly added FIDO2, encryption, and journalist-security diagrams, see the [Diagram and Image Asset Index](./README.md).
-
 **Accuracy note:** These are conceptual illustrations, not evidence of a tested PNWC deployment. Kerberos details follow the linked MITRE ATT&CK technique definitions; board-level procedures require the actual device schematic, electrical limits and safety documentation.
 
-## Active Directory Kerberos Attacks
+## 🎯 Purpose
+
+Keep the original captions and technical corrections for the shared diagrams.
+
+These legacy notes explain five illustrations now embedded in their relevant chapters. For complete image usage, including newly added FIDO2, encryption, and journalist-security diagrams, see the [Diagram and Image Asset Index](./README.md).
+
+<a id="active-directory-kerberos-attacks"></a>
+## ⚔️ Active Directory Kerberos Attacks
 
 ![Kerberos attack paths: AS-REP roasting, Kerberoasting, golden and silver tickets](./diagrams/kerberos-attack-paths.svg)
 
@@ -15,9 +20,8 @@ Understanding the Kerberos authentication flow is critical for both attacking an
 * **Kerberoasting ([ATT&CK T1558.003](https://attack.mitre.org/techniques/T1558/003/)):** A user with appropriate domain access can request a service ticket for a registered Service Principal Name (SPN). The service ticket contains a portion encrypted with a key derived from the service account's secret. An attacker can attempt offline guesses against that ciphertext; the ticket **does not reveal the password hash directly**. Modern AES ticket types and gMSAs or sufficiently strong random service secrets reduce exposure.
 * **Golden & Silver Tickets ([ATT&CK T1558.001](https://attack.mitre.org/techniques/T1558/001/) / [T1558.002](https://attack.mitre.org/techniques/T1558/002/)):** Compromise of the domain's `krbtgt` signing/encryption key material can enable forged TGTs. Compromise of a service account's key material can enable forged service tickets. Forgery capabilities depend on key versions, service configuration, validation, and other controls; neither type should be presented as universal, undetectable domain compromise.
 
----
-
-## File-System-First AI Agent Architecture
+<a id="file-system-first-ai-agent-architecture"></a>
+## 🏗️ File-System-First AI Agent Architecture
 
 ![AI Agent Architecture](./ai_agent_arch.png)
 
@@ -26,9 +30,8 @@ This framework relies on a local, file-system-first approach to manage agent sta
 * **Local Markdown Files (RAG):** Context, previous interactions, and system instructions are written to and read from local `.md` files. This allows the agent to maintain persistent memory and retrieve specific operational data across sessions.
 * **LLM Inference & Tool Authorization:** The orchestrator supplies scoped context to the model and treats generated instructions as **untrusted proposals**. Schema checks, permission allowlists, sandbox boundaries, explicit approval for side effects and audited tool calls must intervene before any script, API mutation or OS-level command. A Markdown file or retrieved document must never grant itself execution authority.
 
----
-
-## Board-Level Diagnostic Workflow
+<a id="board-level-diagnostic-workflow"></a>
+## 🩹 Board-Level Diagnostic Workflow
 
 ![Hardware Diagnostics](./hardware_diagnostics.png)
 
@@ -39,9 +42,8 @@ When diagnosing component-level motherboard faults, use the following **decision
 4. **Controlled Power & Thermal Diagnosis:** Only when the circuit and safe limits are understood, consider a **current-limited, correctly polarized** bench supply with a target-appropriate voltage ceiling. Never blindly inject power into a battery rail, data pin or unknown short; monitor current and temperature while documenting the measurement.
 5. **Confirmed Repair & Verification:** Rework only a diagnosed faulty component with suitable equipment and ESD/thermal protections. Inspect for collateral damage, confirm isolation and basic rail behavior, and rerun functional checks before declaring success.
 
----
-
-## Network Security Architecture
+<a id="network-security-architecture"></a>
+## 🏗️ Network Security Architecture
 
 ![Network Security Architecture](./network_security_arch.png)
 
@@ -51,9 +53,8 @@ This homelab and operational network topology is designed around compartmentaliz
 * **Nginx Proxy Manager:** Handles internal reverse proxying and SSL certificate management, cleanly routing authorized traffic to the correct backend services.
 * **TrueNAS Community Edition (formerly TrueNAS SCALE):** Can serve as a central storage platform; supported applications and virtualization features depend on the installed release and deployment design. A storage system is not automatically isolated simply because a router, VLAN or proxy exists elsewhere in the diagram.
 
----
-
-## Hardware Fundamentals: CPU, RAM, and Storage
+<a id="hardware-fundamentals-cpu-ram-and-storage"></a>
+## 🗄️ Hardware Fundamentals: CPU, RAM & Storage
 
 ![RAM vs Storage](./ram_vs_storage.png)
 

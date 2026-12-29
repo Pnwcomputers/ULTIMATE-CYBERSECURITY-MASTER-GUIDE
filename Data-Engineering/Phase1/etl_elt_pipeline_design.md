@@ -1,7 +1,5 @@
 # 🔄 ETL & ELT Pipeline Design
 
-**Section index:** [Phase 1: Data Engineering Foundations](README.md)
-
 <div align="center">
 
 **Staging, incremental loads, idempotent writes, checkpoints, backfills, and reconciliation**
@@ -17,9 +15,11 @@
 
 </div>
 
----
-
 _Last reviewed: 2026-09-11. The incremental pipeline lab was executed end to end; all counts shown are actual output. See the [Verification Record](#verification-record)._
+
+**⚡ Jump to:** [Quick Links & Related Guides](#-quick-links--related-guides)
+
+**Section index:** [Phase 1: Data Engineering Foundations](README.md)
 
 **Prerequisites:** [Data Engineering Fundamentals](./data_engineering_fundamentals.md) for watermarks and idempotence, and [SQL & Data Modeling](./sql_data_modeling.md) for constraints and transactions.
 
@@ -43,6 +43,27 @@ Enable a practitioner to build a repeatable scheduled pipeline and support its c
 - Recovering from a failed run, a bad transformation, or a gap in the destination.
 - Preparing the orchestration work described in the Phase 2 guides.
 
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
+
+- [Audience & Prerequisites](#-audience--prerequisites)
+- [1. ETL, ELT & How To Choose](#️-1-etl-elt--how-to-choose)
+- [2. The Layered Architecture](#️-2-the-layered-architecture)
+- [3. Incremental Extraction](#-3-incremental-extraction)
+- [4. Idempotent Writes & Merge](#-4-idempotent-writes--merge)
+- [5. Checkpoints & Run State](#-5-checkpoints--run-state)
+- [6. Lab: The Incremental Pipeline](#-6-lab-the-incremental-pipeline)
+- [7. Backfills & Replay](#️-7-backfills--replay)
+- [8. Reconciliation](#-8-reconciliation)
+- [9. Failure Modes](#-9-failure-modes)
+- [10. Self-Check](#-10-self-check)
+- [Verification Record](#-verification-record)
+- [Contributing](#-contributing)
+- [Resources](#-resources)
+- [Quick Links & Related Guides](#-quick-links--related-guides)
+- [Guide Details](#-guide-details)
+- [See Also](#-see-also)
+
 ## 🧰 Audience & Prerequisites
 
 **Audience:** Practitioners who can load data once and now need it to load correctly every fifteen minutes, unattended, for a year.
@@ -52,33 +73,9 @@ Enable a practitioner to build a repeatable scheduled pipeline and support its c
 > [!NOTE]
 > The lab simulates an operational source database with a second SQLite file, so the full extract-land-merge-checkpoint-reconcile cycle runs locally with no external system.
 
----
-
-<a id="table-of-contents"></a>
-
-## 📑 Table Of Contents
-
-- [⚖️ 1. ETL, ELT, and How to Choose](#1-etl-elt-and-how-to-choose)
-- [🗂️ 2. The Layered Architecture](#2-the-layered-architecture)
-- [📥 3. Incremental Extraction](#3-incremental-extraction)
-- [🔀 4. Idempotent Writes and Merge](#4-idempotent-writes-and-merge)
-- [📍 5. Checkpoints and Run State](#5-checkpoints-and-run-state)
-- [🧪 6. Lab: The Incremental Pipeline](#6-lab-the-incremental-pipeline)
-- [♻️ 7. Backfills and Replay](#7-backfills-and-replay)
-- [🧾 8. Reconciliation](#8-reconciliation)
-- [💥 9. Failure Modes](#9-failure-modes)
-- [🎓 10. Self-Check](#10-self-check)
-- [✅ Verification Record](#verification-record)
-- [🤝 Contributing](#contributing)
-- [📚 Resources](#resources)
-- [🔗 Quick Links & Related Guides](#see-also)
-- [📊 Guide Details](#guide-details)
-
----
-
 <a id="1-etl-elt-and-how-to-choose"></a>
-
-## ⚖️ 1. ETL, ELT, and How to Choose
+<a id="️-1-etl-elt-and-how-to-choose"></a>
+## ⚖️ 1. ETL, ELT & How To Choose
 
 ![ETL versus ELT side-by-side architecture: transformation before loading a curated destination versus controlled raw landing and transformation in destination, with privacy and replay checkpoints](../../assets/diagrams/etl-vs-elt-transform-privacy-and-replay.svg)
 
@@ -95,13 +92,13 @@ Both patterns move data from a source to a destination. They differ in *where* t
 | Destination cost | Depends on retained raw copies and transform engine | Depends on raw retention, destination compute and model complexity |
 | Fits when | Source access is expensive or fragile; sensitive fields must be dropped before landing | The destination is capable; history matters; models change often |
 
-### 📘 The deciding question
+### 📘 The Deciding Question
 
 **"When the transformation logic turns out to be wrong, what does fixing it require?"**
 
 With ETL, recovery may require reprocessing retained source data, an archive or re-extracting from the source if no reliable copy exists. With ELT, rebuilding models is possible only if appropriate raw history, schema versions and reference data were actually retained. That asymmetry is why ELT has become the default for analytical work, and it is the same reasoning behind retaining a raw layer in [Data Engineering Fundamentals](./data_engineering_fundamentals.md#3-the-data-lifecycle).
 
-### 📘 Where ETL remains correct
+### 📘 Where ETL Remains Correct
 
 - **Sensitive fields must never land.** Masking or dropping personal data, credentials, or regulated fields before they touch the destination is a control that ELT cannot provide after the fact. See the governance considerations in [Applied Cryptography](../../Cryptography/applied-crypto.md).
 - **The source is the bottleneck.** A rate-limited API or a production database under load should be read once, not repeatedly.
@@ -111,10 +108,7 @@ With ETL, recovery may require reprocessing retained source data, an archive or 
 > [!TIP]
 > In practice most pipelines are **EtLT**: a light, non-destructive transformation during extraction (decoding, normalizing timestamps, dropping restricted fields) followed by the substantive modeling in the destination. The lab in §6 uses exactly this shape.
 
----
-
 <a id="2-the-layered-architecture"></a>
-
 ## 🗂️ 2. The Layered Architecture
 
 Three layers, each with one job. The discipline is that each layer reads only from the one before it.
@@ -125,7 +119,7 @@ Three layers, each with one job. The discipline is that each layer reads only fr
 | **Staging** | One batch, lightly typed, transient | Truncate and load per batch | Raw |
 | **Warehouse / model** | Conformed, deduplicated, business-ready | Merge (upsert) | Staging and raw |
 
-### 📘 Why staging exists
+### 📘 Why Staging Exists
 
 Staging is the most frequently skipped layer and the most frequently regretted. It provides four things:
 
@@ -134,7 +128,7 @@ Staging is the most frequently skipped layer and the most frequently regretted. 
 3. **An inspection point.** When a load produces wrong numbers, the staging table holds exactly what the batch contained.
 4. **Isolation from partial writes.** Consumers query the warehouse, which changes only in one committed step.
 
-### 📘 Metadata columns that pay for themselves
+### 📘 Metadata Columns That Pay For Themselves
 
 Every landed row should carry provenance. The lab uses:
 
@@ -150,10 +144,7 @@ Keeping `source_updated_at` separate from `_loaded_at` is what makes lateness me
 > [!WARNING]
 > Do not let the staging table accumulate. A staging table that is appended to instead of replaced grows without bound and silently reprocesses old batches into the merge. Truncate at the start of each batch, or partition it by `_batch_id` and prune on a schedule.
 
----
-
 <a id="3-incremental-extraction"></a>
-
 ## 📥 3. Incremental Extraction
 
 Full extraction re-reads the source on every run. Whether that remains practical depends on source capacity, data volume and change rate, latency limits, and cost; there is no universal row-count threshold. Incremental extraction reads records selected by a change marker, cursor, or log position.
@@ -167,7 +158,7 @@ Full extraction re-reads the source on every run. Whether that remains practical
 | Change data capture (CDC) | Read the transaction log | Log position | Yes |
 | Nothing | Full extract, hash-compare | Per-record content hash | Yes |
 
-### 📘 The overlap window
+### 📘 The Overlap Window
 
 A naive `WHERE updated_at > :watermark` can permanently skip records. Clock skew, transaction visibility, and equal timestamps at the boundary are common causes:
 
@@ -187,15 +178,13 @@ This deliberately reprocesses recent records on each run. **That is safe only be
 > [!CAUTION]
 > Watermark-based extraction does not detect deletes. A row removed at the source keeps its last-known state in the warehouse indefinitely. If deletes matter, the source must soft-delete (a `deleted_at` column that updates the watermark), expose CDC, or be periodically reconciled against a full key list — the approach used in §8.
 
-### 📘 Advance the watermark from the data, not the clock
+### 📘 Advance The Watermark From The Data, Not The Clock
 
 Set the new watermark to the maximum `updated_at` **actually observed in the batch**, never to "now". Using wall-clock time skips any record whose timestamp falls between the query executing and the clock being read.
 
----
-
 <a id="4-idempotent-writes-and-merge"></a>
-
-## 🔀 4. Idempotent Writes and Merge
+<a id="-4-idempotent-writes-and-merge"></a>
+## 🔀 4. Idempotent Writes & Merge
 
 Idempotence is the property that makes retries, overlap windows, backfills, and at-least-once delivery safe. Without it, every one of those becomes a duplication event.
 
@@ -208,7 +197,7 @@ Idempotence is the property that makes retries, overlap windows, backfills, and 
 
 All four are safe to rerun. A bare `INSERT` without a uniqueness constraint is not — and no amount of application-side checking substitutes for the constraint, because the check and the insert are not atomic under concurrency.
 
-### 📘 Classify every incoming row
+### 📘 Classify Every Incoming Row
 
 The lab's merge distinguishes three outcomes, and the distinction is operationally valuable:
 
@@ -220,7 +209,7 @@ The lab's merge distinguishes three outcomes, and the distinction is operational
 
 A run reporting `inserted=0 updated=0 unchanged=N` is the signature of a healthy no-op run. A run where `updated` suddenly equals the entire table usually means a source-side mass update or a transformation change — worth an alert either way.
 
-### 📘 Guard against regression
+### 📘 Guard Against Regression
 
 ```sql
 ON CONFLICT(serial) DO UPDATE SET
@@ -231,11 +220,9 @@ WHERE excluded.source_updated_at > dw_assets.source_updated_at
 
 The `WHERE` clause prevents an out-of-order or replayed batch from overwriting newer data with older data. Without it, replaying an old file after a recent load silently reverts the warehouse.
 
----
-
 <a id="5-checkpoints-and-run-state"></a>
-
-## 📍 5. Checkpoints and Run State
+<a id="-5-checkpoints-and-run-state"></a>
+## 📍 5. Checkpoints & Run State
 
 A checkpoint is the durable answer to "where did we get to?" Two rules govern it:
 
@@ -261,13 +248,10 @@ CREATE TABLE run_log (
 
 `pipeline_state` holds one row per pipeline — the current position. `run_log` holds one row per execution — the history. The history is what turns "the numbers look wrong this morning" into a five-minute investigation.
 
----
-
 <a id="6-lab-the-incremental-pipeline"></a>
-
 ## 🧪 6. Lab: The Incremental Pipeline
 
-### 🧪 Step 1: Simulate the source system
+### 🧪 Step 1: Simulate The Source System
 
 `source_sim.py`:
 
@@ -309,7 +293,7 @@ if __name__ == "__main__":
     {"init": init, "change": change}[sys.argv[1]]()
 ```
 
-### 🧪 Step 2: The pipeline
+### 🧪 Step 2: The Pipeline
 
 `elt.py`:
 
@@ -436,7 +420,7 @@ if __name__ == "__main__":
     sys.exit(reconcile() if len(sys.argv) > 1 and sys.argv[1] == "reconcile" else run())
 ```
 
-### 🧪 Step 3: Run the cycle
+### 🧪 Step 3: Run The Cycle
 
 ```bash
 python3 source_sim.py init
@@ -474,11 +458,9 @@ Read the three runs carefully — each demonstrates a specific property:
 
 Run 2 is the important one. A non-idempotent pipeline would have produced a duplicate `SN-1003` there, and the error would have compounded on every subsequent run.
 
----
-
 <a id="7-backfills-and-replay"></a>
-
-## ♻️ 7. Backfills and Replay
+<a id="️-7-backfills-and-replay"></a>
+## ♻️ 7. Backfills & Replay
 
 A backfill deliberately reprocesses history — after a bug fix, a new derived column, or data loss. In an idempotent pipeline it is a routine operation rather than an incident.
 
@@ -524,7 +506,7 @@ extracted  inserted  updated  unchanged  status
 4          1         0        3          success
 ```
 
-### 📘 Backfill practices
+### 📘 Backfill Practices
 
 | Practice | Reason |
 | --- | --- |
@@ -537,10 +519,7 @@ extracted  inserted  updated  unchanged  status
 > [!CAUTION]
 > Resetting a watermark on a production pipeline re-reads from the source. Confirm the source can serve that volume, that API quotas allow it, and that no downstream consumer treats every arriving record as a new event — an at-least-once consumer downstream will see the entire backfill as fresh activity.
 
----
-
 <a id="8-reconciliation"></a>
-
 ## 🧾 8. Reconciliation
 
 A pipeline that only reports exceptions provides no positive evidence about its data. Reconciliation is a set of explicit checks; each result must say what was compared and what remains unverified.
@@ -561,11 +540,11 @@ The lab implements only count and key-set checks. Together they check that row t
 
 For stronger content assurance, compare explicitly selected columns for each key or compute deterministic hashes from a documented canonical representation. Decide how nulls, timestamps, text normalization, and duplicates are handled. SQLite's [`EXCEPT` operator](https://www.sqlite.org/lang_select.html) removes duplicate rows from its result, so a bidirectional `EXCEPT` check alone is not duplicate-sensitive; pair it with counts or grouped duplicate-aware checks when multiplicity matters.
 
-### 📘 Where reconciliation belongs
+### 📘 Where Reconciliation Belongs
 
 Run it **after** the load commits, as a separate step with its own exit status. Do not fold it into the load transaction — a failing reconciliation should raise an alert about committed data, not roll back a load that may be perfectly correct while the check itself is buggy.
 
-### 📘 Freshness is part of correctness
+### 📘 Freshness Is Part Of Correctness
 
 ```sql
 SELECT MAX(source_updated_at) AS newest_record,
@@ -575,10 +554,7 @@ FROM dw_assets;
 
 A pipeline that runs successfully every fifteen minutes against a source that stopped producing three days ago has a perfect run history and stale data. Freshness monitoring is what separates "the job ran" from "the data is current" — and it is the metric most commonly missing when a pipeline fails silently. See [Log Aggregation & Visibility](../../IncidentResponse/log_agg.md) for shipping these signals somewhere they will be seen.
 
----
-
 <a id="9-failure-modes"></a>
-
 ## 💥 9. Failure Modes
 
 | Failure | Symptom | Prevention |
@@ -597,10 +573,7 @@ A pipeline that runs successfully every fifteen minutes against a source that st
 > [!TIP]
 > For each failure above, write the query that would detect it in your pipeline. If no such query exists, the failure mode is currently invisible — which is a different problem from it being unlikely.
 
----
-
 <a id="10-self-check"></a>
-
 ## 🎓 10. Self-Check
 
 1. State the question that decides between ETL and ELT, and explain why the answer usually favors ELT.
@@ -614,10 +587,7 @@ A pipeline that runs successfully every fifteen minutes against a source that st
 9. Why should reconciliation run outside the load transaction?
 10. A pipeline succeeds every run for three days while the source is down. Which check catches it?
 
----
-
 <a id="verification-record"></a>
-
 ## ✅ Verification Record
 
 | Area | Verification performed | Limitation |
@@ -635,10 +605,7 @@ A pipeline that runs successfully every fifteen minutes against a source that st
 
 Local checks used Python 3.12.3 with SQLite 3.45.1 on Ubuntu. Batch identifiers in the output are timestamps and will differ on every run. These identify the verification environment and are not a version recommendation.
 
----
-
 <a id="contributing"></a>
-
 ## 🤝 Contributing
 
 **Submission Guidelines:**
@@ -650,10 +617,7 @@ Local checks used Python 3.12.3 with SQLite 3.45.1 on Ubuntu. Batch identifiers 
 5. Report the actual output observed, including failure paths.
 6. Update the [section index](../README.md) when adding a guide.
 
----
-
 <a id="resources"></a>
-
 ## 📚 Resources
 
 | Area | Official References |
@@ -663,10 +627,7 @@ Local checks used Python 3.12.3 with SQLite 3.45.1 on Ubuntu. Batch identifiers 
 | 🐍 Python | [sqlite3](https://docs.python.org/3/library/sqlite3.html) · [datetime](https://docs.python.org/3/library/datetime.html) · [logging](https://docs.python.org/3/howto/logging.html) |
 | 🕐 Time | [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339) |
 
----
-
 <a id="see-also"></a>
-
 ## 🔗 Quick Links & Related Guides
 
 - [🗄️ Data Engineering Section Index](../README.md)
@@ -678,10 +639,7 @@ Local checks used Python 3.12.3 with SQLite 3.45.1 on Ubuntu. Batch identifiers 
 - [📊 Log Aggregation & Visibility](../../IncidentResponse/log_agg.md)
 - [📖 Repository Glossary](../../GLOSSARY.md)
 
----
-
 <a id="guide-details"></a>
-
 ## 📊 Guide Details
 
 | Item | Details |
@@ -710,6 +668,14 @@ Local checks used Python 3.12.3 with SQLite 3.45.1 on Ubuntu. Batch identifiers 
 ⭐ **Star the repository if you find it useful!** ⭐
 
 </div>
+
+## 📎 See Also
+
+- [Data Engineering Fundamentals](data_engineering_fundamentals.md)
+- [SQL & Data Modeling](sql_data_modeling.md)
+- [Backup, Replay & Disaster Recovery](../Phase3/data_recovery_replay.md)
+- [Data Governance, Lineage & Access](../Phase3/data_governance_lineage.md)
+- [Applied Cryptography](../../Cryptography/applied-crypto.md)
 
 ---
 

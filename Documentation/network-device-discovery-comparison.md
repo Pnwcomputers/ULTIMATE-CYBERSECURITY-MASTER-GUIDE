@@ -1,4 +1,4 @@
-# Network Device Discovery, Asset Tracking & Visibility Platform Comparison
+# 🚨 Network Device Discovery, Asset Tracking & Visibility Platform Comparison
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](README.md)
@@ -6,10 +6,17 @@
 
 _Last source review: 2026-11-24. Feature descriptions follow official project material; specific releases, licenses and integrations must be validated before deployment._
 
+**⚡ Jump to:** [Implementation Acceptance Checklist](#-implementation-acceptance-checklist)
+
 > [!CAUTION]
 > **Privacy & authorization.** Device presence, IP/MAC association, wireless client sightings and traffic history can reveal sensitive behavior. Inventory systems should monitor **authorized assets and network segments**, not track people. Require read-only credentials where feasible and apply access controls/retention. See [Legal Notice](../LEGAL.md).
 
-## What Problem Are You Trying to Solve?
+## 🎯 Purpose
+
+Compare tools for finding and tracking devices, and help readers pick a combination that fits their network.
+
+<a id="what-problem-are-you-trying-to-solve"></a>
+## 📌 What Problem Are You Trying To Solve?
 
 | Primary Question | Start With | Complement |
 |---|---|---|
@@ -21,7 +28,8 @@ _Last source review: 2026-11-24. Feature descriptions follow official project ma
 | Did a host produce a security incident? | [Wazuh](../IncidentResponse/SIEM/wazuh.md) or EDR | Endpoint event collection |
 | Does a packet pattern match a threat signature? | [Snort 3](../IncidentResponse/IDS%26IPS/snort.md) / Suricata | Proper capture feed, tuning & corroboration |
 
-## Reading Discovery Evidence
+<a id="reading-discovery-evidence"></a>
+## 🧾 Reading Discovery Evidence
 
 This conceptual map separates planned inventory, control-plane records, packet observations, radio sightings and endpoint events. Correlate them only within an authorized scope, and record source, time, location/segment and confidence. A blank source is a visibility gap, not proof that an asset is absent.
 
@@ -29,7 +37,8 @@ This conceptual map separates planned inventory, control-plane records, packet o
 
 *Conceptual diagram: each source reports a different slice of activity. Sensor placement, retention, permissions and device privacy features affect what can be concluded.*
 
-## Device & Network Tool Comparison
+<a id="device--network-tool-comparison"></a>
+## 🛠️ Device & Network Tool Comparison
 
 | Tool | Discovery / Evidence Type | VLAN/Site Scope | Strength | Limitation / Integration |
 |---|---|---|---|---|
@@ -56,7 +65,8 @@ This conceptual map separates planned inventory, control-plane records, packet o
 - For accountable asset identification, prefer **managed enrollment / 802.1X identity**, DHCP reservations, switch-port records, controller APIs and asset serials under access control.
 - Protect historical observations and sanitize anything shared publicly.
 
-## Picking a Stack for Your Environment
+<a id="picking-a-stack-for-your-environment"></a>
+## 🔀 Picking A Stack For Your Environment
 
 | Environment | Suggested Combination | Why |
 |---|---|---|
@@ -67,7 +77,8 @@ This conceptual map separates planned inventory, control-plane records, packet o
 | Multi-VLAN office | NetAlertX collectors/imports + switch/NAC + firewall policy | Routed view cannot magically see remote ARP MACs |
 | Proxmox/IDS training | Snort/Suricata/Zeek + Wireshark on mirror/TAP + inventory | Separate evidence for packets, signatures and identities |
 
-## Discovery Mode & Network Impact
+<a id="discovery-mode--network-impact"></a>
+## 🎯 Discovery Mode & Network Impact
 
 | Mode | Mechanism | Relative Operational Risk |
 |---|---|---|
@@ -80,7 +91,8 @@ This conceptual map separates planned inventory, control-plane records, packet o
 
 Use small subnets and a known scan window, measure load and stop for fragile IoT/industrial devices. More scanning is not always more accurate.
 
-## Wazuh Event Normalization & Change Response
+<a id="wazuh-event-normalization--change-response"></a>
+## 🚨 Wazuh Event Normalization & Change Response
 
 Recommended minimal event fields: `source`, `timestamp_utc`, `site`, `vlan`, `observed_asset_key`, `device_state`, `ip`, `source_confidence` and `corroboration`. Never send real client serials, identifying MACs or user names to a public example. Webhook/agent integration must be designed per tool's supported plugin/API version and tested as a separate workflow.
 
@@ -92,7 +104,8 @@ Recommended minimal event fields: `source`, `timestamp_utc`, `site`, `vlan`, `ob
 | Unauthorized service | Approved service inventory, host/firewall logs |
 | RF anomaly | Kismet/nzyme capture channel, AP/controller and Wireshark evidence |
 
-## Wireshark & Packet Source Reference
+<a id="wireshark--packet-source-reference"></a>
+## 🌐 Wireshark & Packet Source Reference
 
 | Question | Display Filter | Caveat |
 |---|---|---|
@@ -107,7 +120,8 @@ See [Wireshark Defensive Investigations](./wireshark-defensive-investigations.md
 
 If observations vanish at a physical link, verify the link medium, rated reach and transceiver match before attributing missing data to the discovery tool. See [Cable Selection & Signal Integrity](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md).
 
-## Implementation Acceptance Checklist
+<a id="implementation-acceptance-checklist"></a>
+## ✅ Implementation Acceptance Checklist
 
 1. Inventory network gateways, L2 VLANs, IP prefixes, DHCP authorities, controllers and management zones.
 2. Choose scan versus read-only import per segment; ensure consent and data minimization.

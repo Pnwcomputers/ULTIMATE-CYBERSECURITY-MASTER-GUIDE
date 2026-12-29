@@ -75,9 +75,27 @@ Text.
 [Master Index](../README.md)
 <!-- /section-footer -->
 """
-GUIDE = """# Guide
+GUIDE = """# 🧪 Guide
+
+**⚡ Jump to:** [Commands](#️-commands) · [Troubleshooting](#-troubleshooting)
+
+## 🎯 Purpose
+
+Text.
+
+## ⌨️ Commands
+
+### First
+
+Text.
+
+## 🩹 Troubleshooting
+
+Text.
 
 ## 📎 See Also
+
+- [Other](./other.md)
 
 ---
 
@@ -119,10 +137,56 @@ class SectionPageTests(unittest.TestCase):
 
 
 class GuideTests(unittest.TestCase):
-    def test_guide_rules(self):
+    def assertFlags(self, old, new, message, path="Area/guide.md"):
+        self.assertIn(old, GUIDE)
+        self.assertIn(message, "\n".join(text for _, text in layout.check(path, GUIDE.replace(old, new))))
+
+    def test_valid_guide_passes(self):
         self.assertEqual(layout.check("Area/guide.md", GUIDE), [])
-        self.assertIn("should be '📎 See Also'", str(layout.check("Area/guide.md", GUIDE.replace("📎 See Also", "See also"))))
-        self.assertIn("guide footer", str(layout.check("Area/guide.md", GUIDE.replace("guide-footer", "x"))))
+
+    def test_guide_rules(self):
+        self.assertFlags("# 🧪 Guide", "# Guide", "title needs an emoji")
+        self.assertFlags("# 🧪 Guide", "\n# 🧪 Guide", "must start with its '#' title")
+        self.assertFlags("## ⌨️ Commands", "# ⌨️ Commands", "one '#' title")
+        self.assertFlags("### First", "### First of All", "write 'Of' instead of 'of'")
+        self.assertFlags("### First", "### First and Last", "write '&' instead of 'and'")
+        self.assertFlags("### First", "#### First", "skips a heading level")
+        self.assertFlags("## 🎯 Purpose\n\nText.\n\n", "", "first heading must be")
+        self.assertFlags("## ⌨️ Commands", "## Commands", "needs an emoji")
+        self.assertFlags("## 🩹 Troubleshooting", "---\n\n## 🩹 Troubleshooting", "remove the rule")
+        self.assertFlags("**⚡ Jump to:** [Commands]", "**⚡ Jump to:** [Old]", "'Jump to' line")
+        self.assertFlags("📎 See Also", "See also", "should be '📎 See Also'")
+        self.assertFlags("---\n\n<!--", "## 🧭 Overview\n\n---\n\n<!--", "last heading must be")
+        self.assertFlags("guide-footer", "x", "guide footer")
+        self.assertFlags("Text.\n\n## 🩹", "Text.\n" * 300 + "\n## 🩹", "needs '📑 Table Of Contents'")
+
+    def test_literal_text_in_a_heading_keeps_its_case(self):
+        self.assertEqual(layout.check("Area/guide.md", GUIDE.replace("### First", "### Run `cp a to b`")), [])
+
+    def test_field_pages_put_the_working_part_first(self):
+        early = "## ⚙️ Function\n\nText.\n\n## ⌨️ Commands"
+        self.assertEqual(layout.check("Area/guide.md", GUIDE.replace("## ⌨️ Commands", early)), [])
+        self.assertFlags("## ⌨️ Commands", early, "go after the working part", "Checklists/guide.md")
+
+    def test_fix_jump(self):
+        line = GUIDE.split("\n")[2]
+        self.assertEqual(layout.fix_jump(GUIDE.replace(line, "**⚡ Jump to:** old")), GUIDE)
+        self.assertEqual(layout.fix_jump(GUIDE.replace(line + "\n\n", "")), GUIDE)
+        plain = GUIDE.replace("⌨️ Commands", "⌨️ Topic").replace("🩹 Troubleshooting", "🩹 Other")
+        self.assertNotIn("Jump to", layout.fix_jump(plain))
+
+    def test_descriptions_in_a_contents_list_are_kept(self):
+        page = GUIDE.replace("## ⌨️ Commands", "## 📑 Table Of Contents\n\n- [Commands](#️-commands): the daily ones\n"
+                             "- [Troubleshooting](#-troubleshooting)\n- [See Also](#-see-also)\n\n## ⌨️ Commands")
+        self.assertEqual(layout.check("Area/guide.md", page), [])
+        self.assertEqual(layout.fix_contents(page), page)
+
+    def test_repeated_headings_get_numbered_addresses(self):
+        lines = ["## 🧪 A", "### B", "### B"]
+        self.assertEqual(list(layout.addresses(lines).values()), ["-a", "b", "b-1"])
+
+    def test_the_main_readme_keeps_its_own_layout(self):
+        self.assertEqual(layout.check("README.md", "# Anything\n"), [])
 
     def test_forms_records_and_generated_pages_are_skipped(self):
         for path in ("Templates/report.md", "Repo-Reports/audits/old.md", "CHANGELOG.md", "Programming/script-index.md"):

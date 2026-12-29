@@ -115,7 +115,7 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 | **4. Deployment & Operations** | [Model Selection, Routing & Cost Management](model-routing-and-cost-management.md) | Local vs cloud selection, [top-down, bottom-up & hybrid orchestration](model-routing-and-cost-management.md#model-orchestration-patterns), privacy-safe fallback, quality benchmarks and cost per accepted task |
 | **4. Deployment & Operations** | [AI-Augmented Security Operations](ai-security-operations-workflows.md) | Complete authorized Wazuh-style intake → source-linked triage → evaluation → human approval → reporting → handoff workflow |
 
-### How to Apply the Handbook
+### How To Apply The Handbook
 
 1. **Choose an authorized use case.** Define assets, users, data classes, owner and acceptance criteria before connecting tools.
 2. **Build the context layer.** Register sources and create the smallest approved RAG or document-loading process that retrieves relevant evidence.
@@ -126,7 +126,7 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 
 **Suggested first lab:** follow [AI-Augmented Security Operations](ai-security-operations-workflows.md) with **synthetic** Wazuh events and a read-only triage identity. This connects all four stages without exposing production client data or giving a model unsupervised response powers.
 
-### Working Example: Build & Resume a Verifiable AI Project
+### Working Example: Build & Resume A Verifiable AI Project
 
 1. **Define the mission and permission boundaries:** Create `PROJECT.md` with assets in scope, authorized actions, exclusions and approval requirements.
 2. **Plan evidence-backed milestones:** Use `MILESTONES.md` to specify outputs, tests, owner and release gate. Work from the [milestone tutorial](milestones-and-acceptance-criteria.md).
@@ -166,7 +166,7 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 
 ## 🗂️ Resource Categories
 
-### 1. 🦞 Self-hosted AI Agent Frameworks
+### 1. 🦞 Self-Hosted AI Agent Frameworks
 
 **Purpose**: Deploy persistent AI agents on your own hardware that connect to messaging platforms, tools, and services.
 
@@ -199,7 +199,7 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 
 ---
 
-### 3. 📴 Offline & Air-gapped AI Deployment
+### 3. 📴 Offline & Air-Gapped AI Deployment
 
 **Purpose**: Run AI inference in environments where internet connectivity is restricted or prohibited - classified networks, air-gapped labs, sensitive client engagements.
 
@@ -278,7 +278,7 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 - Reference `use_cases.md` red team section for methodology, reporting, and tool reference
 - Use local Ollama models for sensitive engagement data (select them by the provider/model reference configured on your Gateway; aliases such as `@ollama` exist only if you configured them)
 
-### For Sensitive / Air-gapped Environments
+### For Sensitive / Air-Gapped Environments
 - Follow `offline-llm.md` for fully offline deployment
 - For an air-gapped setup, follow `offline-llm.md` to disable Ollama cloud features and verify the UI, telemetry, embeddings, tools, storage, backups, and network paths; a local inference backend alone does not prove that no data leaves the machine
 - Create a `homelab` agent for infrastructure management, following `agent_skill_config.md`

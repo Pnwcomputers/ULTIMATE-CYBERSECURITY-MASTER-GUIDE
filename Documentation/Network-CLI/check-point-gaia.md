@@ -1,4 +1,4 @@
-# Check Point Gaia CLI
+# ⌨️ Check Point Gaia CLI
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
@@ -6,14 +6,21 @@
 
 _Last reviewed: 2026-12-11_
 
-[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+**⚡ Jump to:** [Inspection Cheat Sheet](#️-inspection-cheat-sheet) · [Commands That Change State](#️-commands-that-change-state)
 
 > [!NOTE]
 > Documentation review of the R82 Gaia Administration Guide and R82 CLI Reference Guide, with a spot check of R81.20. Commands were read in those documents and were not executed on gateways. R82.10 and R82.20 guides were not opened. A second pass on 2026-12-12 used search-engine extracts of the vendor's guides and community site because the vendor site could not be opened directly.
 
+[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+
+## 🎯 Purpose
+
+Give inspection commands and a safe approach to configuration changes for Check Point gateways and management servers running Gaia.
+
 Scope: Check Point Security Gateways and Management Servers running Gaia. Security policy is authored on the Management Server and installed on gateways; the gateway CLI shows what is enforced and does not edit the rulebase.
 
-## Two Shells
+<a id="two-shells"></a>
+## ⌨️ Two Shells
 
 | Shell | Entered With | Used For |
 |---|---|---|
@@ -22,7 +29,8 @@ Scope: Check Point Security Gateways and Management Servers running Gaia. Securi
 
 Check Point describes Expert mode as protection against mistakes, not a security feature. Where a setting has a Clish command, running the Linux equivalent in Expert mode is not supported. A Clish command can be run from Expert mode with `clish -c "show version all"`.
 
-## Inspection Cheat Sheet
+<a id="inspection-cheat-sheet"></a>
+## ⌨️ Inspection Cheat Sheet
 
 Gaia Clish:
 
@@ -65,7 +73,8 @@ Expert mode:
 | `vpn tu tlist` | VPN tunnels |
 | `cpview` | Interactive live view of CPU, memory, traffic and blades |
 
-## Configuration Model & Change Control
+<a id="configuration-model--change-control"></a>
+## 🛡️ Configuration Model & Change Control
 
 Clish changes apply to the running system immediately. They survive a reboot only after `save config`. Scalable Platforms save automatically.
 
@@ -73,7 +82,8 @@ Only one administrator holds the read/write configuration lock at a time. The lo
 
 Security policy changes follow a different path: edit on the Management Server, publish, then install policy on the gateway.
 
-## Commands That Change State
+<a id="commands-that-change-state"></a>
+## ⌨️ Commands That Change State
 
 > [!CAUTION]
 > None of these belongs in a read-only review. `fw unloadlocal` leaves the gateway passing no traffic.
@@ -92,7 +102,8 @@ Security policy changes follow a different path: edit on the Management Server, 
 | `fw tab -t TABLE -x` | Deletes the contents of a kernel table |
 | `reboot`, `halt` | Restarts or powers off |
 
-## Capturing With fw monitor
+<a id="capturing-with-fw-monitor"></a>
+## 🚨 Capturing With fw Monitor
 
 `fw monitor` captures inside the firewall's inspection chain, which shows whether a packet was accepted, translated or dropped between interfaces. The R82 guide adds cautions:
 
@@ -103,26 +114,30 @@ Security policy changes follow a different path: edit on the Management Server, 
 
 A capture is an active diagnostic on a production gateway. Get approval, bound it tightly, and prefer `cpview`, logs and counters first.
 
-## Backup & Rollback
+<a id="backup--rollback"></a>
+## ♻️ Backup & Rollback
 
 - `add backup local` creates a Gaia backup; `show backups` lists them. Copy backups off the appliance.
 - Snapshots capture the whole system image. Export them, and do not rename an exported snapshot file, because a renamed image cannot be reverted to.
 - `save configuration NAME` writes the Gaia configuration as a script that can be reviewed and compared offline.
 - After reverting a gateway snapshot, plan to reinstall policy from the Management Server.
 
-## Automation
+<a id="automation"></a>
+## 🤖 Automation
 
 - The Management API and its `mgmt_cli` client work against the Management Server and are the supported way to read rulebases and objects.
 - The Gaia API covers operating-system settings and can be reached through the Management Server as a proxy. The proxy needs the Run One Time Script permission, which is far more than a read-only role, and it is not supported for Scalable Platform Security Groups.
 - Use a read-only API administrator for collection.
 
-## Pitfalls
+<a id="pitfalls"></a>
+## 🚫 Pitfalls
 
 - Forgetting `save config` loses Clish changes at the next reboot. `show config-state` tells you.
 - A zero or missing counter can mean the traffic is accelerated and bypassing the path you are looking at. Check `fwaccel stat` before concluding a rule is unused.
 - The rulebase and NAT rules are not displayed by a gateway `show` command; read them on the Management Server.
 
-## Not Verified
+<a id="not-verified"></a>
+## ⚠️ Not Verified
 
 - `cphaprob stat` as a literal command (the documented syntax is `cphaprob state`).
 - `fw ctl zdebug` does not appear in the R82 CLI Reference. Its description here comes from the R82 kernel-debug documentation and the vendor's community site.

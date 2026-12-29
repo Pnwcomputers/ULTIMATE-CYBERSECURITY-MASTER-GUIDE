@@ -70,7 +70,7 @@ As the entry point into the Tradecraft/ folder, or when looking up which file co
 
 ---
 
-### Defensive reading workflow
+### Defensive Reading Workflow
 
 ```mermaid
 flowchart LR

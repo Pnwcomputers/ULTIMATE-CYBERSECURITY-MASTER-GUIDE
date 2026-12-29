@@ -16,51 +16,49 @@
 _Last reviewed: 2026-09-11. Local lab executed on Python 3.12.14 and SQLite 3.53.1 where used. The
 Verification Record limits the claim to the checks performed._
 
-Terms are defined at first use; see also the repository [Glossary](../../GLOSSARY.md).
-
-
----
-
-<a id="purpose"></a>
-
-## 🎯 Purpose, Function & Goal
-
-**Purpose:** Make recovery an exercised procedure with an explicit data boundary, rather than a belief that
-backups probably exist.
-
-**Function:** Distinguish backups, replicas, snapshots, replay logs, and derived data. Set recovery
-objectives, record recovery bundles, restore in isolation, replay safely, and validate before cutover.
-
-**Goal:** Prove which state can be restored, which changes can be replayed, what loss remains, and how long a
-realistic recovery takes.
-
-**When to use:** Designing backup policy, recovering a failed pipeline, rebuilding corrupted outputs, or
-preparing for source loss or a compromised environment.
-
 **Prerequisites:** [Storage & File Formats](../Phase2/data_storage_file_formats.md), [Streaming &
 CDC](../Phase2/streaming_cdc.md), and [Data Governance, Lineage & Access](./data_governance_lineage.md).
 
----
+<a id="purpose"></a>
+<a id="-purpose-function--goal"></a>
+## 🎯 Purpose
+
+Make recovery an exercised procedure with an explicit data boundary, rather than a belief that
+backups probably exist.
+
+Terms are defined at first use; see also the repository [Glossary](../../GLOSSARY.md).
+
+## ⚙️ Function
+
+Distinguish backups, replicas, snapshots, replay logs, and derived data. Set recovery
+objectives, record recovery bundles, restore in isolation, replay safely, and validate before cutover.
+
+## 🏆 Goal
+
+Prove which state can be restored, which changes can be replayed, what loss remains, and how long a
+realistic recovery takes.
+
+## 📋 When To Use
+
+Designing backup policy, recovering a failed pipeline, rebuilding corrupted outputs, or
+preparing for source loss or a compromised environment.
 
 <a id="contents"></a>
-
 ## 📑 Table Of Contents
 
-- [🗄️ 1. Backup Is Not Replication](#copies)
-- [🎯 2. Recovery Objectives & Measurement](#objectives)
-- [📦 3. Define a Recovery Bundle](#bundle)
-- [🧯 4. Restore in Isolation](#restore)
-- [♻️ 5. Replay Boundaries & Deduplication](#replay)
-- [🏗️ 6. Rebuild Derived Data](#derived)
-- [🔀 7. Cutover, Failback & Drills](#cutover)
-- [🧪 8. Lab: Backup, Restore & Replay](#lab)
-- [✅ Verification Record & Self-Check](#verification)
-- [Contributing & Related Guides](#related)
-
----
+- [1. Backup Is Not Replication](#️-1-backup-is-not-replication)
+- [2. Recovery Objectives & Measurement](#-2-recovery-objectives--measurement)
+- [3. Define A Recovery Bundle](#-3-define-a-recovery-bundle)
+- [4. Restore In Isolation](#-4-restore-in-isolation)
+- [5. Replay Boundaries & Deduplication](#️-5-replay-boundaries--deduplication)
+- [6. Rebuild Derived Data](#️-6-rebuild-derived-data)
+- [7. Cutover, Failback & Drills](#-7-cutover-failback--drills)
+- [8. Lab: Backup, Restore & Replay](#-8-lab-backup-restore--replay)
+- [Verification Record & Self-Check](#-verification-record--self-check)
+- [Contributing & Related Guides](#-contributing--related-guides)
+- [See Also](#-see-also)
 
 <a id="copies"></a>
-
 ## 🗄️ 1. Backup Is Not Replication
 
 | Mechanism | Primary use | Recovery limitation |
@@ -79,10 +77,7 @@ Versioned object storage or snapshots can contribute to recovery, but confirm re
 encryption keys, and restore behavior. A mechanism's name does not establish that it survives the incident
 being planned for.
 
----
-
 <a id="objectives"></a>
-
 ## 🎯 2. Recovery Objectives & Measurement
 
 ![Backup recovery example timeline distinguishing a trusted backup, retained change history, service failure and later validated recovery with distinct RPO and RTO](../../assets/diagrams/recovery-point-rpo-rto-replay-timeline.svg)
@@ -114,11 +109,8 @@ For illustration only: a backup at 10:00 with verified changes through 10:12 can
 the backup alone. At a 10:15 failure, the recoverable gap may be three minutes if the journal is complete and
 replay succeeds. Without that evidence, do not promise the three-minute result.
 
----
-
 <a id="bundle"></a>
-
-## 📦 3. Define a Recovery Bundle
+## 📦 3. Define A Recovery Bundle
 
 A recovery bundle must include more than data bytes.
 
@@ -146,11 +138,8 @@ backup](https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup
 Other systems require their own documented consistent-backup procedure. Do not apply this SQLite example
 directly to a running server database, a replicated log, or an object-store table.
 
----
-
 <a id="restore"></a>
-
-## 🧯 4. Restore in Isolation
+## 🧯 4. Restore In Isolation
 
 1. Declare the recovery scope and prevent competing writers or publishers.
 2. Preserve the failed state and relevant evidence where needed.
@@ -170,10 +159,7 @@ Never test restore by overwriting the only good production copy. The lab preserv
 and creates a separate restored database. Its checksum detects a byte change relative to the known digest, not
 the trustworthiness of an attacker-controlled manifest.
 
----
-
 <a id="replay"></a>
-
 ## ♻️ 5. Replay Boundaries & Deduplication
 
 Replay requires an inclusive/exclusive boundary, a stable identity, and a known destination behavior.
@@ -202,10 +188,7 @@ completeness.
 Disable or independently deduplicate external effects during replay. Rebuilding a table should not resend
 every historical notification or repeat a billing action.
 
----
-
 <a id="derived"></a>
-
 ## 🏗️ 6. Rebuild Derived Data
 
 A dataset is rebuildable only if all required inputs and interpretation rules survive. Raw rows alone may be
@@ -228,10 +211,7 @@ The lab rebuilds a disposable SQL aggregate from recovered active rows and check
 simple aggregation has no external reference data. It does not prove that a larger business report is
 reproducible.
 
----
-
 <a id="cutover"></a>
-
 ## 🔀 7. Cutover, Failback & Drills
 
 Cutover changes which system consumers trust. Prevent split ownership: fence old writers, coordinate
@@ -258,10 +238,7 @@ Track the actual recovery point and measured recovery time from representative e
 assumptions into assigned fixes. Link operational triggers to [Pipeline Observability &
 Reliability](./pipeline_observability.md).
 
----
-
 <a id="lab"></a>
-
 ## 🧪 8. Lab: Backup, Restore & Replay
 
 Create a consistent SQLite backup at sequence 2, apply additional live changes, restore to another file,
@@ -396,10 +373,7 @@ On Windows, run `py -3 recovery_lab.py` if the Python launcher is installed. Thi
 PASS: online backup; isolated restore; integrity check; replay through seq=5; rerun unchanged; delete preserved; derived total=15; gap/corruption detected
 ```
 
----
-
 <a id="verification"></a>
-
 ## ✅ Verification Record & Self-Check
 
 | Check | Result |
@@ -421,10 +395,7 @@ pass before cutover?
 The journal is a fixed in-memory fixture supplied by the script. The lab does not demonstrate durable remote
 log shipping or protection against loss of that history.
 
----
-
 <a id="related"></a>
-
 ## 🤝 Contributing & Related Guides
 
 For corrections, provide a synthetic reproducer, runtime versions, expected behavior, and actual results.
@@ -441,6 +412,14 @@ Update verification claims only for checks performed. Keep secrets and customer 
 
 [⬆ Back to Contents](#contents) | [⬅️ Master Index](../../README.md) | [🎯 Role
 Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+## 📎 See Also
+
+- [Data Storage & File Formats](../Phase2/data_storage_file_formats.md)
+- [Streaming & Change Data Capture](../Phase2/streaming_cdc.md)
+- [Data Governance, Lineage & Access](data_governance_lineage.md)
+- [Pipeline Observability & Reliability](pipeline_observability.md)
+- [Pipeline Testing & CI/CD](pipeline_testing_cicd.md)
 
 ---
 

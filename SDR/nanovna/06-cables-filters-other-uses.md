@@ -1,6 +1,6 @@
-<a id="top"></a>
+# 🔌 06 — Cables, Filters & Other Measurements
 
-# 🔌 06 — Cables, Filters, and Other Measurements
+<a id="top"></a>
 
 <div align="center">
 
@@ -14,7 +14,7 @@
 
 </div>
 
----
+**⚡ Jump to:** [6.4 Filters, Duplexers & Cavities](#-64-filters-duplexers--cavities)
 
 [← NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
@@ -35,26 +35,22 @@ Characterize the measured RF path with its setup and limitations documented.
 - Checking coax, connectors, attenuators, or filters.
 - Investigating a cable fault or building a baseline library.
 
----
-
 ## 📑 Table Of Contents
 
-- [6.1 TDR — Time Domain Reflectometry](#61-tdr--time-domain-reflectometry)
-- [6.2 Measuring an unknown cable's velocity factor and length](#62-measuring-an-unknown-cables-velocity-factor-and-length)
-- [6.3 Measuring cable loss](#63-measuring-cable-loss)
-- [6.4 Filters, duplexers, and cavities](#64-filters-duplexers-and-cavities)
-- [6.5 Measuring components](#65-measuring-components)
-- [6.6 Antenna-to-antenna coupling and isolation](#66-antenna-to-antenna-coupling-and-isolation)
-- [6.7 Shielding and enclosure effectiveness](#67-shielding-and-enclosure-effectiveness)
-- [6.8 Checking connectors and adapters](#68-checking-connectors-and-adapters)
-- [6.9 Verifying attenuators and dummy loads](#69-verifying-attenuators-and-dummy-loads)
-- [6.10 Building a service baseline library](#610-building-a-service-baseline-library)
+- [6.1 TDR — Time Domain Reflectometry](#️-61-tdr--time-domain-reflectometry)
+- [6.2 Measuring An Unknown Cable's Velocity Factor & Length](#-62-measuring-an-unknown-cables-velocity-factor--length)
+- [6.3 Measuring Cable Loss](#-63-measuring-cable-loss)
+- [6.4 Filters, Duplexers & Cavities](#-64-filters-duplexers--cavities)
+- [6.5 Measuring Components](#-65-measuring-components)
+- [6.6 Antenna-to-Antenna Coupling & Isolation](#-66-antenna-to-antenna-coupling--isolation)
+- [6.7 Shielding & Enclosure Effectiveness](#️-67-shielding--enclosure-effectiveness)
+- [6.8 Checking Connectors & Adapters](#-68-checking-connectors--adapters)
+- [6.9 Verifying Attenuators & Dummy Loads](#-69-verifying-attenuators--dummy-loads)
+- [6.10 Building A Service Baseline Library](#️-610-building-a-service-baseline-library)
+- [See Also](#-see-also)
 
----
-
----
-
-## 6.1 TDR — Time Domain Reflectometry
+<a id="61-tdr--time-domain-reflectometry"></a>
+## 🖥️ 6.1 TDR — Time Domain Reflectometry
 
 The NanoVNA transforms a swept-frequency S11 measurement into a time-domain
 response. The delay to a reflection represents travel from the calibration
@@ -82,7 +78,7 @@ Wider span generally improves distance resolution. With a fixed point count,
 widening the span also increases the frequency step and shortens the
 unambiguous distance.
 
-### Velocity factors
+### Velocity Factors
 
 | Cable | VF |
 |---|---|
@@ -109,7 +105,7 @@ Wrong VF = proportionally wrong distance. If you don't know it, measure it
 > of 100. Verify once against a cable of known length before trusting any fault
 > distance.
 
-### What TDR resolution you actually get
+### What TDR Resolution You Actually Get
 
 The transform is synthesized from the frequency sweep, so the sweep sets the
 limits. For a sweep of bandwidth **B** with uniform step **Δf**:
@@ -139,7 +135,7 @@ The nominal resolution is an estimate. Transform mode and window settings
 change the actual width of a reflection, and attenuation can hide events within
 the unambiguous range. [Keysight transform resolution and range](https://helpfiles.keysight.com/csg/e5072a/measurement_with_options/time_domain_analysis/transformation_to_time_domain.htm)
 
-### If your display gives time rather than distance
+### If Your Display Gives Time Rather Than Distance
 
 ```
 one-way distance = VF × c × (round-trip time) / 2      c ≈ 299,792,458 m/s
@@ -154,7 +150,7 @@ Note also that polarity interpretation depends on the transform mode: a real
 low-pass **step** plot gives a positive step for an open and a negative step for
 a short. Bandpass magnitude modes do not preserve that simple polarity reading.
 
-### Reading TDR results
+### Reading TDR Results
 
 | Pattern | Meaning |
 |---|---|
@@ -166,7 +162,7 @@ a short. Bandpass magnitude modes do not preserve that simple polarity reading.
 | Negative step mid-run (signed low-pass step) | Impedance decreases at the event |
 | Multiple decaying spikes | Multiple reflections bouncing between two discontinuities |
 
-### Practical use
+### Practical Use
 
 - **Find a fault without climbing.** See the worked example in
   [04](04-antenna-testing.md) §4.7.
@@ -174,7 +170,7 @@ a short. Bandpass magnitude modes do not preserve that simple polarity reading.
 - **Locate a buried or in-wall splice.**
 - **Confirm a repair** — sweep before and after.
 
-### LOW PASS IMPULSE vs LOW PASS STEP
+### Low PASS IMPULSE vs Low PASS Step
 
 - **IMPULSE** — sharp spikes at each discontinuity. Best for locating faults.
 - **STEP** — shows impedance as a step profile along the cable. Better for
@@ -183,13 +179,12 @@ a short. Bandpass magnitude modes do not preserve that simple polarity reading.
 
 Use IMPULSE to find it, STEP to characterize it.
 
----
-
-## 6.2 Measuring an unknown cable's velocity factor and length
+<a id="62-measuring-an-unknown-cables-velocity-factor-and-length"></a>
+## 📡 6.2 Measuring An Unknown Cable's Velocity Factor & Length
 
 If you know either the length or the VF, you can find the other.
 
-### Method — quarter-wave resonance
+### Method — Quarter-Wave Resonance
 
 1. Leave the far end of the cable **open**.
 2. Calibrate CH0 with the cable **not** attached.
@@ -221,11 +216,10 @@ L = (75 × 0.85) / 8.9 = 7.16 m
 Subsequent dips appear at odd multiples (3×, 5×…) of f₁. Use a higher-order dip
 for better precision on long cables.
 
----
+<a id="63-measuring-cable-loss"></a>
+## 🔌 6.3 Measuring Cable Loss
 
-## 6.3 Measuring cable loss
-
-### Method 1 — Short the far end (one connection, most convenient)
+### Method 1 — Short The Far End (One Connection, Most Convenient)
 
 1. Calibrate CH0 at the near end of the cable.
 2. **Short** the far end.
@@ -237,7 +231,7 @@ Example: shorted 30 m of RG-58 reads −9.4 dB at 146 MHz → **4.7 dB one-way
 loss.** Manufacturer spec for RG-58 at 150 MHz is roughly 4.5 dB/30 m — cable is
 healthy.
 
-### Method 2 — S21 through measurement (more accurate)
+### Method 2 — S21 Through Measurement (More Accurate)
 
 1. Calibrate CH0→CH1 with a THRU.
 2. Insert the cable between CH0 and CH1.
@@ -245,7 +239,7 @@ healthy.
 
 Requires access to both ends.
 
-### Typical loss reference (dB per 30 m / 100 ft)
+### Typical Loss Reference (dB Per 30 m / 100 ft)
 
 | Cable | 10 MHz | 150 MHz | 450 MHz | 900 MHz |
 |---|---|---|---|---|
@@ -261,9 +255,8 @@ LMR-400 150/450/900 MHz values follow the Times Microwave typical-attenuation fi
 **A cable measuring more than about 1 dB worse than spec is degraded** — water
 ingress, oxidized shield, or damaged dielectric. Replace it.
 
----
-
-## 6.4 Filters, duplexers, and cavities
+<a id="64-filters-duplexers-and-cavities"></a>
+## 🌐 6.4 Filters, Duplexers & Cavities
 
 This is S21 territory — you need both ports.
 
@@ -278,7 +271,7 @@ This is S21 territory — you need both ports.
 4. Connect filter in: CH0 → filter → CH1
 ```
 
-### What to measure
+### What To Measure
 
 | Metric | Where to read it | Typical target |
 |---|---|---|
@@ -289,7 +282,7 @@ This is S21 territory — you need both ports.
 | **Input return loss** | S11 / SWR in the passband | > 15 dB (S11 < −15 dB) |
 | **Group delay flatness** | S21 DELAY across the passband | Application-dependent |
 
-### Dynamic range limit
+### Dynamic Range Limit
 
 The NanoVNA's noise floor limits how deep a rejection you can measure:
 
@@ -305,7 +298,7 @@ keep the ports separated, and avoid coiling CH0 and CH1 cables together** —
 direct coupling between the cables sets a practical floor that's often worse than
 the instrument's.
 
-### Tuning a duplexer or cavity
+### Tuning A Duplexer Or Cavity
 
 1. Set up the S21 sweep across both the pass and reject frequencies.
 2. Terminate the unused port of the duplexer in 50 Ω. **Always.** An unterminated
@@ -319,9 +312,8 @@ the instrument's.
 This is a job that traditionally required a service monitor. A NanoVNA-H4 does it
 well enough for commercial repeater work at VHF/UHF.
 
----
-
-## 6.5 Measuring components
+<a id="65-measuring-components"></a>
+## 🔌 6.5 Measuring Components
 
 ### Inductors
 
@@ -353,7 +345,8 @@ over. Below SRF it's a capacitor, above it's an inductor.
 Uses: matching crystals for ladder filters, checking pull range, identifying
 unmarked crystals.
 
-### Splitters, combiners, diplexers, and duplexers
+<a id="splitters-combiners-diplexers-and-duplexers"></a>
+### Splitters, Combiners, Diplexers & Duplexers
 
 **Terminate every unused RF port in its specified impedance. Every time.**
 
@@ -366,7 +359,8 @@ Measure each path separately, and **write down which port was driven and which
 ports were terminated.** A splitter measurement without that note is not
 reproducible and not worth archiving.
 
-### Active devices and amplifiers
+<a id="active-devices-and-amplifiers"></a>
+### Active Devices & Amplifiers
 
 Do not connect an unknown powered amplifier to a NanoVNA as a casual experiment.
 Doing it safely requires all of:
@@ -381,14 +375,13 @@ Get those wrong and you destroy the instrument in the time it takes to key the
 supply. This is not beginner territory; the exercises in this guide are all
 passive and unpowered for that reason.
 
-### Ferrite characterization
+### Ferrite Characterization
 
 Wind a few turns on a core, measure the impedance versus frequency. Tells you the
 material's useful range — invaluable when you have a bin of unmarked toroids.
 
----
-
-## 6.6 Antenna-to-antenna coupling and isolation
+<a id="66-antenna-to-antenna-coupling-and-isolation"></a>
+## 📡 6.6 Antenna-to-Antenna Coupling & Isolation
 
 Put one antenna on CH0 and another on CH1 and sweep S21.
 
@@ -408,9 +401,8 @@ Put one antenna on CH0 and another on CH1 and sweep S21.
 environment will dominate. Do it outdoors, elevated, with as much separation as
 practical, and treat the numbers as comparative.
 
----
-
-## 6.7 Shielding and enclosure effectiveness
+<a id="67-shielding-and-enclosure-effectiveness"></a>
+## 🖨️ 6.7 Shielding & Enclosure Effectiveness
 
 A practical security/EMC application:
 
@@ -427,9 +419,8 @@ antenna along the seams and watch S21.
 Limited by the NanoVNA's dynamic range, so it will characterize a 30 dB enclosure
 well and tell you very little about a 100 dB one.
 
----
-
-## 6.8 Checking connectors and adapters
+<a id="68-checking-connectors-and-adapters"></a>
+## 🔌 6.8 Checking Connectors & Adapters
 
 Cheap adapters are frequently terrible above a few hundred MHz.
 
@@ -442,9 +433,8 @@ Cheap adapters are frequently terrible above a few hundred MHz.
 Do this once with a bag of adapters and you'll throw several away. Label the good
 ones and keep them in the calibration-quality bag.
 
----
-
-## 6.9 Verifying attenuators and dummy loads
+<a id="69-verifying-attenuators-and-dummy-loads"></a>
+## ✅ 6.9 Verifying Attenuators & Dummy Loads
 
 **Attenuators:** S21 measurement. A 10 dB pad should read −10 dB flat across your
 band. Check both the value *and* the flatness — cheap pads often roll off at UHF.
@@ -454,9 +444,8 @@ stays better than 25 dB return loss (S11 below −25 dB) everywhere. Many inexpe
 fine at HF and turn into something else entirely above 200 MHz. Worth knowing
 before you trust one for a tuning session.
 
----
-
-## 6.10 Building a service baseline library
+<a id="610-building-a-service-baseline-library"></a>
+## 🛠️ 6.10 Building A Service Baseline Library
 
 The highest-leverage habit with this instrument:
 
@@ -488,6 +477,14 @@ speculation, and beats a customer's description of the symptom.
 [↑ Back to Top](#top) · [NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 </div>
+
+## 📎 See Also
+
+- [04 — Antenna Testing & Diagnostics](04-antenna-testing.md)
+- [05 — Antenna Tuning & Matching](05-antenna-tuning.md)
+- [07 — Quick Reference Card](07-quick-reference.md)
+- [02 — RF Fundamentals & Display Formats](02-rf-fundamentals.md)
+- [10 — Antenna Types & Special Cases](10-antenna-types-and-special-cases.md)
 
 ---
 

@@ -1,16 +1,19 @@
-
-# Chapter 4: Timing and Power Analysis Attacks
+# 📈 Chapter 4: Timing & Power Analysis Attacks
 
 ## 🎯 Purpose
+
 Explain how timing, power, electromagnetic, and other physical observations can reveal information about device behavior, and how to evaluate leakage claims carefully.
 
 ## ⚙️ Function
+
 Introduces timing side channels, simple power analysis, differential power analysis (DPA), correlation power analysis (CPA), common measurement limits, and defensive review.
 
 ## 🏆 Goal
+
 Help assess whether an authorized implementation leaks sensitive information and produce evidence that supports practical remediation.
 
 ## 📋 When To Use
+
 - Reviewing cryptographic implementations on owned or explicitly authorized development hardware
 - Learning how physical leakage differs from functional output
 - Assessing the limits of timing and power-analysis claims
@@ -20,7 +23,7 @@ Help assess whether an authorized implementation leaks sensitive information and
 
 ---
 
-### Introduction to Side-Channel Analysis
+### Introduction To Side-Channel Analysis
 
 Side-channel analysis studies unintended information in physical or microarchitectural observations such as execution time, power consumption, electromagnetic emissions, or acoustic signals. These observations can depend on secret data, but measurement noise, device design, software, and available inputs affect whether a useful inference is possible.
 
@@ -70,13 +73,14 @@ Power measurements can reflect circuit activity, but there is no universal propo
   <img src="../assets/diagrams/spa-square-and-multiply-trace.svg" alt="Synthetic SPA trace of left-to-right square-and-multiply for exponent bits 1 0 1 1 0 1: every bit starts with a square (S) and bits equal to 1 add a longer, higher multiply (M). Real traces depend on the implementation and measurement setup; constant-time code removes the pattern." width="600"/>
 </p>
 
-#### SPA on RSA
+#### SPA On RSA
 
 Some modular exponentiation implementations perform distinguishable operations depending on exponent bits. A sufficiently informative trace may reveal operation structure, but the waveform must be interpreted against the exact implementation and acquisition setup. It does not automatically expose key bits.
 
 A CSV plot is a visualization of exported samples, not a calibrated power measurement unless the probe, shunt, gain, and acquisition path are calibrated. Label the axis in the actual exported unit, such as ADC counts or volts, and record its provenance.
 
-### Differential and Correlation Power Analysis
+<a id="differential-and-correlation-power-analysis"></a>
+### Differential & Correlation Power Analysis
 
 Differential power analysis (DPA) and correlation power analysis (CPA) are related statistical side-channel methods, but they are not interchangeable names for one algorithm.
 
@@ -85,7 +89,8 @@ Differential power analysis (DPA) and correlation power analysis (CPA) are relat
 
 An AES analysis that uses Pearson correlation against a Hamming-weight prediction is CPA. In either approach, the analysis depends on the leakage model, input data, trace alignment, acquisition quality, implementation, and countermeasures. A high peak alone is not proof of a correct key guess; confirm against known test vectors or an independent validation path on an authorized target.
 
-#### Trace Counts and Evidence
+<a id="trace-counts-and-evidence"></a>
+#### Trace Counts & Evidence
 
 There is no reliable universal minimum trace count for AES, RSA, or a particular masking order. Requirements vary with the device, implementation, leakage strength, signal-to-noise ratio, measurement setup, alignment, chosen inputs, statistical method, and countermeasures. Published results for one device should not be presented as a general threshold.
 
@@ -95,6 +100,7 @@ For an evaluation report, document the number and source of traces, acquisition 
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [EUCLEAK / YubiKey 2024 Case Study](../CaseStudies/hardware/eucleak-yubikey-2024.md) - Real-world EM leakage and affected-implementation boundaries
 - [Chapter5.md](Chapter5.md) - Practical power analysis: hands-on measurement setup, trace acquisition, and TVLA analysis
 - [Chapter2.md](Chapter2.md) - Electrical fundamentals: shunt resistor measurement and oscilloscope techniques for trace collection

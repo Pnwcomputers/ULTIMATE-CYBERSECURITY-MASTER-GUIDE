@@ -12,47 +12,44 @@
 
 </div>
 
----
-
 **SIEM and safety:** [Wazuh honeypot reporting](./wazuh-honeypot-integration.md) documents the need to verify Dionaea's selected log handler/output before ingestion. Quarantine captured binaries; do not run them. For dedicated VM isolation, see [Proxmox Honeynet](./proxmox-vm-honeynet.md).
 
 **SIEM caution:** [Honeypot → Wazuh reporting](./wazuh-honeypot-integration.md) requires confirming Dionaea's configured log handler and field schema before ingestion. Preserve captured samples in quarantine; never execute them on your analysis/production network. See [Proxmox decoy isolation](./proxmox-vm-honeynet.md).
 
 ## 🎯 Purpose
+
 Guide for deploying [Dionaea](https://github.com/DinoTools/dionaea), a low-interaction honeypot purpose-built to capture the actual malware **payloads** dropped by automated exploit attempts against network services (SMB, FTP, MySQL, TFTP, MQTT, and more) — not just a record that someone connected.
 
 ## ⚙️ Function
+
 Covers the officially-recommended Docker deployment path, the from-source build alternative and its considerably longer dependency list, port planning, and where captured samples land for later analysis.
 
 ## 🏆 Goal
+
 Get Dionaea capturing real exploit payloads reliably, with the Docker path so the honeypot's own dependency complexity doesn't become the thing you're troubleshooting.
 
 ## 📋 When To Use
+
 - You want actual malware **samples**, not just connection metadata — a natural complement to [OpenCanary](./opencanary.md) or [Cowrie](./cowrie.md)
 - Studying what's actively being dropped against exposed SMB/database/file-transfer services on the internet
 - Building a small malware collection pipeline for research (with all the handling caution that implies)
-
----
 
 ## 📑 Table Of Contents
 
 - [Dionaea vs. Connection-Logging Honeypots](#-dionaea-vs-connection-logging-honeypots)
 - [Deployment Workflow](#-deployment-workflow)
-- [Installation — Docker (recommended)](#-installation--docker-recommended)
-- [Installation — From Source (alternative)](#️-installation--from-source-alternative)
+- [Installation — Docker (Recommended)](#-installation--docker-recommended)
+- [Installation — From Source (Alternative)](#️-installation--from-source-alternative)
 - [Ports & Services](#-ports--services)
 - [Where Captured Samples Land](#-where-captured-samples-land)
 - [Common Gotchas](#-common-gotchas)
-- [⚠️ Security Notes](#️-security-notes)
+- [Security Notes](#️-security-notes)
 - [Resources](#-resources)
-
----
+- [See Also](#-see-also)
 
 ## 🎯 Dionaea vs. Connection-Logging Honeypots
 
 OpenCanary tells you someone tried FTP/SMB/MySQL credentials against a fake service. Dionaea goes a step further for the services it emulates: it's specifically designed to let an automated exploit attempt **complete** far enough that the attacker's tooling delivers its actual payload — a malware binary, a worm, a dropper — which Dionaea then captures to disk for analysis. This makes it the honeypot of choice when the question is "what's actually being distributed," not just "who's scanning."
-
----
 
 ## 🚀 Deployment Workflow
 
@@ -82,9 +79,7 @@ OpenCanary tells you someone tried FTP/SMB/MySQL credentials against a fake serv
    └─> Treat everything captured as live malware (see Security Notes).
 ```
 
----
-
-## 🐳 Installation — Docker (recommended)
+## 🐳 Installation — Docker (Recommended)
 
 Dionaea's own documentation points to the official Docker image for most users rather than the from-source build — it sidesteps a lengthy native-dependency list entirely.
 
@@ -135,9 +130,7 @@ conf/your-ihandler.yaml   -> /opt/dionaea/etc/dionaea/ihandlers-enabled/
 
 Available image tags: `latest` (the latest tagged release), `x.y.z` (pinned version), `edge` (built on every push to default branch), `nightly` (built every night). Check each tag's push date on Docker Hub before choosing: at review time (2026-11) Docker Hub showed the `latest` tag (= `0.11.0`) as last updated in November 2020 and `edge` in February 2021, while only the rolling `nightly` build had recent pushes. The image documentation recommends persisting `/opt/dionaea/etc`, `/opt/dionaea/var/lib` and `/opt/dionaea/var/log`.
 
----
-
-## 🛠️ Installation — From Source (alternative)
+## 🛠️ Installation — From Source (Alternative)
 
 Only worth doing if you need to modify Dionaea itself, or Docker genuinely isn't an option on your platform. The dependency list is long — expect this to take real troubleshooting time compared to the Docker path:
 
@@ -163,8 +156,6 @@ This package list is the one in upstream's installation guide, which targets **U
 
 The installed honeypot lands in `/opt/dionaea`. There is no current official Debian/Ubuntu package — third-party packages exist but the project explicitly cannot vouch for their freshness or vet them; verify you're getting a current version if you go that route.
 
----
-
 ## 🔌 Ports & Services
 
 Dionaea's default footprint spans a wide range of commonly-attacked services:
@@ -187,8 +178,6 @@ Dionaea's default footprint spans a wide range of commonly-attacked services:
 
 Confirm none of these conflict with anything else the host needs before deploying — a wide port footprint is the point, but only if nothing legitimate is competing for the same ports.
 
----
-
 ## 📦 Where Captured Samples Land
 
 The configured [incident handlers](https://dionaea.readthedocs.io/en/latest/ihandler/index.html) determine which records or samples are written. Inspect the source-build data path or the mounted Docker volume for the files expected by your configuration. Follow the [Digital Forensics evidence guidance](../Digital-Forensics/README.md) for captured files.
@@ -196,8 +185,6 @@ The configured [incident handlers](https://dionaea.readthedocs.io/en/latest/ihan
 ![A Dionaea observation can produce an event record for monitoring and a separate captured file for restricted evidence storage.](../../assets/diagrams/dionaea-event-and-sample-boundaries.svg)
 
 *Conceptual evidence flow. Keep captured files out of routine alert forwarding and retain the case reference needed to correlate the file with its event.*
-
----
 
 ## 🩹 Common Gotchas
 
@@ -207,8 +194,6 @@ The configured [incident handlers](https://dionaea.readthedocs.io/en/latest/ihan
 | No connections logged at all | A port conflict silently prevented Dionaea from binding a service, or a firewall is blocking inbound | Check the container/process actually bound each expected port; check host firewall rules |
 | Old, possibly-stale third-party package installed instead of the current version | No official Debian/Ubuntu package exists; some available packages are old or unmaintained | Verify version and last-update date before trusting a third-party package; prefer Docker or from-source |
 | Captured "samples" turn out to be junk/incomplete | Not every completed connection results in a real payload — some scanners probe without actually delivering anything | Normal; check the `logsql`/log output for what was actually captured versus merely connected |
-
----
 
 ## ⚠️ Security Notes
 
@@ -240,8 +225,6 @@ The configured [incident handlers](https://dionaea.readthedocs.io/en/latest/ihan
 ═══════════════════════════════════════════════════════════════
 ```
 
----
-
 ## 📚 Resources
 
 - **Dionaea GitHub:** [github.com/DinoTools/dionaea](https://github.com/DinoTools/dionaea)
@@ -254,6 +237,7 @@ The configured [incident handlers](https://dionaea.readthedocs.io/en/latest/ihan
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [Honeypots/README.md](readme.md) - Sub-section index and platform comparison
 - [Honeypots/opencanary.md](./opencanary.md) - The connection-logging honeypot Dionaea complements with payload capture
 - [Honeypots/tpot.md](./tpot.md) - T-Pot bundles Dionaea as one of its 20+ honeypots, if you want it alongside many others

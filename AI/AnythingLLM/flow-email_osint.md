@@ -1,4 +1,4 @@
-# Email Account Exposure Review
+# 📧 Email Account Exposure Review
 
 **Section index:** [AnythingLLM Agentflow Documentation](README.md)
 
@@ -7,7 +7,8 @@
 
 This flow supports an account owner or an authorized security team reviewing whether an email address appears in HIBP breach metadata. It is not a people-profiling or credential-discovery workflow.
 
-## Authorized use and privacy
+<a id="authorized-use-and-privacy"></a>
+## ⚠️ Authorized Use & Privacy
 
 Verify consent or written scope outside the AgentFlow before submitting any address. The model and API request cannot establish authorization.
 
@@ -19,7 +20,8 @@ Use only an address belonging to the requester or one covered by written organiz
 
 A HIBP breach match describes historical records and listed data classes. It does not return passwords, prove current compromise, or establish password reuse. Do not use results for password testing, spraying, account enumeration, pretexting, or targeting.
 
-## Flow input
+<a id="flow-input"></a>
+## 🔄 Flow Input
 
 | Variable | Description |
 |---|---|
@@ -29,7 +31,8 @@ A HIBP breach match describes historical records and listed data classes. It doe
 
 Use an email-only lookup. Do not pass a domain to the account endpoint; domain search is a separate HIBP operation requiring domain verification and the appropriate API access.
 
-## Step 1: Query HIBP
+<a id="step-1-query-hibp"></a>
+## 🔄 Step 1: Query HIBP
 
 Configure the connector to call:
 
@@ -41,7 +44,8 @@ Send the API key in the `hibp-api-key` header and a descriptive `user-agent` hea
 
 Review the current [HIBP API reference](https://haveibeenpwned.com/scalar/) for authentication, response fields, subscription requirements, and rate limits. Do not replace the API with scraping or another source unless that source has been separately approved and its privacy impact assessed.
 
-## Step 2: Create a minimized summary
+<a id="step-2-create-a-minimized-summary"></a>
+## ⚡ Step 2: Create A Minimized Summary
 
 Pass only the necessary metadata to the model. Exclude the address if possible. Use this instruction:
 
@@ -58,7 +62,8 @@ sign-in activity, and contact the service provider if there is independent
 evidence of unauthorized access.
 ```
 
-## Example request
+<a id="example-request"></a>
+## 🧪 Example Request
 
 ```text
 @agent use Email Account Exposure Review
@@ -67,7 +72,8 @@ email_address: authorized-user@example.invalid
 
 The reserved `.invalid` address is a placeholder. Replace it only in an approved, authorized environment; do not query real addresses while testing a flow.
 
-## Example report
+<a id="example-report"></a>
+## 🧪 Example Report
 
 ```text
 Result: one matching historical breach record
@@ -77,7 +83,8 @@ Limit: no password or current account access was assessed.
 Owner guidance: use unique credentials, enable MFA or passkeys, and review sign-in activity.
 ```
 
-## Handling and escalation
+<a id="handling-and-escalation"></a>
+## 🤖 Handling & Escalation
 
 - Store the authorization basis and lookup date, not unnecessary personal details.
 - Do not include raw API responses in shared LLM context, tickets, or public reports.

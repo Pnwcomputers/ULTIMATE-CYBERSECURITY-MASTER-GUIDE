@@ -1,41 +1,42 @@
 # ✍️ Signing & Provenance
 
-**Advanced developer handbook:** [Automated release engineering](../Programming/Handbook/release-engineering.md).
-
 _Last reviewed: 2026-11-28 (key-based Cosign signing and attestation observed in [supply-chain lab](labs/supply-chain/README.md) CI run 46226817429 with no transparency log; keyless and SLSA verifier statements are from upstream documentation only)_
+
+**Advanced developer handbook:** [Automated release engineering](../Programming/Handbook/release-engineering.md).
 
 **Prerequisites:** [SBOM & dependency analysis](sbom-and-dependency-analysis.md) · [Software supply-chain assessment](software-supply-chain-assessment.md) · [Cryptographic hashes & signed artifacts](../Algorithms/cryptography-parallels.md).
 
 ## 🎯 Purpose
+
 Explain what signatures, attestations and SLSA provenance prove, how to produce and verify them with [Sigstore Cosign](https://github.com/sigstore/cosign), and how to write a verification policy that checks more than "a signature exists".
 
 ## ⚙️ Function
+
 Covers keyed and keyless signing, the transparency log, in-toto attestations, the SLSA v1.2 Build and Source tracks, GitHub artifact attestations and `slsa-verifier`, with each command marked as observed in the lab or taken from upstream documentation.
 
 ## 🏆 Goal
+
 Let a reader decide which signing model fits, verify an artifact against an explicit identity and predicate type, and avoid treating a valid signature as proof that a build was trustworthy.
 
 ## 📋 When To Use
+
 - Adding signing or provenance to a release pipeline
 - Writing admission or deployment policy that checks signatures
 - Assessing a supplier's claim that releases are "signed" or "SLSA compliant"
 
----
-
 ## 📑 Table Of Contents
 
-- [What Each Layer Proves](#what-each-layer-proves)
-- [Cosign v3 Basics](#cosign-v3-basics)
-- [Keyed Signing](#keyed-signing)
-- [Keyless Signing & The Transparency Log](#keyless-signing--the-transparency-log)
-- [Attestations](#attestations)
-- [SLSA v1.2](#slsa-v12)
-- [Verification Policy](#verification-policy)
+- [What Each Layer Proves](#-what-each-layer-proves)
+- [Cosign v3 Basics](#-cosign-v3-basics)
+- [Keyed Signing](#-keyed-signing)
+- [Keyless Signing & The Transparency Log](#-keyless-signing--the-transparency-log)
+- [Attestations](#-attestations)
+- [SLSA v1.2](#-slsa-v12)
+- [Verification Policy](#-verification-policy)
 - [See Also](#-see-also)
 
----
-
-## What Each Layer Proves
+<a id="what-each-layer-proves"></a>
+## 📦 What Each Layer Proves
 
 | Layer | Answers | Does not answer |
 | --- | --- | --- |
@@ -47,7 +48,8 @@ Let a reader decide which signing model fits, verify an artifact against an expl
 
 A verifier must check each layer. The [attestation-layers section](software-supply-chain-assessment.md#attestations-verification-and-policy-are-separate) of the assessment guide shows the same split as a figure.
 
-## Cosign v3 Basics
+<a id="cosign-v3-basics"></a>
+## 📖 Cosign v3 Basics
 
 The lab pinned **Cosign v3.1.6** (asset `cosign-linux-amd64`, SHA-256 `318a99ade4156a0c4113aa983b46c0a0830fa7896a096c63121ee47b610a94c6`, checked against `cosign_checksums.txt`). Changes in v3 that affect scripts written for v2, from the Cosign CHANGELOG (v3.0.0 to v3.0.3):
 
@@ -55,7 +57,8 @@ The lab pinned **Cosign v3.1.6** (asset `cosign-linux-amd64`, SHA-256 `318a99ade
 - Service URLs come from the TUF-distributed **signing config** by default. With no network, plain `cosign sign-blob --key ...` failed while fetching the signing config from `tuf-repo-cdn.sigstore.dev` (lab case `documented-sign-default-needs-sigstore`). Online, that config includes the public Rekor log, so a key-based signature is uploaded to the public transparency log unless you say otherwise.
 - `--tlog-upload=false` is deprecated (v3.0.3 CHANGELOG). When a signing config is in use, which is the v3 default, the source returns `--tlog-upload=false is not supported with --signing-config or --use-signing-config` (`signcommon/common.go` at v3.1.6; not a lab case). The supported way to sign without a log is a signing config with no log services (below).
 
-## Keyed Signing
+<a id="keyed-signing"></a>
+## 🔑 Keyed Signing
 
 Use keys when there is no OIDC identity to bind to (air-gapped builds, offline release ceremonies) or when policy requires an organisation-held key. The key then becomes the thing to protect, rotate and revoke.
 
@@ -86,7 +89,8 @@ Observed in CI:
 > [!WARNING]
 > `--insecure-ignore-tlog=true` prints "Skipping tlog verification is an insecure practice that lacks transparency and auditability verification". It is acceptable only when you deliberately signed without a log, as above. For anything signed against the public log, verify the log entry.
 
-## Keyless Signing & The Transparency Log
+<a id="keyless-signing--the-transparency-log"></a>
+## 📜 Keyless Signing & The Transparency Log
 
 In keyless signing, per the [Sigstore overview](https://docs.sigstore.dev/about/overview/), the client creates a one-time key pair, proves its identity with an OpenID Connect (OIDC) token, and the Fulcio certificate authority "issues a short-lived certificate bound to the provided identity and public key". The signature and certificate are recorded in Rekor, "an immutable, append-only ledger". There is no long-lived private key to steal, but the trust question moves to "which identity is allowed to sign".
 
@@ -103,7 +107,8 @@ Either `--certificate-identity` or `--certificate-identity-regexp` "must be set 
 > [!NOTE]
 > Keyless signing and Rekor verification were **not** exercised in this repository. Both need the public Sigstore services, and the lab runs with no network.
 
-## Attestations
+<a id="attestations"></a>
+## 🧪 Attestations
 
 An attestation is a signed [in-toto Statement](https://github.com/in-toto/attestation/blob/main/spec/v1/statement.md): a list of subjects (names and digests), a `predicateType` and a `predicate`. Cosign's `--type` accepts `slsaprovenance`, `slsaprovenance02`, `slsaprovenance1`, `link`, `spdx`, `spdxjson`, `cyclonedx`, `vuln`, `openvex`, `custom` or a URI.
 
@@ -128,7 +133,8 @@ Observed in CI:
 
 Whether `--statement` with an in-toto v1 Statement changes the `_type` was not tested.
 
-## SLSA v1.2
+<a id="slsa-v12"></a>
+## 📦 SLSA v1.2
 
 [SLSA](https://slsa.dev/spec/v1.2/) v1.2 is the current release (tag `v1.2` in [slsa-framework/slsa](https://github.com/slsa-framework/slsa); no later tag existed on 2026-11-28). It adds a Source Track alongside the Build Track.
 
@@ -170,7 +176,8 @@ Tools that do this for specific builders (documented upstream, not run here):
 - **[slsa-verifier](https://github.com/slsa-framework/slsa-verifier)** v2.7.1: `slsa-verifier verify-artifact <artifact> --provenance-path <file>.intoto.jsonl --source-uri github.com/ORG/REPO [--source-tag <tag>]`. Only GitHub source URIs are supported. Release assets have no checksums file; checksums are in the repository's `SHA256SUM.md`. During research an offline run failed at `tuf refresh failed`, because it needs Sigstore TUF and Rekor.
 - **GitHub artifact attestations:** `gh attestation verify` (gh 2.106.0 help) enforces predicate type `https://slsa.dev/provenance/v1` by default, requires `--owner` or `--repo`, and recommends pinning the signer workflow with `--signer-workflow` or `--cert-identity`. If a reusable workflow produced the attestation, that reusable workflow is the signer and you must use `--signer-workflow` or `--signer-repo`. `--bundle` verifies a bundle on disk instead of fetching from the GitHub API.
 
-## Verification Policy
+<a id="verification-policy"></a>
+## ✅ Verification Policy
 
 Write the policy down before you write the verifier command. For each artifact class, record:
 
@@ -182,8 +189,6 @@ Write the policy down before you write the verifier command. For each artifact c
 6. **Failure mode:** what happens when verification fails or a verifier service is unreachable. A policy that fails open during an outage provides no protection during that outage.
 
 To enforce this at deploy time in Kubernetes, see [image-signature admission](kubernetes-admission-rbac-and-network-policy.md#image-signature-admission).
-
----
 
 <a id="see-also"></a>
 <a id="related-files"></a>

@@ -1,10 +1,15 @@
-# Press and Source Data Retention, Minimization, Backups and Lawful Disposal
+# ♻️ Press & Source Data Retention, Minimization, Backups & Lawful Disposal
 
 _Last reviewed: 2026-11-01 (standards review; apply local legal/editorial policy)_
 
 **Prerequisites:** [Press Freedom and Source Security](./README.md) · [Encrypted Storage](../../Cryptography/encrypted-storage.md)
 
-## Principle: protect fewer records, for a defensible period
+## 🎯 Purpose
+
+Help journalists and newsrooms keep less source data, protect what they keep, and dispose of it lawfully.
+
+<a id="principle-protect-fewer-records-for-a-defensible-period"></a>
+## 🛡️ Principle: Protect Fewer Records, For A Defensible Period
 
 The branches below are **policy decisions**, not automatic device actions.
 
@@ -17,7 +22,8 @@ Journalists and newsrooms should design source-data handling **before collection
 > [!CAUTION]
 > **Do not delete, alter, remotely wipe or conceal records to frustrate a known legal hold, subpoena, court order, preservation request or investigation.** If a legal request or credible preservation duty exists or is reasonably anticipated, suspend routine disposal of relevant material, preserve relevant records and consult qualified counsel. This document is not a guide to destroying evidence under pressure.
 
-## Data inventory
+<a id="data-inventory"></a>
+## 🗄️ Data Inventory
 
 For each collection, assign:
 
@@ -37,7 +43,8 @@ For each collection, assign:
 
 Avoid real source identities, passcodes, or document contents in an unprotected inventory.
 
-## Retention decision workflow
+<a id="retention-decision-workflow"></a>
+## ♻️ Retention Decision Workflow
 
 1. **Collect minimally:** ask whether a sensitive identifier or original file is needed.
 2. **Classify:** categorize source risk, publication/evidentiary importance, and legal obligations.
@@ -52,7 +59,8 @@ Avoid real source identities, passcodes, or document contents in an unprotected 
 > [!NOTE]
 > “Deleted” in an application may only mean hidden, placed in trash, or scheduled for later purge. SSD wear leveling, snapshots, caches, cloud version history, phone backups, recipients and service-provider logs can retain material after local deletion.
 
-## Media sanitization and what it can/cannot guarantee
+<a id="media-sanitization-and-what-it-cancannot-guarantee"></a>
+## ⚠️ Media Sanitization & What It Can/Cannot Guarantee
 
 Refer to **[NIST SP 800-88 Revision 2](https://csrc.nist.gov/pubs/sp/800/88/r2/final)** (September 2025), which supersedes Revision 1 and emphasizes an organizational media-sanitization program, suitable methods, evidence and validation.
 
@@ -64,7 +72,8 @@ Refer to **[NIST SP 800-88 Revision 2](https://csrc.nist.gov/pubs/sp/800/88/r2/f
 
 For SSDs, flash drives, encrypted USB hardware and modern phones, **traditional file overwrite scripts are not a reliable assurance of erasure**. Use manufacturer-supported, standards-conformant sanitization processes as part of a documented policy. A factory reset is not by itself proof that every backup or cloud copy has gone away.
 
-## Storage lifecycle
+<a id="storage-lifecycle"></a>
+## 🗄️ Storage Lifecycle
 
 | Phase | Protection |
 |---|---|
@@ -75,7 +84,8 @@ For SSDs, flash drives, encrypted USB hardware and modern phones, **traditional 
 | End-of-retention | Obtain approval and use a media-appropriate sanitized-disposition workflow |
 | Post-disposal | Record date, scope, authority, method and validation; track immutable/remote copy expiration where applicable |
 
-## Safe example: documented local assessment, not a wipe
+<a id="safe-example-documented-local-assessment-not-a-wipe"></a>
+## ⚠️ Safe Example: Documented Local Assessment, Not A Wipe
 
 Use **read-only discovery** to determine which disk or encrypted volume is present. Never run a sanitization command against a drive until ownership, serial, retention requirements, backups and authority are verified.
 
@@ -85,7 +95,8 @@ lsblk -o NAME,MODEL,SERIAL,SIZE,TYPE,FSTYPE,MOUNTPOINTS
 
 The command inventories Linux block devices; it **does not** delete files or establish a right to dispose of records.
 
-## Suggested newsroom retention policy skeleton
+<a id="suggested-newsroom-retention-policy-skeleton"></a>
+## ♻️ Suggested Newsroom Retention Policy Skeleton
 
 - **Policy owner:** editor + security lead + counsel.
 - **Covered categories:** intake tips, source identity records, draft interviews, original evidence, public outputs, communications metadata, routine business records.

@@ -22,8 +22,6 @@ Every privileged account, and eventually every user, signs in with an authentica
 - Choosing between synced and device-bound passkeys for a user population
 - Writing the enforcement policy and the account recovery procedure
 
----
-
 ## 📜 What The Standards Say
 
 **CISA**, [Implementing Phishing-Resistant MFA](https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf) (October 2022):

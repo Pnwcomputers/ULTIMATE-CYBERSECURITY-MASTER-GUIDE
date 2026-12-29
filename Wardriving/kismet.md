@@ -1,4 +1,4 @@
-# Kismet: Linux Wireless Surveys and Wardrive Mode
+# 📡 Kismet: Linux Wireless Surveys & Wardrive Mode
 
 _Last reviewed: 2026-10-22_
 
@@ -10,7 +10,8 @@ _Last reviewed: 2026-10-22_
 
 [Kismet](https://www.kismetwireless.net/) is a powerful open-source wireless detector, monitoring and logging system. For a **lightweight AP/BLE mapping run**, Kismet provides an official `wardrive` **configuration overlay**. It is *not* a separate executable and is deliberately different from Kismet's full monitoring/IDS capture.
 
-## Requirements
+<a id="requirements"></a>
+## 🗺️ Requirements
 
 - Linux device (laptop, Raspberry Pi or portable cyberdeck) capable of running a current Kismet release.
 - At least one **Kismet-supported capture interface**, with drivers that really provide the needed mode/bands. A Wi-Fi USB adapter with monitor mode is typical.
@@ -21,14 +22,14 @@ _Last reviewed: 2026-10-22_
 
 For installation choose the maintained [Kismet Linux install guidance](https://www.kismetwireless.net/docs/readme/installing/linux/) for the *exact distribution* (including interface capabilities, `kismet` group permissions and package availability). Do not blindly assume `apt install kismet` supplies a modern version on every distro.
 
-### Selecting a Linux Wi-Fi capture adapter
+### Selecting A Linux Wi-Fi Capture Adapter
 
 The repository's [Wi-Fi Adapter Comparison Matrix](../Documentation/wifi-adapter-selection-guide.md) compares named ALFA, Atheros, MediaTek and Realtek hardware by exact chipset, driver, bands, monitor mode and injection uncertainty. For separate BLE datasource hardware, consult the [Bluetooth/BLE & RF Comparison](../Documentation/bluetooth-radio-adapter-guide.md). Use only compatible Kismet capture sources; USB Wi-Fi cards and Bluetooth HCI adapters are not interchangeable.
 
-
 The maintained [USB-WiFi Linux adapter reference](https://github.com/morrownr/USB-WiFi) is a useful starting point for checking **in-kernel driver support and chipset-specific limitations** before buying or assigning an adapter. Verify monitor mode, capture behavior, antenna needs and your *actual Linux kernel*; advertised chipset support or ordinary client connectivity does not prove Kismet source compatibility. Use Kismet's own [supported capture-source documentation](https://www.kismetwireless.net/docs/readme/datasources/) for the final decision.
 
-## 1. Identify interfaces and GPS
+<a id="1-identify-interfaces-and-gps"></a>
+## 📡 1. Identify Interfaces & GPS
 
 On a Linux host:
 
@@ -49,7 +50,8 @@ gps=gpsd:host=localhost,port=2947
 
 Configure gpsd to read the *actual GNSS receiver* according to the OS. Confirm it is reporting current plausible coordinates before logging. Other sources include Kismet's own serial-NMEA and TCP GPS interfaces. `localhost:2947` refers to your **local gpsd service**, not a GPS receiver magically present on the machine.
 
-## 2. Run a short authorized test
+<a id="2-run-a-short-authorized-test"></a>
+## ⚠️ 2. Run A Short Authorized Test
 
 Substitute `wlan1` for **your actual supported capture interface**. This is an example, not a universal interface name:
 
@@ -61,7 +63,8 @@ The official Kismet documentation uses `--override wardrive`; it loads the shipp
 
 Do not test by scanning neighbors' networks and treating those captures as clients' assets. Reception of broadcasts and authorization for professional assessment/reporting are separate concepts.
 
-## 3. Decide which logs to retain
+<a id="3-decide-which-logs-to-retain"></a>
+## 📜 3. Decide Which Logs To Retain
 
 ![Kismet wireless observations require a valid GPS location before WiGLE location-tagged rows can be emitted; wardrive logging can coexist with KismetDB or packet captures](../assets/diagrams/kismet-wardrive-gps-log-retention-flow.svg)
 
@@ -83,7 +86,8 @@ For a **WiGLE-only** survey with minimal retention, set an explicit `log_types=w
 
 **Important:** Kismet only emits WiGLE CSV records when GPS is valid. A connected GPS with no usable fix can leave an otherwise active-looking wardrive CSV empty.
 
-## 4. Collect and verify
+<a id="4-collect-and-verify"></a>
+## ✅ 4. Collect & Verify
 
 1. Start in a stationary authorized test location and wait for the GPS fix.
 2. Confirm owned AP identifiers, channels and the appropriate source adapter.
@@ -92,7 +96,8 @@ For a **WiGLE-only** survey with minimal retention, set an explicit `log_types=w
 5. Archive an unmodified original and produce a client-safe export.
 6. Only share/upload after approval and redaction of out-of-scope coordinates.
 
-## 5. Common failures
+<a id="5-common-failures"></a>
+## 🩹 5. Common Failures
 
 | Symptom | Checks |
 | --- | --- |
@@ -104,7 +109,8 @@ For a **WiGLE-only** survey with minimal retention, set an explicit `log_types=w
 | Service cannot write files | Kismet user permissions, configured log prefix and disk space |
 | Host slows under heavy density | Try wardrive mode, restrict interfaces and logs, compare CPU/RAM/IO |
 
-## Source documentation
+<a id="source-documentation"></a>
+## 📝 Source Documentation
 
 - [Wardrive overlay](https://www.kismetwireless.net/docs/readme/configuring/wardrive/)
 - [gpsd GPS configuration](https://www.kismetwireless.net/docs/readme/gps/gps_gpsd/)
@@ -117,7 +123,6 @@ For a **WiGLE-only** survey with minimal retention, set an explicit `log_types=w
 ## 📎 See Also
 
 For a complementary stationary WIDS using nzyme's monitored-network disconnect thresholds and Wazuh alert forwarding, see [nzyme + Wazuh Integration](../IncidentResponse/IDS%26IPS/nzyme-wazuh-integration.md). nzyme and Kismet have different collection and event schemas; do not substitute one system's event counts for the other's.
-
 
 For an entirely separate **fixed-channel wireless intrusion detection** deployment forwarding Kismet alerts to Wazuh, including severity classification, packet-burst evidence and dashboards, see [Kismet + Wazuh Wireless IDS Lab](../IncidentResponse/IDS%26IPS/kismet-wazuh-wireless-lab.md). Do not confuse the wardrive overlay above with a stationary WIDS.
 

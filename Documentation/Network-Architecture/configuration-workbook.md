@@ -1,4 +1,4 @@
-# Network Configuration Design Workbook
+# ⚙️ Network Configuration Design Workbook
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
@@ -6,14 +6,21 @@
 
 _Reviewed: 2026-12-15. Illustrative configuration worksheets and calculations; no hardware execution._
 
-[Architecture handbook](./README.md) · [WAN/5G & HA](../redundant-network-architecture.md) · [CLI reference](../Network-CLI/README.md)
-
-**Editable worksheets:** [Downloadable deployment templates](./deployment-templates.md) provide CSV files for address, port, policy, inventory, power, cable, WAN and acceptance records. See [physical infrastructure](./physical-infrastructure.md) for rack and cabling drawings.
+**⚡ Jump to:** [Platform-Neutral Build Checklist](#️-platform-neutral-build-checklist)
 
 > [!CAUTION]
 > Do not apply these example addresses or policies blindly. Check overlaps, existing devices, IPv6, services, model capabilities, backups and local recovery. Obtain approval before any production change.
 
-## From Requirements to Acceptance
+[Architecture handbook](./README.md) · [WAN/5G & HA](../redundant-network-architecture.md) · [CLI reference](../Network-CLI/README.md)
+
+**Editable worksheets:** [Downloadable deployment templates](./deployment-templates.md) provide CSV files for address, port, policy, inventory, power, cable, WAN and acceptance records. See [physical infrastructure](./physical-infrastructure.md) for rack and cabling drawings.
+
+## 🎯 Purpose
+
+Turn network requirements into an address plan, policy matrix and acceptance checks before configuring devices.
+
+<a id="from-requirements-to-acceptance"></a>
+## ✅ From Requirements To Acceptance
 
 ![Network design workflow from inventory and requirements through design, staging, validation, deployment and operations with a rollback path](../../assets/diagrams/network-architecture-workflow.svg)
 
@@ -26,7 +33,8 @@ _Reviewed: 2026-12-15. Illustrative configuration worksheets and calculations; n
 | Deploy | Approved window, staged changes, rollback triggers, service owner acceptance |
 | Operate | As-built diagrams, versioned configuration, monitoring, lifecycle review and recovery exercises |
 
-## Example Address & VLAN Plan
+<a id="example-address--vlan-plan"></a>
+## 🧪 Example Address & VLAN Plan
 
 The following private-address plan is illustrative. A site block such as 10.20.0.0/16 may be divided into role-based subnets. Do not use the whole /16 as a single broadcast domain. For a second site use a separate nonoverlapping block (for example 10.21.0.0/16); preserve room for growth, VPN peers and cloud networks. Confirm aggregate route ownership and cloud/provider address restrictions.
 
@@ -59,7 +67,8 @@ A traditional /24 contains 256 addresses, normally 254 usable host addresses. Re
 
 Map corporate SSID to staff, guest SSID to guest, and IoT SSID only to devices requiring it. Use enterprise authentication (802.1X/RADIUS) where appropriate, WPA3 or WPA2-AES according to support, and isolate guest clients when required. Choose channels and AP positions using a survey, not fixed AP-per-user assumptions.
 
-## Example Policy Matrix
+<a id="example-policy-matrix"></a>
+## 🧪 Example Policy Matrix
 
 A default-deny inter-zone policy is a starting point. Record business exceptions with service owner, source, destination, protocol/port, logging, expiry and change ticket. Apply stateful return handling where supported; a routed ACL may need explicit reverse rules. Same-VLAN traffic can bypass a routed enforcement point.
 
@@ -77,7 +86,8 @@ A default-deny inter-zone policy is a starting point. Record business exceptions
 
 DNS, DHCP, NTP, authentication, software updates and backups need explicit service plans. Public inbound services should terminate at an appropriate DMZ or secure access gateway rather than expose management. Refer to [segmentation](../network-segmentation-dmz-acl-vlan.md) for deeper rules and packet visibility.
 
-## Traffic Paths & Failure Domains
+<a id="traffic-paths--failure-domains"></a>
+## 🩹 Traffic Paths & Failure Domains
 
 - Internet: staff endpoint → access switch/AP → VLAN gateway and policy → selected WAN → external service. If routing occurs at a core switch, the firewall may only see north-south flows unless inter-zone paths are deliberately routed through it.
 - Guest: guest SSID → guest VLAN → guest firewall rules → internet; neither the staff subnet nor management should be reachable.
@@ -86,7 +96,8 @@ DNS, DHCP, NTP, authentication, software updates and backups need explicit servi
 - WAN failure: detect actual upstream reachability loss → select eligible backup route → establish new sessions → recover primary after stability threshold. IP changes may interrupt existing sessions.
 - Device failure: evaluate the entire surviving path including power, optics, gateway ownership, DHCP/DNS/identity and application health; a spare switch on a shelf is not automatic HA.
 
-## Equipment & Capacity Sizing Examples
+<a id="equipment--capacity-sizing-examples"></a>
+## 🧪 Equipment & Capacity Sizing Examples
 
 | Calculation | Illustrative Example |
 |---|---|
@@ -99,7 +110,8 @@ DNS, DHCP, NTP, authentication, software updates and backups need explicit servi
 
 Validate switch buffers, packet rate, routing/ACL table capacity, optics, cable length, uplink utilization, UPS runtime, heat and support lifecycle. The figures above are arithmetic examples, not hardware benchmarks.
 
-## Platform-Neutral Build Checklist
+<a id="platform-neutral-build-checklist"></a>
+## ☑️ Platform-Neutral Build Checklist
 
 1. Start with a known-good base gateway, secure admin access, backup and recovery procedure.
 2. Build addressing, DHCP/DNS/time services, VLANs and trunk/access ports. Verify tags from both ends before moving clients.
@@ -109,7 +121,8 @@ Validate switch buffers, packet rate, routing/ACL table capacity, optics, cable 
 6. Enable logs, monitoring, configuration backups and alerts. Capture visibility on alternate paths without oversubscribing mirrors.
 7. Run acceptance tests and document results. Train the service owner on outage response and recovery.
 
-## Verification & As-Built Evidence
+<a id="verification--as-built-evidence"></a>
+## 🧾 Verification & As-Built Evidence
 
 | Test / Record | Expected Evidence |
 |---|---|

@@ -1,4 +1,4 @@
-# HIPAA Security Rule: Current Requirements & The Proposed Update
+# ⚕️ HIPAA Security Rule: Current Requirements & The Proposed Update
 
 *Part of [Compliance & GRC](./README.md) · [Regulations](./regulations.md#hipaa-us-healthcare) · [Master Guide](../README.md)*
 
@@ -12,12 +12,14 @@ _Last reviewed: 2026-12-10_
 
 A practical view of what the HIPAA Security Rule requires today for small practices and their IT providers, what the proposal would change, and what to do now. For HIPAA scope and breach-notification basics, see [Regulations](./regulations.md#hipaa-us-healthcare).
 
-## Who Must Comply
+<a id="who-must-comply"></a>
+## ⚖️ Who Must Comply
 
 - **Covered entities:** health plans, clearinghouses and providers that bill electronically (most clinics, dentists, therapists, pharmacies)
 - **Business associates:** vendors that handle electronic protected health information (ePHI) for them. **An MSP or IT consultant with access to a clinic's systems is usually a business associate** and needs a Business Associate Agreement (BAA)
 
-## Current Rule (45 CFR Part 164, Subpart C)
+<a id="current-rule-45-cfr-part-164-subpart-c"></a>
+## 🗂️ Current Rule (45 CFR Part 164, Subpart C)
 
 Safeguards are grouped into three categories. Each specification is either **required** or **addressable**. "Addressable" means implement it, or document why an equivalent alternative is reasonable; it does not mean optional.
 
@@ -37,7 +39,8 @@ Safeguards are grouped into three categories. Each specification is either **req
 
 Encrypted data that meets HHS guidance is generally not "unsecured PHI", so losing an encrypted laptop is usually not a reportable breach.
 
-## The Proposed Update (NPRM, January 6, 2025)
+<a id="the-proposed-update-nprm-january-6-2025"></a>
+## 🆕 The Proposed Update (NPRM, January 6, 2025)
 
 If finalized as proposed, the rule would ([HHS NPRM](https://www.govinfo.gov/content/pkg/FR-2025-01-06/html/2024-30983.htm)):
 
@@ -52,7 +55,8 @@ If finalized as proposed, the rule would ([HHS NPRM](https://www.govinfo.gov/con
 | Annual compliance audit | Documented |
 | Business associates verify safeguards | Annual written verification |
 
-## What To Do Now (Useful Under Either Rule)
+<a id="what-to-do-now-useful-under-either-rule"></a>
+## ❓ What To Do Now (Useful Under Either Rule)
 
 | Action | Guide |
 |---|---|
@@ -66,19 +70,19 @@ If finalized as proposed, the rule would ([HHS NPRM](https://www.govinfo.gov/con
 
 Free help: the HHS/ONC **Security Risk Assessment Tool** for small practices, and the Health Sector Coordinating Council's resources.
 
-<a id="related-guides"></a>
-## 📎 See Also
-
-- [Regulations: HIPAA overview](./regulations.md#hipaa-us-healthcare)
-- [Small-Business Security Program](../Hardening/small-business-security-program.md)
-- [Medical Device Security](../HardwareHacking/medical-device-security.md)
-
 <a id="sources"></a>
 ## 📚 References
 
 - [HHS: HIPAA regulatory initiatives](https://www.hhs.gov/hipaa/for-professionals/regulatory-initiatives) · [NPRM in the Federal Register (January 6, 2025)](https://www.govinfo.gov/content/pkg/FR-2025-01-06/html/2024-30983.htm)
 - [Fierce Healthcare: Security Rule overhaul pushed to July 2027](https://www.fiercehealthcare.com/health-tech/feds-push-back-hipaa-security-rule-overhaul-july-2027) · [Clark Hill analysis (July 2026)](https://www.clarkhill.com/news-events/news/hipaa-security-rule-update-delayed-until-2027/)
 - [HHS: Breach Notification Rule](https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html)
+
+<a id="related-guides"></a>
+## 📎 See Also
+
+- [Regulations: HIPAA overview](./regulations.md#hipaa-us-healthcare)
+- [Small-Business Security Program](../Hardening/small-business-security-program.md)
+- [Medical Device Security](../HardwareHacking/medical-device-security.md)
 
 ---
 

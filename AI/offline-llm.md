@@ -1,4 +1,6 @@
-# Build a Local LLM System with Dolphin, Ollama, and AnythingLLM
+# 🛠️ Build A Local LLM System With Dolphin, Ollama & AnythingLLM
+
+**⚡ Jump to:** [Part 9: Troubleshooting Common Issues](#-part-9-troubleshooting-common-issues)
 
 **Related:** [Hugging Face model acquisition and safety](hugging-face-guide.md) · [Unsloth fine-tuning and export](unsloth-model-training.md).
 
@@ -6,23 +8,51 @@
 
 **Development reference:** [AI Coding & Self-Hosted Agents](../Programming/ai-assisted-development.md).
 
-
 ## 🎯 Purpose
+
 Configuration guide for pursuing a local-only LLM deployment using Ollama, Dolphin models, and AnythingLLM. A local model does not by itself create an air gap: verify application telemetry, integrations, service bindings, storage, and network egress for the specific build.
 
 ## ⚙️ Function
+
 Covers hardware requirements by model size, Ollama installation and model management, Dolphin model selection trade-offs (7B/47B MoE/2.7B), AnythingLLM local setup and RAG configuration, system service hardening for localhost-only binding, and OPSEC considerations for sensitive deployments.
 
 ## 🏆 Goal
+
 A working local-inference assistant, plus a checklist for verifying whether the surrounding applications, data stores, and network controls meet a deployment's privacy and isolation requirements.
 
 ## 📋 When To Use
+
 - Preparing for an engagement where cloud tools are prohibited
 - Building a privacy-sensitive AI workflow for sensitive research
 - Setting up offline inference for the homelab before internet connectivity is available
 - Deploying AnythingLLM in a corporate environment without external API exposure
 
-## Introduction
+## 📑 Table Of Contents
+
+- [Introduction](#-introduction)
+- [Why Choose This Stack?](#-why-choose-this-stack)
+- [System Requirements](#️-system-requirements)
+- [Part 1: Installing Ollama](#-part-1-installing-ollama)
+- [Part 2: Installing Dolphin Models](#-part-2-installing-dolphin-models)
+- [Part 3: Installing AnythingLLM](#-part-3-installing-anythingllm)
+- [Part 4: Configuring AnythingLLM With Ollama](#️-part-4-configuring-anythingllm-with-ollama)
+- [Part 5: Creating Your First Workspace](#️-part-5-creating-your-first-workspace)
+- [Part 6: Advanced Features](#️-part-6-advanced-features)
+- [Part 7: Optimizing Performance](#-part-7-optimizing-performance)
+- [Part 8: Best Practices For Offline Use](#️-part-8-best-practices-for-offline-use)
+- [Part 9: Troubleshooting Common Issues](#-part-9-troubleshooting-common-issues)
+- [Part 10: Use Cases & Examples](#-part-10-use-cases--examples)
+- [Part 11: Privacy & Security](#️-part-11-privacy--security)
+- [Part 12: Advanced Configuration](#️-part-12-advanced-configuration)
+- [Part 13: Performance Benchmarks](#️-part-13-performance-benchmarks)
+- [Part 14: Comparison With Cloud Services](#-part-14-comparison-with-cloud-services)
+- [Conclusion](#-conclusion)
+- [Frequently Asked Questions](#-frequently-asked-questions)
+- [Deployment References](#-deployment-references)
+- [See Also](#-see-also)
+
+<a id="introduction"></a>
+## 📖 Introduction
 
 Running a Large Language Model (LLM) locally can keep inference on your own hardware. Achieving a fully offline or air-gapped deployment takes additional configuration and verification: the UI, telemetry, plugins, embeddings, storage, model downloads, and network paths all matter. This guide uses three tools:
 
@@ -36,7 +66,8 @@ Running a Large Language Model (LLM) locally can keep inference on your own hard
 
 This guide walks through a local-inference setup and the checks needed before describing a deployment as offline. Initial software and model downloads require network access unless supplied through a separately verified offline process.
 
-## Why Choose This Stack?
+<a id="why-choose-this-stack"></a>
+## 🔀 Why Choose This Stack?
 
 **Local inference**: Prompts can be processed on-device when a local provider is selected. Verify telemetry, cloud features, plugins, vector stores, logs, and egress separately.
 
@@ -48,7 +79,8 @@ This guide walks through a local-inference setup and the checks needed before de
 
 **Cost-Effective**: After initial setup, there are no recurring API costs or subscription fees.
 
-## System Requirements
+<a id="system-requirements"></a>
+## 🗺️ System Requirements
 
 Plan hardware against the exact model artifact and workload you intend to run. Parameter count or downloaded file size alone does not predict whether a model will fit or how quickly it will respond. Quantization changes weight size; longer contexts and concurrent requests increase KV-cache memory; runtime buffers and other applications also need room.
 
@@ -74,11 +106,12 @@ Before selecting hardware:
 
 Small models may run on modest systems, but the needed RAM/VRAM and practical speed vary substantially by artifact, quantization, backend, context and workload. There is no universal 16 GB / 32 GB model-size rule or guaranteed GPU speedup.
 
-## Part 1: Installing Ollama
+<a id="part-1-installing-ollama"></a>
+## 📦 Part 1: Installing Ollama
 
 Ollama is the backbone of our setup - it manages and runs the AI models locally.
 
-### Installation on Linux
+### Installation On Linux
 
 Use Ollama's [official Linux documentation](https://docs.ollama.com/linux) to choose the current package or manual-install method for your architecture. The vendor's quick-install script is served from a mutable URL; do not copy `curl ... | sh` into a reusable script or run a fetched installer without reviewing it.
 
@@ -87,7 +120,7 @@ Use Ollama's [official Linux documentation](https://docs.ollama.com/linux) to ch
 - Run installation with the least privilege the selected method permits. Do not add `sudo` to a remote installer by default.
 - Record the chosen release and follow its upgrade notes; re-check provenance and integrity for updates.
 
-### Installation on macOS
+### Installation On macOS
 
 ```bash
 # Download and install from the official website
@@ -100,7 +133,7 @@ brew install ollama
 ollama --version
 ```
 
-### Installation on Windows
+### Installation On Windows
 
 1. Download the Windows installer from https://ollama.com/download
 2. Run the installer and follow the prompts
@@ -110,7 +143,7 @@ ollama --version
 ollama --version
 ```
 
-### Starting the Ollama Service
+### Starting The Ollama Service
 
 Ollama typically starts automatically, but you can manage it manually:
 
@@ -129,7 +162,8 @@ sudo systemctl status ollama
 **macOS/Windows**:
 Ollama runs as a background service automatically. If needed, restart it from your system tray.
 
-## Part 2: Installing Dolphin Models
+<a id="part-2-installing-dolphin-models"></a>
+## 📦 Part 2: Installing Dolphin Models
 
 Treat model names, tags, sizes, context limits and licenses as properties of a specific library entry. The table below is a **catalog snapshot checked 2026-11-24**, not a performance ranking; tags and artifacts can change. Confirm the exact model card, license and digest before a repeatable or commercial deployment.
 
@@ -142,7 +176,7 @@ Treat model names, tags, sizes, context limits and licenses as properties of a s
 
 Sizes/context values above are taken from Ollama's catalog entries and can differ for other tags or quantizations. Context in a model card is a model limit, not a guarantee that your hardware can run the full window.
 
-### Download a Selected Model
+### Download A Selected Model
 
 Use the exact tag you reviewed. These are examples, not universal recommendations:
 
@@ -159,7 +193,7 @@ ollama ls
 
 Downloads can take widely varying time depending on artifact size and network speed. For repeatability, record the model name, tag and digest shown by your installed tools; a moving `latest` tag can point to a changed artifact.
 
-### Test the Selected Model
+### Test The Selected Model
 
 ```bash
 ollama run dolphin3
@@ -180,7 +214,8 @@ ollama pull dolphin-mistral:v2.6
 ollama pull dolphin-mistral
 ```
 
-## Part 3: Installing AnythingLLM
+<a id="part-3-installing-anythingllm"></a>
+## 📦 Part 3: Installing AnythingLLM
 
 AnythingLLM provides a beautiful web interface for interacting with your local models.
 
@@ -234,7 +269,8 @@ yarn dev:frontend
 # There is no root `yarn build` / `yarn start`; see the repository's BARE_METAL.md for production steps
 ```
 
-## Part 4: Configuring AnythingLLM with Ollama
+<a id="part-4-configuring-anythingllm-with-ollama"></a>
+## ⚙️ Part 4: Configuring AnythingLLM With Ollama
 
 Now let's connect AnythingLLM to your local Ollama instance.
 
@@ -247,7 +283,7 @@ Now let's connect AnythingLLM to your local Ollama instance.
    - Choose your language preference
    - Skip cloud service options (we're going offline!)
 
-### Connecting to Ollama
+### Connecting To Ollama
 
 1. **Navigate to Settings**:
    - Click the gear icon (⚙️) in the bottom left
@@ -284,11 +320,12 @@ sudo systemctl start ollama
 ollama serve
 ```
 
-## Part 5: Creating Your First Workspace
+<a id="part-5-creating-your-first-workspace"></a>
+## 🗂️ Part 5: Creating Your First Workspace
 
 Workspaces in AnythingLLM organize your conversations and documents.
 
-### Setting Up a Workspace
+### Setting Up A Workspace
 
 1. **Create New Workspace**:
    - Click "+ New Workspace" button
@@ -319,7 +356,8 @@ You are an expert programmer and system administrator. Provide detailed technica
 You are a creative writing assistant. Help with storytelling, character development, and prose improvement. Be imaginative and supportive.
 ```
 
-## Part 6: Advanced Features
+<a id="part-6-advanced-features"></a>
+## 🗂️ Part 6: Advanced Features
 
 ### Document Chat (RAG)
 
@@ -367,7 +405,8 @@ While web scraping requires internet, you can download pages offline:
 2. Upload them to your workspace
 3. Query the content without needing live internet
 
-## Part 7: Optimizing Performance
+<a id="part-7-optimizing-performance"></a>
+## 📊 Part 7: Optimizing Performance
 
 ### Hardware Optimization
 
@@ -401,7 +440,8 @@ ps aux | grep ollama
 
 Use the catalog snapshot and model-specific constraints in [Part 2](#part-2-installing-dolphin-models) to choose a candidate. Then use the [hardware sizing guidance](#system-requirements) and [benchmark method](#part-13-performance-benchmarks) on the target system. Model quality, memory use and speed depend on the exact artifact, quantization, context, backend and task; avoid assigning a universal RAM requirement or quality ranking.
 
-## Part 8: Best Practices for Offline Use
+<a id="part-8-best-practices-for-offline-use"></a>
+## 🏋️ Part 8: Best Practices For Offline Use
 
 ### Prompt Engineering Tips
 
@@ -472,7 +512,8 @@ tar -czf ollama-models-backup.tar.gz ~/.ollama/models
 tar -czf anythingllm-backup.tar.gz ~/.config/anythingllm-desktop
 ```
 
-## Part 9: Troubleshooting Common Issues
+<a id="part-9-troubleshooting-common-issues"></a>
+## 🩹 Part 9: Troubleshooting Common Issues
 
 ### Ollama Won't Start
 
@@ -546,7 +587,7 @@ curl http://localhost:11434/api/tags
 journalctl -u ollama -f
 ```
 
-### Out of Memory Errors
+### Out Of Memory Errors
 
 **Issue**: System crashes or model fails to load
 
@@ -557,7 +598,8 @@ journalctl -u ollama -f
 
 3. **Close other applications**: Free up system resources
 
-## Part 10: Use Cases and Examples
+<a id="part-10-use-cases-and-examples"></a>
+## 🧪 Part 10: Use Cases & Examples
 
 ### Programming Assistant
 
@@ -571,7 +613,8 @@ I need a Python function that reads a CSV file and returns a dictionary where ke
 - Temperature: 0.3 (more deterministic for code)
 - System Prompt: "You are an expert programmer. Provide clean, well-commented code with error handling."
 
-### Research and Analysis
+<a id="research-and-analysis"></a>
+### Research & Analysis
 
 **Prompt**:
 ```
@@ -624,7 +667,8 @@ Convert this technical specification into user-friendly documentation for non-te
 - Temperature: 0.6
 - Upload existing documentation for context
 
-## Part 11: Privacy and Security
+<a id="part-11-privacy-and-security"></a>
+## 🛡️ Part 11: Privacy & Security
 
 ### What Local Inference Does—and Does Not—Guarantee
 
@@ -678,7 +722,8 @@ sudo systemctl restart ollama
 
 The loopback address is suitable when AnythingLLM shares the host network namespace. A Docker container cannot reach a host service through container-local `localhost`; use a restricted host/service route and firewall it to the required network. Verify the active configuration and egress policy before calling the deployment air-gapped.
 
-## Part 12: Advanced Configuration
+<a id="part-12-advanced-configuration"></a>
+## ⚙️ Part 12: Advanced Configuration
 
 ### Custom Model Parameters
 
@@ -776,7 +821,8 @@ ollama pull llava              # Vision tasks
 # Create workspaces in AnythingLLM for each
 ```
 
-## Part 13: Performance Benchmarks
+<a id="part-13-performance-benchmarks"></a>
+## 🛠️ Part 13: Performance Benchmarks
 
 Performance depends on the exact model artifact and quantization, context length, CPU/GPU and memory placement, runtime version, prompt length, concurrency, and whether the model is already loaded. The former fixed response-time ranges and “5–10x faster” GPU claim are removed because they were not tied to a reproducible test record.
 
@@ -804,7 +850,8 @@ Capture at least:
 
 Repeat each case several times and report the range or median, not a single best run. Distinguish cold model loading from warm inference. Use `ollama ps` to observe current CPU/GPU placement and the [Ollama local FAQ](https://docs.ollama.com/faq) for context and concurrency effects. Benchmark only models and configurations you can actually run on the target system.
 
-## Part 14: Comparison with Cloud Services
+<a id="part-14-comparison-with-cloud-services"></a>
+## 🔀 Part 14: Comparison With Cloud Services
 
 ### Feature Comparison
 
@@ -827,7 +874,8 @@ model/API usage, and the current subscription or API plan all matter. Provider p
 features, and prices change; consult the current [OpenAI pricing information](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus)
 and [Anthropic pricing page](https://www.anthropic.com/pricing) before making a comparison.
 
-## Conclusion
+<a id="conclusion"></a>
+## 🏁 Conclusion
 
 You now have a local-inference setup. Whether it operates offline or meets privacy and compliance requirements depends on the settings and data paths you verified.
 
@@ -869,9 +917,8 @@ If you run into issues during setup:
 **Last fact-checked**: 2026-11-24  
 **Compatibility**: This is a general setup guide, not a current compatibility matrix. Check the selected Ollama and AnythingLLM releases, operating system/driver, and exact model artifact together. Record versions and model digest when validating a deployment.
 
----
-
-## Frequently Asked Questions
+<a id="frequently-asked-questions"></a>
+## ❓ Frequently Asked Questions
 
 **Q: Can I use a Dolphin model commercially?**  
 A: There is no blanket answer for every Dolphin model or quantized artifact. Check the exact model card, its base-model license, and the terms for the specific version you downloaded. For example, the [Dolphin 3.0 Llama 3.1 model card](https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B) identifies the Llama 3.1 license, while [Dolphin Phi's listing](https://ollama.com/library/dolphin-phi) points to a different base model. Local hosting does not change license obligations.
@@ -900,9 +947,8 @@ A: Yes. Ollama's [model library](https://ollama.com/library) changes over time. 
 **Q: Can I fine-tune a model with this guide?**  
 A: This guide covers inference, not training. Fine-tuning requires separate dataset-rights, provenance, hardware, evaluation and security planning; consult the current documentation for the chosen framework and model.
 
----
-
-## Deployment References
+<a id="deployment-references"></a>
+## 📦 Deployment References
 
 - [AnythingLLM privacy and data handling](https://docs.anythingllm.com/features/privacy-and-data-handling) - telemetry and document deletion behavior
 - [AnythingLLM Docker localhost guidance](https://docs.anythingllm.com/installation-docker/localhost) - host services are not reached through container-local `localhost`
@@ -910,6 +956,7 @@ A: This guide covers inference, not training. Fine-tuning requires separate data
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - AI/ section index
 - [AnythingLLM/anything_llm_agentflows.md](AnythingLLM/anything_llm_agentflows.md) - AgentFlow automation built on top of the AnythingLLM instance this guide installs
 - [ai_prompts.md](ai_prompts.md) - Prompt engineering techniques that apply directly to locally-hosted Dolphin models

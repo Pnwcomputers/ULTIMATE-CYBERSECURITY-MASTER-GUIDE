@@ -1,15 +1,21 @@
-# Kali NetHunter on OnePlus 6 A6003 / "Enchilada"
+# 🐉 Kali NetHunter On OnePlus 6 A6003 / "Enchilada"
+
+**⚡ Jump to:** [5. Quick Reference / Gotchas](#-5-quick-reference--gotchas)
 
 ## 🎯 Purpose
+
 Install and configure Kali NetHunter on the OnePlus 6 A6003 ("enchilada") running LineageOS 22.2 with Magisk root and TWRP already in place.
 
 ## ⚙️ Function
+
 Step-by-step install guide covering the LineageOS prerequisite (NetHunter images are built against LOS, not OxygenOS), both Magisk module and TWRP flash methods, first-boot configuration, app/metapackage selection, chroot update workflow, and service auto-start setup.
 
 ## 🏆 Goal
+
 Produce a fully operational Kali NetHunter environment on the OnePlus 6 for mobile penetration testing - wireless attacks, HID/BadUSB, Bluetooth Arsenal, Wardriving, and full Kali chroot available from the NetHunter app.
 
 ## 📋 When To Use
+
 - Initial NetHunter installation after rooting the OnePlus 6
 - After a LineageOS upgrade that requires reflashing the NetHunter image
 - Troubleshooting a broken chroot or missing kernel features
@@ -22,9 +28,8 @@ _Reviewed against Kali's official image index on November 19, 2026. Release file
 
 This guide assumes you're starting from where you are now: bootloader unlocked, TWRP installed, Magisk root working. It covers what NetHunter actually is, the OnePlus-6-specific prerequisite you need to check first, installing the image, and post-install configuration (updates, apps, auto-starting services).
 
----
-
-## 1. What Kali NetHunter Is
+<a id="1-what-kali-nethunter-is"></a>
+## 🚨 1. What Kali NetHunter Is
 
 NetHunter is Kali Linux's mobile penetration testing platform. On a rooted Android device like yours it runs as an overlay: a full Kali filesystem ("chroot") living alongside Android, controlled through the **NetHunter app**. That app is the control panel for everything - starting/stopping Kali services, launching attack tools (HID, BadUSB, Bluetooth Arsenal, Wardriving, MITM, etc.), and getting a Kali terminal.
 
@@ -34,9 +39,8 @@ There's a second, different product called **NetHunter Pro**: a separate pure Ka
 
 *Conceptual installation-model comparison based on Kali's current documentation. Partition layout, image name, slot selection, and flashing steps are device-specific; this diagram is not a flashing recipe.*
 
----
-
-## 2. Important OnePlus-6-Specific Prerequisite: LineageOS Required
+<a id="2-important-oneplus-6-specific-prerequisite-lineageos-required"></a>
+## 📱 2. Important OnePlus-6-Specific Prerequisite: LineageOS Required
 
 This is the detail most guides gloss over and the one most likely to trip you up: **the current official Kali NetHunter image entry for the OnePlus 6/6T targets named LineageOS bases, not stock OxygenOS.**
 
@@ -50,9 +54,8 @@ If your phone is currently on stock OxygenOS, do not flash an image labeled for 
 
 Check your current ROM under **Settings → About phone**. If it says OxygenOS and you are following this 22.2 walkthrough, stop and follow [Phase 3 of the companion rooting guide](Rooting.md#phase-3---install-lineageos-222), which uses the release-matched Lineage Recovery and official `enchilada` installation flow. Do not substitute a generic TWRP ROM-flash recipe; then return here only after confirming the installed base and selected NetHunter image match.
 
----
-
-## 3. Installation
+<a id="3-installation"></a>
+## 📦 3. Installation
 
 ```mermaid
 flowchart TD
@@ -65,7 +68,7 @@ flowchart TD
     G --> H[Enable only required services]
 ```
 
-### 3.1 Prerequisites checklist
+### 3.1 Prerequisites Checklist
 _[OnePlus 6 A6003 Rooting Guide:](Rooting.md)_
 
 - Bootloader unlocked ✅ (already done)
@@ -76,14 +79,14 @@ _[OnePlus 6 A6003 Rooting Guide:](Rooting.md)_
 - **Image-specific storage requirement:** Kali's current pre-created image index marks the OnePlus 6/6T build with an `Install Disable_Dm-Verity_ForceEncrypt` note. Confirm the exact release's installation instructions before changing device encryption. Disabling force-encryption and formatting data erase user data and weaken at-rest protection; back up first and proceed only if required by that exact build. Do not treat this as a general Android or NetHunter prerequisite.
 - Battery reasonably charged, screen-awake settings adjusted (Android will kill background installs if the screen locks mid-flash)
 
-### 3.2 Download the image
+### 3.2 Download The Image
 
 The image list is updated independently of this guide; the current filenames and checksums are maintained by Kali.
 From Kali's [official image index](https://nethunter.kali.org/images.html), open the [current download directory](https://kali.download/nethunter-images/current/) and select the exact OnePlus 6 image matching the ROM/Android version confirmed above. Verify the archive against the published `SHA256SUMS` before transferring or flashing it; do not rely on a filename alone.
 
 Transfer the zip to your phone's internal storage.
 
-### 3.3 Install - two supported methods
+### 3.3 Install - Two Supported Methods
 
 **Method A: Magisk module (current recommended method)**
 
@@ -99,17 +102,16 @@ Transfer the zip to your phone's internal storage.
 
 Either method is fine on your setup since you already have both TWRP and Magisk; the Magisk module route is what Kali currently calls out as "the new and recommended method." Method B also depends on TWRP working on LineageOS 22.2 (Android 15). The latest official enchilada TWRP build is Android 11-based, and that compatibility is unconfirmed (see [Rooting.md Phase 4](Rooting.md#phase-4---install-twrp-replacing-lineage-recovery)), so prefer Method A.
 
-### 3.4 First boot
+### 3.4 First Boot
 
 1. Launch the **NetHunter app**. It will finish setting up the chroot on first run.
 2. **Update the NetHunter app from the NetHunter Store immediately after flashing.** This is flagged as "Important" specifically for the OnePlus 6/6T image - Android's scoped storage changes broke the app's original config storage location, and updating the app is the workaround until Kali fully migrates it.
 3. Verify the default account and credentials for the exact NetHunter image from Kali's current documentation. Do not try credential variants; change any default credential before enabling a remote service.
 
----
+<a id="4-post-install-configuration"></a>
+## 📦 4. Post-Install Configuration
 
-## 4. Post-Install Configuration
-
-### 4.1 Keeping it updated
+### 4.1 Keeping It Updated
 
 Before a major package update, back up the chroot with Chroot Manager or another verified method. From a NetHunter terminal (or via the app's terminal tool), review the update and package changes:
 
@@ -126,7 +128,8 @@ Back up your chroot periodically with the Chroot Manager's backup function (stop
 
 > Note: the command `tar -cJf kali-arm64.tar.xz kali-arm64 && mv kali-arm64.tar.xz storage/downloads` that circulates in guides comes from Kali's [NetHunter Rootless](https://www.kali.org/docs/nethunter/nethunter-rootless/) tips and is meant to be run from the Termux home directory. It does not apply as-is to this rooted install, whose chroot lives under the NetHunter system path rather than Termux's home.
 
-### 4.2 Apps and tool packages to install
+<a id="42-apps-and-tool-packages-to-install"></a>
+### 4.2 Apps & Tool Packages To Install
 
 **Kali metapackages** (installed via `apt install <name>` inside the chroot, or via the Chroot Manager's metapackage option):
 
@@ -149,7 +152,7 @@ Back up your chroot periodically with the Chroot Manager's backup function (stop
 
 Install only what you'll actually use - each tool set adds storage and, for wireless attack tools, depends on your Wi-Fi/BT chipset actually supporting monitor mode/injection (check Kali's Wireless Cards and NetHunter compatibility notes if a specific attack won't work - chipset support varies).
 
-### 4.3 Auto-starting services on boot
+### 4.3 Auto-Starting Services On Boot
 
 Open the NetHunter app → **Kali Services** pane. This tab lets you start/stop chrooted services (SSH, Apache/HTTP, OpenVPN, etc.) and - critically - has a toggle to **enable each service at boot time**, so e.g. SSH comes up automatically every time the phone boots instead of you having to open the app and tap Start manually.
 
@@ -160,9 +163,8 @@ Before enabling any service at boot:
 
 For anything beyond the built-in service toggles - custom scripts, one-tap tool launches, etc. - use the **NetHunter Custom Commands** tab. It lets you define your own buttons/commands (e.g., a one-tap Wifite launch or a scripted mfoc card-clone command) beyond the few examples it ships with.
 
----
-
-## 5. Quick Reference / Gotchas
+<a id="5-quick-reference--gotchas"></a>
+## 🚫 5. Quick Reference / Gotchas
 
 - **Verify the exact image's default account and change any default credential** before enabling SSH or another remote service.
 - **Update the NetHunter app right after flashing** - required workaround for Android scoped-storage issues on this device.
@@ -170,9 +172,8 @@ For anything beyond the built-in service toggles - custom scripts, one-tap tool 
 - Wireless attack tools (injection, monitor mode) depend on your Wi-Fi chip's driver support - not every attack works out of the box on every device/kernel combo.
 - Keep the chroot backed up via Chroot Manager before major `apt` upgrades, in case something breaks.
 
----
-
-## 6. Alternative: NetHunter Pro (for reference)
+<a id="6-alternative-nethunter-pro-for-reference"></a>
+## 🚨 6. Alternative: NetHunter Pro (For Reference)
 
 NetHunter Pro is a separate product that boots Kali Linux rather than running as an Android overlay. For OnePlus 6/6T, use Kali's current [QCOM Android device instructions](https://www.kali.org/docs/nethunter-pro/) and verify the exact device, release, and partition steps before flashing. Do not copy partition commands from older community guides: incorrect partition names or images can make the phone unbootable. Back up the device first; NetHunter Pro is a different install path from the rooted-Android setup above.
 
@@ -193,6 +194,7 @@ NetHunter Pro is a separate product that boots Kali Linux rather than running as
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [Rooting.md](Rooting.md) - Phase-by-phase guide to get the OnePlus 6 to the state this guide assumes
 - [Nethunter_SOP.md](Nethunter_SOP.md) - Field SOPs for operating NetHunter tools during engagements
 - [../README.md](../README.md) - Mobile section index

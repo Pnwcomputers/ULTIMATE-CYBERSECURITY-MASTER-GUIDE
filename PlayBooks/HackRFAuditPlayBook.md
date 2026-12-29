@@ -1,17 +1,6 @@
-# HackRF RF Audit: Engagement Run Sheet
-<a id="hackrf-rf-spectrum--wireless-security-audit-playbook"></a>
+# 📡 HackRF RF Audit: Engagement Run Sheet
 
-## Field Surveys, Signal Analysis, Device Audits & Controlled Bench Testing
-
-**Version 2.0**  
-**Last Updated: December 25, 2026**
-
-> [!CAUTION]
-> **Authorized use only.** Field work in this playbook is receive-only. A client can authorize testing of their own
-> equipment; that does not authorize transmitting on a frequency or intercepting third-party communications.
-> Transmit tests belong on an isolated bench under Section 8. See [LEGAL.md](../LEGAL.md).
-
----
+**⚡ Jump to:** [Engagement At A Glance](#-engagement-at-a-glance) · [Section 2: Pre-Engagement Checklist](#️-section-2-pre-engagement-checklist) · [Section 6: Protocol & Device Audit Procedures](#-section-6-protocol--device-audit-procedures) · [Section 12: Troubleshooting & Quick Reference](#-section-12-troubleshooting--quick-reference)
 
 ## 🎯 Purpose
 
@@ -42,9 +31,42 @@ Finish with a signed-off scope, complete evidence, findings the client can act o
 
 *Conceptual workflow; actual capability depends on the receiver chain, software, target protocol, and assessment scope.*
 
----
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
-## Engagement At A Glance
+- [Field Surveys, Signal Analysis, Device Audits & Controlled Bench Testing](#-field-surveys-signal-analysis-device-audits--controlled-bench-testing)
+- [Engagement At A Glance](#-engagement-at-a-glance)
+- [Section 1: Capabilities & Limits](#️-section-1-capabilities--limits)
+- [Section 2: Pre-Engagement Checklist](#️-section-2-pre-engagement-checklist)
+- [Section 3: Equipment, Software & Validation](#-section-3-equipment-software--validation)
+- [Section 4: Spectrum Discovery & Baseline Surveys](#-section-4-spectrum-discovery--baseline-surveys)
+- [Section 5: Focused IQ Capture & Signal Analysis](#-section-5-focused-iq-capture--signal-analysis)
+- [Section 6: Protocol & Device Audit Procedures](#-section-6-protocol--device-audit-procedures)
+- [Section 7: Interference, Leakage & Monitoring](#-section-7-interference-leakage--monitoring)
+- [Section 8: Controlled Bench Security Tests](#-section-8-controlled-bench-security-tests)
+- [Section 9: PortaPack / Mayhem Field Workflow](#-section-9-portapack--mayhem-field-workflow)
+- [Section 10: Documentation & Evidence](#-section-10-documentation--evidence)
+- [Section 11: Analysis, Remediation & Reporting](#-section-11-analysis-remediation--reporting)
+- [Section 12: Troubleshooting & Quick Reference](#-section-12-troubleshooting--quick-reference)
+- [Section 13: References & Document Control](#️-section-13-references--document-control)
+- [Section 14: Repository Cross-Reference & Consistency Review](#️-section-14-repository-cross-reference--consistency-review)
+- [End Of Playbook](#-end-of-playbook)
+- [See Also](#-see-also)
+
+<a id="hackrf-rf-spectrum--wireless-security-audit-playbook"></a>
+<a id="field-surveys-signal-analysis-device-audits--controlled-bench-testing"></a>
+## 🧪 Field Surveys, Signal Analysis, Device Audits & Controlled Bench Testing
+
+**Version 2.0**  
+**Last Updated: December 25, 2026**
+
+> [!CAUTION]
+> **Authorized use only.** Field work in this playbook is receive-only. A client can authorize testing of their own
+> equipment; that does not authorize transmitting on a frequency or intercepting third-party communications.
+> Transmit tests belong on an isolated bench under Section 8. See [LEGAL.md](../LEGAL.md).
+
+<a id="engagement-at-a-glance"></a>
+## ⚡ Engagement At A Glance
 
 | Phase | Done When |
 |---|---|
@@ -55,29 +77,8 @@ Finish with a signed-off scope, complete evidence, findings the client can act o
 | [Bench Test](#section-8-controlled-bench-security-tests) (only if in scope) | Results have positive controls and independent observation |
 | [Report](#section-11-analysis-remediation--reporting) | Findings, limitations, owners and a retest date are delivered |
 
----
-
-<a id="table-of-contents"></a>
-## 📑 Table Of Contents
-
-1. [Capabilities & Limits](#section-1-capabilities--limits)
-2. [Pre-Engagement Checklist](#section-2-pre-engagement-checklist)
-3. [Equipment, Software & Validation](#section-3-equipment-software--validation)
-4. [Spectrum Discovery & Baseline Surveys](#section-4-spectrum-discovery--baseline-surveys)
-5. [Focused IQ Capture & Signal Analysis](#section-5-focused-iq-capture--signal-analysis)
-6. [Protocol & Device Audit Procedures](#section-6-protocol--device-audit-procedures)
-7. [Interference, Leakage & Monitoring](#section-7-interference-leakage--monitoring)
-8. [Controlled Bench Security Tests](#section-8-controlled-bench-security-tests)
-9. [PortaPack / Mayhem Field Workflow](#section-9-portapack--mayhem-field-workflow)
-10. [Documentation & Evidence](#section-10-documentation--evidence)
-11. [Analysis, Remediation & Reporting](#section-11-analysis-remediation--reporting)
-12. [Troubleshooting & Quick Reference](#section-12-troubleshooting--quick-reference)
-13. [References & Document Control](#section-13-references--document-control)
-14. [Repository Cross-Reference & Consistency Review](#section-14-repository-cross-reference--consistency-review)
-
----
-
-## SECTION 1: CAPABILITIES & LIMITS
+<a id="section-1-capabilities--limits"></a>
+## ⚠️ Section 1: Capabilities & Limits
 
 Confirm HackRF can answer the client's question before quoting the work.
 
@@ -90,9 +91,8 @@ Confirm HackRF can answer the client's question before quoting the work.
 | <a id="12-audit-capability-matrix"></a>Audit Capability Matrix | [HackRF guide 1.2](../SDR/hackrf.md#12-audit-capability-matrix) |
 | <a id="13-follow-the-evidence-ladder"></a>Follow the Evidence Ladder | [HackRF guide 1.3](../SDR/hackrf.md#13-follow-the-evidence-ladder) |
 
----
-
-## SECTION 2: PRE-ENGAGEMENT CHECKLIST
+<a id="section-2-pre-engagement-checklist"></a>
+## ☑️ Section 2: Pre-Engagement Checklist
 
 Nothing is collected until this phase is signed off.
 
@@ -108,9 +108,8 @@ Nothing is collected until this phase is signed off.
 | <a id="22-define-the-questions-before-scanning"></a>Define the Questions Before Scanning | [HackRF guide 2.2](../SDR/hackrf.md#22-define-the-questions-before-scanning) |
 | <a id="23-plan-coverage"></a>Plan Coverage | [HackRF guide 2.3](../SDR/hackrf.md#23-plan-coverage) |
 
----
-
-## SECTION 3: EQUIPMENT, SOFTWARE & VALIDATION
+<a id="section-3-equipment-software--validation"></a>
+## ✅ Section 3: Equipment, Software & Validation
 
 Prepare and prove the kit before arriving on site.
 
@@ -126,9 +125,8 @@ Prepare and prove the kit before arriving on site.
 | <a id="33-create-an-engagement-workspace"></a>Create an Engagement Workspace | [HackRF guide 3.3](../SDR/hackrf.md#33-create-an-engagement-workspace) |
 | <a id="34-validate-the-receive-chain"></a>Validate the Receive Chain | [HackRF guide 3.4](../SDR/hackrf.md#34-validate-the-receive-chain) |
 
----
-
-## SECTION 4: SPECTRUM DISCOVERY & BASELINE SURVEYS
+<a id="section-4-spectrum-discovery--baseline-surveys"></a>
+## 📡 Section 4: Spectrum Discovery & Baseline Surveys
 
 Survey broadly, receive-only.
 
@@ -143,9 +141,8 @@ Survey broadly, receive-only.
 | <a id="43-interpret-sweep-csv-correctly"></a>Interpret Sweep CSV Correctly | [HackRF guide 4.3](../SDR/hackrf.md#43-interpret-sweep-csv-correctly) |
 | <a id="44-occupancy--baseline-comparisons"></a>Occupancy & Baseline Comparisons | [HackRF guide 4.4](../SDR/hackrf.md#44-occupancy--baseline-comparisons) |
 
----
-
-## SECTION 5: FOCUSED IQ CAPTURE & SIGNAL ANALYSIS
+<a id="section-5-focused-iq-capture--signal-analysis"></a>
+## 📡 Section 5: Focused IQ Capture & Signal Analysis
 
 Capture only what a question needs.
 
@@ -161,9 +158,8 @@ Capture only what a question needs.
 | <a id="54-analysis-checklist"></a>Analysis Checklist | [HackRF guide 5.4](../SDR/hackrf.md#54-analysis-checklist) |
 | <a id="55-metadata"></a>Metadata | [HackRF guide 5.5](../SDR/hackrf.md#55-metadata) |
 
----
-
-## SECTION 6: PROTOCOL & DEVICE AUDIT PROCEDURES
+<a id="section-6-protocol--device-audit-procedures"></a>
+## 📜 Section 6: Protocol & Device Audit Procedures
 
 Pick the procedure for the device in scope.
 
@@ -186,9 +182,8 @@ Pick the procedure for the device in scope.
 | <a id="612-broadcast-aviationmarine-telemetry--satellite-reception"></a>Broadcast, Aviation/Marine Telemetry & Satellite Reception | [HackRF guide 6.12](../SDR/hackrf.md#612-broadcast-aviationmarine-telemetry--satellite-reception) |
 | <a id="613-proprietary-24-ghz-peripherals--nrf24-class-devices"></a>Proprietary 2.4 GHz Peripherals & nRF24-Class Devices | [HackRF guide 6.13](../SDR/hackrf.md#613-proprietary-24-ghz-peripherals--nrf24-class-devices) |
 
----
-
-## SECTION 7: INTERFERENCE, LEAKAGE & MONITORING
+<a id="section-7-interference-leakage--monitoring"></a>
+## 🚨 Section 7: Interference, Leakage & Monitoring
 
 Use this phase for interference, leakage or repeat-visit work.
 
@@ -206,9 +201,8 @@ Use this phase for interference, leakage or repeat-visit work.
 | <a id="76-repeated-monitoring--baseline-drift"></a>Repeated Monitoring & Baseline Drift | [HackRF guide 7.6](../SDR/hackrf.md#76-repeated-monitoring--baseline-drift) |
 | <a id="77-unintentional-information-leakage--em-research-triage"></a>Unintentional Information Leakage & EM Research Triage | [HackRF guide 7.7](../SDR/hackrf.md#77-unintentional-information-leakage--em-research-triage) |
 
----
-
-## SECTION 8: CONTROLLED BENCH SECURITY TESTS
+<a id="section-8-controlled-bench-security-tests"></a>
+## 🧪 Section 8: Controlled Bench Security Tests
 
 Only with explicit active-test scope, on an isolated bench.
 
@@ -225,9 +219,8 @@ Only with explicit active-test scope, on an isolated bench.
 | <a id="85-receiver-robustness"></a>Receiver Robustness | [HackRF guide 8.5](../SDR/hackrf.md#85-receiver-robustness) |
 | <a id="86-findings--remediation"></a>Findings & Remediation | [HackRF guide 8.6](../SDR/hackrf.md#86-findings--remediation) |
 
----
-
-## SECTION 9: PORTAPACK / MAYHEM FIELD WORKFLOW
+<a id="section-9-portapack--mayhem-field-workflow"></a>
+## 🔄 Section 9: PortaPack / Mayhem Field Workflow
 
 For portable work without a laptop.
 
@@ -240,9 +233,8 @@ For portable work without a laptop.
 | <a id="92-field-procedure"></a>Field Procedure | [HackRF guide 9.2](../SDR/hackrf.md#92-field-procedure) |
 | <a id="93-host-handoff"></a>Host Handoff | [HackRF guide 9.3](../SDR/hackrf.md#93-host-handoff) |
 
----
-
-## SECTION 10: DOCUMENTATION & EVIDENCE
+<a id="section-10-documentation--evidence"></a>
+## 🧾 Section 10: Documentation & Evidence
 
 Log as you go, not from memory.
 
@@ -257,9 +249,8 @@ Log as you go, not from memory.
 | <a id="103-hash-finalized-evidence"></a>Hash Finalized Evidence | [HackRF guide 10.3](../SDR/hackrf.md#103-hash-finalized-evidence) |
 | <a id="104-minimize-incidental-collection"></a>Minimize Incidental Collection | [HackRF guide 10.4](../SDR/hackrf.md#104-minimize-incidental-collection) |
 
----
-
-## SECTION 11: ANALYSIS, REMEDIATION & REPORTING
+<a id="section-11-analysis-remediation--reporting"></a>
+## 📝 Section 11: Analysis, Remediation & Reporting
 
 Turn observations into findings the client can act on.
 
@@ -274,9 +265,8 @@ Turn observations into findings the client can act on.
 | <a id="113-final-report-structure"></a>Final Report Structure | [HackRF guide 11.3](../SDR/hackrf.md#113-final-report-structure) |
 | <a id="114-retest-checklist"></a>Retest Checklist | [HackRF guide 11.4](../SDR/hackrf.md#114-retest-checklist) |
 
----
-
-## SECTION 12: TROUBLESHOOTING & QUICK REFERENCE
+<a id="section-12-troubleshooting--quick-reference"></a>
+## 🩹 Section 12: Troubleshooting & Quick Reference
 
 Before packing up and before sending the report.
 
@@ -289,9 +279,8 @@ Before packing up and before sending the report.
 | <a id="122-command-reminders"></a>Command Reminders | [HackRF guide 12.2](../SDR/hackrf.md#122-command-reminders) |
 | <a id="123-field-completion-checklist"></a>Field Completion Checklist | [HackRF guide 12.3](../SDR/hackrf.md#123-field-completion-checklist) |
 
----
-
-## SECTION 13: REFERENCES & DOCUMENT CONTROL
+<a id="section-13-references--document-control"></a>
+## 🛡️ Section 13: References & Document Control
 
 Sources, version and ownership for the full procedure.
 
@@ -301,9 +290,8 @@ Sources, version and ownership for the full procedure.
 | <a id="document-control"></a>Document Control | [HackRF guide](../SDR/hackrf.md#document-control) |
 | <a id="related-files"></a>Related Files | [HackRF guide](../SDR/hackrf.md#related-files) |
 
----
-
-## SECTION 14: REPOSITORY CROSS-REFERENCE & CONSISTENCY REVIEW
+<a id="section-14-repository-cross-reference--consistency-review"></a>
+## 🖼️ Section 14: Repository Cross-Reference & Consistency Review
 
 Repository consistency notes kept with the full guide.
 
@@ -315,9 +303,8 @@ Repository consistency notes kept with the full guide.
 | <a id="144-additional-mentions--navigation"></a>Additional Mentions & Navigation | [HackRF guide 14.4](../SDR/hackrf.md#144-additional-mentions--navigation) |
 | <a id="145-revision-history"></a>Revision History | [HackRF guide 14.5](../SDR/hackrf.md#145-revision-history) |
 
----
-
-## END OF PLAYBOOK
+<a id="end-of-playbook"></a>
+## 🏁 End Of Playbook
 
 Change procedures in the [HackRF guide](../SDR/hackrf.md), not here. Review this run sheet when the guide's section numbering or the engagement process changes.
 

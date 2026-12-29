@@ -1,4 +1,4 @@
-# IPv6, ICMPv6 & Neighbor Discovery
+# 🌐 IPv6, ICMPv6 & Neighbor Discovery
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,11 +6,18 @@
 
 _Last reviewed: 2026-12-11_
 
+**⚡ Jump to:** [At A Glance](#-at-a-glance) · [Wireshark Display Filters](#-wireshark-display-filters) · [What To Check](#-what-to-check)
+
 [Protocol library](README.md) · [Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md) · [Wireshark cheat sheet](../../wireshark-cheatsheet.md)
+
+## 🎯 Purpose
+
+Explain how IPv6 and Neighbor Discovery work, and what to look for in a capture.
 
 The fixed IPv6 header, and the ICMPv6 messages that replace ARP, router discovery and fragmentation signalling.
 
-## At a Glance
+<a id="at-a-glance"></a>
+## ⚡ At A Glance
 
 | Item | Value |
 |---|---|
@@ -21,7 +28,8 @@ The fixed IPv6 header, and the ICMPv6 messages that replace ARP, router discover
 | Key multicast groups | `ff02::1` all nodes, `ff02::2` all routers, `ff02::1:ffXX:XXXX` solicited-node |
 | Standards | RFC 8200, RFC 4443 (ICMPv6), RFC 4861 (ND), RFC 4862 (SLAAC), RFC 8201 (path MTU discovery) |
 
-## IPv6 Header
+<a id="ipv6-header"></a>
+## 🌐 IPv6 Header
 
 ```text
  0                   1                   2                   3
@@ -56,7 +64,8 @@ The fixed IPv6 header, and the ICMPv6 messages that replace ARP, router discover
 | Next Header | 6 TCP, 17 UDP, 58 ICMPv6, 44 Fragment, 50 ESP, 0 Hop-by-Hop |
 | Hop Limit | Same role as IPv4 TTL. Neighbor Discovery messages must arrive with 255 |
 
-## Neighbor Discovery Messages
+<a id="neighbor-discovery-messages"></a>
+## 🔍 Neighbor Discovery Messages
 
 ```text
 Neighbor Solicitation and Neighbor Advertisement
@@ -108,7 +117,8 @@ Router Advertisement
 
 In a Router Advertisement, M = 1 tells hosts to use DHCPv6 for addresses and O = 1 to use DHCPv6 for other settings. The A flag inside each Prefix Information option controls SLAAC.
 
-## Wireshark Display Filters
+<a id="wireshark-display-filters"></a>
+## 🌐 Wireshark Display Filters
 
 | Filter | Shows |
 |---|---|
@@ -125,7 +135,8 @@ In a Router Advertisement, M = 1 tells hosts to use DHCPv6 for addresses and O =
 | `icmpv6.type == 2` | Packet Too Big |
 | `icmpv6.type == 1` | Destination Unreachable |
 
-## What To Check
+<a id="what-to-check"></a>
+## ❓ What To Check
 
 - More than one router sending Router Advertisements, or one you do not recognise, explains wrong default gateways and prefixes: [IPv6 playbook](../troubleshooting/ipv6.md).
 - A Neighbor Advertisement answering a duplicate address detection probe means the address is already in use.
@@ -140,6 +151,13 @@ In a Router Advertisement, M = 1 tells hosts to use DHCPv6 for addresses and O =
 - [RFC 4861](https://www.rfc-editor.org/rfc/rfc4861)
 - [RFC 4890 (ICMPv6 filtering recommendations)](https://www.rfc-editor.org/rfc/rfc4890)
 - [Wireshark ICMPv6 display filter reference](https://www.wireshark.org/docs/dfref/i/icmpv6.html)
+
+## 📎 See Also
+
+- [Wireshark Field Cheat Sheet](../../wireshark-cheatsheet.md)
+- [IPv6 Troubleshooting Playbook](../troubleshooting/ipv6.md)
+- [MTU & Fragmentation Troubleshooting Playbook](../troubleshooting/mtu.md)
+- [ARP — Address Resolution Protocol](arp.md)
 
 ---
 

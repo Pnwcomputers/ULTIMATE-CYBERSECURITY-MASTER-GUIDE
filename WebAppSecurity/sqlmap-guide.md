@@ -1,16 +1,21 @@
-# sqlmap: SQL Injection Assessment & Defensive Validation
+# 💉 sqlmap: SQL Injection Assessment & Defensive Validation
 
 _Upstream manual reviewed: 2026-11-21. No live target was tested._
 
 > [!CAUTION]
 > **Authorized use only.** sqlmap can send many requests, alter application state or expose database contents. This guide limits exercises to a synthetic local training application and detection-focused use. Do not retrieve third-party data or attempt OS-level access. See [Legal Notice](../LEGAL.md).
 
+## 🎯 Purpose
+
+Use sqlmap to confirm SQL injection in an authorized test, then fix and monitor for it.
+
 <a id="overview"></a>
 ## 🧭 Overview
 
 [sqlmap](https://sqlmap.org/) is an automated SQL injection (SQLi) testing framework. Its input is an HTTP request or URL containing candidate parameters, and it probes whether database-related input handling is unsafe. Automated hits require manual verification and context. A scanner result does **not** automatically prove data compromise, privileges or exploitability.
 
-## Prerequisites & Lab Architecture
+<a id="prerequisites--lab-architecture"></a>
+## 🏗️ Prerequisites & Lab Architecture
 
 Use a deliberately vulnerable local training environment with synthetic records, a disposable database, no real users, no outbound access and reversible VM/container state. Turn on HTTP access logs, application exception logs and database statement/audit logs where available. Confirm a signed testing scope, even within organizational networks.
 
@@ -43,7 +48,8 @@ python3 sqlmap.py -h
 
 The executable may be called `sqlmap` on a packaged installation; adjust examples accordingly.
 
-## Detection-Oriented Workflow
+<a id="detection-oriented-workflow"></a>
+## 🚨 Detection-Oriented Workflow
 
 | Step | Action | Expected Evidence |
 |---|---|---|
@@ -65,15 +71,17 @@ sqlmap -u "http://127.0.0.1:8000/items?id=1" -p id \
 
 The example remains an **active SQLi probe**. Review request logs and stop if the app resets, errors unexpectedly or changes data. Low risk/level settings reduce the test set; they do not guarantee harmlessness.
 
-### Supplying a Captured Request
+### Supplying A Captured Request
 
 For an application that uses POST, headers or cookies, save a **sanitized** HTTP request captured from a local lab into `lab-request.txt`, removing production tokens and personally identifiable information. Then consult `sqlmap -hh` and the official `-r` option documentation. Never commit actual cookies, session tokens or query dumps.
 
-## Avoid High-Impact Options
+<a id="avoid-high-impact-options"></a>
+## 🚫 Avoid High-Impact Options
 
 Do not enable database dumping, schema exfiltration, filesystem access, shell functionality or large concurrency as part of routine discovery. Consider dynamic pages, CSRF tokens, WAF interference, caching, redirects and timing-based probes when interpreting a result.
 
-## Fixing SQL Injection
+<a id="fixing-sql-injection"></a>
+## 🩹 Fixing SQL Injection
 
 Use bound parameters/prepared statements for data values, allow-list identifiers that cannot be parameterized, restrict database privileges, avoid dynamic SQL concatenation and validate authorization separately. A WAF can reduce exposure but does not repair unsafe query construction.
 
@@ -86,17 +94,25 @@ cursor.execute("SELECT name FROM items WHERE id = ?", (item_id,))
 
 For each finding, capture the vulnerable endpoint, parameter, request/response evidence (sanitized), environment, database error class, impact hypothesis, fix and reproducible retest result.
 
-## What Defenders Can Monitor
+<a id="what-defenders-can-monitor"></a>
+## 🚨 What Defenders Can Monitor
 
 HTTP anomaly bursts, atypical SQL error patterns, DB audit exceptions and unexpected spikes in query latency may justify investigation. SQLmap can use custom headers and randomization, so a single User-Agent signature is unreliable. Prefer request+identity+DB correlation and alert testing against benign fixtures.
 
-## Further Reading & References
+<a id="further-reading--references"></a>
+## 📚 Further Reading & References
 
 - [OWASP Cheat Sheet Series reference](./owasp-cheat-sheet-series.md#injection--output-encoding) — all injection-prevention cheat sheets in one place
 - [Web App Security Methodology](./methodology.md) — manual-first assessment workflow
 - [OWASP ASVS/WSTG & Nuclei](./owasp-assessment-and-nuclei.md) — verification & evidence requirements
 - [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
 - [Official sqlmap Manual](https://github.com/sqlmapproject/sqlmap/wiki/Usage) & [Project](https://github.com/sqlmapproject/sqlmap)
+
+## 📎 See Also
+
+- [OWASP Cheat Sheet Series - Integrated Reference](owasp-cheat-sheet-series.md)
+- [Web Application Penetration Testing Methodology](methodology.md)
+- [OWASP Standards, Test Cases & Nuclei Template Review](owasp-assessment-and-nuclei.md)
 
 ---
 

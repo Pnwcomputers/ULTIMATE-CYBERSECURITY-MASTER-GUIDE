@@ -8,15 +8,19 @@
 **Live API companion:** [Security API Catalog](./security-public-api-catalog.md) covers the authoritative CISA KEV feed, NVD CVEs, public DNS-over-HTTPS queries, and selected security provider integrations. These sources complement—not replace—the static port, status and regex reference below.
 
 ## 🎯 Purpose
+
 Quick-reference tables for port numbers (well-known, registered, dynamic), HTTP status codes, and regex patterns used in cybersecurity operations, penetration testing, network administration, and log analysis.
 
 ## ⚙️ Function
+
 Three main reference tables: (1) Port numbers organized by service category (file transfer, email, web, database, remote access, security tools, IoT); (2) HTTP status codes by class (2xx success, 3xx redirect, 4xx client error, 5xx server error); (3) Regex patterns for IPs, emails, URLs, credentials, file paths, and common attack signatures.
 
 ## 🏆 Goal
+
 Provide a single-file lookup for the most commonly needed port/protocol/regex facts during security assessments - eliminating the need to search IANA tables or MDN docs mid-engagement.
 
 ## 📋 When To Use
+
 - Writing Nmap or Nessus scan filters requiring specific port ranges
 - Interpreting HTTP response codes in web application pen testing
 - Building Suricata/Zeek rules using regex patterns for credential or attack detection
@@ -30,15 +34,16 @@ Part of the **ULTIMATE CYBERSECURITY MASTER GUIDE**
 ![Knowledge Base](https://img.shields.io/badge/Category-Reference-green?style=for-the-badge&logo=gitbook&logoColor=white)
 ![Cybersecurity Ops](https://img.shields.io/badge/Use-Security%20Operations-orange?style=for-the-badge&logo=fortinet&logoColor=white)
 
----
-
 ## 📑 Table Of Contents
-* [Port Numbers](#-port-numbers)
-* [HTTP Status Codes](#-http-status-codes)
-* [Regex Patterns](#-regex-patterns)
-* [Legal Disclaimer](#️-legal-disclaimer)
 
----
+- [Port Numbers](#-port-numbers)
+- [HTTP Status Codes](#-http-status-codes)
+- [Regex Patterns](#-regex-patterns)
+- [Wordlists & Reference Files](#-wordlists--reference-files)
+- [Legal Disclaimer](#️-legal-disclaimer)
+- [Resources](#-resources)
+- [Document Statistics](#-document-statistics)
+- [See Also](#-see-also)
 
 ## 🔌 Port Numbers
 
@@ -197,8 +202,6 @@ sudo nmap -A <target>
 proxychains4 nmap -sT -Pn <target>
 ~~~
 
----
-
 ## 🌐 HTTP Status Codes
 
 ### 1xx - Informational
@@ -268,8 +271,6 @@ proxychains4 nmap -sT -Pn <target>
 | HEAD | GET without body | Useful for stealthy recon |
 | TRACE | Echo request | XST attack vector - should be disabled |
 | CONNECT | Tunnel (proxy) | Proxy abuse - SSRF pivot |
-
----
 
 ## 🔍 Regex Patterns
 
@@ -385,7 +386,7 @@ EventID\s*[=:]\s*(\d{4})
 (sqlmap|nikto|nmap|masscan|nessus|openvas|burp|zgrab|nuclei|dirbuster|gobuster)
 ~~~
 
-### Input Validation (for Secure Coding Reference)
+### Input Validation (For Secure Coding Reference)
 ~~~
 # Strong password (min 8 chars, upper, lower, digit, special)
 ^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&\-_])[A-Za-z\d@$!%*?&\-_]{8,}$
@@ -445,8 +446,6 @@ awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -10
 grep "Failed password" /var/log/auth.log | grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' | sort | uniq -c | sort -rn
 ~~~
 
----
-
 ## 📃 Wordlists & Reference Files
 
 | File | Description | Use Case |
@@ -484,8 +483,6 @@ dnsx -d example.test -w subdomains.txt -resp
 subfinder -d example.test -rL resolvers.txt -o results.txt
 ~~~
 
----
-
 ## ⚠️ Legal Disclaimer
 
 **IMPORTANT: AUTHORIZED USE ONLY**
@@ -499,25 +496,23 @@ This reference material is provided for educational purposes, authorized securit
 
 > **Legal Note:** Unauthorized port scanning and network reconnaissance may violate the Computer Fraud and Abuse Act (CFAA) and equivalent laws in your jurisdiction.
 
----
-
 ## 📚 Resources
+
 * **IANA Port Registry:** [iana.org/assignments/service-names-port-numbers](https://www.iana.org/assignments/service-names-port-numbers)
 * **MDN HTTP Status Codes:** [developer.mozilla.org/en-US/docs/Web/HTTP/Status](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)
 * **regex101 (tester):** [regex101.com](https://regex101.com)
 * **regexr (tester):** [regexr.com](https://regexr.com)
 * **NMAP Reference:** [nmap.org/book/man.html](https://nmap.org/book/man.html)
 
----
-
 ## 📊 Document Statistics
+
 * **Last Updated:** June 2026
 * **Maintained by:** Pacific Northwest Computers (PNWC)
 * **Status:** Active & Growing
 
----
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Documentation section index: all guides and cheat sheets in this directory
 - [wireshark.md](wireshark.md) - Wireshark filter reference; pairs with port numbers table for targeted captures
 - [LinuxCheatSheet.md](LinuxCheatSheet.md) - Linux networking commands that reference the same ports listed here

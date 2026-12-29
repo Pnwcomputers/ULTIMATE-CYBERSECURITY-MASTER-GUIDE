@@ -1,8 +1,13 @@
-# Guide Navigation & Visual Expansion
+# 🖼️ Guide Navigation & Visual Expansion
 
 [Documentation index](README.md) · [Start Here](../START_HERE.md) · [Full documentation index](../DOCUMENTATION_INDEX.md) · [Visual asset index](../assets/README.md) · [Verification protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)
 
-## What this pass covers
+## 🎯 Purpose
+
+Record how navigation and diagrams are planned across the guides.
+
+<a id="what-this-pass-covers"></a>
+## ❓ What This Pass Covers
 
 The initial repository-wide census at `f65a682` covered 532 Markdown pages and 392 SVGs. All Markdown pages were reachable from the main reading paths without relying on the generated index; the census also checked whether each nested README had a link from its nearest parent index. A separate local-link pass checked 13,438 file, image and reference destinations and 2,831 Markdown fragments, finding one broken emoji-heading link in the visual index. The destination now has an explicit `theft-patterns` anchor so future heading decoration won't break it.
 
@@ -10,7 +15,8 @@ These numbers are a point-in-time baseline. They do not say that external websit
 
 After integration, the same checks covered 539 Markdown pages, 7,236 contextual edges, 13,576 local destinations, and 2,840 Markdown fragments, with no unresolved internal destinations or fragments. All 399 SVGs were embedded and indexed; static validation reported no broken embeds, invalid or unsafe SVGs, or missing accessibility metadata. Seven original SVGs were rendered locally. External HTTP responses, production cabling, and live tenant behavior were not exercised.
 
-## Fill Gaps Along A Reading Path
+<a id="fill-gaps-along-a-reading-path"></a>
+## 📚 Fill Gaps Along A Reading Path
 
 | Reader's question | New or existing reading path | What would strengthen it next |
 |---|---|---|
@@ -20,7 +26,8 @@ After integration, the same checks covered 539 Markdown pages, 7,236 contextual 
 | Which tools and evidence belong on my daily Windows host? | [Windows Security Workstation](../Homelab/windows-security-workstation.md) → [Homelab Setup](../Homelab/HomeLab_Setup.md) → [DFIR](../IncidentResponse/Digital-Forensics/README.md) | Verify each VM network mode and file-transfer boundary against the actual hypervisor. Show a known-good transfer and a deliberately blocked one using synthetic evidence. |
 | How can I tell what a packet capture did **not** see? | [VLANs and segmentation](network-segmentation-dmz-acl-vlan.md) → [network taps](network-taps-and-packet-visibility.md) → [Wireshark casework](wireshark-defensive-investigations.md) | Use one synthetic connection and observations on both sides of a policy boundary. Record mirror limits and capture drops before inferring what traversed the link. |
 
-## Place A Diagram Where It Answers A Question
+<a id="place-a-diagram-where-it-answers-a-question"></a>
+## 🖼️ Place A Diagram Where It Answers A Question
 
 1. Choose the smallest diagram that explains a decision, boundary or flow. Keep exact numerical limits and device exceptions in the adjacent table or prose so they are searchable and easier to update.
 2. Embed the image next to the paragraph that interprets it. Use descriptive alternative text and mark examples as conceptual unless they show measurements or other observed evidence.

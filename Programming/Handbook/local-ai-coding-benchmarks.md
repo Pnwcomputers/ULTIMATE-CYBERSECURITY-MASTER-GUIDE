@@ -1,10 +1,15 @@
-# Local AI Model Benchmarking for Programming
+# 🛠️ Local AI Model Benchmarking For Programming
 
 _Last source review: 2026-12-08. No model performance results are claimed._
 
 [Handbook](README.md) · [AI setup](../ai-assisted-development.md) · [AI operating model](ai-development-operating-model.md) · [Spec and test workflow](spec-and-test-driven-ai.md)
 
-## Separate speed from software quality
+## 🎯 Purpose
+
+Compare local AI models for coding by speed and by the quality of the code they write.
+
+<a id="separate-speed-from-software-quality"></a>
+## 💻 Separate Speed From Software Quality
 
 Inference throughput measures token generation. Coding quality measures a valid change against independent acceptance tests. Agent performance additionally depends on tools, retrieval, prompts, scaffold, budgets and environment. Do not rank models by tokens per second or parameter count alone.
 
@@ -22,7 +27,8 @@ Inference throughput measures token generation. Coding quality measures a valid 
 
 Ollama durations are nanoseconds. Wall time includes work outside token generation. Prompt-cache hits, model loading and parallel requests can change observed throughput.
 
-## Lab: measure local inference without executing generated code
+<a id="lab-measure-local-inference-without-executing-generated-code"></a>
+## 🧪 Lab: Measure Local Inference Without Executing Generated Code
 
 Use an installed Ollama runtime and a verified locally stored model tag (not a cloud model). Inspect installed models with ollama list and the runtime version with ollama --version. Keep the endpoint loopback-only, and restrict network egress for an offline experiment. The following standalone Python 3 example uses the standard library and makes only local API requests. Save as bench_local.py in a disposable workspace.
 
@@ -87,7 +93,8 @@ python3 bench_local.py YOUR_INSTALLED_LOCAL_TAG --runs 3
 
 Replace the placeholder. Record first-run load separately; subsequent runs may reuse model and prompt caches. Temperature zero is not a guarantee of identical outputs. The socket timeout is not an absolute task deadline; enforce an external wall-clock limit if needed. This lab deliberately discards generated code, so it measures speed only. Verify local model identity and runtime egress independently; a loopback URL alone does not prove offline inference.
 
-## Coding-quality evaluation protocol
+<a id="coding-quality-evaluation-protocol"></a>
+## 💻 Coding-Quality Evaluation Protocol
 
 Create a synthetic fixture repository with frozen baseline commits and independent acceptance tests. Run every candidate from the same initial state with the same prompt, agent scaffold, allowed tools and budget. Use an isolated VM/container with restricted privileges and network, no production keys, no access to hidden tests during implementation. Do not execute model-generated code on the host.
 
@@ -112,6 +119,14 @@ SWE-bench provides real issue tasks, but public benchmarks can be contaminated a
 [Offline LLM](../../AI/offline-llm.md) · [Agent evaluation](../../AI/ai-evaluation-and-regression-testing.md) · [Cost and routing](../../AI/model-routing-and-cost-management.md) · [Benchmark template](project-templates.md)
 
 **Verification boundary:** Ollama was not installed in the editorial test environment. The local API example was not exercised against a model; no speed, accuracy or memory numbers are presented.
+
+## 📎 See Also
+
+- [AI-Assisted & Self-Hosted Coding Workflows](../ai-assisted-development.md)
+- [AI Development Operating Model](ai-development-operating-model.md)
+- [Specification-Driven & Test-Driven AI Development](spec-and-test-driven-ai.md)
+- [Build A Local LLM System With Dolphin, Ollama & AnythingLLM](../../AI/offline-llm.md)
+- [AI Evaluation, Regression Testing & Quality Gates](../../AI/ai-evaluation-and-regression-testing.md)
 
 ---
 

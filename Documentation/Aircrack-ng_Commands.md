@@ -1,4 +1,4 @@
-# Advanced Aircrack-ng Commands 📡
+# 📡 Advanced Aircrack-Ng Commands
 
 **Reference index and audit status:** [Reviewed cheat sheets and references](../Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md).
 
@@ -6,15 +6,19 @@
 > **Reviewed November 24, 2026.** This is a legacy/professional lab command reference. Injection, deauthentication, WEP replay and WPS tests are **active transmissions**, not passive monitoring, and can disrupt networks. Require a written scope and lab AP; do not treat default interface names, driver support, PMF negotiation or WPA3-SAE behavior as interchangeable. Prefer the [Wi-Fi detection and PMF reference](./wifi-deauthentication-detection.md) for passive incident analysis, the [Wardriving index](../Wardriving/README.md) for surveying and the [official aircrack-ng documentation](https://www.aircrack-ng.org/documentation.html) for supported command syntax.
 
 ## 🎯 Purpose
+
 Command reference for the aircrack-ng suite covering traditional Wi-Fi lab workflows, including receive-only monitoring and separately authorized active deauthentication/WEP/WPS testing. PMKID collection is not inherently passive: behavior depends on the capture tool, its version and configuration.
 
 ## ⚙️ Function
+
 Organized by workflow phase and attack type: basic WPA/WPA2 handshake workflow, advanced deauth options, WEP cracking, WPS attacks, airodump/aireplay advanced flags, and file format conversion. This file uses aircrack-ng's own cracking engine and covers legacy formats including WEP and WPS PIN attacks. The [HCXTools & Hashcat guide](hcxtoolshashcat.md) distinguishes radio capture behavior from offline conversion and testing; `hcxdumptool` can also transmit or interact actively.
 
 ## 🏆 Goal
+
 Capture a WPA handshake or recover a WEP/WPS key using the aircrack-ng toolkit, then crack the resulting hash via dictionary attack.
 
 ## 📋 When To Use
+
 - When evaluating AP/client response to active disconnection **in an explicitly authorized isolated lab**, not routine troubleshooting
 - When targeting **WEP** networks (aircrack-ng is the standard tool for IV-based WEP cracking)
 - When running **WPS PIN attacks** with Reaver/Pixiedust
@@ -193,9 +197,8 @@ wpapcap2john capture-01.cap > hash.txt
 john --wordlist=wordlist.txt hash.txt
 ```
 
----
-
-## Toolchain Selection & Adapter Compatibility
+<a id="toolchain-selection--adapter-compatibility"></a>
+## 🛠️ Toolchain Selection & Adapter Compatibility
 
 | Related Guide | Why Use It |
 |---|---|
@@ -209,14 +212,14 @@ john --wordlist=wordlist.txt hash.txt
 
 Note that Aircrack-ng includes both receive-focused capture utilities and tools that **actively transmit**. Monitor mode alone does not prove packet injection works. For WPS, inspect AP configuration and firmware first; the existence of a PIN or WPS advertisement is not proof of a recoverable secret.
 
-## Additional Resources 📚
+<a id="additional-resources-"></a>
+## 📚 Additional Resources
 
 - Aircrack-ng documentation: https://www.aircrack-ng.org/documentation.html
 - Hashcat wiki: https://hashcat.net/wiki/
 
----
-
-## Security and Ethical Considerations ⚠️
+<a id="security-and-ethical-considerations-️"></a>
+## ⚠️ Security & Ethical Considerations
 
 **IMPORTANT**: Use these tools only for authorized security testing. Activity outside
 your authorization may violate applicable law, contracts, or policy; requirements
@@ -232,10 +235,9 @@ scope, and see [LEGAL.md](../LEGAL.md).
 - Testing your own home or lab network security
 - Security research in isolated lab environments
 
----
-
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Documentation section index: all guides and cheat sheets in this directory
 - [hcxtoolshashcat.md](hcxtoolshashcat.md) - Capture-mode boundaries, offline conversion, and applicable Hashcat mode 22000 analysis
 - [pwnagotchi_cheatsheet.md](pwnagotchi_cheatsheet.md) - Fork-specific capture behavior; active and passive modes vary

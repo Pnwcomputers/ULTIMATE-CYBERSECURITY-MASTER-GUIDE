@@ -1,10 +1,27 @@
-# FIRMWARE & HARDWARE COMPATIBILITY CHART
+# 💾 Firmware & Hardware Compatibility Chart
 
-## Device-First Current Selection
+<a id="purpose"></a>
+## 🎯 Purpose
+
+This page routes readers to current, source-specific firmware and hardware
+references. It does not certify universal compatibility or summarize every
+firmware feature as a tested fact.
+
+<a id="when-to-use-this-page"></a>
+## 📋 When To Use
+
+Use this page to find current reference material before selecting hardware or
+installing firmware. Treat source checks and local fixture tests as distinct
+from a physical device test; see the
+[Repository Verification Protocol](./Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md).
+
+<a id="device-first-current-selection"></a>
+## 🔀 Device-First Current Selection
 
 Use the [device firmware list](./Documentation/device-firmware-list.md) for named boards, verified project choices and install formats. It complements the project catalog and avoids treating a broad chip-family checkmark as exact board support. For the Linux-based M5Stack CardputerZero (not the ESP32-S3 Cardputer/ADV), see the [dedicated guide and native apps](./Cyberdeck/docs/CARDPUTERZERO.md).
 
-## New Firmware Target Notes
+<a id="new-firmware-target-notes"></a>
+## 💾 New Firmware Target Notes
 
 | Resource | Role & Compatibility Boundary |
 |---|---|
@@ -15,7 +32,8 @@ Use the [device firmware list](./Documentation/device-firmware-list.md) for name
 | [Pico-Ducky](./HardwareHacking/pico-ducky-lab.md) | Pico-family CircuitPython images and files; not an ESP firmware or Hak5 inject.bin target. |
 | [Evil Crow RF V2](./SDR/evil-crow-rf-v2.md) | Dedicated ESP32 + dual-CC1101/NRF board; not a generic board solely because the MCU is ESP32. |
 
-## Current Firmware References
+<a id="current-firmware-references"></a>
+## 💾 Current Firmware References
 
 | Resource | Description |
 |---|---|
@@ -28,14 +46,8 @@ Use the [device firmware list](./Documentation/device-firmware-list.md) for name
 > release or feature. Use the device-first links below and verify the exact
 > target with upstream before buying hardware or flashing.
 
-<a id="purpose"></a>
-## 🎯 Purpose
-
-This page routes readers to current, source-specific firmware and hardware
-references. It does not certify universal compatibility or summarize every
-firmware feature as a tested fact.
-
-## How To Choose A Device
+<a id="how-to-choose-a-device"></a>
+## 🔀 How To Choose A Device
 
 Start with the [Device Firmware List](./Documentation/device-firmware-list.md)
 for the exact board and firmware target. Then check the upstream release notes
@@ -43,16 +55,8 @@ and the dedicated guide linked from the [ESP32 & Related Firmware Catalog](./Doc
 A chip-family match alone does not confirm a board revision, display, storage,
 radio module, pin map or firmware build.
 
-## When To Use This Page
-
-Use this page to find current reference material before selecting hardware or
-installing firmware. Treat source checks and local fixture tests as distinct
-from a physical device test; see the
-[Repository Verification Protocol](./Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md).
-
----
-
-## Wireless Security Testing Devices
+<a id="wireless-security-testing-devices"></a>
+## 🧪 Wireless Security Testing Devices
 
 **Plus2 clarification:** The [M5StickC Plus2 / HackStarterPack source review](./HardwareHacking/m5stickc-plus2-hackstarterpack.md)
 covers that specific device and its accessories. Do not infer firmware
@@ -64,7 +68,8 @@ compatibility from a broad M5Stick-family label.
 and [AWOK Dual C5](./Wardriving/awok-dual-c5-biscuit.md). Their targets, GPS
 sources and log locations vary by device and operating mode.
 
-## Retired Compatibility Matrix
+<a id="retired-compatibility-matrix"></a>
+## 🔀 Retired Compatibility Matrix
 
 The older matrix, capability summaries, hardware rankings and purchase-price
 estimates have been removed. They combined broad chip-family labels and
@@ -78,7 +83,8 @@ instead. Both direct readers to upstream project references and state the
 limits of their evidence. A source page can establish what a project documents;
 it does not establish that a particular local device or build works.
 
-## Source-Checked Compatibility Notes
+<a id="source-checked-compatibility-notes"></a>
+## ✅ Source-Checked Compatibility Notes
 
 Reviewed against project documentation on **November 11, 2026**. The notes below
 correct specific errors from the retired chart; they are not hardware test
@@ -115,7 +121,8 @@ web client is intended to work in mobile and desktop browsers. It does not
 document a native smartphone app. Change documented default credentials before
 use and keep experiments within an isolated, authorized lab.
 
-## Hardware Selection & Pricing
+<a id="hardware-selection--pricing"></a>
+## 🔀 Hardware Selection & Pricing
 
 This page no longer ranks devices as “best” or publishes price estimates.
 The earlier prices were not tied to dated vendor listings, and firmware
@@ -123,17 +130,17 @@ compatibility depends on exact board revisions and project releases. Check the
 manufacturer's specification page and the firmware project's current target
 list before purchase.
 
-## Review Record
+<a id="review-record"></a>
+## 🗄️ Review Record
 
 - **November 11, 2026:** Removed the unsupported universal compatibility
   checkmarks, broad capability claims, device rankings and unverified price
   estimates. Corrected the Pwnagotchi and P4wnP1 notes against their project
   documentation. No physical hardware test was performed.
 
----
-
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Repo index
 - [HardwareHacking/](HardwareHacking/) - Hardware hacking tool guides
 - [uConsole/README.md](uConsole/README.md) - uConsole compatibility details

@@ -1,14 +1,67 @@
-# WiFi Marauder Guide
+# 📡 WiFi Marauder Guide
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](README.md)
 <!-- /networking-navigation -->
 
+**⚡ Jump to:** [Troubleshooting & Optimization](#-troubleshooting--optimization)
+
 [Device Setup & Defensive Checkout](./portable-device-checkouts.md#marauder-v8) · [SD Card Data & Resources](./portable-device-sd-data.md)
 
 **PNWC Cyberdeck field operations:** [Standalone/Flipper Marauder, Bruce & Pineapple integration](../Cyberdeck/docs/PORTABLE_WIRELESS_FIELD_DEVICES.md) distinguishes radios, FAP controllers, logs, scope and safe manual import.
 
-## Current Installer & Survey Alternatives
+## 🎯 Purpose
+
+Comprehensive guide for ESP32 Marauder firmware covering hardware selection, installation, all core attack and detection features, integration with external tools (Hashcat, Wireshark, Kismet), and detection/defense strategies.
+
+For identifying **legitimate versus spoofed** deauthentication/disassociation frames using passive captures, PMF analysis and corroborating wireless IDS logs, see the separate [Wi-Fi Deauthentication Detection Guide](./wifi-deauthentication-detection.md). Ordinary wireless surveys do not authorize disruptive testing.
+
+> **Historical baseline:** The feature descriptions and menu examples in this legacy guide section were written for Marauder v1.8.9. They are retained as version-specific notes, not as confirmation that each item remains in current firmware. For current board compatibility and installation, use the upstream [release page](https://github.com/justcallmekoko/ESP32Marauder/releases), [Supported Hardware](https://github.com/justcallmekoko/ESP32Marauder/wiki/Supported-Hardware), and installer linked above.
+
+## ⚙️ Function
+
+Organized as a reference guide from hardware selection through advanced attack scenarios: WiFi scanning, deauthentication, beacon spam, PMKID capture, evil twin, BLE operations, GPS wardriving, and post-capture Hashcat cracking. For the condensed on-device cheat sheet, see [WifiMarauder_CheatSheet.md](WifiMarauder_CheatSheet.md).
+
+## 🏆 Goal
+
+Enable security professionals to select the right Marauder hardware variant, flash and configure it, execute authorized WiFi security assessments, and integrate captures into a full cracking pipeline.
+
+## 📋 When To Use
+
+- Planning a Marauder deployment and need hardware/firmware selection guidance
+- Executing a full WiFi security assessment including post-capture cracking
+- Building detection rules for deauth floods, beacon spam, or rogue APs
+- Wardriving with GPS-tagged AP discovery for site surveys
+
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
+
+- [Current Installer & Survey Alternatives](#-current-installer--survey-alternatives)
+- [Firmware Catalog & Installers](#-firmware-catalog--installers)
+- [Professional Wireless Security Testing With ESP32 Hardware](#-professional-wireless-security-testing-with-esp32-hardware)
+- [Executive Overview](#️-executive-overview)
+- [Hardware Options & Selection](#️-hardware-options--selection)
+- [JustCallMeKoko Online Stores:](#-justcallmekoko-online-stores)
+- [Firmware Installation & Setup](#-firmware-installation--setup)
+- [Core Features & Capabilities](#-core-features--capabilities)
+- [WiFi Attack Techniques](#️-wifi-attack-techniques)
+- [Bluetooth & BLE Operations](#-bluetooth--ble-operations)
+- [GPS & Wardriving Integration](#-gps--wardriving-integration)
+- [Dedicated Standalone Marauder Deployment Playbook](#-dedicated-standalone-marauder-deployment-playbook)
+- [Advanced Attack Scenarios](#️-advanced-attack-scenarios)
+- [Integration With External Tools](#️-integration-with-external-tools)
+- [Custom Payload Development](#-custom-payload-development)
+- [Detection & Defense Strategies](#-detection--defense-strategies)
+- [Legal Framework & OPSEC](#️-legal-framework--opsec)
+- [Troubleshooting & Optimization](#-troubleshooting--optimization)
+- [Community Resources & Development](#-community-resources--development)
+- [Appendix A - Historical Menu Map (v1.8.9; Verify Against Installed Firmware)](#-appendix-a---historical-menu-map-v189-verify-against-installed-firmware)
+- [Conclusion](#-conclusion)
+- [Security & Ethical Considerations](#️-security--ethical-considerations)
+- [See Also](#-see-also)
+
+<a id="current-installer--survey-alternatives"></a>
+## 📦 Current Installer & Survey Alternatives
 
 Use the [upstream install/update wiki](https://github.com/justcallmekoko/ESP32Marauder/wiki/update-firmware)
 and [JCMK installer](https://justcallmekoko.github.io/MarauderInstaller/) for the
@@ -28,31 +81,16 @@ a family name.
 | [Piglet](../Wardriving/piglet.md) | Standalone and mesh collection with explicit boot/upload automation review. |
 | [BLE Capture / Sniffle](./ble-capture-sniffle.md) | Choose advertisement inventory versus connection/PHY-aware BLE packet capture. |
 
-## Firmware Catalog & Installers
+<a id="firmware-catalog--installers"></a>
+## 📦 Firmware Catalog & Installers
 
 | Resource | Description |
 |---|---|
 | [ESP32 & Related Firmware Catalog](./esp32-security-firmware-catalog.md) | Primary upstream projects, supported targets, use-cases & dated activity notes |
 | [Firmware Web Flashers](./firmware-web-flashers.md) | Dedicated installers plus a separate multi-device/multi-firmware reference |
 
-## 🎯 Purpose
-Comprehensive guide for ESP32 Marauder firmware covering hardware selection, installation, all core attack and detection features, integration with external tools (Hashcat, Wireshark, Kismet), and detection/defense strategies.
-
-For identifying **legitimate versus spoofed** deauthentication/disassociation frames using passive captures, PMF analysis and corroborating wireless IDS logs, see the separate [Wi-Fi Deauthentication Detection Guide](./wifi-deauthentication-detection.md). Ordinary wireless surveys do not authorize disruptive testing.
-
-## ⚙️ Function
-Organized as a reference guide from hardware selection through advanced attack scenarios: WiFi scanning, deauthentication, beacon spam, PMKID capture, evil twin, BLE operations, GPS wardriving, and post-capture Hashcat cracking. For the condensed on-device cheat sheet, see [WifiMarauder_CheatSheet.md](WifiMarauder_CheatSheet.md).
-
-## 🏆 Goal
-Enable security professionals to select the right Marauder hardware variant, flash and configure it, execute authorized WiFi security assessments, and integrate captures into a full cracking pipeline.
-
-## 📋 When To Use
-- Planning a Marauder deployment and need hardware/firmware selection guidance
-- Executing a full WiFi security assessment including post-capture cracking
-- Building detection rules for deauth floods, beacon spam, or rogue APs
-- Wardriving with GPS-tagged AP discovery for site surveys
-
-## Professional Wireless Security Testing with ESP32 Hardware
+<a id="professional-wireless-security-testing-with-esp32-hardware"></a>
+## 🧪 Professional Wireless Security Testing With ESP32 Hardware
 
 > **For:** Security professionals, wireless penetration testers, researchers, and enthusiasts  
 > **Original guide baseline:** November 2025  
@@ -60,33 +98,10 @@ Enable security professionals to select the right Marauder hardware variant, fla
 > **Version snapshot:** Upstream v1.21.0 was released on 2026-11-20 and checked on 2026-11-24. Release assets and board support change; verify the current upstream release and hardware matrix before installing.  
 > **Skill Level:** Intermediate to Advanced wireless security
 
----
+<a id="executive-overview"></a>
+## 🖼️ Executive Overview
 
-<a id="table-of-contents"></a>
-## 📑 Table Of Contents
-
-1. [Executive Overview](#executive-overview)  
-2. [Hardware Options & Selection](#hardware-options--selection)  
-3. [Firmware Installation & Setup](#firmware-installation--setup)  
-4. [Core Features & Capabilities](#core-features--capabilities)  
-5. [WiFi Attack Techniques](#wifi-attack-techniques)  
-6. [Bluetooth & BLE Operations](#bluetooth--ble-operations)  
-7. [GPS & Wardriving Integration](#gps--wardriving-integration)  
-8. [Advanced Attack Scenarios](#advanced-attack-scenarios)  
-9. [Integration with External Tools](#integration-with-external-tools)  
-10. [Custom Payload Development](#custom-payload-development)  
-11. [Detection & Defense Strategies](#detection--defense-strategies)  
-12. [Legal Framework & OPSEC](#legal-framework--opsec)  
-13. [Troubleshooting & Optimization](#troubleshooting--optimization)  
-14. [Community Resources & Development](#community-resources--development)
-
----
-
-> **Historical baseline:** The feature descriptions and menu examples in this legacy guide section were written for Marauder v1.8.9. They are retained as version-specific notes, not as confirmation that each item remains in current firmware. For current board compatibility and installation, use the upstream [release page](https://github.com/justcallmekoko/ESP32Marauder/releases), [Supported Hardware](https://github.com/justcallmekoko/ESP32Marauder/wiki/Supported-Hardware), and installer linked above.
-
-## Executive Overview
-
-### What is WiFi Marauder?
+### What Is WiFi Marauder?
 
 The **ESP32 Marauder** is an advanced wireless security testing platform built on ESP32 microcontrollers. Created by **justcallmekoko**, it transforms affordable hardware into a powerful toolkit for:
 
@@ -141,9 +156,8 @@ firmware and release. Confirm those details before selecting a workflow.
 - You are responsible for complying with all laws and contracts.  
 - Use this guide for **educational and authorized** security testing only.
 
----
-
-## Hardware Options & Selection
+<a id="hardware-options--selection"></a>
+## ⚙️ Hardware Options & Selection
 
 ### Official/Popular Marauder Hardware
 
@@ -173,12 +187,15 @@ firmware and release. Confirm those details before selecting a workflow.
 
 > **Tip:** Keep antenna keep-out clear, add ESD on USB, and proper battery protection.
 
-## JustCallMeKoko Online Stores:
+<a id="justcallmekoko-online-stores"></a>
+## 💰 JustCallMeKoko Online Stores:
+
 - **[Main Online Store](https://justcallmekokollc.com/)**
 - **[Tindie Store](https://www.tindie.com/stores/justcallmekoko/)**
+
 ---
 
-### Related ESP32 assessment platforms (separate firmware)
+### Related ESP32 Assessment Platforms (Separate Firmware)
 
 The following starred upstream projects are useful when selecting a **different platform** for an isolated wireless-security lab:
 
@@ -189,13 +206,14 @@ The following starred upstream projects are useful when selecting a **different 
 
 These are **not Marauder installation sources**: never cross-flash a binary without checking the exact board, flash layout, firmware documentation and recovery path. Keep transmission-based tests isolated and explicitly authorized. For inventory-only work, follow [Wardriving](../Wardriving/README.md).
 
-## Firmware Installation & Setup
+<a id="firmware-installation--setup"></a>
+## 📦 Firmware Installation & Setup
 
 ### Prerequisites
 
 - Python 3.10+ for current `esptool` 5.x (`pyserial` is pulled in as a dependency), USB drivers (CH340/CP210x), and `git`.
 
-### Getting the Firmware
+### Getting The Firmware
 
 Use the [current upstream release assets](https://github.com/justcallmekoko/ESP32Marauder/releases) and [Supported Hardware matrix](https://github.com/justcallmekoko/ESP32Marauder/wiki/Supported-Hardware). The release page lists exact target suffixes; use the complete hardware name and matching flash layout. Do not select a binary by ESP32 family alone.
 
@@ -211,9 +229,8 @@ Prefer the upstream [Marauder Installer](https://justcallmekoko.github.io/Maraud
 - Menu: WiFi (Scan/Attack/Sniff/AP/General), Bluetooth (Scan/Spam/**AirTag Monitor**), GPS (Data/**POI**), Settings/Device, Reboot.  
 - AirTag Monitor and GPS menus appear only when supported by hardware.
 
----
-
-## Core Features & Capabilities
+<a id="core-features--capabilities"></a>
+## 📌 Core Features & Capabilities
 
 ### WiFi Scanning & Sniffing
 
@@ -239,18 +256,17 @@ The following menu and feature descriptions are from the v1.8.9-era baseline and
 - BLE and Classic scanning, spam (SwiftPair, Sour Apple), vendor/manufacturer data parsing.  
 - **Historical AirTag Monitor (v1.8.9):** supported builds listed detected AirTag advertisements with a **Last-Seen** timer and signal strength. Treat these as limited BLE observations, not proof that a tracker is following someone.
 
-### GPS (if equipped)
+### GPS (If Equipped)
 
 - GPS status/data, wardrive logging, and **POI markers** (drop waypoints during surveys for later analysis/heat-mapping).  
 - The **GPS menu only shows if a GPS is attached**.
 
----
-
-## WiFi Attack Techniques
+<a id="wifi-attack-techniques"></a>
+## ⚔️ WiFi Attack Techniques
 
 The procedures below describe historical firmware menus; verify current behavior in the installed target and upstream documentation. Use active radio functions only within explicit authority and scope. See [WifiMarauder_CheatSheet.md](WifiMarauder_CheatSheet.md) for the condensed command-only reference.
 
-### 1. Reconnaissance — Scan for APs
+### 1. Reconnaissance — Scan For APs
 
 Before any attack, identify the target's BSSID (AP MAC) and channel.
 
@@ -345,6 +361,7 @@ See the upstream [Beacon Spam List](https://github.com/justcallmekoko/ESP32Marau
 [Probe Request Sniff](https://github.com/justcallmekoko/ESP32Marauder/wiki/probe-request-sniff)
 and [Marauder Settings](https://github.com/justcallmekoko/ESP32Marauder/wiki/marauder-settings)
 for current target-specific behavior.
+
 ---
 
 ### 5. Rogue AP & Captive-Portal Training
@@ -383,9 +400,9 @@ and [privacy guidance](https://github.com/justcallmekoko/ESP32Marauder/wiki/priv
 PMF protects certain robust management frames in supported states; it does not
 prevent every pre-association frame, a rogue access point, or radio jamming.
 Do not describe PMF as a general defense against Evil Twin behavior.
----
 
-## Bluetooth & BLE Operations
+<a id="bluetooth--ble-operations"></a>
+## 📡 Bluetooth & BLE Operations
 
 ### AirTag Monitor (v1.8.9)
 
@@ -406,9 +423,8 @@ flowchart LR
 
 For personal-safety concerns, follow [Apple's unwanted-tracker guidance](https://support.apple.com/en-us/119874) and the relevant Android safety guidance; a Marauder scan is not a substitute for those tools. In a lab, use an owned beacon, synthetic records, and a documented setup. Do not publish raw identifiers or location-linked observations.
 
----
-
-## GPS & Wardriving Integration
+<a id="gps--wardriving-integration"></a>
+## 📡 GPS & Wardriving Integration
 
 - GPS wiring (NEO-6M/8M/M9N), TinyGPS++ setup, and logging.  
 - **POI Markers:** mark locations during wardrives (e.g., suspicious SSIDs, repeated trackers) for post-processing maps.  
@@ -416,9 +432,8 @@ For personal-safety concerns, follow [Apple's unwanted-tracker guidance](https:/
 **Data Formats:** KML, WiGLE CSV, and custom JSON.  
 **Visualization:** Folium heatmaps; stats (open/WEP/WPA2/WPA3 counts, channel distribution, top OUIs).
 
----
-
-## Dedicated Standalone Marauder Deployment Playbook
+<a id="dedicated-standalone-marauder-deployment-playbook"></a>
+## 📦 Dedicated Standalone Marauder Deployment Playbook
 
 _Last source review: November 2026. These are procedure designs, not a claim of hands-on firmware testing._
 
@@ -528,7 +543,8 @@ file /path/to/approved/scan-export.csv
 
 Every delivered finding must include test ID, written scope, exact board/firmware, capture method, timestamp/time zone, observed versus inferred result, evidence hash where applicable, source configuration comparison, mitigation, and retest procedure. Avoid sharing third-party device identifiers, geolocation, or raw personal traffic.
 
-## Advanced Attack Scenarios
+<a id="advanced-attack-scenarios"></a>
+## ⚔️ Advanced Attack Scenarios
 
 - **Corporate WiFi Assessment** - enumerate all SSIDs, identify open/WEP/WPA2-Personal networks, capture PMKIDs, assess 802.11w/PMF enforcement
 - **Red Team Wireless Foothold** - evil twin + captive portal credential capture, then lateral movement on the authenticated network
@@ -536,9 +552,8 @@ Every delivered finding must include test ID, written scope, exact board/firmwar
 - **WiFi Pineapple Emulation** - beacon spam + deauth + KARMA-style attacks replicating Pineapple PineAP behavior
 - **Backdoor/Persistence Simulation (lab only)** - demonstrate persistent rogue AP detection gaps in WIDS
 
----
-
-## Integration with External Tools
+<a id="integration-with-external-tools"></a>
+## 🛠️ Integration With External Tools
 
 - **Wireshark:** live bridge or save PCAP.  
 - **Hashcat:** PMKID/handshake cracking.  
@@ -546,16 +561,14 @@ Every delivered finding must include test ID, written scope, exact board/firmwar
 - **Pwnagotchi:** optional plugin for coordinated scans/deauth.  
 - **Quick Network Triaging (1.8.x):** On-device **ARP/SSH/Telnet** scans + **port-scan presets** before deeper enumeration.
 
----
-
-## Custom Payload Development
+<a id="custom-payload-development"></a>
+## 🦠 Custom Payload Development
 
 - Extend menus and data exports for **AirTag Monitor** and **GPS POI** features.  
 - Add API hooks for new bin picker or OTA updater.
 
----
-
-## Detection & Defense Strategies
+<a id="detection--defense-strategies"></a>
+## 🚨 Detection & Defense Strategies
 
 - IDS rules for deauth/beacon floods.  
 - Behavioral indicators (rapid channel hopping, many SSIDs per MAC, abnormal mgmt-frame rates).  
@@ -565,34 +578,30 @@ Every delivered finding must include test ID, written scope, exact board/firmwar
 
 **Historical BLE indicator (v1.8.9):** AirTag-pattern advertisements and Last-Seen timestamps may be used as limited sensor observations in an authorized exercise. They do not independently establish device identity, ownership, or tracking of a person; corroborate through approved procedures.
 
----
-
-## Legal Framework & OPSEC
+<a id="legal-framework--opsec"></a>
+## ⚖️ Legal Framework & OPSEC
 
 - **Authorization templates**, scope boundaries, data handling, chain of custody.  
 - **OPSEC:** MAC randomization, hostname obfuscation, encrypted storage, secure deletion.  
 - **5 GHz (ESP32-C5):** obey DFS/regional RF laws.
 
----
-
-## Troubleshooting & Optimization
+<a id="troubleshooting--optimization"></a>
+## 🩹 Troubleshooting & Optimization
 
 - Boot/flash/display/SD fixes, compilation errors, and SD mount issues.  
 - Performance tuning (heap/PSRAM, power management).  
 - **GPS Menu Visibility:** shows only when module attached (1.8.9).  
 - **Self-Update Bin Picker:** select `.bin` file directly from SD (1.8.9).
 
----
-
-## Community Resources & Development
+<a id="community-resources--development"></a>
+## 📚 Community Resources & Development
 
 - **GitHub:** source, releases, issues, wiki.  
 - **Discord:** community and beta testing.  
 - **Contribution:** Arduino/CLI environment setup, PR style, code examples.
 
----
-
-## Appendix A - Historical Menu Map (v1.8.9; Verify Against Installed Firmware)
+<a id="appendix-a---historical-menu-map-v189-verify-against-installed-firmware"></a>
+## ✅ Appendix A - Historical Menu Map (v1.8.9; Verify Against Installed Firmware)
 
 * **Main Menu**
     * **WiFi**
@@ -620,9 +629,9 @@ Every delivered finding must include test ID, written scope, exact board/firmwar
         * Display / Wi-Fi / MAC settings
         * Select .bin to flash
     * **Reboot**
----
 
-## Conclusion
+<a id="conclusion"></a>
+## 🏁 Conclusion
 
 ### Next Steps
 
@@ -645,7 +654,8 @@ Every delivered finding must include test ID, written scope, exact board/firmwar
 
 *****
 
-## Security and Ethical Considerations ⚠️
+<a id="security-and-ethical-considerations-️"></a>
+## ⚠️ Security & Ethical Considerations
 
 **IMPORTANT**: Use these tools only for authorized security testing. Activity outside
 your authorization may violate applicable law, contracts, or policy; requirements
@@ -661,10 +671,9 @@ scope, and see [LEGAL.md](../LEGAL.md).
 * Testing your own home or lab network security.
 * Security research in isolated lab environments.
 
----
-
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Documentation section index: all guides and cheat sheets in this directory
 - [WifiMarauder_CheatSheet.md](WifiMarauder_CheatSheet.md) - Quick-reference on-device commands and post-capture workflow
 - [hcxtoolshashcat.md](hcxtoolshashcat.md) - hcxpcapngtool + Hashcat mode 22000 cracking workflow for Marauder captures

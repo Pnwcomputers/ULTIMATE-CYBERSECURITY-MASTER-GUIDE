@@ -1,4 +1,4 @@
-# OSPF — Open Shortest Path First
+# 🌐 OSPF — Open Shortest Path First
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,11 +6,18 @@
 
 _Last reviewed: 2026-12-11_
 
+**⚡ Jump to:** [At A Glance](#-at-a-glance) · [Wireshark Display Filters](#-wireshark-display-filters) · [What To Check](#-what-to-check)
+
 [Protocol library](README.md) · [Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md) · [Wireshark cheat sheet](../../wireshark-cheatsheet.md)
+
+## 🎯 Purpose
+
+Explain how OSPF routers form adjacencies and share routes, and what to look for in a capture.
 
 Link-state interior routing. Routers form adjacencies, flood link-state advertisements and each computes shortest paths over an identical database.
 
-## At a Glance
+<a id="at-a-glance"></a>
+## ⚡ At A Glance
 
 | Item | Value |
 |---|---|
@@ -20,7 +27,8 @@ Link-state interior routing. Routers form adjacencies, flood link-state advertis
 | Default timers | Broadcast and point-to-point: Hello 10 s, Dead 40 s |
 | Versions | OSPFv2 for IPv4 (RFC 2328), OSPFv3 for IPv6 and address families (RFC 5340) |
 
-## Packet Header
+<a id="packet-header"></a>
+## 🌐 Packet Header
 
 ```text
  0                   1                   2                   3
@@ -73,7 +81,8 @@ Two routers only become neighbors when these match: area ID, subnet and mask (on
 | Loading | Requesting advertisements | Packet loss or a corrupt advertisement |
 | Full | Databases synchronised | Healthy |
 
-## Wireshark Display Filters
+<a id="wireshark-display-filters"></a>
+## 🌐 Wireshark Display Filters
 
 | Filter | Shows |
 |---|---|
@@ -91,7 +100,8 @@ Two routers only become neighbors when these match: area ID, subnet and mask (on
 
 Capture on both ends before comparing. A Hello seen leaving one router and never arriving at the other is a Layer 2 or filtering problem, not an OSPF one.
 
-## What To Check
+<a id="what-to-check"></a>
+## ❓ What To Check
 
 - Put two Hellos side by side and compare area, mask, timers and authentication type. This settles most adjacency failures in the [routing playbook](../troubleshooting/routing.md).
 - Stuck in ExStart: compare the MTU in each Database Description. See the [MTU playbook](../troubleshooting/mtu.md).
@@ -105,6 +115,12 @@ Capture on both ends before comparing. A Hello seen leaving one router and never
 - [RFC 5340](https://www.rfc-editor.org/rfc/rfc5340)
 - [FRRouting OSPFv2 documentation](https://docs.frrouting.org/en/latest/ospfd.html)
 - [Wireshark OSPF display filter reference](https://www.wireshark.org/docs/dfref/o/ospf.html)
+
+## 📎 See Also
+
+- [Wireshark Field Cheat Sheet](../../wireshark-cheatsheet.md)
+- [Routing Troubleshooting Playbook](../troubleshooting/routing.md)
+- [MTU & Fragmentation Troubleshooting Playbook](../troubleshooting/mtu.md)
 
 ---
 

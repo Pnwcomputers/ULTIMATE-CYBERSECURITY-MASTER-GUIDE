@@ -2,19 +2,17 @@
 
 **Reference index and audit status:** [Reviewed cheat sheets and references](../../../Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md).
 
+**⚡ Jump to:** [Part 16: Troubleshooting](#-part-16-troubleshooting) · [Quick Reference](#-quick-reference)
+
 > [!IMPORTANT]
 > **Reviewed October 31, 2026 (reference corrections, not a live dump validation).** Prefer the [upstream Volatility 3 documentation](https://volatility3.readthedocs.io/en/latest/) and [official source](https://github.com/volatilityfoundation/volatility3). Exact plugin names/flags and symbol requirements can vary by release and OS build; use `vol --help` and `vol <plugin> --help` for **your version**. Collect memory only with authorization and preserve hash, acquisition time, tool version, custody, and original bytes. Unknown Docker images are **not** official merely because they contain Volatility.
 
 ## 🎯 Purpose
+
 Volatility 3 memory forensics cheat sheet - covering the full analysis workflow for Windows and Linux memory dumps captured during incident response.
 
-## ⚙️ Function
-Covers: Volatility 3 plugin taxonomy (windows.pslist, windows.cmdline, windows.netscan, windows.malware.malfind, windows.dlllist), process analysis, network connection extraction, injected code detection, registry hive extraction, and artifact recovery from memory.
-
-## 🏆 Goal
-Enable IR analysts to extract actionable intelligence from memory dumps: running processes, network connections at time of capture, injected shellcode, credential material, and attacker tooling loaded in memory.
-
 ## 📋 When To Use
+
 - Analyzing a memory dump captured from a compromised system
 - Hunting for in-memory malware (fileless malware, process injection)
 - Extracting network connections and process trees for timeline reconstruction
@@ -24,9 +22,35 @@ Enable IR analysts to extract actionable intelligence from memory dumps: running
 
 This guide covers Volatility 3 installation, memory acquisition, and comprehensive analysis techniques for Windows memory forensics.
 
----
+## 📑 Table Of Contents
 
-## Validation before triage
+- [Validation Before Triage](#-validation-before-triage)
+- [Why Memory Forensics?](#-why-memory-forensics)
+- [Prerequisites](#-prerequisites)
+- [Part 1: Installation](#-part-1-installation)
+- [Part 2: Memory Acquisition](#-part-2-memory-acquisition)
+- [Part 3: Basic Usage](#️-part-3-basic-usage)
+- [Part 4: Process Analysis](#️-part-4-process-analysis)
+- [Part 5: Network Analysis](#-part-5-network-analysis)
+- [Part 6: Malware & Injection Detection](#-part-6-malware--injection-detection)
+- [Part 7: DLL Analysis](#-part-7-dll-analysis)
+- [Part 8: Credential Extraction](#-part-8-credential-extraction)
+- [Part 9: File System Artifacts](#-part-9-file-system-artifacts)
+- [Part 10: Registry Analysis](#-part-10-registry-analysis)
+- [Part 11: Timeline Analysis](#-part-11-timeline-analysis)
+- [Part 12: Memory Dumps & Extraction](#-part-12-memory-dumps--extraction)
+- [Part 13: YARA Integration](#-part-13-yara-integration)
+- [Part 14: Investigation Workflows](#-part-14-investigation-workflows)
+- [Part 15: Advanced Techniques](#-part-15-advanced-techniques)
+- [Part 16: Troubleshooting](#-part-16-troubleshooting)
+- [Part 17: Additional Resources](#-part-17-additional-resources)
+- [Quick Reference](#-quick-reference)
+- [Function](#️-function)
+- [Goal](#-goal)
+- [See Also](#-see-also)
+
+<a id="validation-before-triage"></a>
+## ✅ Validation Before Triage
 
 ![Memory forensics workflow covering copy verification, symbol and image compatibility, and corroboration](../../../assets/diagrams/volatility-evidence-triage.svg)
 
@@ -53,8 +77,6 @@ Memory analysis can reveal artifacts not always recoverable from disk; capture t
 | Decrypted data | Sometimes | May be present in RAM depending on process/OS and timing |
 | Deleted/hidden processes | ❌ | Pool scanning can surface residual or unlinked candidates |
 
----
-
 ## 🧰 Prerequisites
 
 ### System Requirements
@@ -72,8 +94,6 @@ Memory analysis can reveal artifacts not always recoverable from disk; capture t
 - pip (Python package manager)
 - Git (for installation from source)
 
----
-
 ## 📥 Part 1: Installation
 
 ### Method 1: pip Installation (Recommended)
@@ -89,7 +109,7 @@ python -m pip install volatility3
 vol --help
 ```
 
-### Method 2: Installation from Source
+### Method 2: Installation From Source
 
 ```bash
 # Clone the repository
@@ -137,8 +157,6 @@ vol --help | grep windows
 python3 vol.py --help | grep windows
 ```
 
----
-
 ## 💾 Part 2: Memory Acquisition
 
 Before analysis, you need a memory dump. Several tools can capture RAM from live systems.
@@ -154,7 +172,7 @@ Before analysis, you need a memory dump. Several tools can capture RAM from live
 
 ### Windows Memory Acquisition
 
-#### DumpIt (Recommended for Simplicity)
+#### DumpIt (Recommended For Simplicity)
 
 Free (form registration and EULA) from [Magnet Forensics](https://www.magnetforensics.com/resources/magnet-dumpit-for-windows), which acquired it from Comae in 2022; portable and simple:
 
@@ -165,7 +183,7 @@ DumpIt.exe
 
 Output: Magnet describes the output as a full memory crash dump (WinDbg-compatible), not a raw image. Check the build's help for output options.
 
-#### WinPMEM (Velocidex; formerly Rekall)
+#### WinPMEM (Velocidex; Formerly Rekall)
 
 ```cmd
 :: Capture to raw format
@@ -242,8 +260,6 @@ sudo ./avml acquire memory.lime
 | ELF Core | `.elf`, `.core` | VirtualBox, QEMU | Standard format |
 | Hibernation | `hiberfil.sys` | Windows | Compressed RAM snapshot |
 
----
-
 ## 🛠️ Part 3: Basic Usage
 
 ### Command Syntax
@@ -281,8 +297,6 @@ python3 vol.py --help
 # Plugin-specific help
 python3 vol.py windows.pslist --help
 ```
-
----
 
 ## 🕵️ Part 4: Process Analysis
 
@@ -399,8 +413,6 @@ python3 vol.py -f memory.dmp windows.envars --pid 1234
 - Suspicious environment variables set by malware
 - User context (`USERNAME`, `USERPROFILE`)
 
----
-
 ## 🌐 Part 5: Network Analysis
 
 Network artifacts reveal active connections, listening ports, and potential C2 communication.
@@ -448,7 +460,7 @@ Similar to the `netstat` command output:
 python3 vol.py -f memory.dmp windows.netstat
 ```
 
-### Correlating Network with Processes
+### Correlating Network With Processes
 
 ```bash
 # Find process with suspicious connection
@@ -459,8 +471,6 @@ selected_pid=1234
 python3 vol.py -f memory.dmp windows.pslist --pid "$selected_pid"
 python3 vol.py -f memory.dmp windows.cmdline --pid "$selected_pid"
 ```
-
----
 
 ## 💉 Part 6: Malware & Injection Detection
 
@@ -550,8 +560,6 @@ Lists kernel callbacks that malware might use for persistence:
 python3 vol.py -f memory.dmp windows.callbacks
 ```
 
----
-
 ## 📚 Part 7: DLL Analysis
 
 ### windows.dlllist
@@ -598,8 +606,6 @@ python3 vol.py -f memory.dmp windows.modscan
 # Dump all DLLs for a process
 python3 vol.py -f memory.dmp -o /output/dir windows.dlllist --pid 1234 --dump
 ```
-
----
 
 ## 🔑 Part 8: Credential Extraction
 
@@ -652,8 +658,6 @@ python3 vol.py -f memory.dmp -o /output/dir windows.memmap --pid <LSASS_PID> --d
 
 > `windows.memmap --dump` writes the process's mapped pages as a raw `pid.<PID>.dmp` file, **not** a Windows minidump; Mimikatz `sekurlsa::minidump` expects a minidump, so use a parser that reads Volatility layers or the raw image instead of feeding this file to Mimikatz directly.
 
----
-
 ## 📁 Part 9: File System Artifacts
 
 ### windows.filescan
@@ -700,8 +704,6 @@ python3 vol.py -f memory.dmp windows.handles --pid 1234 | grep "File"
 - Process/Thread handles (injection indicators)
 - Mutant handles (malware mutexes)
 
----
-
 ## 📝 Part 10: Registry Analysis
 
 ### windows.registry.hivelist
@@ -741,11 +743,9 @@ Extracts UserAssist data (program execution history):
 python3 vol.py -f memory.dmp windows.registry.userassist
 ```
 
----
-
 ## ⏰ Part 11: Timeline Analysis
 
-### timeliner
+### Timeliner
 
 Creates a timeline of system events:
 
@@ -771,8 +771,6 @@ python3 vol.py -f memory.dmp -r csv timeliner.Timeliner > timeline.csv
 python3 vol.py -f memory.dmp -o ./timeline timeliner.Timeliner --create-bodyfile
 mactime -b ./timeline/volatility.body -d > timeline_sorted.csv
 ```
-
----
 
 ## 🔬 Part 12: Memory Dumps & Extraction
 
@@ -804,8 +802,6 @@ python3 vol.py -f memory.dmp -o /output/dir windows.vadinfo --pid 1234 --address
 # Quick inline YARA string search (vadyarascan does not dump regions)
 python3 vol.py -f memory.dmp windows.vadyarascan --pid 1234 --yara-string "malware"
 ```
-
----
 
 ## 🔍 Part 13: YARA Integration
 
@@ -870,8 +866,6 @@ rule Cobalt_Strike_Beacon {
         2 of them
 }
 ```
-
----
 
 ## 📊 Part 14: Investigation Workflows
 
@@ -956,8 +950,6 @@ python3 vol.py -f memory.dmp windows.filescan | grep -i "tasks"
 python3 vol.py -f memory.dmp windows.svcscan | grep -v "Microsoft"
 ```
 
----
-
 ## 🔧 Part 15: Advanced Techniques
 
 ### Comparing Multiple Dumps
@@ -1007,8 +999,6 @@ for dump in /cases/*.dmp; do
     python3 vol.py -f $dump windows.malware.malfind > results/$name/malfind.txt
 done
 ```
-
----
 
 ## ❗ Part 16: Troubleshooting
 
@@ -1076,8 +1066,6 @@ python3 vol.py --help
 python3 vol.py windows.pslist --help
 ```
 
----
-
 ## 📚 Part 17: Additional Resources
 
 ### Documentation
@@ -1092,7 +1080,7 @@ python3 vol.py windows.pslist --help
 - [YARA Rules Repository](https://github.com/Yara-Rules/rules)
 - [Florian Roth's Signature Base](https://github.com/Neo23x0/signature-base)
 
-### Memory Samples for Practice
+### Memory Samples For Practice
 
 - [Volatility Memory Samples](https://github.com/volatilityfoundation/volatility/wiki/Memory-Samples)
 - [NIST CFReDS](https://cfreds.nist.gov/)
@@ -1103,8 +1091,6 @@ python3 vol.py windows.pslist --help
 - [SANS FOR508](https://www.sans.org/cyber-security-courses/advanced-incident-response-threat-hunting-training/)
 - [13Cubed YouTube](https://www.youtube.com/c/13Cubed)
 - [MemLabs CTF](https://github.com/stuxnet999/MemLabs)
-
----
 
 <a id="️-quick-reference"></a>
 ## ⚡ Quick Reference
@@ -1158,8 +1144,17 @@ python3 vol.py -f memory.dmp windows.vadyarascan --yara-file rules.yar
 
 *Part of the Incident Response & Log Aggregation Branch*
 
+## ⚙️ Function
+
+Covers: Volatility 3 plugin taxonomy (windows.pslist, windows.cmdline, windows.netscan, windows.malware.malfind, windows.dlllist), process analysis, network connection extraction, injected code detection, registry hive extraction, and artifact recovery from memory.
+
+## 🏆 Goal
+
+Enable IR analysts to extract actionable intelligence from memory dumps: running processes, network connections at time of capture, injected shellcode, credential material, and attacker tooling loaded in memory.
+
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [../../../README.md](../../../README.md) - IncidentResponse section index
 - [../LiveData/live_data_collection.md](../LiveData/live_data_collection.md) - How the memory dump was captured
 - [../Disks/autopsy_kape.md](../Disks/autopsy_kape.md) - Disk forensics for persistence artifacts after memory analysis

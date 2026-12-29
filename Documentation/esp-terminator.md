@@ -1,10 +1,10 @@
-# ESP Terminator: Multi-Device Flasher & Firmware Selection
+# 💾 ESP Terminator: Multi-Device Flasher & Firmware Selection
+
+_Last reviewed: 2026-11-07_
 
 > [!CAUTION]
 > **Authorized use only.** Use owned hardware and explicitly scoped lab devices.
 > Review the [legal notice](../LEGAL.md), radio limits and data-sharing settings.
-
-_Last reviewed: 2026-11-07_
 
 <a id="purpose"></a>
 ## 🎯 Purpose
@@ -15,7 +15,8 @@ uploader and device-management toolkit linked by its author at
 named `PogiPhatzxxx/ESP32_Terminator` repository is not evidence of this site's
 ownership and was not used as its source.
 
-## What The Site Offers
+<a id="what-the-site-offers"></a>
+## 📌 What The Site Offers
 
 | Function | Interpretation |
 |---|---|
@@ -24,7 +25,8 @@ ownership and was not used as its source.
 | File / analysis / terminal tools | Host-side utilities, not proof of installed firmware support. Logs, backups and wardrive files can contain secrets or location data. |
 | Ducky tooling | Separate payload tooling; a flasher catalog entry is not approval to execute scripts. Use only the fixed-text [Pico lab](../HardwareHacking/pico-ducky-lab.md) for a first HID test. |
 
-## Select & Install A Known Image
+<a id="select--install-a-known-image"></a>
+## 📦 Select & Install A Known Image
 
 1. Record exact hardware model, display/radio revision, flash size, existing image
    and recovery procedure. Back up permitted settings/logs before erase or recovery.
@@ -43,7 +45,8 @@ ownership and was not used as its source.
 7. If a library entry is absent, stale or ambiguous, use the upstream install path.
    An empty library or detected chip family is not proof that a target is supported.
 
-## Recovery & Evidence
+<a id="recovery--evidence"></a>
+## 🧾 Recovery & Evidence
 
 | Symptom | Response |
 |---|---|
@@ -56,6 +59,13 @@ Record the project release, original download URL, hashes where published,
 selected target, erase/update choice, flasher URL and observed version. Do not
 publish support bundles containing identifiers, Wi-Fi credentials or private logs.
 
+<a id="verification-scope"></a>
+## 🔭 Verification Scope
+
+Primary project documentation and links were reviewed. No firmware build, flash,
+hardware compatibility test or radio test was performed. Follow the selected
+release's target manifest and recovery instructions, and preserve original logs.
+
 <a id="related-references"></a>
 ## 📎 See Also
 
@@ -65,12 +75,6 @@ publish support bundles containing identifiers, Wi-Fi credentials or private log
 | [Device Firmware List](./device-firmware-list.md) | Start with hardware and narrow the choices |
 | [Project Catalog](./esp32-security-firmware-catalog.md) | Primary upstreams and dated activity signals |
 | [Documentation Index](./README.md) | Section navigation |
-
-## Verification Scope
-
-Primary project documentation and links were reviewed. No firmware build, flash,
-hardware compatibility test or radio test was performed. Follow the selected
-release's target manifest and recovery instructions, and preserve original logs.
 
 ---
 

@@ -1,17 +1,23 @@
-# Bjorn: An Autonomous Network-Service Attacker on the Raspberry Pi
+# 🐻 Bjorn: An Autonomous Network-Service Attacker On The Raspberry Pi
+
+**⚡ Jump to:** [10. Troubleshooting](#-10-troubleshooting) · [Appendix C; Pre-Flight Compliance Checklist (Bjorn-Specific)](#️-appendix-c-pre-flight-compliance-checklist-bjorn-specific)
 
 [Portable Device Checkouts](./portable-device-checkouts.md#other-listed-platforms) · [SD Card Data & Resources](./portable-device-sd-data.md)
 
 ## 🎯 Purpose
+
 Technical guide for Bjorn - an open-source autonomous network attacker running as a Python daemon on a Raspberry Pi that performs network discovery, vulnerability scanning, brute-force authentication attacks, and file/data exfiltration against network services (SSH, SMB, FTP, RDP, Telnet, SQL).
 
 ## ⚙️ Function
+
 Covers hardware requirements (Pi Zero W/Zero 2 W + Waveshare 2.13" e-Paper HAT), automated installation via `install_bjorn.sh`, scope configuration, and deep-dives on each attack module: host discovery, nmap NSE vulnerability scanning, per-service brute-force connectors, file/SQL stealers, and the zombie catalog for persistent credential reuse. Includes a 7-exercise closed-lab playbook (using Metasploitable2/3), blue-team detection and prevention table, bill of materials, and strict compliance checklists.
 
 ## 🏆 Goal
+
 Enable security professionals to evaluate network-service authentication strength, account lockout policies, and exfiltration detection capabilities in an isolated lab - and to write Suricata/Zeek detection rules from real attack traffic.
 
 ## 📋 When To Use
+
 - **Closed lab only** - against Metasploitable2/3, DVWA, or purpose-built vulnerable VMs
 - Evaluating SSH/SMB/FTP/RDP/SQL authentication strength and account lockout policy impact
 - Teaching the consequences of weak credentials and poor network segmentation
@@ -20,9 +26,28 @@ Enable security professionals to evaluate network-service authentication strengt
 
 > **Reader prerequisites.** [Bjorn](https://github.com/infinition/Bjorn) is a fundamentally different category of tool from others that we have covered. Where Evil-M5 and Bruce operate at the wireless protocol layer (Wi-Fi frames, Bluetooth advertisements, sub-GHz RF, NFC, IR), Bjorn operates at the **network service layer**; SSH, SMB, FTP, RDP, Telnet, and SQL; and performs actual authentication attacks and data exfiltration against discovered hosts. Working knowledge of basic Linux administration, network scanning fundamentals (nmap, port scanning, service enumeration), and the host-side service stack on enterprise networks is assumed. Critically, the **legal exposure** for running Bjorn is meaningfully larger than for the previous two tools; the Computer Fraud and Abuse Act and the Stored Communications Act both apply directly to its core operations.
 
----
+## 📑 Table Of Contents
 
-## 1. What Bjorn is, and how it differs
+- [1. What Bjorn Is & How It Differs](#-1-what-bjorn-is--how-it-differs)
+- [2. Legal & Regulatory Framework; Read This Twice](#️-2-legal--regulatory-framework-read-this-twice)
+- [3. The Hardware](#-3-the-hardware)
+- [4. The Software, In Brief](#-4-the-software-in-brief)
+- [5. Installation](#-5-installation)
+- [6. The Operational Model](#-6-the-operational-model)
+- [7. Module Deep-Dives](#-7-module-deep-dives)
+- [8. Playbook; Closed-Lab Exercises Only](#️-8-playbook-closed-lab-exercises-only)
+- [Service-Layer Countermeasures, Segmentation & Wireshark Correlation](#️-service-layer-countermeasures-segmentation--wireshark-correlation)
+- [9. Blue Team; Defenses Against Bjorn](#-9-blue-team-defenses-against-bjorn)
+- [10. Troubleshooting](#-10-troubleshooting)
+- [11. Appendix A; Bjorn vs Bruce vs Evil-M5: When To Use Which](#-11-appendix-a-bjorn-vs-bruce-vs-evil-m5-when-to-use-which)
+- [Appendix B; Bill Of Materials (Bjorn Build)](#️-appendix-b-bill-of-materials-bjorn-build)
+- [Appendix C; Pre-Flight Compliance Checklist (Bjorn-Specific)](#️-appendix-c-pre-flight-compliance-checklist-bjorn-specific)
+- [Appendix D; Adjacent Tools & Forks](#️-appendix-d-adjacent-tools--forks)
+- [Appendix E; Further Reading & Resources](#-appendix-e-further-reading--resources)
+- [See Also](#-see-also)
+
+<a id="1-what-bjorn-is-and-how-it-differs"></a>
+## 🔄 1. What Bjorn Is & How It Differs
 
 [Bjorn](https://github.com/infinition/Bjorn) is an open-source autonomous network attacker created by the developer "infinition," distributed under the **MIT license** at `github.com/infinition/Bjorn`. It runs as a Python daemon on a Raspberry Pi with an attached **2.13-inch Waveshare e-Paper HAT** that gives the device a "Tamagotchi-like" character: a small cartoon Viking named Bjorn whose live commentary, mood, and growth statistics scroll across the e-Paper screen as Bjorn methodically scans, attacks, and exfiltrates from whatever network it's plugged into.
 
@@ -52,9 +77,8 @@ The fundamental contrast with the previous two chapters:
 
 These platforms differ in what they do and how they operate. The remaining sections describe Bjorn's behavior, scope controls and defensive implications.
 
----
-
-## 2. Legal and regulatory framework; read this twice
+<a id="2-legal-and-regulatory-framework-read-this-twice"></a>
+## ⚖️ 2. Legal & Regulatory Framework; Read This Twice
 
 **Source review: November 24, 2026.** This chapter is a technical guide, not a
 legal opinion. Whether a law applies depends on the specific conduct, the
@@ -71,7 +95,7 @@ treated as permission for credential attempts or file retrieval. Use synthetic
 accounts and data unless the ROE specifically authorizes a controlled
 alternative.
 
-### 2.1 Official U.S. references
+### 2.1 Official U.S. References
 
 These statutes contain distinct provisions and requirements; the links are
 starting points for review, not a determination that any particular Bjorn
@@ -88,7 +112,7 @@ State and local laws, privacy rules, contracts, client policies and radio
 regulations may also apply. Obtain qualified counsel for engagement-specific
 legal advice; do not infer an outcome from this guide.
 
-### 2.2 Scope controls for an autonomous tool
+### 2.2 Scope Controls For An Autonomous Tool
 
 Before a lab or engagement, confirm that the selected Bjorn release and
 configuration will stay inside the approved scope. In particular:
@@ -108,7 +132,7 @@ If the actual behavior or target set cannot be confirmed, stop and use a
 purpose-built isolated lab. A written ROE is an operational safeguard; it does
 not itself guarantee that every action is lawful.
 
-### 2.3 Autonomous behavior is a safety concern
+### 2.3 Autonomous Behavior Is A Safety Concern
 
 Bjorn is designed to run an orchestration pipeline, but the actual actions
 depend on its installed release, configuration, enabled connectors, discovered
@@ -118,11 +142,11 @@ in an isolated lab, monitor the run, and stop it if the observed target set or
 activity differs from the approved plan.
 
 Appendix C lists the guide's conservative pre-flight controls.
----
 
-## 3. The hardware
+<a id="3-the-hardware"></a>
+## 🔌 3. The Hardware
 
-### 3.1 Compatible Raspberry Pi models
+### 3.1 Compatible Raspberry Pi Models
 
 Bjorn is officially developed and tested on the **Raspberry Pi Zero W** running 32-bit Raspberry Pi OS Lite. Community feedback confirms the **Raspberry Pi Zero 2 W** works correctly with 64-bit Raspberry Pi OS Lite, despite not being a target platform of the original developer. The Pi 3 and Pi 4 work but defeat the small-form-factor "drop-and-leave" premise that makes Bjorn interesting in the first place.
 
@@ -135,7 +159,7 @@ Bjorn is officially developed and tested on the **Raspberry Pi Zero W** running 
 
 For a portable build that fits in a pocket, attaches to a USB battery, and runs for many hours on a single charge: the Pi Zero 2 W is the right choice in nearly every case.
 
-### 3.2 The display: Waveshare 2.13" e-Paper HAT
+### 3.2 The Display: Waveshare 2.13" E-Paper HAT
 
 The character display is the visible identity of Bjorn. The Waveshare 2.13-inch e-Paper HAT is a black-and-white GPIO-attached display (Waveshare also sells separate three-colour 2.13" (B)/(C) models, which are not Bjorn's tested HATs) that draws essentially zero power between refreshes; ideal for a battery-powered drop device that updates its readout every minute or two.
 
@@ -143,22 +167,22 @@ Bjorn's developer explicitly tested **v2 and v4** of the HAT and confirms they w
 
 The HAT mounts to the Pi's 40-pin GPIO header. No soldering required; it plugs in. Communication is over SPI with a few additional GPIO control lines for busy/reset/data-command.
 
-### 3.3 Optional and recommended accessories
+<a id="33-optional-and-recommended-accessories"></a>
+### 3.3 Optional & Recommended Accessories
 
 - **microSD card, Class 10, 16 GB minimum.** Bjorn writes a lot during a run (scan results, captured files, SQL dumps), and slow cards bottleneck the orchestrator. Industrial-grade (Sandisk High Endurance, Samsung PRO Endurance) is worth the small premium if you're deploying continuously; Bjorn's logging is write-heavy and consumer-grade cards will fail in months.
 - **PiSugar 2 or PiSugar 3.** Battery HAT for the Pi Zero/Zero 2 form factor with integrated charging and runtime estimation. Turns Bjorn into a true drop-and-walk-away device with 6-12 hours of runtime depending on activity.
 - **Compact 3D-printed enclosure.** Community designs are abundant; printable from your Bambu X1C in a few hours. Make sure the e-Paper viewport is cut for the HAT's exposed display area. To design or adapt one, see the [CAD & 3D Printing guide](../CAD/README.md) and [Mockups & Fit Checks](../CAD/OpenSCAD/03-mockups-and-fit-checks.md).
 - **microSD reader on the operator workstation.** You'll be writing the SD image, troubleshooting boot issues, and occasionally pulling logs off-device. A spare SD card pre-flashed with a known-good Bjorn build is useful for fast recovery.
 
-### 3.4 A note on Wi-Fi adapters
+### 3.4 A Note On Wi-Fi Adapters
 
 Bjorn does not require an external Wi-Fi adapter; the Pi Zero W and Zero 2 W both ship with on-board 2.4 GHz 802.11n. This is sufficient for joining a target network and operating Bjorn over that interface. The on-board chipset does not, however, reliably support **monitor mode**, which means Bjorn cannot do Wi-Fi-layer attacks the way Evil-M5 or Bruce can. If you want monitor-mode capability alongside Bjorn's network-service attacks, you would add a USB Wi-Fi adapter with a chipset like the Realtek RTL8812AU or Atheros AR9271; but that's outside Bjorn's stock feature set and requires separate tooling (typically Aircrack-ng).
 
----
+<a id="4-the-software-in-brief"></a>
+## ⚡ 4. The Software, In Brief
 
-## 4. The software, in brief
-
-### 4.1 Feature inventory
+### 4.1 Feature Inventory
 
 Bjorn's stock modules, as documented in `README.md`, `DEVELOPMENT.md`, and the `actions/` directory of the source tree:
 
@@ -209,7 +233,7 @@ The `data/output/` directory contains five subdirectories that map directly to a
 
 The "zombification" terminology in the README refers to this `zombies/` catalog; hosts that Bjorn has successfully compromised and continues to revisit on subsequent orchestrator cycles to extract additional data as it becomes available. It is not "implant a backdoor"; Bjorn does not install persistence on the target. It does, however, keep the recovered credentials and re-authenticates whenever the orchestrator says so.
 
-### 4.2 The web interface
+### 4.2 The Web Interface
 
 Bjorn's web UI runs on port 8000 (and the repository includes `kill_port_8000.sh` for cleaning up after a crashed instance). The interface shows:
 
@@ -222,17 +246,16 @@ Bjorn's web UI runs on port 8000 (and the repository includes `kill_port_8000.sh
 
 Authentication on the web UI is **not enabled by default** in the stock build. If you deploy Bjorn anywhere the web UI is reachable (and "the same LAN as the target" qualifies), enable authentication or firewall the port. This is a real consideration: a Bjorn that has cracked a dozen credentials and is exposing them on an unauthenticated web UI on the same LAN as the victims is a layered failure mode.
 
-### 4.3 Custom attack modules
+### 4.3 Custom Attack Modules
 
 The `actions/` directory is the extension point. The project documentation in `DEVELOPMENT.md` describes the action class interface; any new module that subclasses the base Action class and lives in `actions/` is automatically discovered and run by the orchestrator subject to its configuration. The community Discord and the Reddit `r/Bjorn_CyberViking` regularly share new attack modules: VNC connectors, RDP file-stealer refinements, custom dictionaries, etc. For the operator, this means Bjorn is extensible in Python; a far easier extension target than the Arduino/PlatformIO C++ environment of Evil-M5 or Bruce.
 
----
-
-## 5. Installation
+<a id="5-installation"></a>
+## 📦 5. Installation
 
 The Bjorn install path is more involved than ESP32 firmware flashing but well documented. The `install_bjorn.sh` script handles the heavy lifting after you've prepared the Pi.
 
-### 5.1 Step 1; Prepare the SD card
+### 5.1 Step 1; Prepare The SD Card
 
 Use the official **Raspberry Pi Imager** to write Raspberry Pi OS Lite to your microSD card:
 
@@ -253,7 +276,8 @@ Use the official **Raspberry Pi Imager** to write Raspberry Pi OS Lite to your m
 
 The hostname and username requirements are not optional; Bjorn's installer and runtime expect to find user `bjorn` at `/home/bjorn/`, and a number of paths in the codebase hard-code that location. Renaming after install is fragile; do it right the first time.
 
-### 5.2 Step 2; Boot and verify network connectivity
+<a id="52-step-2-boot-and-verify-network-connectivity"></a>
+### 5.2 Step 2; Boot & Verify Network Connectivity
 
 1. Insert the SD card into the Pi.
 2. Attach the e-Paper HAT to the GPIO header (Pi powered down).
@@ -263,7 +287,7 @@ The hostname and username requirements are not optional; Bjorn's installer and r
    - Run the companion tool: `git clone https://github.com/infinition/bjorn-detector && cd bjorn-detector`, install `requirements.txt` in a venv, then `python bjorn-detector.py` (script name per upstream README); this scans the local subnet for the Bjorn signature.
 5. SSH in: `ssh bjorn@<pi-ip>` and authenticate with the password you set in the imager.
 
-### 5.3 Step 3; Run the installer
+### 5.3 Step 3; Run The Installer
 
 Once you have an SSH session as user `bjorn`:
 
@@ -286,7 +310,8 @@ When the installer completes, reboot:
 sudo reboot
 ```
 
-### 5.4 Step 4; First boot and verification
+<a id="54-step-4-first-boot-and-verification"></a>
+### 5.4 Step 4; First Boot & Verification
 
 After reboot, the Pi comes back up running Bjorn as a systemd service. You should see:
 
@@ -303,7 +328,7 @@ Open the web UI in your browser. You should see:
 
 If the e-Paper HAT shows nothing or shows garbled output, the issue is almost always either the HAT version mismatch (Bjorn's display driver expects v2 or v4 by default) or SPI not enabled. Check `TROUBLESHOOTING.md` in the repository; the developer maintains a current list of known display issues and remediation steps.
 
-### 5.5 Step 5; Configure scope before running anything live
+### 5.5 Step 5; Configure Scope Before Running Anything Live
 
 Before Bjorn touches anything, edit its configuration to constrain the network range it will scan. The web UI's configuration panel lets you set:
 
@@ -314,9 +339,8 @@ Before Bjorn touches anything, edit its configuration to constrain the network r
 
 **Do not skip this step.** Bjorn defaults are designed to be operationally productive, which means they assume you've defined a scope. Without one, the orchestrator will scan and attack whatever it finds at the subnet level; including, on a typical home LAN, your router, your NAS, your printers, your smart-home hub, and any neighbor's Wi-Fi-bridged device that's accessible through your network.
 
----
-
-## 6. The operational model
+<a id="6-the-operational-model"></a>
+## 🤖 6. The Operational Model
 
 Bjorn does not present a menu. It runs. The operator interacts with it in two ways:
 
@@ -336,11 +360,10 @@ A typical operational sequence:
 
 The operator may dip into the web UI at any time to read results, pause specific modules, or update configuration. But the design assumption is that Bjorn runs unattended.
 
----
+<a id="7-module-deep-dives"></a>
+## 💻 7. Module Deep-Dives
 
-## 7. Module deep-dives
-
-### 7.1 Network discovery
+### 7.1 Network Discovery
 
 Bjorn's discovery module performs a layered sweep:
 
@@ -353,7 +376,7 @@ Output lands in `data/output/scan_results/` as JSON and is used to update the ne
 
 The netkb itself is a persistent record: hosts that appeared once will be retried on subsequent scans even if they're temporarily offline, with a confidence score that decays over time. This is what lets Bjorn pick up where it left off after a reboot.
 
-### 7.2 Vulnerability scanning
+### 7.2 Vulnerability Scanning
 
 `nmap_vuln_scanner.py` invokes nmap with the **NSE vuln category** of scripts against discovered services. NSE includes hundreds of vulnerability-detection probes covering:
 
@@ -367,7 +390,7 @@ Findings are catalogued in `vulnerabilities/` per host. This output is consumed 
 
 A practical note: nmap NSE is noisy. Modern EDR and network IDS pick up NSE signatures readily; Bjorn doesn't try to evade detection. If you're operating in a lab and want to learn detection signatures, this is a feature: Bjorn provides a known-bad data source for tuning your IDS.
 
-### 7.3 Brute-force connectors
+### 7.3 Brute-Force Connectors
 
 Each service connector follows the same pattern:
 
@@ -381,7 +404,8 @@ The connectors use the standard libraries for each protocol (Paramiko for SSH, p
 
 This is a feature, not a flaw: a Bjorn that locks every SSH account in your lab on its first run is teaching you something about your account lockout policies. In production environments those policies should be tight enough that Bjorn's brute-force phase converges to "all targets locked" within minutes.
 
-### 7.4 File and data exfiltration
+<a id="74-file-and-data-exfiltration"></a>
+### 7.4 File & Data Exfiltration
 
 The stealer modules activate after a brute-force connector reports success:
 
@@ -393,7 +417,7 @@ The stealer modules activate after a brute-force connector reports success:
 
 The default file-pattern lists prioritize "things that look interesting on a quick triage"; config files, .ssh keys, .git directories, password stores, .env files. This is configurable; for lab work, you may want to point it at deliberately-planted "interesting" files in your Metasploitable VMs to verify the stealer is working without it pulling random system files.
 
-### 7.5 The "zombie" catalog
+### 7.5 The "zombie" Catalog
 
 Once a host has been compromised, Bjorn writes it to `data/output/zombies/` along with the credentials and access patterns that worked. The orchestrator revisits zombies on subsequent cycles:
 
@@ -405,7 +429,7 @@ This is not implanted persistence; Bjorn does not write to the target. It is sim
 
 The term "zombification" in the README is colorful marketing language; the behavior described here is cataloged credential reuse. Do not use credential material against accounts or services outside the approved scope. Whether repeated attempts implicate a particular law depends on the conduct, authorization, applicable statutory elements and jurisdiction.
 
-### 7.6 The display layer
+### 7.6 The Display Layer
 
 Bjorn's personality lives in `display.py` and `comment.py`. The orchestrator publishes events; the display layer translates them into character pose, mood tag, and dialog text. The Tamagotchi framing is deliberate; it makes a network attacker feel like a pet, which is charming and disarming, but should not be confused with what the tool actually does.
 
@@ -418,9 +442,8 @@ On the e-Paper screen at any given moment you'll see:
 
 The e-Paper refresh is slow (sub-1Hz partial refresh, much slower for full clear), which is fine for an autonomous device but means the display lags real-time activity by a few seconds.
 
----
-
-## 8. Playbook; closed-lab exercises only
+<a id="8-playbook-closed-lab-exercises-only"></a>
+## 🏋️ 8. Playbook; Closed-Lab Exercises Only
 
 Every exercise in this section assumes a **fully isolated lab environment**. The recommended setup, leveraging the Proxmox cluster Jon already runs:
 
@@ -435,7 +458,7 @@ Every exercise in this section assumes a **fully isolated lab environment**. The
 - **Observer station:** a separate VM running Wireshark and an IDS (Suricata or Zeek) on a SPAN port of the lab switch, so you can independently observe what Bjorn does.
 - **A blank "production-style" subnet** that Bjorn is *not* allowed to touch; useful for verifying that your scope configuration works correctly.
 
-### Exercise C1; Initial discovery, brute-force disabled
+### Exercise C1; Initial Discovery, Brute-Force Disabled
 
 **Objective.** Run Bjorn against the lab subnet in discovery-only mode. Confirm it finds all hosts and identifies services accurately.
 
@@ -453,7 +476,7 @@ Every exercise in this section assumes a **fully isolated lab environment**. The
 
 **Debrief.** Compare Bjorn's output to a manual `nmap -sS -sV --script vuln <subnet>` run from a Kali VM. Are the findings consistent? Where do they differ?
 
-### Exercise C2; SSH brute-force against Metasploitable2
+### Exercise C2; SSH Brute-Force Against Metasploitable2
 
 **Objective.** Watch Bjorn brute-force the known-weak SSH service on Metasploitable2 (`msfadmin:msfadmin`).
 
@@ -470,7 +493,7 @@ Every exercise in this section assumes a **fully isolated lab environment**. The
 
 **Debrief.** How quickly did Bjorn converge on the correct credential? Now configure SSH on Metasploitable2 with `fail2ban` and a 5-failure lockout. Repeat. Document what changes.
 
-### Exercise C3; File exfiltration after successful authentication
+### Exercise C3; File Exfiltration After Successful Authentication
 
 **Objective.** Watch Bjorn enumerate and exfiltrate files from a compromised host.
 
@@ -486,7 +509,7 @@ Every exercise in this section assumes a **fully isolated lab environment**. The
 
 **Debrief.** What does this look like from the defender's perspective on the IDS? What detection rule would you write to catch this pattern?
 
-### Exercise C4; SMB exposure against an anonymous-share Windows VM
+### Exercise C4; SMB Exposure Against An Anonymous-Share Windows VM
 
 **Objective.** Same as C3 but against SMB on a Windows VM with anonymous share enabled.
 
@@ -506,7 +529,7 @@ Every exercise in this section assumes a **fully isolated lab environment**. The
 
 **Debrief.** Anonymous SMB shares are still surprisingly common in production environments. What's the migration path? (Hint: SMB signing, share-level authentication, deprecation of guest access, network segmentation.)
 
-### Exercise C5; Custom attack module
+### Exercise C5; Custom Attack Module
 
 **Objective.** Write a new action module in Python and have Bjorn's orchestrator run it.
 
@@ -524,7 +547,7 @@ Every exercise in this section assumes a **fully isolated lab environment**. The
 
 **Debrief.** What did the extension experience teach you about Bjorn's internal architecture? Where could it be improved?
 
-### Exercise C6; Blue team detection
+### Exercise C6; Blue Team Detection
 
 **Objective.** From the defender's perspective, build a detection ruleset for Bjorn's activity.
 
@@ -544,7 +567,7 @@ Every exercise in this section assumes a **fully isolated lab environment**. The
 
 **Debrief.** This is the most valuable exercise in the chapter from a defensive perspective. Most environments have zero detection on credential brute-force at the network layer; they rely on host-side authentication logs. What does your ruleset add?
 
-### Exercise C7; Lockout cascade analysis
+### Exercise C7; Lockout Cascade Analysis
 
 **Objective.** Understand what Bjorn's brute-force phase does to account lockout policies.
 
@@ -563,9 +586,8 @@ Every exercise in this section assumes a **fully isolated lab environment**. The
 
 **Debrief.** Account lockouts can deny legitimate users access, but the timing and number of affected accounts depend on the connector, its rate limits, the target policy and the lab setup. Measure the result with synthetic accounts and report the observed lockouts and duration; do not extrapolate an unmeasured rate to production. A lockout is an operational impact, not by itself proof of a particular statutory offense. Discuss legal questions with qualified counsel.
 
----
-
-## Service-Layer Countermeasures, Segmentation & Wireshark Correlation
+<a id="service-layer-countermeasures-segmentation--wireshark-correlation"></a>
+## 🛡️ Service-Layer Countermeasures, Segmentation & Wireshark Correlation
 
 Bjorn runs on a Raspberry Pi but exercises **IP network services**. Do not mistake it for a Wi-Fi frame sniffer or assume its cartoon display can identify it from network traffic. Its meaningful signals are flows and logs. A device connected through Ethernet or a normal Wi-Fi association may be invisible to an RF-only WIDS.
 
@@ -581,7 +603,8 @@ Bjorn runs on a Raspberry Pi but exercises **IP network services**. Do not mista
 
 For practical zoning, follow [VLAN/ACL/DMZ Design](./network-segmentation-dmz-acl-vlan.md), [MITM Detection](./mitm-detection-prevention.md), [Wireshark Master Filters](./wireshark-master-filters.md) and [Counter-Surveillance](./counter-surveillance-wireless-threats.md). Use an **isolated synthetic lab** to tune rules, not an unattended real network.
 
-## 9. Blue team; defenses against Bjorn
+<a id="9-blue-team-defenses-against-bjorn"></a>
+## 👥 9. Blue Team; Defenses Against Bjorn
 
 | Attack stage | Detection | Prevention |
 |---|---|---|
@@ -604,9 +627,8 @@ The headline mitigations, in priority order, are:
 4. **Anomalous-authentication detection.** A single source generating failed authentications across multiple hosts is the canonical Bjorn signature. SIEMs can catch this; most don't, by default.
 5. **DLP on file shares.** Most file shares have no monitoring of *what* leaves them. Bjorn pulls a lot, fast.
 
----
-
-## 10. Troubleshooting
+<a id="10-troubleshooting"></a>
+## 🩹 10. Troubleshooting
 
 **Pi boots but e-Paper HAT shows nothing.** SPI not enabled. Run `sudo raspi-config`, navigate to Interface Options, enable SPI, reboot. Then check `/boot/firmware/config.txt` (Raspberry Pi OS Bookworm and later; `/boot/config.txt` on Bullseye and earlier) for `dtparam=spi=on`.
 
@@ -626,9 +648,8 @@ The headline mitigations, in priority order, are:
 
 **Account lockouts ruining the lab.** Configure local user account lockout policies *on the target VMs* before you run Bjorn; this is the point of the exercise, but you may want to start with longer thresholds (e.g., 50 failures) to allow Bjorn to converge.
 
----
-
-## 11. Appendix A; Bjorn vs Bruce vs Evil-M5: when to use which
+<a id="11-appendix-a-bjorn-vs-bruce-vs-evil-m5-when-to-use-which"></a>
+## 🔀 11. Appendix A; Bjorn vs Bruce vs Evil-M5: When To Use Which
 
 | Need | Best tool |
 |---|---|
@@ -650,7 +671,8 @@ The headline mitigations, in priority order, are:
 
 The three tools are complementary, not competitive. A well-equipped lab has all three: Cardputer with Evil-M5 for Wi-Fi work, Cardputer with Bruce (or Lilygo T-Embed CC1101) for multi-radio work, Pi Zero 2 W with Bjorn for network-service work.
 
-## Appendix B; Bill of materials (Bjorn build)
+<a id="appendix-b-bill-of-materials-bjorn-build"></a>
+## 🛠️ Appendix B; Bill Of Materials (Bjorn Build)
 
 For a complete portable Bjorn deployment:
 
@@ -667,7 +689,8 @@ For a complete portable Bjorn deployment:
 **Total with PiSugar for true portability:** ~$85-100.
 **Total with optional monitor-mode USB adapter:** ~$110-140.
 
-## Appendix C; Pre-flight compliance checklist (Bjorn-specific)
+<a id="appendix-c-pre-flight-compliance-checklist-bjorn-specific"></a>
+## ⚖️ Appendix C; Pre-Flight Compliance Checklist (Bjorn-Specific)
 
 This is the guide's conservative operational run standard, not a statement that each item is required by law or that checking every item guarantees legal compliance:
 
@@ -691,7 +714,8 @@ This is the guide's conservative operational run standard, not a statement that 
 
 If any line is unchecked, Bjorn does not run.
 
-## Appendix D; Adjacent tools and forks
+<a id="appendix-d-adjacent-tools-and-forks"></a>
+## 🛠️ Appendix D; Adjacent Tools & Forks
 
 **Ragnar (PierreGode/Ragnar).** A community fork of Bjorn that adds hardware targets beyond the Pi + e-Paper HAT combo:
 
@@ -713,7 +737,8 @@ Ragnar is worth knowing about because:
 
 **Custom action modules.** The `r/Bjorn_CyberViking` subreddit and the Discord regularly publish new Python modules. As of late 2025, community-maintained modules include: VNC connectors, additional dictionary sources, HTTP service fingerprinting, basic web-app credential-stuffing connectors, and various exfiltration enhancements.
 
-## Appendix E; Further reading and resources
+<a id="appendix-e-further-reading-and-resources"></a>
+## 📚 Appendix E; Further Reading & Resources
 
 - **Bjorn GitHub repository:** `https://github.com/infinition/Bjorn`
 - **INSTALL.md:** `https://github.com/infinition/Bjorn/blob/main/INSTALL.md`; authoritative install steps
@@ -736,10 +761,9 @@ Ragnar is worth knowing about because:
 - **Wiretap Act:** `https://www.law.cornell.edu/uscode/text/18/2511`
 - **Washington Cybercrime Act (RCW 9A.90):** `https://app.leg.wa.gov/RCW/default.aspx?cite=9A.90`
 
----
-
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [evil_m5.md](evil_m5.md) - M5Cardputer Evil-M5Project: RF/WiFi layer attacks that complement Bjorn's network-service layer
 - [flipper_zero_guide.md](flipper_zero_guide.md) - Flipper Zero: Sub-GHz, NFC, RFID physical layer tool; used alongside Bjorn in a complete engagement kit
 - [bruce_firmware.md](bruce_firmware.md) - Bruce firmware on Cardputer: multi-radio tool referenced in Bjorn's tool-comparison appendix

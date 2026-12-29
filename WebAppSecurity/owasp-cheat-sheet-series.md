@@ -2,6 +2,8 @@
 
 _Last reviewed: 2026-12-07. All 143 index entries were checked against the live sitemap, and each one-line note was compared with the cheat sheet's own source text at [OWASP/CheatSheetSeries@83c625b](https://github.com/OWASP/CheatSheetSeries/tree/83c625b) (2026-12-05). The index pages, the offline bundle layout (from upstream's build workflow), the build steps and the license were checked against the same sources._
 
+**⚡ Jump to:** [Top 10:2025 → Cheat Sheet Map](#️-top-102025--cheat-sheet-map) · [Finding → Fix Quick Lookup](#-finding--fix-quick-lookup)
+
 > [!NOTE]
 > **Defensive reference.** The OWASP Cheat Sheet Series is primarily remediation and
 > secure-design guidance. A small number of entries (for example XSS Filter Evasion)
@@ -10,21 +12,13 @@ _Last reviewed: 2026-12-07. All 143 index entries were checked against the live 
 **Prerequisites:** [OWASP Top 10 deep-dive](./owasp-top-10.md) and the [web application testing methodology](./methodology.md).
 
 ## 🎯 Purpose
+
 Bring the [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) into this guide
 as a first-class reference: every cheat sheet, grouped by topic, mapped to the
 OWASP Top 10:2025 and to the matching guides already in this repository.
 
-## ⚙️ Function
-- Catalogs all **143** entries in OWASP's index: **139** current cheat sheets, each with a one-line note on when to use it, plus **4** retired stubs with their replacements.
-- Maps the **Top 10:2025** categories to cheat sheets (OWASP's own index still maps the 2021 list).
-- Gives a **finding → fix** lookup for writing remediation in assessment reports.
-- Shows how to keep an **offline / homelab mirror** and how to track updates.
-
-## 🏆 Goal
-When a test turns up a weakness, or a design review raises a question, a reader can go from
-the risk to the authoritative OWASP fix and to the matching PNWC guide in one hop.
-
 ## 📋 When To Use
+
 - Writing the remediation section of a web, API or cloud finding
 - Reviewing a design, pull request or framework configuration against current OWASP advice
 - Building developer training or a secure-coding checklist for a client
@@ -32,18 +26,20 @@ the risk to the authoritative OWASP fix and to the matching PNWC guide in one ho
 
 ## 📑 Table Of Contents
 
-- [About The Project](#about-the-project)
-- [Official Index Pages](#official-index-pages)
-- [Top 10:2025 → Cheat Sheet Map](#top-102025--cheat-sheet-map)
-- [Finding → Fix Quick Lookup](#finding--fix-quick-lookup)
-- [Complete Catalog By Topic](#complete-catalog-by-topic)
-- [Offline & Homelab Mirror](#offline--homelab-mirror)
-- [Keeping Current](#keeping-current)
-- [Licensing & Reuse](#licensing--reuse)
+- [About The Project](#-about-the-project)
+- [Official Index Pages](#️-official-index-pages)
+- [Top 10:2025 → Cheat Sheet Map](#️-top-102025--cheat-sheet-map)
+- [Finding → Fix Quick Lookup](#-finding--fix-quick-lookup)
+- [Complete Catalog By Topic](#️-complete-catalog-by-topic)
+- [Offline & Homelab Mirror](#-offline--homelab-mirror)
+- [Keeping Current](#-keeping-current)
+- [Licensing & Reuse](#️-licensing--reuse)
+- [Function](#️-function)
+- [Goal](#-goal)
+- [See Also](#-see-also)
 
----
-
-## About The Project
+<a id="about-the-project"></a>
+## 🌐 About The Project
 
 The OWASP Cheat Sheet Series is a collection of short, topic-focused application security
 guides maintained by the OWASP community on [GitHub](https://github.com/OWASP/CheatSheetSeries)
@@ -61,9 +57,8 @@ the other OWASP documents this guide already uses:
 > A practical rhythm for engagements: **Top 10** to prioritize → **WSTG** to test →
 > **Cheat Sheet** for the remediation text → **ASVS** requirement ID to define "fixed".
 
----
-
-## Official Index Pages
+<a id="official-index-pages"></a>
+## 🗂️ Official Index Pages
 
 The site publishes several cross-reference indexes in addition to the cheat sheets themselves.
 
@@ -75,9 +70,8 @@ The site publishes several cross-reference indexes in addition to the cheat shee
 | [MASVS index](https://cheatsheetseries.owasp.org/IndexMASVS.html) | Cheat sheets per MASVS 2.1.0 mobile category |
 | [Proactive Controls index](https://cheatsheetseries.owasp.org/IndexProactiveControls.html) | Cheat sheets per Proactive Controls (2018 edition) |
 
----
-
-## Top 10:2025 → Cheat Sheet Map
+<a id="top-102025--cheat-sheet-map"></a>
+## ⌨️ Top 10:2025 → Cheat Sheet Map
 
 This repository uses the **Top 10:2025** numbering, so the table below is a PNWC mapping
 built from the cheat sheet catalog. For OWASP's official 2021-keyed list use the
@@ -97,9 +91,8 @@ built from the cheat sheet catalog. For OWASP's official 2021-keyed list use the
 | [A09 Security Logging & Alerting Failures](./owasp-top-10.md#a09-security-logging-and-alerting-failures) | [Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) | [Logging Vocabulary](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html) |
 | [A10 Mishandling of Exceptional Conditions](./owasp-top-10.md#a10-mishandling-of-exceptional-conditions) | [Error Handling](https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html) | [Denial of Service](https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html) · [Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) |
 
----
-
-## Finding → Fix Quick Lookup
+<a id="finding--fix-quick-lookup"></a>
+## 🩹 Finding → Fix Quick Lookup
 
 Use this when drafting the **Remediation** and **References** fields of a finding in the
 [findings lifecycle](../PlayBooks/assessment-findings-lifecycle.md) or the [report templates](../Templates/README.md).
@@ -145,9 +138,8 @@ Cite the cheat sheet alongside the CWE and, where the client uses it, the ASVS r
 | Prompt injection in an LLM feature | [LLM Prompt Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) | [LLM evaluation](../AI/llm-security-evaluation-promptfoo.md) |
 | Missing security event logging | [Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) · [Logging Vocabulary](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html) | [Detection engineering](../IncidentResponse/DetectionEngineering/README.md) |
 
----
-
-## Complete Catalog By Topic
+<a id="complete-catalog-by-topic"></a>
+## 🗂️ Complete Catalog By Topic
 
 All 143 entries in the [alphabetical index](https://cheatsheetseries.owasp.org/Glossary.html) on the review date:
 139 current cheat sheets, each in exactly one topic group, and 4 retired entries listed last with their replacements.
@@ -395,9 +387,9 @@ These still appear in OWASP's index but only point elsewhere. Cite the replaceme
 | [Transport Layer Protection](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Protection_Cheat_Sheet.html) | Deprecated upstream | [Transport Layer Security](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html) |
 | [TLS Cipher String](https://cheatsheetseries.owasp.org/cheatsheets/TLS_Cipher_String_Cheat_Sheet.html) | Deprecated upstream | [Transport Layer Security](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html) |
 | [Injection Prevention in Java](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_in_Java_Cheat_Sheet.html) | Content moved | [Java Security](https://cheatsheetseries.owasp.org/cheatsheets/Java_Security_Cheat_Sheet.html) |
----
 
-## Offline & Homelab Mirror
+<a id="offline--homelab-mirror"></a>
+## 🌐 Offline & Homelab Mirror
 
 The project publishes a ZIP build of the whole site and can also be built from source. A local copy
 is handy on client sites with restricted internet, in an air-gapped lab, or behind your homelab
@@ -451,9 +443,8 @@ docker run --name cheatsheetseries -p 8000:8000 cheatsheetseries
 > loopback (`-p 127.0.0.1:8000:8000`) and put it behind your existing reverse proxy and
 > authentication, as described in the [homelab guide](../Homelab/README.md).
 
----
-
-## Keeping Current
+<a id="keeping-current"></a>
+## 🌐 Keeping Current
 
 | Method | How |
 | --- | --- |
@@ -465,9 +456,8 @@ docker run --name cheatsheetseries -p 8000:8000 cheatsheetseries
 > When citing a cheat sheet in a client report, note the date you read it. The sheets are living
 > documents, and an OWASP Top 10 or ASVS version number is the more stable reference for compliance language.
 
----
-
-## Licensing & Reuse
+<a id="licensing--reuse"></a>
+## ⚖️ Licensing & Reuse
 
 The Cheat Sheet Series is licensed under
 [CC BY-SA 4.0](https://github.com/OWASP/CheatSheetSeries/blob/master/LICENSE.md). This page **links**
@@ -475,7 +465,17 @@ to the cheat sheets and adds original PNWC summaries rather than copying their t
 cheat sheet into a report, training deck or derivative guide, attribute OWASP, link the source and
 license, and release adapted material under the same terms. See [LEGAL.md](../LEGAL.md).
 
----
+## ⚙️ Function
+
+- Catalogs all **143** entries in OWASP's index: **139** current cheat sheets, each with a one-line note on when to use it, plus **4** retired stubs with their replacements.
+- Maps the **Top 10:2025** categories to cheat sheets (OWASP's own index still maps the 2021 list).
+- Gives a **finding → fix** lookup for writing remediation in assessment reports.
+- Shows how to keep an **offline / homelab mirror** and how to track updates.
+
+## 🏆 Goal
+
+When a test turns up a weakness, or a design review raises a question, a reader can go from
+the risk to the authoritative OWASP fix and to the matching PNWC guide in one hop.
 
 <a id="see-also"></a>
 ## 📎 See Also

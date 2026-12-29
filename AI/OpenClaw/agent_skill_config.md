@@ -1,11 +1,14 @@
-# OpenClaw Agent Configurations & Skill Setups
-
-Examples for organizing role-specific agents and workspace instructions for the OpenClaw **2026.4.15** snapshot described in [README.md](README.md). Check the release notes and live config schema before adapting these examples to another version.
+# 🤖 OpenClaw Agent Configurations & Skill Setups
 
 > [!CAUTION]
 > The former Python snippets in this guide wrote unsupported per-agent keys such as `persona`, `model.fallback`, `model.thinking`, `tools.profile`, and `memory.contextWindow`. They could produce a config that the gateway rejects. Those snippets have been removed. Use the supported agent list and workspace files below, and validate the final configuration before restarting.
 
-## How agent setup is split
+## 🎯 Purpose
+
+Examples for organizing role-specific agents and workspace instructions for the OpenClaw **2026.4.15** snapshot described in [README.md](README.md). Check the release notes and live config schema before adapting these examples to another version.
+
+<a id="how-agent-setup-is-split"></a>
+## 📦 How Agent Setup Is Split
 
 The JSON config registers each agent and its workspace. The workspace files provide operating instructions, persona, identity, and optional memory. They are separate inputs and should not be nested under an invented `persona` key.
 
@@ -23,7 +26,8 @@ flowchart LR
     G --> H
 ```
 
-## Add an agent
+<a id="add-an-agent"></a>
+## 🤖 Add An Agent
 
 For the documented OpenClaw version, use the agent command to create an isolated agent and its workspace:
 
@@ -70,7 +74,8 @@ and security control validation.
 
 Use `AGENTS.md` for operating instructions that apply to the workspace, and `IDENTITY.md` or `USER.md` for optional agent name and user context. Treat workspace files as instructions, not as a substitute for tool restrictions or sandboxing.
 
-## Role ideas
+<a id="role-ideas"></a>
+## 👥 Role Ideas
 
 Create separate workspaces when you need distinct context or session history. These role descriptions are starting points for each workspace's `SOUL.md`:
 
@@ -85,7 +90,8 @@ Create separate workspaces when you need distinct context or session history. Th
 
 Register additional agents through `openclaw agents add <id>`, then adjust each generated workspace and supported model setting. Verify routing and bindings with the version's CLI help and [multi-agent documentation](https://docs.openclaw.ai/concepts/multi-agent).
 
-## Skills
+<a id="skills"></a>
+## 🧠 Skills
 
 OpenClaw skills are workspace or shared-directory packages, not arbitrary per-agent JSON objects. A skill is described by a `SKILL.md` file in a skill directory. Follow the [official skills guide](https://docs.openclaw.ai/tools/skills) for discovery, eligibility, and security rules. Review third-party skill contents before enabling them; a skill can direct an agent to use powerful tools.
 
@@ -99,11 +105,13 @@ Useful skill ideas for this repo's workflows include:
 
 Do not paste these ideas into `openclaw.json` as a `skills` config object. Implement a skill using the supported directory and frontmatter format for the installed release.
 
-## Hooks & Triggers
+<a id="hooks--triggers"></a>
+## 🤖 Hooks & Triggers
 
 Hooks can run code in response to gateway events. Keep them disabled unless a specific workflow requires them, inspect every hook script, and use the version-matched [official hooks documentation](https://docs.openclaw.ai/automation/hooks) for supported event names and configuration. Do not paste the old hook JSON examples from earlier versions of this guide into the current config.
 
-## Scheduled work
+<a id="scheduled-work"></a>
+## 🤖 Scheduled Work
 
 Use the OpenClaw cron command and its version-specific help to create, inspect, and remove scheduled jobs:
 
@@ -114,7 +122,8 @@ openclaw cron list
 
 Keep scheduled agents read-only by default. Restrict destinations, avoid sending sensitive logs to external services, and require human review before a job changes systems or sends messages.
 
-## Verify before use
+<a id="verify-before-use"></a>
+## ✅ Verify Before Use
 
 ```bash
 openclaw agents list

@@ -1,4 +1,4 @@
-# Network DMZs, VLANs, ACLs, 802.1Q Tagging, Port Mirroring & Segmentation
+# 🌐 Network DMZs, VLANs, ACLs, 802.1Q Tagging, Port Mirroring & Segmentation
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](README.md)
@@ -14,9 +14,12 @@ _Reviewed: 2026-11-24. The configurations below are vendor-neutral illustrations
 
 **Design companion:** [Network Architecture & Configuration Handbook](./Network-Architecture/README.md) includes worked addressing, role-based policy and deployment profiles.
 
+<a id="purpose--architecture"></a>
+## 🎯 Purpose
 
+Plan and check network segmentation with DMZs, VLANs, access lists and port mirroring.
 
-## Purpose & Architecture
+## 🏗️ Architecture
 
 **Segmentation is the separation of assets into security zones with explicit allowed paths.** A VLAN creates a Layer-2 broadcast-domain boundary; a routed interface, firewall or ACL determines **who may communicate between VLANs**. Simply tagging devices does **not** guarantee that users or malware cannot reach another subnet.
 
@@ -26,7 +29,8 @@ _Reviewed: 2026-11-24. The configurations below are vendor-neutral illustrations
 
 This is a **logical diagram**, not a suggestion to directly connect all zones to each other. Policy must restrict each allowed route.
 
-## Foundational Terms
+<a id="foundational-terms"></a>
+## 📖 Foundational Terms
 
 | Term | Purpose | Critical Limitation |
 |---|---|---|
@@ -44,7 +48,8 @@ This is a **logical diagram**, not a suggestion to directly connect all zones to
 | **RSPAN / ERSPAN** | Forward mirrored traffic remotely | MTU/encapsulation, clock and resource limitations |
 | **Network TAP** | Copy in-line physical link traffic | Speed, power, bypass and observation-point constraints |
 
-## Example Small-Business VLAN & DMZ Plan
+<a id="example-small-business-vlan--dmz-plan"></a>
+## 🧪 Example Small-Business VLAN & DMZ Plan
 
 The following is a **fictional, RFC1918 example**. Use a complete real network inventory and change plan before adapting it.
 
@@ -73,7 +78,8 @@ Avoid routing a VLAN directly between customer and internal services without exp
 
 The matrix is a **policy sketch**, not a complete firewall ruleset. Same-VLAN peer isolation usually needs AP/switch controls because local switching may not traverse the routed firewall. Stateful rules, return traffic, IPv6, DHCP relays, multicast, mDNS, printers, VoIP, backups, VPN, monitoring, DNS and emergency access all require explicit design. Management VLAN 99 is not inherently more secure because of its numeric ID.
 
-## 802.1Q Tagging: Switch, AP, Router & Hypervisor
+<a id="8021q-tagging-switch-ap-router--hypervisor"></a>
+## 🌐 802.1Q Tagging: Switch, AP, Router & Hypervisor
 
 | Link | Common Mode | Expected Tags |
 |---|---|---|
@@ -95,7 +101,8 @@ The matrix is a **policy sketch**, not a complete firewall ruleset. Same-VLAN pe
 - A passive sensor VM needs a **mirrored feed, permitted TAP feed or actual virtual mirror**. A normal guest `eth0` does not observe unrelated LAN unicast.
 - Verify ingress and egress separately, not just ping between two VMs.
 
-## ACL Strategy & Secure Defaults
+<a id="acl-strategy--secure-defaults"></a>
+## 🩹 ACL Strategy & Secure Defaults
 
 ![Same-VLAN traffic can remain on the switch while traffic between routed zones follows the gateway path where a firewall may enforce policy](../assets/diagrams/vlan-forwarding-policy-boundaries.svg)
 
@@ -133,11 +140,13 @@ POLICY remote_admin:
 
 **Avoid large any-to-any rules**, indiscriminate inter-VLAN traffic, exposed router management, inbound SMB/RDP from Internet and permitting all DMZ-to-LAN connections.
 
-## DMZ Service Design
+<a id="dmz-service-design"></a>
+## 🏗️ DMZ Service Design
 
 A DMZ commonly contains a reverse proxy, hardened public web server, mail edge or another externally accessible gateway. The backend database and domain controllers should live in restricted internal zones with **only required app-specific flows** from the DMZ. Separate administrative access over VPN/jump hosts; use TLS, WAF/rate limits where appropriate, secret management and isolated logs. A firewall's consumer "DMZ host" setting that forwards unsolicited ports to one machine is **not** equivalent to a properly isolated network DMZ.
 
-## Switch Hardening & Layer-2 Defenses
+<a id="switch-hardening--layer-2-defenses"></a>
+## 🛡️ Switch Hardening & Layer-2 Defenses
 
 | Feature | Where Applied | What It Mitigates |
 |---|---|---|
@@ -154,7 +163,8 @@ A DMZ commonly contains a reverse proxy, hardened public web server, mail edge o
 
 **Test fail-safe behavior.** DHCP snooping misconfigurations can disrupt all clients. RA Guard may fail under some extension-header/fragmentation conditions depending on implementation; verify actual enforcement on supported software.
 
-## SPAN, RSPAN, ERSPAN, TAP & Packet Broker
+<a id="span-rspan-erspan-tap--packet-broker"></a>
+## 🌐 SPAN, RSPAN, ERSPAN, TAP & Packet Broker
 
 | Source | Best For | Caveat |
 |---|---|---|
@@ -167,7 +177,8 @@ A DMZ commonly contains a reverse proxy, hardened public web server, mail edge o
 
 See [LAN TAPs, Throwing Star & Packet Visibility](./network-taps-and-packet-visibility.md) for full media and speed details. Great Scott Gadgets' Throwing Star is a **passive 10/100 Mbps lab TAP**, not a no-impact gigabit device.
 
-## Wireshark & TShark: Verify Segmentation
+<a id="wireshark--tshark-verify-segmentation"></a>
+## ✅ Wireshark & TShark: Verify Segmentation
 
 The following are **display filters** only. Offload, mirroring or a capture NIC may strip VLAN tags; their absence in a PCAP is **not proof** that no tags exist.
 
@@ -192,7 +203,8 @@ tshark -r ./lab-vlan-capture.pcapng -Y 'vlan.id == 20' \
 
 The example capture is not included. Use benign test flows between **two owned endpoints**, inspect both sides' firewall logs, and confirm **deny rules with failed connection attempts**, not only by sniffing. For actual syntax and field names, see [Wireshark VLAN Reference](https://www.wireshark.org/docs/dfref/v/vlan.html) and [Master Filter List](./wireshark-master-filters.md).
 
-## Rollout & Acceptance Plan
+<a id="rollout--acceptance-plan"></a>
+## ✅ Rollout & Acceptance Plan
 
 1. **Inventory:** devices, switches, SSIDs, ports, subnets, VLANs, routes, DHCP/DNS servers, firewalls, static-IP devices and owners.
 2. **Threat model:** identify guest/IoT, exposed services, management, PCI/health data, wireless and remote endpoints.

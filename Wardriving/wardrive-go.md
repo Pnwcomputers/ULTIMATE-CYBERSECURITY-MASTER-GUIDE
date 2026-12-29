@@ -1,11 +1,18 @@
-# Wardrive Go: Android and iOS Mobile Surveys
+# 📱 Wardrive Go: Android & iOS Mobile Surveys
 
 _Last reviewed: 2026-10-22_
+
+**⚡ Jump to:** [Troubleshooting](#-troubleshooting)
 
 > [!CAUTION]
 > Conduct only permitted surveys. Android and iOS have **different OS permissions and radio capture capabilities**. A colorful map or device classification is not proof of a threat. Read [LEGAL.md](../LEGAL.md).
 
-## What is Wardrive Go?
+## 🎯 Purpose
+
+Run Wi-Fi surveys from a phone with Wardrive Go, with attention to privacy.
+
+<a id="what-is-wardrive-go"></a>
+## ❓ What Is Wardrive Go?
 
 [Wardrive Go](https://play.google.com/store/apps/details?id=com.rocketgod.wardrive) by RocketGod (Jeremy Yablan) is a phone-centered wireless-discovery and mapping app with GPS-tagged sessions and user-triggered uploads.
 
@@ -14,7 +21,6 @@ _Last reviewed: 2026-10-22_
 ![Wardrive Go Android and iOS external-source differences, from permitted radio observations through GPS session review to optional consent-based upload](../assets/diagrams/wardrive-go-platform-collection-boundaries.svg)
 
 *Conceptual platform comparison.* Verify supported devices, OS permissions and actual source attribution on the installed app version. The graphic does not imply that iOS provides unrestricted built-in Wi-Fi scanning.
-
 
 | Feature | Android | iOS / iPadOS |
 | --- | --- | --- |
@@ -27,7 +33,8 @@ _Last reviewed: 2026-10-22_
 > [!NOTE]
 > OS scanning restrictions, USB-OTG hardware/driver support and vendor app updates can change. Verify capabilities **on your specific phone and release**; don't assume an iPhone can enumerate Wi-Fi APs the way Android can.
 
-## Android: basic survey
+<a id="android-basic-survey"></a>
+## 🖥️ Android: Basic Survey
 
 1. Install from the [official Google Play listing](https://play.google.com/store/apps/details?id=com.rocketgod.wardrive).
 2. Grant the necessary Location, Nearby Devices/Bluetooth, and any Wi-Fi permissions the app requests. Review battery optimization if logging stops when the screen is off.
@@ -39,7 +46,8 @@ _Last reviewed: 2026-10-22_
 
 The current Google Play listing advertises supported USB Wi-Fi monitor-mode adapters and, in recent versions, USB serial ESP32 sources such as Marauder/AWOK. These integrations are **app-specific** and do not mean every external device is supported without configuration.
 
-## iPhone / iPad: iosESP path for Wi-Fi
+<a id="iphone--ipad-iosesp-path-for-wi-fi"></a>
+## 📡 iPhone / iPad: iosESP Path For Wi-Fi
 
 1. Install the [official App Store version](https://apps.apple.com/us/app/wardrive-go/id6783390938).
 2. Grant Bluetooth and Location permissions. Try the phone's BLE observation and map first.
@@ -49,7 +57,8 @@ The current Google Play listing advertises supported USB Wi-Fi monitor-mode adap
 6. Check phone GPS, start a short session, stop, review and export the logged observations.
 7. Advanced multi-board channel distribution and BLE scanning are dependent on the particular iosESP hardware/firmware version; benchmark on a known test network.
 
-## Privacy features and publishing
+<a id="privacy-features-and-publishing"></a>
+## 🕶️ Privacy Features & Publishing
 
 Current app descriptions mention exclusion zones, device blacklists and `_nomap` handling. Verify exclusions against a **sample export** before sharing data. Credentials for WiGLE/WDGWars are sensitive; a service upload can disclose timestamp + BSSID + GPS coordinates even when the app says it keeps local sessions private.
 

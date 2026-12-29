@@ -1,8 +1,10 @@
-# 🖨️ Design for 3D Printing: Tolerances, Orientation & Snap Fits
+# 🖨️ Design For 3D Printing: Tolerances, Orientation & Snap Fits
+
+*Part of the [OpenSCAD Design & Prototyping Guide](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
 _Last reviewed: 2026-11-14_
 
-*Part of the [OpenSCAD Design & Prototyping Guide](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+**⚡ Jump to:** [Troubleshooting](#-troubleshooting)
 
 **Navigate:** [OpenSCAD Hub](./README.md) · [Fundamentals](./01-fundamentals.md) · [Project Structure](./02-project-structure.md) · [Mockups & Fit Checks](./03-mockups-and-fit-checks.md) · [GPS Cradle Tutorial](./04-tutorial-gps-cradle.md) · **Design for Printing** · [Shortcuts](./06-keyboard-shortcuts.md) · [Mechanical Movements](./07-mechanical-movements.md)
 
@@ -13,25 +15,23 @@ Turning a model that *fits on screen* into a part that *fits in your hand*. This
 > [!NOTE]
 > Numbers on this page are **starting points** for a typical 0.4 mm nozzle and 0.2 mm layers. Printers, materials and slicer settings differ. The only reliable tolerance is the one you measured from a test coupon on your own machine.
 
----
-
 <a id="contents"></a>
 ## 📑 Table Of Contents
 
-1. [Tolerances & Fits](#tolerances--fits)
-2. [Walls, Lines & Layers](#walls-lines--layers)
-3. [Holes & Bosses](#holes--bosses)
-4. [Orientation & Strength](#orientation--strength)
-5. [Overhangs, Bridges & Supports](#overhangs-bridges--supports)
-6. [Snap Fits](#snap-fits)
-7. [Multi-Color Inlays](#multi-color-inlays)
-8. [Materials for Field Gear](#materials-for-field-gear)
-9. [Exporting](#exporting)
-10. [Troubleshooting](#-troubleshooting)
+- [Tolerances & Fits](#️-tolerances--fits)
+- [Walls, Lines & Layers](#️-walls-lines--layers)
+- [Holes & Bosses](#️-holes--bosses)
+- [Orientation & Strength](#️-orientation--strength)
+- [Overhangs, Bridges & Supports](#-overhangs-bridges--supports)
+- [Snap Fits](#️-snap-fits)
+- [Multi-Color Inlays](#️-multi-color-inlays)
+- [Materials For Field Gear](#️-materials-for-field-gear)
+- [Exporting](#️-exporting)
+- [Troubleshooting](#-troubleshooting)
+- [See Also](#-see-also)
 
----
-
-## Tolerances & Fits
+<a id="tolerances--fits"></a>
+## 🖨️ Tolerances & Fits
 
 Always state clearances **per side** in code (`fit_gap`), and convert to diameter only where a formula needs it.
 
@@ -47,9 +47,8 @@ The tutorial uses `fit_gap = 0.30` for the handset sleeve, `snap_gap = 0.25` bet
 > [!TIP]
 > Make every clearance a parameter, print a **gauge slice** that contains the fit (see [Test Coupons](./03-mockups-and-fit-checks.md#test-coupons-gauges)), and write the result back with a comment such as `// +0.05 after X1C PETG gauge`.
 
----
-
-## Walls, Lines & Layers
+<a id="walls-lines--layers"></a>
+## 🖨️ Walls, Lines & Layers
 
 Design dimensions that slice cleanly:
 
@@ -62,9 +61,8 @@ Design dimensions that slice cleanly:
 
 Check a slice in the slicer's preview: if a wall shows a gap fill or a missing line, nudge the parameter to the next multiple.
 
----
-
-## Holes & Bosses
+<a id="holes--bosses"></a>
+## 🖨️ Holes & Bosses
 
 - **Holes print small.** Polygon flats sit inside the true circle and the first layers squish inward. Add clearance (0.2–0.4 mm on diameter for small holes) and verify with a **hole ladder** like the tutorial's `sma_gauge`.
 - **Horizontal holes droop.** The top of a hole printed sideways is an unsupported arc. Fix it with a **teardrop** (a 45° point on top) or a **flat top** (like the SMA hole's D-flat facing up).
@@ -82,9 +80,8 @@ module teardrop_x(d, len) {
 }
 ```
 
----
-
-## Orientation & Strength
+<a id="orientation--strength"></a>
+## 🖨️ Orientation & Strength
 
 FDM parts are **anisotropic**: strong along the extruded lines, weakest **between layers**. Choose orientation per part:
 
@@ -103,9 +100,8 @@ How the tutorial applies this:
 > [!WARNING]
 > A clip that bends across layer lines will usually snap along a layer the first time it flexes. If a feature *must* bend across layers, keep its strain low, add a root fillet, raise the wall-line count and use a tougher material.
 
----
-
-## Overhangs, Bridges & Supports
+<a id="overhangs-bridges--supports"></a>
+## 🌐 Overhangs, Bridges & Supports
 
 | Situation | Rule of Thumb | Design Fix |
 |---|---|---|
@@ -115,9 +111,8 @@ How the tutorial applies this:
 | Arches at the top of a standing part | Usually fine at enclosure sizes | Enable supports for the outer arch only if it sags |
 | First-layer "elephant's foot" | Bottom edge bulges | 0.4–0.6 mm chamfer on bed-side edges (the lid's `lid_chamfer`) |
 
----
-
-## Snap Fits
+<a id="snap-fits"></a>
+## 🖨️ Snap Fits
 
 A cantilever snap is a small beam that bends while you push the parts together and springs back into a recess. Design it by **strain**, not by guesswork.
 
@@ -154,9 +149,8 @@ Other snap-fit details used in the tutorial:
 - **Play** under the hook (`pcb_play = 0.2`) so it does not clamp or bow the board.
 - **Paired cutter module** (`tab_recess()` for `cantilever_tab()`), placed by the same transform, so tab and recess never disagree.
 
----
-
-## Multi-Color Inlays
+<a id="multi-color-inlays"></a>
+## 🖨️ Multi-Color Inlays
 
 The tutorial lid has a 0.4 mm recess and a matching `inlay` part, both exported in the **same coordinate frame**:
 
@@ -168,9 +162,8 @@ The tutorial lid has a 0.4 mm recess and a matching `inlay` part, both exported 
 > [!TIP]
 > Keep inlay features at least two lines wide and two layers deep. Thinner features turn into gaps or blobs.
 
----
-
-## Materials for Field Gear
+<a id="materials-for-field-gear"></a>
+## 🖨️ Materials For Field Gear
 
 | Material | Strengths | Watch Out For | Good For |
 |---|---|---|---|
@@ -183,9 +176,8 @@ The tutorial lid has a 0.4 mm recess and a matching `inlay` part, both exported 
 > [!WARNING]
 > Keep **carbon-fiber and metal-filled** filaments away from antennas and RF paths. They can be conductive or lossy. Use plain polymers near SMA bulkheads, GPS patches and Sub-GHz antennas. Even plain plastic detunes nearby antennas slightly; re-measure with the part fitted ([NanoVNA antenna tuning](../../SDR/nanovna/05-antenna-tuning.md), [shielding & enclosure effectiveness](../../SDR/nanovna/06-cables-filters-other-uses.md#67-shielding-and-enclosure-effectiveness)).
 
----
-
-## Exporting
+<a id="exporting"></a>
+## 🖨️ Exporting
 
 | Format | When | OpenSCAD 2021.01 |
 |---|---|---|
@@ -204,7 +196,7 @@ Before exporting:
 
 ---
 
-### After importing into the slicer
+### After Importing Into The Slicer
 
 ![Slicer verification progresses from checking imported dimensions to inspecting layer toolpaths and testing fit on a small print](../../assets/diagrams/openscad-slicer-fit-verification.svg)
 
@@ -227,8 +219,6 @@ with the intended settings before committing to the full part. [STL format refer
 | Window edge sags | Long top bridge | Reduce the span, round the corners, or reorient |
 | Thin skins inside the STL | Coincident faces | Overshoot cutters by `eps`; avoid zero-thickness unions |
 | Slicer reports open edges | Non-manifold geometry, often touching solids | Overlap by `eps` or separate; re-render with a newer build / Manifold |
-
----
 
 <a id="see-also"></a>
 ## 📎 See Also

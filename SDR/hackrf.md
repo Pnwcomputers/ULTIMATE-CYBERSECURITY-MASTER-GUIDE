@@ -1,12 +1,6 @@
-# HACKRF RF SPECTRUM & WIRELESS SECURITY AUDIT PLAYBOOK
-## Field Surveys, Signal Analysis, Device Audits & Controlled Bench Testing
+# 📡 HackRF RF Spectrum & Wireless Security Audit Playbook
 
-**Version 1.3**  
-**Last Updated: December 25, 2026**
-
-**Running an engagement?** Use the [HackRF engagement playbook](../PlayBooks/HackRFAuditPlayBook.md) as the run sheet; it links to each procedure below.
-
----
+**⚡ Jump to:** [Section 2: Pre-Engagement Checklist](#️-section-2-pre-engagement-checklist) · [Section 6: Protocol & Device Audit Procedures](#-section-6-protocol--device-audit-procedures) · [Section 12: Troubleshooting & Quick Reference](#-section-12-troubleshooting--quick-reference)
 
 ## 🎯 Purpose
 
@@ -35,31 +29,39 @@ Produce a defensible RF inventory, reproducible measurements, confirmed findings
 
 **Scope note:** This is a broad practical playbook, not a claim that one SDR can decode every protocol. All field command examples are receive-only. Frequencies are measurement examples, not permission to transmit or declarations of local spectrum allocation. Command syntax was checked against upstream documentation/source; no HackRF hardware was available to execute these procedures during authoring.
 
----
-
 <a id="table-of-contents"></a>
 ## 📑 Table Of Contents
 
-1. [Capabilities & Limits](#section-1-capabilities--limits)
-2. [Pre-Engagement Checklist](#section-2-pre-engagement-checklist)
-3. [Equipment, Software & Validation](#section-3-equipment-software--validation)
-4. [Spectrum Discovery & Baseline Surveys](#section-4-spectrum-discovery--baseline-surveys)
-5. [Focused IQ Capture & Signal Analysis](#section-5-focused-iq-capture--signal-analysis)
-6. [Protocol & Device Audit Procedures](#section-6-protocol--device-audit-procedures)
-7. [Interference, Leakage & Monitoring](#section-7-interference-leakage--monitoring)
-8. [Controlled Bench Security Tests](#section-8-controlled-bench-security-tests)
-9. [PortaPack / Mayhem Field Workflow](#section-9-portapack--mayhem-field-workflow)
-10. [Documentation & Evidence](#section-10-documentation--evidence)
-11. [Analysis, Remediation & Reporting](#section-11-analysis-remediation--reporting)
-12. [Troubleshooting & Quick Reference](#section-12-troubleshooting--quick-reference)
-13. [References & Document Control](#section-13-references--document-control)
-14. [Repository Cross-Reference & Consistency Review](#section-14-repository-cross-reference--consistency-review)
+- [Field Surveys, Signal Analysis, Device Audits & Controlled Bench Testing](#-field-surveys-signal-analysis-device-audits--controlled-bench-testing)
+- [Section 1: Capabilities & Limits](#️-section-1-capabilities--limits)
+- [Section 2: Pre-Engagement Checklist](#️-section-2-pre-engagement-checklist)
+- [Section 3: Equipment, Software & Validation](#-section-3-equipment-software--validation)
+- [Section 4: Spectrum Discovery & Baseline Surveys](#-section-4-spectrum-discovery--baseline-surveys)
+- [Section 5: Focused IQ Capture & Signal Analysis](#-section-5-focused-iq-capture--signal-analysis)
+- [Section 6: Protocol & Device Audit Procedures](#-section-6-protocol--device-audit-procedures)
+- [Section 7: Interference, Leakage & Monitoring](#-section-7-interference-leakage--monitoring)
+- [Section 8: Controlled Bench Security Tests](#-section-8-controlled-bench-security-tests)
+- [Section 9: PortaPack / Mayhem Field Workflow](#-section-9-portapack--mayhem-field-workflow)
+- [Section 10: Documentation & Evidence](#-section-10-documentation--evidence)
+- [Section 11: Analysis, Remediation & Reporting](#-section-11-analysis-remediation--reporting)
+- [Section 12: Troubleshooting & Quick Reference](#-section-12-troubleshooting--quick-reference)
+- [Section 13: References & Document Control](#️-section-13-references--document-control)
+- [Section 14: Repository Cross-Reference & Consistency Review](#️-section-14-repository-cross-reference--consistency-review)
+- [End Of Playbook](#-end-of-playbook)
+- [See Also](#-see-also)
 
----
+<a id="field-surveys-signal-analysis-device-audits--controlled-bench-testing"></a>
+## 🧪 Field Surveys, Signal Analysis, Device Audits & Controlled Bench Testing
 
-## SECTION 1: CAPABILITIES & LIMITS
+**Version 1.3**  
+**Last Updated: December 25, 2026**
 
-### 1.1 Understand the Hardware
+**Running an engagement?** Use the [HackRF engagement playbook](../PlayBooks/HackRFAuditPlayBook.md) as the run sheet; it links to each procedure below.
+
+<a id="section-1-capabilities--limits"></a>
+## ⚠️ Section 1: Capabilities & Limits
+
+### 1.1 Understand The Hardware
 
 HackRF One covers **1 MHz–6 GHz**, provides **8-bit I/Q sampling**, and operates **half duplex**: one device receives or transmits at a time. Its supported sample-rate range is 2–20 MS/s, but Great Scott Gadgets recommends avoiding rates below 8 MS/s because of converter and filtering limitations. Start at 8 MS/s and filter/decimate in software when a lower processing rate is required. [HackRF One specifications](https://hackrf.readthedocs.io/en/latest/hackrf_one.html), [sampling guidance](https://hackrf.readthedocs.io/en/latest/sampling_rate.html).
 
@@ -99,7 +101,7 @@ HackRF One covers **1 MHz–6 GHz**, provides **8-bit I/Q sampling**, and operat
 | Antenna / filter comparison | Relative A/B measurement | Not a VNA, calibrated power meter, or certified EMC test. |
 | Replay / input validation | Signal generation in isolated development bench | Approved DUT, verified containment, receiver observation, protocol expertise. |
 
-### 1.3 Follow the Evidence Ladder
+### 1.3 Follow The Evidence Ladder
 
 ![Energy detection, characterization, decoding, attribution and receiver security testing require separate evidence](../assets/diagrams/hackrf-guide-evidence-ladder.svg)
 
@@ -113,9 +115,8 @@ HackRF One covers **1 MHz–6 GHz**, provides **8-bit I/Q sampling**, and operat
 
 Do not skip from “detected at 433 MHz” to “vulnerable alarm,” or from “repeated bits” to “replay works.”
 
----
-
-## SECTION 2: PRE-ENGAGEMENT CHECKLIST
+<a id="section-2-pre-engagement-checklist"></a>
+## ☑️ Section 2: Pre-Engagement Checklist
 
 ### 2.1 Scope & Authorization
 
@@ -129,7 +130,7 @@ Do not skip from “detected at 433 MHz” to “vulnerable alarm,” or from �
 
 A client can authorize testing their equipment; that does not independently authorize transmission on a frequency or interception of third-party communications. In the US, intentional interference with authorized radio services is prohibited; “testing at my business” is not a general exception. Keep resilience testing in an appropriately controlled conducted/shielded lab, with regulatory requirements addressed. [FCC jammer enforcement](https://www.fcc.gov/general/jammer-enforcement).
 
-### 2.2 Define the Questions Before Scanning
+### 2.2 Define The Questions Before Scanning
 
 | Question | Required evidence |
 |---|---|
@@ -150,9 +151,8 @@ A client can authorize testing their equipment; that does not independently auth
 
 For a device expected to transmit every five minutes, a 30-second capture cannot support a conclusion that it is silent. Observe several expected cycles and record missed opportunities.
 
----
-
-## SECTION 3: EQUIPMENT, SOFTWARE & VALIDATION
+<a id="section-3-equipment-software--validation"></a>
+## ✅ Section 3: Equipment, Software & Validation
 
 ### 3.1 Field Kit
 
@@ -206,7 +206,7 @@ The repository's [tool installer](https://github.com/Pnwcomputers/ULTIMATE-CYBER
 
 For a portable Linux host, [uConsole CM4 setup](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/uConsole/CM4-SETUP.md) and [uConsole CM5 setup](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/uConsole/CM5-SETUP.md) discuss SDR-oriented OS options. Confirm current image compatibility, USB power, storage throughput, and the selected sample rate; these pages are not evidence that a particular HackRF capture configuration has been tested.
 
-### 3.3 Create an Engagement Workspace
+### 3.3 Create An Engagement Workspace
 
 Run commands in the same shell so the `CASE_DIR` variable remains available. Replace the generic case name before collecting evidence.
 
@@ -225,7 +225,7 @@ date -u --iso-8601=seconds > "$CASE_DIR/06_Logs/session-start.txt"
 
 Some help commands exit nonzero after printing usage. Inspect their saved output. If multiple HackRF devices are connected, use `-d SERIAL` with the intended device's serial number in each HackRF command.
 
-### 3.4 Validate the Receive Chain
+### 3.4 Validate The Receive Chain
 
 1. Inspect connectors and ensure the selected port is the antenna port.
 2. Keep the RF amplifier and antenna power off initially.
@@ -238,9 +238,8 @@ Some help commands exit nonzero after printing usage. Inspect their saved output
 
 **Starting gains:** `-a 0 -l 16 -g 16`; antenna power `-p 0`. These are starting points, not calibrated measurement settings. Adjust IF/LNA and baseband/VGA carefully; reduce gain or add attenuation for strong signals. [Gain guidance](https://hackrf.readthedocs.io/en/latest/setting_gain.html).
 
----
-
-## SECTION 4: SPECTRUM DISCOVERY & BASELINE SURVEYS
+<a id="section-4-spectrum-discovery--baseline-surveys"></a>
+## 📡 Section 4: Spectrum Discovery & Baseline Surveys
 
 ### 4.1 Broad Discovery
 
@@ -328,11 +327,10 @@ If computing average physical power, convert dB values to linear power before av
 
 **Deliverables:** Per-location CSVs, settings manifest, annotated waterfall, list of candidate frequencies, and explicit coverage gaps.
 
----
+<a id="section-5-focused-iq-capture--signal-analysis"></a>
+## 📡 Section 5: Focused IQ Capture & Signal Analysis
 
-## SECTION 5: FOCUSED IQ CAPTURE & SIGNAL ANALYSIS
-
-### 5.1 Capture a Known Owned Device
+### 5.1 Capture A Known Owned Device
 
 **Objective:** Record enough waveform detail to characterize a repeatable event.
 
@@ -417,9 +415,8 @@ If a tool accepts only complex float32, explicitly convert signed int8 to normal
 
 Save sample rate, center frequency, datatype, antenna, gains, filter bandwidth, hardware identity, command, timestamps, location, and DUT action in a sidecar file. SigMF is a standardized option: signed 8-bit complex data uses `ci8`, with matching `.sigmf-data` and `.sigmf-meta` files. Use `core:datatype`, `core:sample_rate`, and capture fields such as `core:sample_start` and `core:frequency`; validate metadata against the chosen specification version. Do not imply hardware timestamp precision that the recording does not have. [SigMF specification](https://sigmf.org/).
 
----
-
-## SECTION 6: PROTOCOL & DEVICE AUDIT PROCEDURES
+<a id="section-6-protocol--device-audit-procedures"></a>
+## 📜 Section 6: Protocol & Device Audit Procedures
 
 ### 6.1 Sub-GHz Sensors, Weather Stations & Telemetry
 
@@ -621,9 +618,8 @@ These are receive-analysis workflows, not authorization to transmit navigation, 
 
 The [Sub-GHz/2.4 GHz guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SDR/subghz.md) compares CC1101 and nRF24L01+ roles. Neither should be treated as a universal radio for the other's bands. A radio chipset match does not prove that a device is vulnerable to a named peripheral attack.
 
----
-
-## SECTION 7: INTERFERENCE, LEAKAGE & MONITORING
+<a id="section-7-interference-leakage--monitoring"></a>
+## 🚨 Section 7: Interference, Leakage & Monitoring
 
 **Background references:** [SDR fundamentals, Chapters 4 and 17](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SDR/sdr.md) discusses RF front ends and monitoring. [advanced SDR guide, Chapters 12–13](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SDR/sdr_hacking.md) discusses unintentional emissions and EM side channels. Treat its research examples as starting points requiring validation, not evidence that an arbitrary display or cryptographic key can be recovered with HackRF.
 
@@ -707,9 +703,8 @@ Suggested monitoring output: **new activity**, **persistent increase**, **expect
 
 [Advanced SDR Chapters 12–13](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SDR/sdr_hacking.md) provides TEMPEST/EM context. [Hardware Hacking Chapter 5](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/Chapter5.md) discusses trace acquisition, filtering, and alignment. Its power-trace setup and sampling assumptions are not automatically transferable to free-running HackRF IQ. A visible workload-dependent peak is evidence of correlation, not proof of exploitable data leakage.
 
----
-
-## SECTION 8: CONTROLLED BENCH SECURITY TESTS
+<a id="section-8-controlled-bench-security-tests"></a>
+## 🧪 Section 8: Controlled Bench Security Tests
 
 ### 8.1 Bench Preconditions
 
@@ -781,9 +776,8 @@ Use a finite, protocol-aware suite of benign malformed messages to test length h
 
 No universal transmit command is provided: replay settings, timing, waveform format, containment, and acceptable receiver behavior must be established for the specific test system.
 
----
-
-## SECTION 9: PORTAPACK / MAYHEM FIELD WORKFLOW
+<a id="section-9-portapack--mayhem-field-workflow"></a>
+## 🔄 Section 9: PortaPack / Mayhem Field Workflow
 
 PortaPack adds portable controls, display, storage, and firmware applications; it does not remove HackRF's RF bandwidth, dynamic-range, or duplex limits. Feature names and recording formats depend on the installed firmware and hardware. Use the [official Mayhem project and wiki](https://github.com/portapack-mayhem/mayhem-firmware).
 
@@ -819,9 +813,8 @@ Do not assume an app labeled “scanner” continuously covers all listed channe
 
 **Deliverables:** Original SD recordings and sidecars, firmware identity, screen photographs, location log, and documented conversions.
 
----
-
-## SECTION 10: DOCUMENTATION & EVIDENCE
+<a id="section-10-documentation--evidence"></a>
+## 🧾 Section 10: Documentation & Evidence
 
 ### 10.1 Activity Log Template
 
@@ -848,7 +841,7 @@ Next validation step:
 
 **Align with existing repository logs:** Reuse the device-model, FCC ID, modulation, pulse-width, and protocol-field records from the [Sub-GHz capture matrix](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SDR/subghz.md). Add the IQ datatype, input protection, gain-stage values, timing uncertainty, dropped-sample notes, and hashes required here. Link both logs with the same evidence ID instead of duplicating conflicting metadata.
 
-### 10.2 Evidence Requirements by Activity
+### 10.2 Evidence Requirements By Activity
 
 | Activity | Minimum evidence |
 |---|---|
@@ -892,9 +885,8 @@ Keep originals unchanged and document any conversion, filtering, decimation, tri
 
 An RF passband can contain multiple transmitters before their identities are known. Define scope before capture, minimize duration/bandwidth, restrict access to raw files, and sanitize report extracts. Filtering a decoded report does not remove incidental material from its underlying IQ file.
 
----
-
-## SECTION 11: ANALYSIS, REMEDIATION & REPORTING
+<a id="section-11-analysis-remediation--reporting"></a>
+## 📝 Section 11: Analysis, Remediation & Reporting
 
 ### 11.1 Classify Results
 
@@ -959,9 +951,8 @@ Retest result:
 - [ ] Confirm normal operation after testing.
 - [ ] Apply agreed retention and deletion rules.
 
----
-
-## SECTION 12: TROUBLESHOOTING & QUICK REFERENCE
+<a id="section-12-troubleshooting--quick-reference"></a>
+## 🩹 Section 12: Troubleshooting & Quick Reference
 
 ### 12.1 Common Problems
 
@@ -1009,9 +1000,8 @@ Retest result:
 - [ ] Findings distinguish RF observations from demonstrated weaknesses.
 - [ ] Remediation and retest criteria recorded.
 
----
-
-## SECTION 13: REFERENCES & DOCUMENT CONTROL
+<a id="section-13-references--document-control"></a>
+## 🛡️ Section 13: References & Document Control
 
 ### Primary References
 
@@ -1052,7 +1042,8 @@ Retest result:
 - [../SDR/rfid.md](../SDR/rfid.md) — LF/HF RFID/NFC lab manual.
 - [GreatFET One (with Add-On Boards)](../HardwareHacking/GreatFETone.md)
 
-## SECTION 14: REPOSITORY CROSS-REFERENCE & CONSISTENCY REVIEW
+<a id="section-14-repository-cross-reference--consistency-review"></a>
+## 🖼️ Section 14: Repository Cross-Reference & Consistency Review
 
 ### 14.1 Review Scope
 
@@ -1133,9 +1124,8 @@ This integrated copy lives at `SDR/hackrf.md`, alongside the [SDR index](README.
 | 1.2 | November 17, 2026: original diagrams, corrected integrated-copy navigation, bounded decoder handoff and antenna-measurement clarification; source review only. |
 | 1.3 | December 25, 2026: made the canonical copy; merged the direct-receive `rtl_433` alternative from the PlayBooks copy, which is now an engagement run sheet. No commands were re-tested. |
 
----
-
-## END OF PLAYBOOK
+<a id="end-of-playbook"></a>
+## 🏁 End Of Playbook
 
 This playbook should be reviewed and updated periodically to reflect:
 
@@ -1151,6 +1141,14 @@ This playbook should be reviewed and updated periodically to reflect:
 - **Owner:** Pacific Northwest Computers
 
 For questions or suggestions, contact: pnwcomputers@pm.me
+
+## 📎 See Also
+
+- [HackRF RF Audit: Engagement Run Sheet](../PlayBooks/HackRFAuditPlayBook.md)
+- [Wireless & Network Security Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md)
+- [Software Defined Radio (SDR)](sdr.md)
+- [SubGhz RF Exploration & Protocol Engineering Guide](subghz.md)
+- [SDR Hacking Advanced: Reversing & Exploiting Wireless Communications](sdr_hacking.md)
 
 ---
 

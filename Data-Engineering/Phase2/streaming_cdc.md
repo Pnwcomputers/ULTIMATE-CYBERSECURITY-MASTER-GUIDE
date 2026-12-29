@@ -16,49 +16,45 @@
 
 </div>
 
----
-
 _Reviewed: 2026-09-11. The local lab was executed with Python 3.12.14 and SQLite 3.53.1. External systems and optional integrations were not exercised; see the Verification Record._
-
-
----
-
-<a id="purpose"></a>
-
-## 🎯 Purpose, Function & Goal
-
-**Purpose:** Explain how to consume continuously arriving changes without silently corrupting current state or historical results.
-
-**Function:** Compare polling, database CDC, and domain events; establish snapshot boundaries, ordering, delivery semantics, event-time policy, replay, and compatibility. Demonstrate a transactional one-partition consumer locally.
-
-**Goal:** Explain what an offset proves, how replay affects a sink, why deletes need durable meaning, and where your ordering and exactly-once claims stop.
-
-**When to use:** Replicating operational state, feeding near-real-time analytics, processing telemetry, or replacing full-table refreshes with changes.
 
 **Prerequisites:** [ETL & ELT](../Phase1/etl_elt_pipeline_design.md), [Quality & Contracts](../Phase1/data_quality_schema_contracts.md), and [API & File Ingestion](./api_file_ingestion.md).
 
----
+<a id="purpose"></a>
+<a id="-purpose-function--goal"></a>
+## 🎯 Purpose
+
+Explain how to consume continuously arriving changes without silently corrupting current state or historical results.
+
+## ⚙️ Function
+
+Compare polling, database CDC, and domain events; establish snapshot boundaries, ordering, delivery semantics, event-time policy, replay, and compatibility. Demonstrate a transactional one-partition consumer locally.
+
+## 🏆 Goal
+
+Explain what an offset proves, how replay affects a sink, why deletes need durable meaning, and where your ordering and exactly-once claims stop.
+
+## 📋 When To Use
+
+Replicating operational state, feeding near-real-time analytics, processing telemetry, or replacing full-table refreshes with changes.
 
 <a id="contents"></a>
-
 ## 📑 Table Of Contents
 
-- [📡 1. Streaming, CDC & Domain Events](#capture)
-- [📸 2. Snapshots & the Transition to Changes](#snapshot)
-- [✉️ 3. Event Identity, Keys & Ordering](#envelope)
-- [📬 4. Delivery Semantics & Sink Commit](#delivery)
-- [🗑️ 5. Deletes, Tombstones & Late Updates](#deletes)
-- [⏱️ 6. Event Time, Watermarks & Late Records](#time)
-- [♻️ 7. Replay & Consumer Compatibility](#replay)
-- [🧪 8. Lab: Transactional CDC Consumer](#lab)
-- [💥 9. Failure Drills & Monitoring](#operations)
-- [✅ Verification Record](#verification)
-- [Contributing & Related Guides](#related)
-
----
+- [1. Streaming, CDC & Domain Events](#-1-streaming-cdc--domain-events)
+- [2. Snapshots & The Transition To Changes](#-2-snapshots--the-transition-to-changes)
+- [3. Event Identity, Keys & Ordering](#️-3-event-identity-keys--ordering)
+- [4. Delivery Semantics & Sink Commit](#-4-delivery-semantics--sink-commit)
+- [5. Deletes, Tombstones & Late Updates](#️-5-deletes-tombstones--late-updates)
+- [6. Event Time, Watermarks & Late Records](#️-6-event-time-watermarks--late-records)
+- [7. Replay & Consumer Compatibility](#️-7-replay--consumer-compatibility)
+- [8. Lab: Transactional CDC Consumer](#-8-lab-transactional-cdc-consumer)
+- [9. Failure Drills & Monitoring](#-9-failure-drills--monitoring)
+- [Verification Record](#-verification-record)
+- [Contributing & Related Guides](#-contributing--related-guides)
+- [See Also](#-see-also)
 
 <a id="capture"></a>
-
 ## 📡 1. Streaming, CDC & Domain Events
 
 Streaming describes ongoing processing. Change data capture describes obtaining changes to stored data. They overlap but are not interchangeable.
@@ -74,11 +70,8 @@ A row update says stored state changed. It does not necessarily explain the busi
 
 Capture only intended tables and fields. Restrict source replication access, encrypt transport, and control access to raw events and rejects. CDC can expose fields that normal application APIs omit.
 
----
-
 <a id="snapshot"></a>
-
-## 📸 2. Snapshots & the Transition to Changes
+## 📸 2. Snapshots & The Transition To Changes
 
 ![CDC snapshot handoff showing coordinated source offsets, live transaction changes, replay deduplication and keyed state commits](../../assets/diagrams/cdc-snapshot-offset-replay-boundary.svg)
 
@@ -102,10 +95,7 @@ Monitor retained source logs and the age of the oldest needed position. A laggin
 
 The local lab begins with a synthetic snapshot-read event. It does not implement a database snapshot or prove the correctness of a snapshot/log handoff.
 
----
-
 <a id="envelope"></a>
-
 ## ✉️ 3. Event Identity, Keys & Ordering
 
 Keep transport position, entity identity, and business time separate.
@@ -127,10 +117,7 @@ The lab assumes a monotonic integer version per entity and a single ordered part
 
 The lab also assumes contiguous fixture offsets. Real broker offsets can have gaps visible to a consumer, so a live adapter must track the broker-provided position correctly rather than requiring arithmetic contiguity as this simulator does.
 
----
-
 <a id="delivery"></a>
-
 ## 📬 4. Delivery Semantics & Sink Commit
 
 A duplicate message is often a normal recovery outcome. An unrepeatable side effect is a design decision that must be handled explicitly.
@@ -147,10 +134,7 @@ For an external SQL sink, one option is to store its projection and source progr
 
 The lab stores projection state and next offset together in SQLite. A failure before commit rolls back both. Replayed old offsets produce no additional effect. This proves the local transaction behavior only; it is not a demonstration of a live broker transaction, distributed exactly-once processing, or exactly-once notifications.
 
----
-
 <a id="deletes"></a>
-
 ## 🗑️ 5. Deletes, Tombstones & Late Updates
 
 A delete is data with meaning. If a consumer simply removes the row and forgets its version, a later replay of an old update can recreate it.
@@ -161,10 +145,7 @@ Do not equate every null message with a row deletion. In some compacted-stream s
 
 Declare how long deletion markers, event deduplication state, and raw change history remain. Expiring a deletion marker while older events can still be replayed may permit resurrection. A current-state projection is not automatically a complete audit history; retain a separate immutable history when required.
 
----
-
 <a id="time"></a>
-
 ## ⏱️ 6. Event Time, Watermarks & Late Records
 
 Event time answers when a fact occurred. Processing time answers when a worker handled it. A delayed device can produce old event timestamps in newly arrived messages.
@@ -182,10 +163,7 @@ The lab's standalone time exercise tracks `max_seen_time - 10` and flags timesta
 
 Across multiple partitions, define how per-partition progress is combined and how idle partitions are treated. Advancing from only the fastest partition can close results before slower partitions contribute. Bound retained state with an explicit late-data policy rather than silently dropping inconvenient records.
 
----
-
 <a id="replay"></a>
-
 ## ♻️ 7. Replay & Consumer Compatibility
 
 Plan replay before an incident. Preserve the source range, contract version, transformation version, and destination semantics.
@@ -203,10 +181,7 @@ For schema changes, test old consumer/new producer and new consumer/old retained
 
 Choose a poison-event policy. The lab stops its partition on an unsupported schema and does not advance progress. A production quarantine-and-continue policy requires durable rejected content, error context, replay ownership, and an assessment of ordering effects. Skipping a bad update and applying its successor may not preserve intended state.
 
----
-
 <a id="lab"></a>
-
 ## 🧪 8. Lab: Transactional CDC Consumer
 
 The fixture includes a snapshot read, updates, a create, a delete, a stale update, a failed commit, restart, full replay, an offset gap, and an unsupported schema. A separate tiny event-time exercise identifies one late event.
@@ -323,10 +298,7 @@ On Windows, use `py -3 streaming_lab.py` if that is how Python is installed. The
 PASS: rollback/restart; replay; duplicates; deletion retained; stale update ignored; gap/schema blocked; 1 late event
 ```
 
----
-
 <a id="operations"></a>
-
 ## 💥 9. Failure Drills & Monitoring
 
 | Signal or drill | What it tells you |
@@ -343,10 +315,7 @@ Track late records, rejected contracts, duplicate deliveries, stale updates, and
 
 **Self-check:** What is ordered globally, per partition, and per key? What proves a delete remains deleted after replay? Where are state and progress committed? How do you handle a schema you cannot decode? What happens when the source history expires?
 
----
-
 <a id="verification"></a>
-
 ## ✅ Verification Record
 
 | Check | Result |
@@ -362,10 +331,7 @@ Track late records, rejected contracts, duplicate deliveries, stale updates, and
 
 The simulator uses a deliberately simplified event tuple and monotonic per-key integer version. It is not a Debezium payload parser or Kafka client. Translate actual source and transport contracts before reusing its projection pattern.
 
----
-
 <a id="related"></a>
-
 ## 🤝 Contributing & Related Guides
 
 For a correction, include the section, a synthetic reproducer, your runtime versions, expected behavior, and observed output. Update the Verification Record only for checks you actually perform. Keep credentials and customer records out of examples.
@@ -379,6 +345,14 @@ For a correction, include the section, a synthetic reproducer, your runtime vers
 - [Repository Home](../../README.md)
 
 **[⬆ Back to Contents](#contents)**
+
+## 📎 See Also
+
+- [ETL & ELT Pipeline Design](../Phase1/etl_elt_pipeline_design.md)
+- [Data Quality & Schema Contracts](../Phase1/data_quality_schema_contracts.md)
+- [API & File Ingestion](api_file_ingestion.md)
+- [Data Storage & File Formats](data_storage_file_formats.md)
+- [Workflow Orchestration](workflow_orchestration.md)
 
 ---
 

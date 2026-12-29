@@ -1,4 +1,4 @@
-# Ethernet II & IEEE 802.1Q VLAN Tagging
+# 🌐 Ethernet II & IEEE 802.1Q VLAN Tagging
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,11 +6,18 @@
 
 _Last reviewed: 2026-12-11_
 
+**⚡ Jump to:** [At A Glance](#-at-a-glance) · [Wireshark Display Filters](#-wireshark-display-filters) · [What To Check](#-what-to-check)
+
 [Protocol library](README.md) · [Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md) · [Wireshark cheat sheet](../../wireshark-cheatsheet.md)
+
+## 🎯 Purpose
+
+Explain how Ethernet frames and VLAN tags work, and what to look for in a capture.
 
 Layer 2 framing for wired LANs, and the 4-byte tag that carries VLAN membership between switches.
 
-## At a Glance
+<a id="at-a-glance"></a>
+## ⚡ At A Glance
 
 | Item | Value |
 |---|---|
@@ -20,7 +27,8 @@ Layer 2 framing for wired LANs, and the 4-byte tag that carries VLAN membership 
 | Frame size | 64 to 1518 bytes untagged including FCS; 1522 with one tag; payload MTU 1500 unless jumbo frames are configured |
 | Standards | IEEE 802.3, IEEE 802.1Q |
 
-## Frame Layout
+<a id="frame-layout"></a>
+## 🏗️ Frame Layout
 
 ```text
 Untagged Ethernet II frame
@@ -53,7 +61,8 @@ TCI (16 bits) inside the 802.1Q tag
 
 Preamble and start-of-frame delimiter are not shown and are not captured. Most captures also lack the FCS, and frames below 60 bytes appear when padding is added after the capture point on transmit.
 
-## Wireshark Display Filters
+<a id="wireshark-display-filters"></a>
+## 🌐 Wireshark Display Filters
 
 | Filter | Shows |
 |---|---|
@@ -70,7 +79,8 @@ Preamble and start-of-frame delimiter are not shown and are not captured. Most c
 
 A capture taken on an access port, or on a host whose driver strips tags, shows no VLAN tags even when the trunk carries them. Capture on the trunk or a SPAN/TAP that preserves tags before concluding a tag is missing. See [network TAPs and SPAN](../../network-taps-and-packet-visibility.md).
 
-## What To Check
+<a id="what-to-check"></a>
+## ❓ What To Check
 
 - Tagged frames arriving on an access port, or untagged frames in the wrong VLAN, point to a mode or native VLAN mismatch: [VLAN playbook](../troubleshooting/vlan.md).
 - A sudden rise in broadcast or multicast frames suggests a loop: [STP playbook](../troubleshooting/stp.md).

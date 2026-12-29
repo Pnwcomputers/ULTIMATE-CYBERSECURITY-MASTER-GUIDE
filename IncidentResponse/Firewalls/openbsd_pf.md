@@ -4,8 +4,6 @@
 [Networking Hub](../../Networking/README.md) · [Parent Section](../README.md)
 <!-- /networking-navigation -->
 
-**Section index:** [Incident Response & Log Aggregation](../README.md)
-
 <div align="center">
 
 **Rulesets, NAT, DMZs, bridges, wireless, high availability, adaptive defense, traffic shaping, and NetFlow monitoring — end to end**
@@ -19,25 +17,29 @@
 
 </div>
 
----
+**⚡ Jump to:** [Quick Links](#-quick-links)
+
+**Section index:** [Incident Response & Log Aggregation](../README.md)
 
 ## 🎯 Purpose
+
 A hands-on, build-it-yourself reference for OpenBSD's Packet Filter (PF) which is the tool that turns a BSD box into a stateful firewall, NAT gateway, load balancer, and network sensor. Covers IPv4 **and** IPv6 across LANs, NAT, DMZs, bridges, and routed networks, with FreeBSD differences flagged throughout.
 
 ## ⚙️ Function
+
 Walks from the PF evaluation model up through progressively harder deployments: baseline rulesets, multi-interface gateways, wireless APs with `authpf`, redundancy via CARP/pfsync/relayd, adaptive brute-force and spam defense, the modern queue/`prio` traffic shaper, and native NetFlow/IPFIX export with `pflow`.
 
 ## 🏆 Goal
+
 Enable an operator to reason about a ruleset rather than copy-paste one — to design a redundant, self-defending, observable network edge and understand *why* every line is there.
 
 ## 📋 When To Use
+
 - Standing up a new OpenBSD/FreeBSD firewall, NAT gateway, or DMZ segment from scratch
 - Adding high availability (CARP + pfsync) or load balancing (relayd) to an existing edge
 - Building adaptive defenses against brute-force, floods, or spam
 - Shaping traffic to kill bufferbloat, or wiring the firewall into a SIEM via NetFlow/IPFIX
 - Learning PF properly in a lab before touching production
-
----
 
 ## 📑 Table Of Contents
 
@@ -51,11 +53,12 @@ Enable an operator to reason about a ruleset rather than copy-paste one — to d
 - [Traffic Shaping](#-traffic-shaping)
 - [Monitoring & Visualization](#️-monitoring--visualization)
 - [Workflow & Testing](#-workflow--testing)
-- [⚠️ CRITICAL Operational & Legal Warning](#️-critical-operational--legal-warning)
+- [Critical Operational & Legal Warning](#️-critical-operational--legal-warning)
 - [Contributing](#-contributing)
 - [References & Resources](#-references--resources)
-
----
+- [Quick Links](#-quick-links)
+- [Repository Statistics](#-repository-statistics)
+- [See Also](#-see-also)
 
 ## 🧭 Overview
 
@@ -78,8 +81,6 @@ PF has had breaking syntax changes; configs from old blog posts frequently won't
 
 > **Golden rule:** the authoritative reference for *your* box is the man pages on *your* box; `man pf.conf`, `man pf`, `man pfctl`, `man carp`, `man authpf`, `man spamd`, `man relayd.conf`, `man pflow`. `man` beats any blog (including this one).
 
----
-
 ## 🧠 The Mental Model
 
 Most PF confusion is really confusion about evaluation order. Internalize this before writing a rule.
@@ -94,12 +95,11 @@ Most PF confusion is really confusion about evaluation order. Internalize this b
 
 | Action | Effect |
 |--------|--------|
-
 | `block` | Drop or reject the packet |
 | `pass` | Allow it (and, by default, **create state**; see fundamentals) |
 | `match` | Don't decide pass/block, but apply actions (NAT, queueing, scrub, marking) |
 
-### 🚦 block-policy: drop vs return
+### 🚦 Block-Policy: Drop vs Return
 
 ```pf
 set block-policy drop      # silently discard (stealthy; sender sees a timeout)
@@ -108,7 +108,8 @@ set block-policy drop      # silently discard (stealthy; sender sees a timeout)
 
 `drop` is stealthier; `return` is friendlier to your own hosts. A common approach: `drop` globally, override with `block return` on internal rules.
 
-### 🛠️ Enabling and Driving PF
+<a id="️-enabling-and-driving-pf"></a>
+### 🛠️ Enabling & Driving PF
 
 ```sh
 # OpenBSD: PF is on by default. Ruleset path is set in rc.conf(8): pf_rules=/etc/pf.conf
@@ -130,11 +131,10 @@ pfctl -sa                # show (almost) everything
 > ```
 > Run it with `nohup` in the background so a dropped SSH session can't kill the revert; note the revert always runs after 60 s unless you cancel it. Better still: a cron/at job that reloads the last-known-good ruleset in N minutes unless you cancel it.
 
----
-
 ## 🧱 Ruleset Fundamentals
 
-### 📦 Macros, Lists, and Tables
+<a id="-macros-lists-and-tables"></a>
+### 📦 Macros, Lists & Tables
 
 **Macros** are variables; so a re-IP or interface swap is a one-line change:
 
@@ -166,7 +166,8 @@ pfctl -t bruteforce -T delete 1.2.3.4 # remove live
 pfctl -t bruteforce -T expire 86400   # remove entries added (or stats-cleared) more than 1 day ago (cron this!)
 ```
 
-### 🧼 Normalization (scrub) and antispoof
+<a id="-normalization-scrub-and-antispoof"></a>
+### 🧼 Normalization (Scrub) & antispoof
 
 Scrub reassembles fragments and sanitizes packets. On modern OpenBSD it's a `match` action:
 
@@ -182,7 +183,7 @@ match in all scrub (no-df random-id max-mss 1440)
 antispoof quick for { lo $int_if }
 ```
 
-### 🔗 Stateful Filtering; the Default That Saves You
+### 🔗 Stateful Filtering; The Default That Saves You
 
 A `pass` rule selected by evaluation creates a state entry by default. The `no state` option disables this for that rule. Later packets in either direction can use the state while it remains valid. Test policy changes with a fresh connection so a matching state from an earlier test does not mask the result. [OpenBSD pf.conf(5)](https://man.openbsd.org/pf.conf)
 
@@ -239,13 +240,11 @@ pass in on $ext_if proto tcp to port 22 \
 
 `inet` = IPv4, `inet6` = IPv6; a rule with neither applies to both. Be explicit to avoid the classic "tight on v4, wide open on v6" failure.
 
----
-
 ## 🌐 Network Scenarios
 
 The box becomes a **gateway/firewall** with multiple interfaces. The `egress` keyword means "whichever interface holds the default route," so rules survive an uplink change. This section mirrors the official PF FAQ "Building a Router" example.
 
-### 🔀 IPv4 NAT (Hiding a LAN)
+### 🔀 IPv4 NAT (Hiding A LAN)
 
 ```pf
 ext_if = "em0"          # WAN
@@ -358,11 +357,9 @@ pass in on $int_if from <internal> to <internal> tag INTERNAL
 pass out on $ext_if tagged INTERNAL nat-to (egress:0)
 ```
 
----
-
 ## 📶 Wireless & authpf
 
-### 📡 Standing Up an Access Point on OpenBSD
+### 📡 Standing Up An Access Point On OpenBSD
 
 OpenBSD can run a supported wireless card as an AP in **hostap** mode. Configure it persistently in `/etc/hostname.<iface>` (e.g. `/etc/hostname.athn0`):
 
@@ -392,7 +389,7 @@ pass in on $wifi_if inet proto tcp to port { http, https }          # web only, 
 
 > WPA2-PSK protects the *link layer*; it does **not** authorize *who* can use the network for what. That's `authpf`.
 
-### 🔑 authpf — the Authenticating Gateway
+### 🔑 authpf — The Authenticating Gateway
 
 `authpf` is a login shell that loads **per-user PF rules** the moment a user authenticates over SSH, and tears them down on disconnect. It turns a flat wireless segment into per-user policy.
 
@@ -415,8 +412,6 @@ pass in quick from $user_ip to port { http, https }
 - Keep the *base* ruleset restrictive (DNS + the authpf gateway only) so an unauthenticated client can do nothing but log in.
 - `/etc/authpf/banned/<username>` instantly refuses a user with a message.
 - Combine with a captive-portal splash for a browser flow instead of SSH.
-
----
 
 ## 🔁 High Availability
 
@@ -523,13 +518,11 @@ pass in on egress proto tcp to (egress) port 80 \
 
 `sticky-address` pins a client to the same backend (session affinity). No health checking, though that's relayd's value-add.
 
----
-
 ## 🛡️ Adaptive Defense
 
 "Adaptive" means the firewall reacts to behavior; a misbehaving address is added to a penalty table automatically and dropped going forward. Stateful defense that scales without babysitting logs.
 
-### 🔨 Brute-Force / Flood Protection with Overload Tables
+### 🔨 Brute-Force / Flood Protection With Overload Tables
 
 Set connection-rate limits on a service rule; a source that exceeds them is tabled and `flush global` kills its existing states too.
 
@@ -568,7 +561,8 @@ set syncookies adaptive (start 25%, end 12%)
 
 `set syncookies adaptive` (OpenBSD 6.3+) answers SYNs with syncookies once half-open connections fill the given percentage of the state table, and stops when it drops back; so a flood can't exhaust state.
 
-### 📧 spamd — Greylisting and Greytrapping for Mail
+<a id="-spamd--greylisting-and-greytrapping-for-mail"></a>
+### 📧 spamd — Greylisting & Greytrapping For Mail
 
 `spamd` is OpenBSD's spam-deferral daemon (unrelated to SpamAssassin's `spamd`). No content scanning; it exploits the fact that real mail servers retry and spam engines usually don't (**greylisting**), and it can tarpit known-bad senders and auto-trap anyone mailing a bait address (**greytrapping**).
 
@@ -602,15 +596,13 @@ spamdb -T -a 'trap@yourdomain.example'   # add a greytrap (SPAMTRAP) bait addres
 
 > 💡 spamd is underused. For any org still running its own MX, greylisting + greytrapping cuts junk load dramatically before it reaches your real mail filter.
 
----
-
 ## 🚦 Traffic Shaping
 
 Keep a link responsive under load; interactive traffic (SSH, VoIP, DNS) stays snappy while bulk transfers use the rest. **This is the biggest OpenBSD/FreeBSD divergence in PF.**
 
 > **First principle: shape egress, not ingress.** You control what you *send*; you can't directly slow packets already arriving. Shape outbound and prioritize ACKs to influence remote senders, and set your root bandwidth slightly **below** your true uplink so the queue (not your ISP's buffer) manages congestion. That's what defeats bufferbloat.
 
-### 🅾️ OpenBSD: the Modern `queue` / `prio` System (5.5+, ALTQ removed in 5.6)
+### 🅾️ OpenBSD: The Modern `queue` / `prio` System (5.5+, ALTQ Removed In 5.6)
 
 **(1) Simple priority** — `set prio` (0–7, higher = more urgent; **default is 3**):
 
@@ -655,7 +647,7 @@ pass out on em0 proto tcp to port { 80, 443 } queue web
 
 Note: `altq on …`, bandwidth as `100Mb`, `queue` (not `set queue`) to assign. The OpenBSD `queue … parent …` syntax will **not** load on FreeBSD.
 
-### 🌀 FreeBSD: Dummynet (via pf + dnctl)
+### 🌀 FreeBSD: Dummynet (Via pf + dnctl)
 
 Dummynet is FreeBSD's pipe/queue shaper. Modern FreeBSD PF hands traffic to pipes with `dnpipe`/`dnqueue`, configured out-of-band with `dnctl`:
 
@@ -680,13 +672,12 @@ Dummynet shines for **hard rate caps, per-flow queues, and simulating WAN condit
 
 > Don't apply ALTQ and Dummynet to the same traffic.
 
----
-
 ## 👁️ Monitoring & Visualization
 
 You can't defend or tune what you can't see. PF gives you counters, a live state view, a dedicated log interface, and native flow export.
 
-### 🔢 Counters, States, and Rule Accounting
+<a id="-counters-states-and-rule-accounting"></a>
+### 🔢 Counters, States & Rule Accounting
 
 ```pf
 # Label rules to get named, per-rule byte/packet counters:
@@ -704,7 +695,8 @@ pfctl -t bruteforce -Ts   # what's currently in a table
 
 `label` counters are your cheapest, most durable telemetry; per-service accounting with zero extra tooling.
 
-### 🪵 pflog — Logging and Live Packet Capture
+<a id="-pflog--logging-and-live-packet-capture"></a>
+### 🪵 pflog — Logging & Live Packet Capture
 
 `block log` / `pass log` copy matching packets to the **pflog0** pseudo-interface. `pflogd` writes a pcap; watch live with tcpdump:
 
@@ -716,7 +708,8 @@ tcpdump -n -r /var/log/pflog                        # read the saved capture
 
 It's real pcap, so all your tcpdump/Wireshark filters apply. Tip: `log (to pflog1)` on noisy rules splits their logging onto a second interface.
 
-### 📟 Live Dashboards: systat and pftop
+<a id="-live-dashboards-systat-and-pftop"></a>
+### 📟 Live Dashboards: systat & pftop
 
 ```sh
 systat states       # live state table, sortable
@@ -727,7 +720,7 @@ pftop               # top(1)-style live view of states/rules (pkg: pftop)
 
 `pftop` is the fastest way to answer "what is my firewall doing *right now*, and who's driving the traffic."
 
-### 📈 NetFlow / IPFIX Export with pflow(4)
+### 📈 NetFlow / IPFIX Export With pflow(4)
 
 OpenBSD exports flow records natively through the **pflow** pseudo-interface (present since OpenBSD 4.5); no third-party agent. Point it at a collector and mark states for export.
 
@@ -762,8 +755,6 @@ Flows to a collector give you per-talker bandwidth, top-N conversations, and his
 ### 🖼️ Historical Graphing: pfstat
 
 `pfstat` (pkg) samples `pfctl` counters over time and renders PNG graphs of pass/block rates, state counts, and per-label throughput; a lightweight, PF-native trend view without a full metrics stack.
-
----
 
 ## 🚀 Workflow & Testing
 
@@ -816,11 +807,9 @@ Build it all in VMs (vmm(4) on OpenBSD, or bhyve/VirtualBox):
 
 Each step is small; the sequence takes you from "I can write a pass rule" to "I can architect a redundant, self-defending, observable edge."
 
----
+## ⚠️ Critical Operational & Legal Warning
 
-## ⚠️ CRITICAL Operational & Legal Warning
-
-### 🔴 FIREWALL CHANGE-CONTROL & AUTHORIZATION GUIDELINES
+### 🔴 Firewall Change-Control & Authorization Guidelines
 
 ```
 ═══════════════════════════════════════════════════════════════
@@ -864,8 +853,6 @@ network you are not authorized to change.
 ═══════════════════════════════════════════════════════════════
 ```
 
----
-
 ## 🤝 Contributing
 
 Contributions from network engineers, BSD admins, and blue-team operators are welcome.
@@ -881,8 +868,6 @@ Contributions from network engineers, BSD admins, and blue-team operators are we
 2. Validate every config with `pfctl -nf` and note the OpenBSD/FreeBSD version tested.
 3. Sanitize real addresses, hostnames, and keys before sharing.
 4. Submit a Pull Request describing the defensive value and the release you verified against.
-
----
 
 ## 📚 References & Resources
 
@@ -904,8 +889,6 @@ Prefer these primary sources over any third-party blog (this one included), and 
 - **FreeBSD Handbook — Firewalls** (pf, ALTQ, Dummynet): [docs.freebsd.org](https://docs.freebsd.org/en/books/handbook/firewalls/)
 - **The Book of PF** — Peter N. M. Hansteen (No Starch Press): the definitive book-length treatment; its chapter structure closely tracks this guide.
 
----
-
 ## 🔗 Quick Links
 
 ### Internal Links
@@ -916,8 +899,6 @@ Prefer these primary sources over any third-party blog (this one included), and 
 - [✅ Security Checklists](../../Checklists/README.md)
 - [📚 Documentation](../../Documentation/README.md)
 - [🔒 OPSEC Guidelines](../../OPSEC/README.md)
-
----
 
 ## 📊 Repository Statistics
 
@@ -937,6 +918,7 @@ Prefer these primary sources over any third-party blog (this one included), and 
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [../IncidentResponse/log_agg.md](../log_agg.md) - Point pflow/NetFlow and pflog output into the SIEM described here
 - [../IncidentResponse/network_intrusion.md](../network_intrusion.md) - PF is the enforcement layer for the wireless/rogue-AP response procedures
 - [../Documentation/wireshark.md](../../Documentation/wireshark.md) - Analyze the pcap that pflog0 produces

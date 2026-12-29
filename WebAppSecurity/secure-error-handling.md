@@ -8,30 +8,36 @@ _Last reviewed: 2026-11-28_
 **Prerequisites:** [API authorization](api-authorization.md) · [OWASP Top 10:2025 overview](owasp-top-10.md)
 
 ## 🎯 Purpose
+
 Make an API's failures safe. Errors must deny rather than allow, clients get a standard and generic error body, and the detail an engineer needs goes to a protected log without secrets.
 
 ## ⚙️ Function
+
 Covers OWASP Top 10:2025 A10 (Mishandling of Exceptional Conditions), [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) Problem Details for HTTP APIs, ASVS 5.0.0 V16.3-16.5, and the OWASP Error Handling and Logging cheat sheets. Code is from the lab's [`impl/fixed_api.py`](labs/secure-api/impl/fixed_api.py) and [`impl/labcore.py`](labs/secure-api/impl/labcore.py), plus a tested stdlib handler.
 
 ## 🏆 Goal
+
 No unhandled exception reaches a client, no error path grants access or half-completes a transaction, and every failure can be investigated from the server-side log without that log leaking credentials.
 
 ## 📋 When To Use
+
 - Writing exception handlers, middleware or an API gateway error policy
 - Calling a policy service, database, IdP or third-party API that can fail
 - Designing an API's error format
 - Reviewing a finding about verbose errors or fail-open behaviour
 
----
-
 ## 📑 Table Of Contents
-- [Fail Closed](#fail-closed)
-- [Problem Details: RFC 9457](#problem-details-rfc-9457)
-- [Last-Resort Handler](#last-resort-handler)
-- [Logging Without Leaking](#logging-without-leaking)
-- [Verification Tests](#verification-tests)
 
-## Fail Closed
+- [Fail Closed](#-fail-closed)
+- [Problem Details: RFC 9457](#-problem-details-rfc-9457)
+- [Last-Resort Handler](#-last-resort-handler)
+- [Logging Without Leaking](#-logging-without-leaking)
+- [Verification Tests](#-verification-tests)
+- [References](#-references)
+- [See Also](#-see-also)
+
+<a id="fail-closed"></a>
+## 🌐 Fail Closed
 
 OWASP Top 10:2025 adds A10:2025 Mishandling of Exceptional Conditions as a new category with 24 CWEs, including CWE-209 (error message containing sensitive information) and CWE-636 Not Failing Securely ("Failing Open"). On transactions it says to "roll back every part of the transaction and start again (also known as failing closed)". ASVS 16.5.3 asks that the application fails securely, "preventing fail-open conditions such as processing a transaction despite errors resulting from validation logic".
 
@@ -56,7 +62,8 @@ Rules of thumb:
 - When an optional dependency fails, degrade the feature, not the security check (ASVS 16.5.2 names circuit breakers and graceful degradation).
 - Timeouts are failures. A policy call that times out denies.
 
-## Problem Details: RFC 9457
+<a id="problem-details-rfc-9457"></a>
+## 🌐 Problem Details: RFC 9457
 
 RFC 9457 (July 2023, obsoletes RFC 7807) defines `application/problem+json` with these members:
 
@@ -83,7 +90,8 @@ def problem(status: int, title: str, detail: str | None = None, headers=None, **
 
 Put only caller-safe facts in `detail` and extensions: which field failed validation, which limit was hit. Never put SQL, file paths, internal hostnames, exception text or tokens there. Use the same message for "wrong user" and "wrong password", and the same 404 for "not yours" and "missing".
 
-## Last-Resort Handler
+<a id="last-resort-handler"></a>
+## 🌐 Last-Resort Handler
 
 ASVS 16.5.4 asks for a "last resort" error handler that catches all unhandled exceptions. ASVS 16.5.1 asks that the client then gets a generic message with no "stack traces, queries, secret keys, and tokens". The OWASP Error Handling Cheat Sheet describes the same pattern: a global handler that logs the detail and returns a generic response.
 
@@ -130,7 +138,8 @@ class ProblemDetailsTest(unittest.TestCase):
 
 The `incident` value lets support find the log entry from a user's report without the response revealing anything. In `error-problem-details-no-stacktrace`, the vulnerable lab twin returned a Python traceback as `text/plain`. The fixed twin returned `application/problem+json` with no traceback and logged the error server-side.
 
-## Logging Without Leaking
+<a id="logging-without-leaking"></a>
+## 📜 Logging Without Leaking
 
 | Rule | Source |
 | --- | --- |
@@ -141,7 +150,8 @@ The `incident` value lets support find the log entry from a user's report withou
 
 In Python, `%r` formatting (as in the handler above) escapes CR and LF in the logged value. A JSON log formatter does the same for every field. Log a hash or the last few characters of a token if you need to correlate, never the token.
 
-## Verification Tests
+<a id="verification-tests"></a>
+## ✅ Verification Tests
 
 | Test | Expected |
 | --- | --- |
@@ -153,6 +163,7 @@ In Python, `%r` formatting (as in the handler above) escapes CR and LF in the lo
 | Send `\r\n` in a logged field | One log record, with the characters escaped |
 
 ## 📚 References
+
 - [RFC 9457: Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457)
 - [OWASP Top 10:2025 A10 Mishandling of Exceptional Conditions](https://owasp.org/Top10/2025/A10_2025-Mishandling_of_Exceptional_Conditions/)
 - [OWASP ASVS 5.0.0 V16 Security Logging and Error Handling](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md)
@@ -161,6 +172,7 @@ In Python, `%r` formatting (as in the handler above) escapes CR and LF in the lo
 <a id="see-also"></a>
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [OWASP Cheat Sheet Series](./owasp-cheat-sheet-series.md#logging-errors--monitoring): error handling and logging cheat sheets
 - [OWASP Top 10:2025 deep-dive](owasp-top-10.md)
 - [API authorization](api-authorization.md)

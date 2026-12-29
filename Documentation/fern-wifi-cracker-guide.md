@@ -1,4 +1,4 @@
-# Fern WiFi Cracker: GUI Wireless Auditing & Risk Assessment
+# 📶 Fern WiFi Cracker: GUI Wireless Auditing & Risk Assessment
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](README.md)
@@ -6,16 +6,20 @@
 
 _Upstream and Kali package references reviewed: 2026-11-21. No active wireless testing was performed._
 
+**⚡ Jump to:** [Troubleshooting](#-troubleshooting)
+
 > [!CAUTION]
 > **Authorized use only.** Fern includes disruptive WEP/WPA/WPS and credential features. Only perform tests on a dedicated, isolated AP with written approval. Do not scan or transmit against neighbors' networks. See [Legal Notice](../LEGAL.md).
 
-## Purpose & Project Status
+<a id="purpose--project-status"></a>
+## 🎯 Purpose
 
 [Fern WiFi Cracker](https://github.com/savio-code/fern-wifi-cracker) is a Python/Qt graphical frontend for traditional wireless security audits. Kali [packages Fern](https://www.kali.org/tools/fern-wifi-cracker/), but its upstream README also mentions legacy BackTrack, WEP and outdated dependencies. **Package availability does not mean every workflow is modern, safe or supported.**
 
 Use it to understand GUI workflow selection and assess an **owned** legacy lab, not as a universal replacement for [Kismet](../Wardriving/kismet.md) or the [Aircrack-ng suite](./Aircrack-ng_Commands.md).
 
-## Components & Limitations
+<a id="components--limitations"></a>
+## ⚠️ Components & Limitations
 
 | Component | Role | Caution |
 |---|---|---|
@@ -25,7 +29,8 @@ Use it to understand GUI workflow selection and assess an **owned** legacy lab, 
 | WEP analysis | Demonstrates insecure retired encryption | WEP should be replaced, not maintained |
 | Credential/MITM extensions | Historical offensive features | **Not appropriate** for ordinary inventory or troubleshooting |
 
-## Safe Installation Review
+<a id="safe-installation-review"></a>
+## ⚠️ Safe Installation Review
 
 On an isolated Kali VM with a compatible USB Wi-Fi adapter, inspect the [Kali package details](https://www.kali.org/tools/fern-wifi-cracker/) and project source before installation. Do not run unreviewed auto-updaters as root.
 
@@ -38,7 +43,8 @@ iw dev
 
 Fern needs a graphical session and supporting packages. If the GUI refuses to start, inspect the Python/Qt versions and logs before applying old tutorials or changing system-wide Python libraries.
 
-## Authorized Lab Workflow
+<a id="authorized-lab-workflow"></a>
+## ⚠️ Authorized Lab Workflow
 
 | Phase | Method | Evidence |
 |---|---|---|

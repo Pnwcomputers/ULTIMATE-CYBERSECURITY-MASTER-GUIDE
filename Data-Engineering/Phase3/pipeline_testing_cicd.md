@@ -16,54 +16,52 @@
 _Last reviewed: 2026-09-11. Local lab executed on Python 3.12.14 and SQLite 3.53.1 where used. The
 Verification Record limits the claim to the checks performed._
 
-Terms are defined at first use; see also the repository [Glossary](../../GLOSSARY.md).
-
-
----
-
-<a id="purpose"></a>
-
-## 🎯 Purpose, Function & Goal
-
-**Purpose:** Make pipeline changes reviewable and repeatable without promoting an apparently successful test
-into an unsupported production guarantee.
-
-**Function:** Layer unit, integration, contract, and recovery tests; build useful synthetic fixtures; pin
-dependencies; define review gates; and stage releases. Exercise a small loader with eight tests and a
-deliberate faulty transformation.
-
-**Goal:** Demonstrate that a proposed change preserves data meaning and failure behavior, then release the
-tested artifact through controlled environments.
-
-**When to use:** Refactoring a loader, changing a schema, upgrading a dependency, moving to another database,
-or adding continuous integration and continuous delivery (CI/CD).
-
 **Prerequisites:** [Python Processing](../Phase1/python_data_processing.md), [Quality &
 Contracts](../Phase1/data_quality_schema_contracts.md), and [Workflow
 Orchestration](../Phase2/workflow_orchestration.md).
 
----
+<a id="purpose"></a>
+<a id="-purpose-function--goal"></a>
+## 🎯 Purpose
+
+Make pipeline changes reviewable and repeatable without promoting an apparently successful test
+into an unsupported production guarantee.
+
+Terms are defined at first use; see also the repository [Glossary](../../GLOSSARY.md).
+
+## ⚙️ Function
+
+Layer unit, integration, contract, and recovery tests; build useful synthetic fixtures; pin
+dependencies; define review gates; and stage releases. Exercise a small loader with eight tests and a
+deliberate faulty transformation.
+
+## 🏆 Goal
+
+Demonstrate that a proposed change preserves data meaning and failure behavior, then release the
+tested artifact through controlled environments.
+
+## 📋 When To Use
+
+Refactoring a loader, changing a schema, upgrading a dependency, moving to another database,
+or adding continuous integration and continuous delivery (CI/CD).
 
 <a id="contents"></a>
-
 ## 📑 Table Of Contents
 
-- [🧱 1. Test the Appropriate Boundary](#layers)
-- [🧬 2. Synthetic Fixtures & Invariants](#fixtures)
-- [📜 3. Schema & Compatibility Gates](#schemas)
-- [📦 4. Dependency Pinning & Build Identity](#dependencies)
-- [🚧 5. Review Gates & CI Trust Boundaries](#gates)
-- [🚀 6. Staged Releases & Rollback](#release)
-- [🧪 7. Lab: Unit Tests, Integration & Mutation](#lab)
-- [⚙️ 8. Optional GitHub Actions Example — Not Run Remotely](#ci)
-- [✅ Verification Record & Self-Check](#verification)
-- [Contributing & Related Guides](#related)
-
----
+- [1. Test The Appropriate Boundary](#-1-test-the-appropriate-boundary)
+- [2. Synthetic Fixtures & Invariants](#-2-synthetic-fixtures--invariants)
+- [3. Schema & Compatibility Gates](#-3-schema--compatibility-gates)
+- [4. Dependency Pinning & Build Identity](#-4-dependency-pinning--build-identity)
+- [5. Review Gates & CI Trust Boundaries](#-5-review-gates--ci-trust-boundaries)
+- [6. Staged Releases & Rollback](#-6-staged-releases--rollback)
+- [7. Lab: Unit Tests, Integration & Mutation](#-7-lab-unit-tests-integration--mutation)
+- [8. Optional GitHub Actions Example — Not Run Remotely](#️-8-optional-github-actions-example--not-run-remotely)
+- [Verification Record & Self-Check](#-verification-record--self-check)
+- [Contributing & Related Guides](#-contributing--related-guides)
+- [See Also](#-see-also)
 
 <a id="layers"></a>
-
-## 🧱 1. Test the Appropriate Boundary
+## 🧱 1. Test The Appropriate Boundary
 
 | Layer | Example question | Environment |
 | --- | --- | --- |
@@ -86,10 +84,7 @@ Python's `unittest` provides discovery, fixtures, assertions, and subtests witho
 uses those facilities for an executable baseline. [Python
 unittest](https://docs.python.org/3/library/unittest.html)
 
----
-
 <a id="fixtures"></a>
-
 ## 🧬 2. Synthetic Fixtures & Invariants
 
 Design fixtures from the boundaries of the contract, not from the easiest data to generate.
@@ -116,10 +111,7 @@ Small synthetic fixtures are safe to publish and easy to understand, but they do
 production distributions. Derive edge cases from real incidents without copying customer payloads into source
 control.
 
----
-
 <a id="schemas"></a>
-
 ## 📜 3. Schema & Compatibility Gates
 
 A schema check must validate values and semantics, not only whether JSON parses. Explicitly test field
@@ -138,10 +130,7 @@ The lab uses an intentionally strict two-field record contract. It rejects unkno
 implement a general schema registry or a compatibility checker; use the [Phase 1 contract
 guide](../Phase1/data_quality_schema_contracts.md) for that broader pattern.
 
----
-
 <a id="dependencies"></a>
-
 ## 📦 4. Dependency Pinning & Build Identity
 
 Reproducibility depends on more than top-level package names. Record the Python version, transitive
@@ -167,10 +156,7 @@ allowing the same internal package name to resolve unpredictably from public and
 Give each release an immutable artifact identity or digest, source revision, contract version, and test
 result. Promote that same artifact; rebuilding separately for production can introduce untested differences.
 
----
-
 <a id="gates"></a>
-
 ## 🚧 5. Review Gates & CI Trust Boundaries
 
 ![Limited pull request tests, trusted build and staging, and deployment approval are separate pipeline gates](../../assets/diagrams/data-pipeline-ci-trust-and-promotion.svg)
@@ -198,10 +184,7 @@ A cache is an acceleration aid, not the authority for what dependencies should b
 trust appropriately and verify the resolved environment. Never restore an untrusted executable cache into a
 privileged release job without a defensible verification path.
 
----
-
 <a id="release"></a>
-
 ## 🚀 6. Staged Releases & Rollback
 
 A useful progression is: local fixture tests, isolated integration, staging or shadow output, constrained
@@ -224,10 +207,7 @@ output version, or replay. Document this before deployment.
 For backfills triggered by a release, state the historical range, input version, resource budget, and consumer
 correction policy. See [Backup, Replay & Disaster Recovery](./data_recovery_replay.md).
 
----
-
 <a id="lab"></a>
-
 ## 🧪 7. Lab: Unit Tests, Integration & Mutation
 
 Eight tests cover identifier and zero preservation, contract rejects, persistence, replay, rollback, duplicate
@@ -363,10 +343,7 @@ On Windows, `py -3 testing_lab.py` may be the appropriate launcher. Windows exec
 PASS: 8 tests; deliberate identifier mutation detected
 ```
 
----
-
 <a id="ci"></a>
-
 ## ⚙️ 8. Optional GitHub Actions Example — Not Run Remotely
 
 To use the lab as a CI exercise, save its complete Python block as `tests/test_pipeline.py` in a practice
@@ -420,10 +397,7 @@ The hosted runner image and Python minor-version selector can still change. This
 fixture CI, not a claim of a fully hermetic build. It performs no deployment and receives no explicitly
 configured secrets. Repository rules and production approval gates must be configured separately.
 
----
-
 <a id="verification"></a>
-
 ## ✅ Verification Record & Self-Check
 
 | Check | Result |
@@ -444,10 +418,7 @@ The loader assumes immutable batch identities and fixed snapshots. It does not r
 different data, infer deletions, or resolve out-of-order updates. Production code must enforce its own batch
 and version contracts.
 
----
-
 <a id="related"></a>
-
 ## 🤝 Contributing & Related Guides
 
 For corrections, provide a synthetic reproducer, runtime versions, expected behavior, and actual results.
@@ -464,6 +435,14 @@ Update verification claims only for checks performed. Keep secrets and customer 
 
 [⬆ Back to Contents](#contents) | [⬅️ Master Index](../../README.md) | [🎯 Role
 Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+## 📎 See Also
+
+- [Python For Data Processing](../Phase1/python_data_processing.md)
+- [Data Quality & Schema Contracts](../Phase1/data_quality_schema_contracts.md)
+- [Workflow Orchestration](../Phase2/workflow_orchestration.md)
+- [Backup, Replay & Disaster Recovery](data_recovery_replay.md)
+- [CI/CD Threat Model & GitHub Actions Hardening](../../ContainerSecurity/ci-cd-threat-model-and-github-actions.md)
 
 ---
 

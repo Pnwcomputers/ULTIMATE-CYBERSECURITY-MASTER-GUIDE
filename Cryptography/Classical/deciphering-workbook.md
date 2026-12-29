@@ -1,10 +1,11 @@
-# Cipher Types and a Practical Deciphering Workbook
+# 🔐 Cipher Types & A Practical Deciphering Workbook
 
 _Last reviewed: 2026-11-20 (examples and visual review; no solver execution)_
 
 [Classical index](README.md) · [Cryptography index](../README.md)
 
-## Purpose and scope
+<a id="purpose-and-scope"></a>
+## 🎯 Purpose
 
 Learn how to recognize cipher families, decrypt with a known key, and approach
 cryptanalysis when the key is missing. Use the exercises on this page with your
@@ -25,24 +26,26 @@ and the index of coincidence (IC).
 <a id="contents"></a>
 ## 📑 Table Of Contents
 
-- [Vocabulary](#vocabulary)
-- [Cipher comparison](#cipher-comparison)
-- [A repeatable deciphering workflow](#a-repeatable-deciphering-workflow)
-- [Caesar and affine ciphers](#caesar-and-affine-ciphers)
-- [General and homophonic substitution](#general-and-homophonic-substitution)
-- [Scytale and columnar transposition](#scytale-and-columnar-transposition)
-- [Playfair decryption](#playfair-decryption)
-- [Vigenère and its variants](#vigenère-and-its-variants)
-- [Hill cipher](#hill-cipher)
-- [ADFGX and ADFGVX](#adfgx-and-adfgvx)
-- [Rotor machines](#rotor-machines)
-- [XOR and reused pads](#xor-and-reused-pads)
-- [What changes with modern cryptography](#what-changes-with-modern-cryptography)
-- [Practice and answers](#practice-and-answers)
-- [Tools](#tools)
+- [Vocabulary](#-vocabulary)
+- [Cipher Comparison](#-cipher-comparison)
+- [A Repeatable Deciphering Workflow](#-a-repeatable-deciphering-workflow)
+- [Caesar & Affine Ciphers](#-caesar--affine-ciphers)
+- [General & Homophonic Substitution](#-general--homophonic-substitution)
+- [Scytale & Columnar Transposition](#-scytale--columnar-transposition)
+- [Playfair Decryption](#-playfair-decryption)
+- [Vigenère & Its Variants](#-vigenère--its-variants)
+- [Hill Cipher](#-hill-cipher)
+- [ADFGX & ADFGVX](#-adfgx--adfgvx)
+- [Rotor Machines](#-rotor-machines)
+- [XOR & Reused Pads](#-xor--reused-pads)
+- [What Changes With Modern Cryptography](#-what-changes-with-modern-cryptography)
+- [Practice & Answers](#️-practice--answers)
+- [Tools](#️-tools)
 - [References](#-references)
+- [See Also](#-see-also)
 
-## Vocabulary
+<a id="vocabulary"></a>
+## 📖 Vocabulary
 
 | Term | Meaning |
 | :--- | :--- |
@@ -58,7 +61,8 @@ For the letter arithmetic below, use **A=0, B=1, …, Z=25**. Modulo 26 means
 wrapping into the range 0–25; for example, −3 modulo 26 is 23.
 Preserve the original message before removing spaces or changing case.
 
-## Cipher comparison
+<a id="cipher-comparison"></a>
+## 🔐 Cipher Comparison
 
 | Family | What changes | Known-key decryption | Useful unknown-key approach |
 | :--- | :--- | :--- | :--- |
@@ -80,7 +84,8 @@ Preserve the original message before removing spaces or changing case.
 Clues overlap. A 26-letter alphabet does not identify a cipher, and a short
 message may support several equally plausible solutions.
 
-## A repeatable deciphering workflow
+<a id="a-repeatable-deciphering-workflow"></a>
+## 🔐 A Repeatable Deciphering Workflow
 
 1. **Record the evidence.** Save the exact symbols, length, spaces, line breaks,
    source context, and any known language or format.
@@ -102,7 +107,7 @@ message may support several equally plausible solutions.
 8. **Record uncertainty.** State preprocessing, padding, conventions, alternate
    solutions, and what further evidence would distinguish them.
 
-### Workflow overview
+### Workflow Overview
 
 The diagram summarizes the numbered process below; it is a decision aid, not an
 automatic cipher detector or a guarantee that a unique plaintext can be recovered.
@@ -127,7 +132,7 @@ flowchart TD
 
 *Conceptual workflow based on the original procedure below. Re-encryption or a full-text match establishes consistency with the selected model, not historical authenticity or sender identity.*
 
-### Know what information the method assumes
+### Know What Information The Method Assumes
 
 | Model | Information available | Example |
 | :--- | :--- | :--- |
@@ -139,7 +144,8 @@ flowchart TD
 A worked known-plaintext attack does not establish that arbitrary ciphertext
 can be solved with no other information.
 
-## Caesar and affine ciphers
+<a id="caesar-and-affine-ciphers"></a>
+## 🔐 Caesar & Affine Ciphers
 
 Caesar encryption is `C = (P + b) mod 26`. Subtract `b` to decrypt.
 For `b=3`, `PNWC` becomes `SQZF`. Try every shift when the key is unknown.
@@ -163,7 +169,8 @@ Apply the same operation to the remaining letters to recover `PNWC`.
 Without the key, enumerate the 312 pairs and rank candidate text. Four letters
 are too little to expect a language score to identify a unique answer.
 
-## General and homophonic substitution
+<a id="general-and-homophonic-substitution"></a>
+## 🔐 General & Homophonic Substitution
 
 For ordinary substitution, maintain both a cipher-to-plain and a plain-to-cipher
 mapping: each letter must have one partner. Repeated-letter patterns survive.
@@ -189,7 +196,8 @@ For a historical case study, see [Mary, Queen of Scots](mary-queen-of-scots.md):
 letter substitution, code entries, compromised correspondence, and the separate
 2023 decipherment.
 
-## Scytale and columnar transposition
+<a id="scytale-and-columnar-transposition"></a>
+## 🔐 Scytale & Columnar Transposition
 
 A scytale can be modeled as writing in a rectangle and reading along a different
 direction. State the exact route, dimensions, and padding: implementations vary.
@@ -208,7 +216,7 @@ Reading down each column produces `PCUNOTWMECPR`.
 To reverse it with the dimensions known, split into `PCU`, `NOT`, `WME`,
 `CPR`, place them as columns, and read the rows.
 
-### Unequal column lengths
+### Unequal Column Lengths
 
 For an unpadded message of length `N` written left-to-right in `k` columns,
 let `q=N//k` and `r=N%k`. The first `r` **original** columns contain `q+1`
@@ -221,7 +229,8 @@ B, R, and A contain two. The readout order A, B, E, R, Z therefore splits
 Restoring Z, E, B, R, A and reading rows recovers `ATTACKATDAWN`.
 For repeated keyword letters, specify a tie rule, such as left-to-right order.
 
-## Playfair decryption
+<a id="playfair-decryption"></a>
+## 🔐 Playfair Decryption
 
 Use the `MONARCHY` square in [Classical Ciphers](ciphers.md):
 
@@ -237,7 +246,8 @@ Inserted fillers and merged I/J cannot always be reversed uniquely.
 Do not delete every X: an X may belong to the actual message. Square-search
 methods use digraph or longer language scores; short messages can be ambiguous.
 
-## Vigenère and its variants
+<a id="vigenère-and-its-variants"></a>
+## 🔐 Vigenère & Its Variants
 
 Repeating-key Vigenère uses `Cᵢ = (Pᵢ + Kᵢ) mod 26`.
 Decryption subtracts the repeated key: `Pᵢ = (Cᵢ − Kᵢ) mod 26`.
@@ -267,7 +277,8 @@ Do not apply this recipe unchanged to every polyalphabetic cipher:
 | Running key | Subtract a long external key text | Natural-language redundancy exists in both streams; ordinary repeating-key Kasiski is not the general solution |
 | Gronsfeld | Key digits specify shifts 0–9 | Period analysis can apply, with fewer shift candidates per position |
 
-## Hill cipher
+<a id="hill-cipher"></a>
+## 🔐 Hill Cipher
 
 Hill encrypts letter blocks as vectors: `C = KP mod 26`. The matrix must be
 invertible modulo 26; a nonzero determinant alone is insufficient.
@@ -286,7 +297,8 @@ a matrix `P` and ciphertext blocks as columns of `C`. If `P` is invertible,
 equations; the number of known letters alone does not guarantee recovery.
 Verify the recovered matrix against unused matching blocks.
 
-## ADFGX and ADFGVX
+<a id="adfgx-and-adfgvx"></a>
+## 🔐 ADFGX & ADFGVX
 
 These combine coordinate substitution and columnar transposition.
 ADFGX uses a 5×5 square; ADFGVX uses a 6×6 square for 36 symbols.
@@ -305,7 +317,8 @@ Without keys, search and scoring must account for both the column order and
 the square; cribs and related messages can constrain the problem.
 This historical composition should not be used to protect modern data.
 
-## Rotor machines
+<a id="rotor-machines"></a>
+## 🔐 Rotor Machines
 
 Rotor systems change their substitution as the machine steps. To decrypt an
 Enigma example, identify the model, rotor order, ring settings, starting
@@ -321,7 +334,8 @@ This is not equivalent to solving Enigma through simple letter frequencies.
 For the history, key-space arithmetic and other machines, see
 [Military Ciphers & Codes](military-ciphers.md#enigma-germany).
 
-## XOR and reused pads
+<a id="xor-and-reused-pads"></a>
+## 🔐 XOR & Reused Pads
 
 XOR is self-inverting: `(P XOR K) XOR K = P`. A fixed single-byte key has
 only 256 possibilities. A repeated multi-byte key introduces a period that
@@ -342,7 +356,8 @@ Guessing a fragment of P₁ derives a corresponding candidate fragment of P₂.
 have that same XOR. A guess of `CAT` derives `DOG`; other pairs are also
 mathematically possible without language or contextual evidence.
 
-## What changes with modern cryptography
+<a id="what-changes-with-modern-cryptography"></a>
+## 🔐 What Changes With Modern Cryptography
 
 Classical frequency analysis is not a general method for decrypting correctly
 implemented modern encryption. A secure design aims to prevent useful plaintext
@@ -364,7 +379,8 @@ tiny primes and raw RSA are unsuitable for real data.
 Continue with [Algorithms](../algorithms.md) and
 [Applied Cryptography](../applied-crypto.md) for modern practice.
 
-## Practice and answers
+<a id="practice-and-answers"></a>
+## 🏋️ Practice & Answers
 
 Use the page's A=0 convention. These are original exercises, not book excerpts.
 
@@ -394,7 +410,8 @@ Use the page's A=0 convention. These are original exercises, not book excerpts.
 
 </details>
 
-## Tools
+<a id="tools"></a>
+## 🛠️ Tools
 
 | Tool | Use | Scope |
 | :--- | :--- | :--- |
@@ -425,6 +442,14 @@ tools. Different preprocessing can produce different answers with the same key.
 - Victor Shoup, [A Computational Introduction to Number Theory and Algebra](https://shoup.net/ntb/),
   Cambridge University Press, second edition, 2008. Further study of modular
   arithmetic and algebra.
+
+## 📎 See Also
+
+- [Classical Ciphers](ciphers.md)
+- [Cryptanalysis](cryptanalysis.md)
+- [Mary, Queen Of Scots: Ciphers, Codebreaking & Compromised Letters](mary-queen-of-scots.md)
+- [Military Ciphers & Codes: Enigma, Lorenz, PURPLE, SIGABA & More](military-ciphers.md)
+- [Cryptographic Algorithm Reference](../algorithms.md)
 
 ---
 

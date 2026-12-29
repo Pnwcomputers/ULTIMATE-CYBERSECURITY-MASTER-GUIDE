@@ -1,4 +1,4 @@
-# Bluetooth, BLE & Adjacent RF Hardware: Adapter Comparison & Compatibility
+# 🔀 Bluetooth, BLE & Adjacent RF Hardware: Adapter Comparison & Compatibility
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](README.md)
@@ -9,7 +9,12 @@ _Reference research: 2026-11-21. This is a sourced **capability and platform com
 > [!CAUTION]
 > **Authorized monitoring & research only.** Bluetooth device discovery, over-the-air capture, identity changes and RF transmission are different operations with different authorization requirements. Observe privacy law, local radio rules, and written test scope. Do not track individuals, impersonate their devices or interfere with active connections. See [Legal Notice](../LEGAL.md).
 
-## Start Here: These Are Not All Bluetooth Adapters
+## 🎯 Purpose
+
+Compare adapters and boards for Bluetooth, BLE and nearby radio work, and show what each can capture.
+
+<a id="start-here-these-are-not-all-bluetooth-adapters"></a>
+## 📡 Start Here: These Are Not All Bluetooth Adapters
 
 | Class | Examples | Radio / Protocol | Important Boundary |
 |---|---|---|---|
@@ -42,13 +47,15 @@ flowchart TD
 
 *Selection aid: HCI monitoring, BLE over-the-air sniffing, specialist 2.4 GHz research, generic SDR capture, and Sub-GHz reception are different evidence paths. Verify the exact adapter, firmware, host support, and capture limits before interpreting data.*
 
-## Bluetooth Classic vs BLE
+<a id="bluetooth-classic-vs-ble"></a>
+## 🎓 Bluetooth Classic vs BLE
 
 Bluetooth Classic (BR/EDR) and Bluetooth Low Energy (BLE) differ in channel structures, connection procedures, hopping behavior, PHY and application layers. Capturing advertising packets is **not the same as decoding all connection data**. Encryption and the capture start time can prevent payload interpretation.
 
 An ordinary USB HCI radio can support `bluetoothctl`, `btmon`, legitimate pairing and application tests **without exposing raw over-the-air frames from other devices**. Wireshark can dissect HCI logs or sniffer-provided RF captures; the capture source and what it contains must be recorded.
 
-## Passive Bluetooth Scanning & Packet Sniffing
+<a id="passive-bluetooth-scanning--packet-sniffing"></a>
+## 📡 Passive Bluetooth Scanning & Packet Sniffing
 
 | Operation | What Happens | Visibility |
 |---|---|---|
@@ -62,7 +69,8 @@ An owned-device scan via `bluetoothctl` is useful discovery, but it may be activ
 
 **Full guide:** [BLE Passive Scanning, Raw Sniffing & Privacy](./bluetooth-passive-scanning-sniffing.md), [Novel Bits Sniffer Comparison (2026)](https://novelbits.io/bluetooth-low-energy-ble-sniffer-tutorial/) and [Nordic's nRF Sniffer Lesson](https://academy.nordicsemi.com/courses/bluetooth-low-energy-fundamentals/lessons/lesson-6-bluetooth-le-sniffer/). Also see [SBC & Add-On Compatibility](./sbc-radio-addon-compatibility.md).
 
-## Detailed Hardware Comparison
+<a id="detailed-hardware-comparison"></a>
+## 🔀 Detailed Hardware Comparison
 
 **Key:** **Supported path** = documented vendor project; **Conditional** = hardware, firmware, revision, tool or driver constraints; **No** = not the hardware's radio/protocol.
 
@@ -82,7 +90,8 @@ An owned-device scan via `bluetoothctl` is useful discovery, but it may be activ
 
 Ubertooth One was [retired from Great Scott Gadgets' hardware catalog in December 2022](https://greatscottgadgets.com/2022/12-22-ubertooth-retirement/). It remains a useful research reference, **not** an automatic recommended first purchase.
 
-## Supported Tools & Roles
+<a id="supported-tools--roles"></a>
+## 👥 Supported Tools & Roles
 
 | Software | Interface | Use & Boundary |
 |---|---|---|
@@ -97,7 +106,8 @@ Ubertooth One was [retired from Great Scott Gadgets' hardware catalog in Decembe
 | [Spooftooph](./spooftooph-guide.md) | Selected writable Classic BT adapters | Identity spoofing research; defensive analysis only |
 | [BlueMaho](./bluemaho-guide.md) | Legacy Bluetooth tooling | Historical Bluetooth audit/GUI; verify dependencies, no support promises |
 
-## Platform & Compatibility Matrix
+<a id="platform--compatibility-matrix"></a>
+## 🔀 Platform & Compatibility Matrix
 
 | Host | Normal Bluetooth HCI | BLE RF Sniffer | Notes |
 |---|---|---|---|
@@ -109,7 +119,8 @@ Ubertooth One was [retired from Great Scott Gadgets' hardware catalog in Decembe
 | Proxmox/Linux guest VM | USB passthrough HCI device | USB passthrough + host CLI supported | Do not confuse virtual network adapter with RF |
 | uConsole/Cyberdeck | Board or external USB adapter | Separate USB sniffer where supported | Power, physical clearance & software compatibility |
 
-## Hardware Selection By Objective
+<a id="hardware-selection-by-objective"></a>
+## 🔀 Hardware Selection By Objective
 
 | Objective | First Tool to Evaluate | Avoid Mistaking It For |
 |---|---|---|
@@ -121,7 +132,8 @@ Ubertooth One was [retired from Great Scott Gadgets' hardware catalog in Decembe
 | Study sub-GHz remote-control/IoT protocols | YARD Stick One + RfCat | Bluetooth / Zigbee sniffer |
 | Study wideband RF signals | HackRF One / SDR chain | Automatic Wi-Fi/Bluetooth protocol decoder |
 
-## Nonintrusive Setup & Validation
+<a id="nonintrusive-setup--validation"></a>
+## ✅ Nonintrusive Setup & Validation
 
 On a **Linux host with a normal owned HCI adapter**, the commands below only inspect local device information. Avoid scanning for people or capturing non-consenting devices.
 
@@ -136,15 +148,18 @@ For Nordic sniffer hardware, use the [dedicated BLE capture guide](./bluetooth-p
 
 For Ubertooth, verify matching firmware and host tools before flashing; a newer host utility does not imply a matching device firmware build. Linux `hci0` presence is **not** expected from an Ubertooth dedicated radio in the same way as an HCI dongle.
 
-## ATtiny vs Bluetooth Modules
+<a id="attiny-vs-bluetooth-modules"></a>
+## 💻 ATtiny vs Bluetooth Modules
 
 **ATtiny** refers to AVR microcontrollers from Microchip; they have no generic integrated 2.4 GHz Bluetooth transceiver. A design may combine an ATtiny with an HM-10-class BLE module or another radio, but then **the radio module determines Bluetooth version, sniffer/host capabilities and firmware**. Do not write "ATtiny supports BLE sniffing" without identifying the radio, firmware and connection design.
 
-## YARD Stick One: Adjacent, Not Bluetooth
+<a id="yard-stick-one-adjacent-not-bluetooth"></a>
+## 📡 YARD Stick One: Adjacent, Not Bluetooth
 
 YARD Stick One is built around a TI CC1111 sub-GHz transceiver and primarily supports **300–348 MHz, 391–464 MHz and 782–928 MHz** according to [Great Scott Gadgets](https://greatscottgadgets.com/yardstickone/). It is suited to explicitly authorized analysis of compatible sub-GHz modulation/protocols, **not 2.4 GHz Bluetooth**.
 
-## Failure Modes, Safety & Evidence
+<a id="failure-modes-safety--evidence"></a>
+## ⚠️ Failure Modes, Safety & Evidence
 
 | Symptom | What to Verify |
 |---|---|

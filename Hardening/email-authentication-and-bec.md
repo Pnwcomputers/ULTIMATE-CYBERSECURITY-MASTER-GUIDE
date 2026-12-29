@@ -1,4 +1,4 @@
-# Email Authentication & BEC Defense
+# 📧 Email Authentication & BEC Defense
 
 *Part of [Hardening & Defensive Baselines](./README.md) · [Master Guide](../README.md)*
 
@@ -12,11 +12,13 @@ _Last reviewed: 2026-12-10_
 
 Stop attackers from sending mail that appears to come from your domain, make sure your own mail is delivered, and add the business-process controls that catch the payment-fraud emails authentication cannot stop.
 
-## Why It Matters
+<a id="why-it-matters"></a>
+## ❓ Why It Matters
 
 Business email compromise (BEC) was the second-largest loss category in the FBI's 2025 Internet Crime Report, at about $3 billion, mostly through wire transfers ([IC3 2025 report coverage](https://cyberscoop.com/fbi-internet-crime-complaint-center-annual-cybercrime-report/)). Many BEC emails carry no malware or links, so filters miss them. Authentication stops look-alike mail that uses your exact domain; it does nothing about a compromised real mailbox or a look-alike domain. You need both technical and process controls.
 
-## How The Pieces Fit
+<a id="how-the-pieces-fit"></a>
+## 🖨️ How The Pieces Fit
 
 ```mermaid
 flowchart TD
@@ -39,7 +41,8 @@ flowchart TD
 | MTA-STS | [RFC 8461](https://datatracker.ietf.org/doc/html/rfc8461) | Inbound mail to you must use verified TLS | Anything about the sender's identity |
 | TLS-RPT | [RFC 8460](https://datatracker.ietf.org/doc/html/rfc8460) | Senders report TLS delivery failures to you | — |
 
-## Audit A Domain (Read-Only)
+<a id="audit-a-domain-read-only"></a>
+## 📜 Audit A Domain (Read-Only)
 
 Replace `example.com` with the domain under review. These commands only query public DNS.
 
@@ -78,7 +81,8 @@ Resolve-DnsName -Type TXT _dmarc.example.com
 | DKIM key under 1024 bits | Weak; some receivers ignore it | Rotate to 2048-bit keys |
 | Parked or non-mail domain has no records | Easy to spoof | Publish `v=spf1 -all` and `v=DMARC1; p=reject;` |
 
-## Rollout Without Breaking Mail
+<a id="rollout-without-breaking-mail"></a>
+## 📧 Rollout Without Breaking Mail
 
 | Step | Action | Exit Criterion |
 |---|---|---|
@@ -97,7 +101,8 @@ v=DMARC1; p=reject; sp=reject; np=reject; adkim=s; aspf=s; rua=mailto:dmarc@exam
 
 Strict alignment (`adkim=s; aspf=s`) is optional. Use relaxed (the default) if subdomains or third parties send on your behalf.
 
-## What Changed In 2026
+<a id="what-changed-in-2026"></a>
+## 🆕 What Changed In 2026
 
 RFC 9989 (published May 19–20, 2026) moved DMARC to the IETF Standards Track ([datatracker](https://datatracker.ietf.org/doc/rfc9989/), [dmarc.org announcement](https://dmarc.org/2026/05/ietf-publishes-updated-dmarc-specification/)).
 
@@ -112,7 +117,8 @@ RFC 9989 (published May 19–20, 2026) moved DMARC to the IETF Standards Track (
 
 Receivers that still implement RFC 7489 ignore `t=` and `np=`, so do not rely on them alone during 2026–2027.
 
-## Mailbox-Provider Requirements
+<a id="mailbox-provider-requirements"></a>
+## 🗺️ Mailbox-Provider Requirements
 
 Google and Yahoo began enforcing sender requirements in February 2024; Microsoft began enforcing for Outlook.com, Hotmail.com and Live.com on May 5, 2025 ([AWS summary](https://aws.amazon.com/blogs/messaging-and-targeting/navigate-bulk-sender-requirements-with-amazon-ses)). For senders of more than about 5,000 messages a day to those consumer domains:
 
@@ -123,7 +129,8 @@ Google and Yahoo began enforcing sender requirements in February 2024; Microsoft
 
 Thresholds and wording change; check each provider's current sender guidelines before a deliverability audit.
 
-## Controls Authentication Cannot Replace
+<a id="controls-authentication-cannot-replace"></a>
+## ⚠️ Controls Authentication Cannot Replace
 
 | Risk | Control |
 |---|---|
@@ -143,7 +150,8 @@ Get-InboxRule -Mailbox user@example.com |
   Select-Object Name, Enabled, ForwardTo, RedirectTo, DeleteMessage, MoveToFolder
 ```
 
-## Validation
+<a id="validation"></a>
+## ✅ Validation
 
 | Test | Pass Criterion |
 |---|---|
@@ -151,6 +159,14 @@ Get-InboxRule -Mailbox user@example.com |
 | Send from an unapproved server with your domain in From (in a lab, to your own test inbox) | Rejected or quarantined once policy is enforced |
 | Aggregate reports | Reviewed monthly; unknown sources investigated |
 | Payment-change drill (tabletop) | Staff follow the callback procedure |
+
+<a id="sources"></a>
+## 📚 References
+
+- [RFC 9989: DMARC](https://datatracker.ietf.org/doc/rfc9989/) · [dmarc.org on the 2026 update](https://dmarc.org/2026/05/ietf-publishes-updated-dmarc-specification/) · [Mimecast summary of removed tags](https://www.mimecast.com/blog/dmarc-is-now-an-official-internet-standard/)
+- [RFC 7208 (SPF)](https://datatracker.ietf.org/doc/html/rfc7208) · [RFC 6376 (DKIM)](https://datatracker.ietf.org/doc/html/rfc6376) · [RFC 8461 (MTA-STS)](https://datatracker.ietf.org/doc/html/rfc8461) · [RFC 8058 (one-click unsubscribe)](https://datatracker.ietf.org/doc/html/rfc8058)
+- [AWS: bulk sender requirements](https://aws.amazon.com/blogs/messaging-and-targeting/navigate-bulk-sender-requirements-with-amazon-ses)
+- [CyberScoop on the FBI IC3 2025 report](https://cyberscoop.com/fbi-internet-crime-complaint-center-annual-cybercrime-report/)
 
 <a id="related-guides"></a>
 ## 📎 See Also
@@ -162,14 +178,6 @@ Get-InboxRule -Mailbox user@example.com |
 - [Microsoft Exchange checklist](../Checklists/microsoft-exchange.md), historical on-premises Exchange attack paths for defensive review
 - [Zphisher: Phishing Framework Analysis, Detection & Safe Awareness Labs](../Tradecraft/zphisher-threat-analysis.md)
 - [Deepfake & Voice-Clone Defense](./deepfake-and-voice-clone-defense.md)
-
-<a id="sources"></a>
-## 📚 References
-
-- [RFC 9989: DMARC](https://datatracker.ietf.org/doc/rfc9989/) · [dmarc.org on the 2026 update](https://dmarc.org/2026/05/ietf-publishes-updated-dmarc-specification/) · [Mimecast summary of removed tags](https://www.mimecast.com/blog/dmarc-is-now-an-official-internet-standard/)
-- [RFC 7208 (SPF)](https://datatracker.ietf.org/doc/html/rfc7208) · [RFC 6376 (DKIM)](https://datatracker.ietf.org/doc/html/rfc6376) · [RFC 8461 (MTA-STS)](https://datatracker.ietf.org/doc/html/rfc8461) · [RFC 8058 (one-click unsubscribe)](https://datatracker.ietf.org/doc/html/rfc8058)
-- [AWS: bulk sender requirements](https://aws.amazon.com/blogs/messaging-and-targeting/navigate-bulk-sender-requirements-with-amazon-ses)
-- [CyberScoop on the FBI IC3 2025 report](https://cyberscoop.com/fbi-internet-crime-complaint-center-annual-cybercrime-report/)
 
 ---
 

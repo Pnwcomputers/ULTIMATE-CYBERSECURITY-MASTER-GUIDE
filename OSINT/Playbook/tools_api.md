@@ -3,6 +3,10 @@
 **Section index:** [OSINT Investigator Playbook — Case Management & Evidence Collection](README.md)
 The playbook integrates the following industry-standard tools for deep reconnaissance:
 
+## 🎯 Purpose
+
+List the tools and API services the OSINT playbook uses, with setup notes.
+
 | Tool | Category | Primary Function |
 | :--- | :--- | :--- |
 | [**theHarvester**](https://github.com/laramies/theHarvester) | Recon | Email, subdomain, and host harvesting. |
@@ -15,8 +19,6 @@ The playbook integrates the following industry-standard tools for deep reconnais
 | [**H8mail**](https://github.com/khast3x/h8mail) | Breach | Email breach hunting and credential leak analysis. |
 | [**Holehe**](https://github.com/megadose/holehe) | Verification | Email-to-account registration enumeration. |
 | [**PhoneInfoga**](https://github.com/sundowndev/phoneinfoga) | Phone | Phone number intelligence and carrier tracking. |
-
----
 
 ## 🔑 Configuration & APIs
 
@@ -36,8 +38,7 @@ flowchart LR
 
 The diagram describes the checker’s reporting limits: a missing key, error, or empty response does not establish that an indicator is safe.
 
-
-### 1. PRIMARY INTELLIGENCE & THREAT RECON
+### 1. Primary Intelligence & Threat Recon
 * [**Shodan**](https://www.shodan.io/): IoT and Device Search
 * [**VirusTotal**](https://www.virustotal.com/): Malware and URL Intelligence
 * [**Censys**](https://censys.com/): Host & Certificate Intelligence (use the Censys Platform at platform.censys.io; Legacy Search and its API were decommissioned on September 30, 2026)
@@ -45,29 +46,29 @@ The diagram describes the checker’s reporting limits: a missing key, error, or
 * [**ZoomEye**](https://www.zoomeye.ai/): Cyberspace Search Engine
 * [**Criminal IP**](https://www.criminalip.io/): CTI & IP Scoring
 
-### 2. SCANNING & ASSET DISCOVERY
+### 2. Scanning & Asset Discovery
 * [**FullHunt**](https://fullhunt.io/): Attack Surface Mapping
 * [**Netlas**](https://netlas.io/): Internet Scanning Data
 * [**ProjectDiscovery**](https://projectdiscovery.io/): Nuclei & Cloud Automation
 
-### 3. EMAIL, BREACH & IDENTITY
+### 3. Email, Breach & Identity
 * [**HaveIBeenPwned**](https://haveibeenpwned.com/API/Key): Data Breach Intelligence
 * [**Hunter.io**](https://hunter.io/): Professional Email Discovery
 * [**EmailRep**](https://github.com/sublime-security/emailrep.io#detailed-usage): Email address reputation API documentation
 * [**Intelligence X**](https://intelx.io/): Deep Web & Archive Search
 * [**LeakLookup**](https://leak-lookup.com/): Credential Breach Search
 
-### 4. DOMAIN & INFRASTRUCTURE
+### 4. Domain & Infrastructure
 * [**WhoisXML API**](https://www.whoisxmlapi.com/): WHOIS Data & Domain Research
 * [**DNSDumpster**](https://dnsdumpster.com/): DNS Mapping
 * [**URLScan.io**](https://urlscan.io/): Website Analysis
 
-### 5. PHONE & IDENTITY VERIFICATION
+### 5. Phone & Identity Verification
 * [**Numverify**](https://numverify.com/): Phone Validation
 * [**Veriphone**](https://veriphone.io/): Global Phone Lookup
 * [**AbstractAPI**](https://www.abstractapi.com/): Identity & Location Validation
 
-### 6. BLOCKCHAIN & ABUSE TRACKING
+### 6. Blockchain & Abuse Tracking
 * [**Etherscan**](https://etherscan.io/): Ethereum Explorer
 * [**BlockCypher**](https://www.blockcypher.com/): Multi-chain Crypto Data
 * [**AbuseIPDB**](https://www.abuseipdb.com/): IP Reputation & Blacklist Reporting

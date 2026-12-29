@@ -9,21 +9,26 @@
 > approval and applicable spectrum/regulatory authority. See [LEGAL.md](../LEGAL.md).
 
 ## 🎯 Purpose
+
 User-segment security guide covering satellite terminal architecture, management-plane risks, firmware/update assurance, and GNSS integrity and resilience.
 
 ## ⚙️ Function
+
 Covers: outdoor/indoor unit boundaries, owner-authorized firmware review, management-plane controls, open-signal and navigation-message authentication distinctions, receiver integrity checks, and current safety guidance for GNSS interference.
 
 ## 🏆 Goal
+
 Assess an authorized satellite-user installation for management access, firmware/update controls, and position-navigation-timing (PNT) integrity risks without assuming that public signal details or product type prove a weakness.
 
 ## 📋 When To Use
+
 - Security assessment of a maritime, aviation, or enterprise SATCOM installation
 - GNSS spoofing resilience testing in an authorized lab environment
 - Understanding how the 2022 Viasat attack worked and how to defend against it
 - CubeSat ground terminal security review
 
-## Chapter 10: Attacking SATCOM Terminals
+<a id="chapter-10-attacking-satcom-terminals"></a>
+## ⚔️ Chapter 10: Attacking SATCOM Terminals
 
 ### Terminal Architecture
 
@@ -77,7 +82,7 @@ qemu-mips-static -L rootfs/ rootfs/bin/satellite_daemon
 grep -r "admin\|root\|password\|default" rootfs/etc/ --include="*.conf"
 ```
 
-### Terminal Risk Areas to Verify
+### Terminal Risk Areas To Verify
 
 These are assessment categories, not claims that a vendor, product family, or current device is vulnerable:
 
@@ -87,15 +92,15 @@ These are assessment categories, not claims that a vendor, product family, or cu
 - **Dependencies and support** - Match the exact firmware build and bundled components against vendor advisories and the [NVD](https://nvd.nist.gov/); a banner or product-family name alone does not establish exposure.
 - **Physical interfaces** - Assess debug/test access only on a unit and site explicitly included in written scope.
 
-### Evidence and Scope Notes
+<a id="evidence-and-scope-notes"></a>
+### Evidence & Scope Notes
 
 Historical conference demonstrations and advisories describe particular products, versions, configurations, and test conditions at the time. They do not establish that current hardware is vulnerable. A finding should name the exact model, firmware build, affected component, evidence, and owner-confirmed exposure; otherwise report it as a lead requiring verification.
 
----
+<a id="chapter-11-exploiting-global-navigation-satellite-systems"></a>
+## ⚔️ Chapter 11: Exploiting Global Navigation Satellite Systems
 
-### Chapter 11: Exploiting Global Navigation Satellite Systems
-
-#### GNSS Overview
+### GNSS Overview
 
 Global Navigation Satellite Systems (GNSS) broadcast open signals used for positioning, navigation, and timing (PNT). Signal families and capabilities vary across satellite generations; use the current interface specification for the exact constellation, service, signal, and receiver under review.
 
@@ -109,7 +114,8 @@ Global Navigation Satellite Systems (GNSS) broadcast open signals used for posit
 
 *For current signal definitions, consult [GPS interface specifications](https://www.gps.gov/interface-control-documents-icds-interface-specifications-iss), [Galileo service references](https://www.gsc-europa.eu/), [BeiDou open-service specifications](https://www.beidou.gov.cn/), [ISRO NavIC service information](https://www.isro.gov.in/SatelliteNavigationServices.html), and the applicable GLONASS ICD. A band or published signal description does not by itself establish receiver compatibility or service availability.*
 
-#### Signal Characteristics and Authentication
+<a id="signal-characteristics-and-authentication"></a>
+### Signal Characteristics & Authentication
 
 Signals arrive at a user's antenna at low power. Interference resilience depends on the signal, antenna, receiver design, installation, and local radio environment; avoid describing every receiver as “trivially” vulnerable.
 
@@ -120,7 +126,8 @@ Signals arrive at a user's antenna at low power. Interference resilience depends
 
 Sources: [GPS signal interface specifications](https://www.gps.gov/interface-control-documents-icds-interface-specifications-iss), [Galileo OSNMA service](https://www.gsc-europa.eu/galileo/services/galileo-open-service-navigation-message-authentication-osnma), and [OSNMA Initial Service notice](https://www.gsc-europa.eu/sites/default/files/sites/all/files/Galileo-service-notice-20-v1.0.pdf).
 
-#### Interference Threats and Defensive Review
+<a id="interference-threats-and-defensive-review"></a>
+### Interference Threats & Defensive Review
 
 **Jamming and unintentional interference**
 
@@ -140,7 +147,8 @@ A receiver can produce incorrect PNT when it accepts inconsistent or counterfeit
 - Evaluate detection logic only with recorded data, a receiver vendor's approved test mode, or a controlled simulator within an authorized lab plan.
 - Do not create or transmit counterfeit navigation signals over the air.
 
-#### Current Interference and Safety References
+<a id="current-interference-and-safety-references"></a>
+### Current Interference & Safety References
 
 | Reference | What it supports |
 |-----------|------------------|
@@ -150,7 +158,7 @@ A receiver can produce incorrect PNT when it accepts inconsistent or counterfeit
 
 *These references report patterns and operational effects; they do not identify a responsible actor for every event. Treat attribution as a separately sourced finding.*
 
-#### GNSS Security Countermeasures
+### GNSS Security Countermeasures
 
 | Countermeasure | Description |
 |----------------|-------------|
@@ -168,9 +176,8 @@ A receiver can produce incorrect PNT when it accepts inconsistent or counterfeit
 
 Sources: [Galileo OSNMA service description](https://www.gsc-europa.eu/galileo/services/galileo-open-service-navigation-message-authentication-osnma), [OSNMA Service Definition Document](https://www.gsc-europa.eu/sites/default/files/sites/all/files/Galileo-OSNMA-SDD_v1.0.pdf), [Android GNSS spoof/jam detection limits](https://developer.android.com/develop/sensors-and-location/sensors/gnss-spoof-jam), [FAA RAIM advisory](https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_4.1.html), and [Chimera research paper](https://www.ion.org/publications/abstract.cfm?articleID=15206).
 
----
-
-## Space Security References
+<a id="space-security-references"></a>
+## 🛡️ Space Security References
 
 - [Space Security Appendices](Appendices.md) - consolidated industry, protocol, SDR hardware, and legal references.
 - [Part II: Ground Segment](PartII.md) - ground management and command authorization.
@@ -178,13 +185,13 @@ Sources: [Galileo OSNMA service description](https://www.gsc-europa.eu/galileo/s
 - [GNSS signal specifications](https://www.gps.gov/interface-control-documents-icds-interface-specifications-iss) - current GPS signal references and interface documents.
 - [EASA GNSS interference guidance](https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations) - current aviation mitigation and reporting guidance.
 
-
 <div align="center">
 
 **📖 Use These Techniques Responsibly: Authorization is MANDATORY**
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - SpaceSecurity section index
 - [PartI.md](PartI.md) - Foundations: threat actors and attack taxonomy for user segment threats
 - [PartIII.md](PartIII.md) - Space segment: flight software vulnerabilities

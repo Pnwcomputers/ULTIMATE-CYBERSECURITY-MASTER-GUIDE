@@ -1,11 +1,13 @@
-# GhostESP Revival: Setup & Wireless Observation Lab
+# 🧪 GhostESP Revival: Setup & Wireless Observation Lab
+
+_Last reviewed: 2026-11-07_
+
+**⚡ Jump to:** [Troubleshooting & Recovery](#-troubleshooting--recovery)
 
 > [!CAUTION]
 > **Authorized use only.** Use owned devices or an explicitly authorized lab.
 > Define permitted collection, transmissions and data retention before testing.
 > Read the [legal notice](../LEGAL.md). Device-owner permission does not override radio law.
-
-_Last reviewed: 2026-11-07_
 
 <a id="purpose"></a>
 ## 🎯 Purpose
@@ -16,7 +18,8 @@ interfaces. It is the maintained successor to the archived original GhostESP.
 Use this guide for first installation, bounded Wi-Fi/BLE observations and capture
 verification; broad functionality does not imply every build has every feature.
 
-## Choose Hardware & Installation
+<a id="choose-hardware--installation"></a>
+## 📦 Choose Hardware & Installation
 
 | Requirement | Check Before Flashing |
 |---|---|
@@ -37,7 +40,8 @@ verification; broad functionality does not imply every build has every feature.
 5. Use [current project documentation](https://docs.ghostesp.net) for command
    syntax. Do not reuse original GhostESP commands or offsets without checking.
 
-## Benign Observation Exercise
+<a id="benign-observation-exercise"></a>
+## 🏋️ Benign Observation Exercise
 
 1. Prepare one owned access point and one owned BLE beacon. Record known channel,
    BSSID, advertisement identity and the approved collection window.
@@ -51,7 +55,8 @@ verification; broad functionality does not imply every build has every feature.
 5. Stop collection, copy the original artifact and record its hash and settings.
    Separate any conversion/export from the preserved original. No upload is required.
 
-## Troubleshooting & Recovery
+<a id="troubleshooting--recovery"></a>
+## 🩹 Troubleshooting & Recovery
 
 | Symptom | First Checks |
 |---|---|
@@ -59,6 +64,14 @@ verification; broad functionality does not imply every build has every feature.
 | Blank display / missing SD | Exact board target, flash size, wiring and matching assets; avoid random pin changes. |
 | Empty capture | Correct band/channel, supported mode, storage and approved test-device activity. Channel hopping can miss frames. |
 | Broken after a firmware switch | Back up first, then use the official installer/recovery procedure for the full target layout. |
+
+<a id="review-scope"></a>
+## 🔭 Review Scope
+
+This is an original PNWC setup and benign validation workflow based on the linked
+primary documentation. Source and navigation were reviewed; no physical board was
+flashed, firmware compiled or radio behavior measured. Confirm current target
+manifests and release notes before use; menu names and build requirements can change.
 
 <a id="related-workflows"></a>
 ## 📎 See Also
@@ -70,13 +83,6 @@ verification; broad functionality does not imply every build has every feature.
 | [Wardriving Data Handling](../Wardriving/data-handling.md) | Location identifiers, retention and deliberate sharing |
 | [Firmware Catalog](./esp32-security-firmware-catalog.md) | Activity notes and broader platform selection |
 | [Documentation Index](./README.md) | Return to section navigation |
-
-## Review Scope
-
-This is an original PNWC setup and benign validation workflow based on the linked
-primary documentation. Source and navigation were reviewed; no physical board was
-flashed, firmware compiled or radio behavior measured. Confirm current target
-manifests and release notes before use; menu names and build requirements can change.
 
 ---
 

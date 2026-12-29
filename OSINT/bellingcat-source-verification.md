@@ -1,4 +1,4 @@
-# Bellingcat Toolkit and OSINT Source Verification
+# ✅ Bellingcat Toolkit & OSINT Source Verification
 
 _Last reviewed: 2026-11-17 (Bellingcat/tool reference and visual review; no live case collection)_
 
@@ -9,12 +9,19 @@ _Last reviewed: 2026-11-17 (Bellingcat/tool reference and visual review; no live
 
 **Prerequisites:** [OSINT hub](README.md) · [Investigator playbook](Playbook/investigation_guide.md) · [OPSEC](../OPSEC/README.md).
 
-## Source context
+## 🎯 Purpose
+
+Use the Bellingcat toolkit in a source-verification workflow that holds up to review.
+
+<a id="source-context"></a>
+## 📚 Source Context
+
 **Related verified-source directory:** [Awesome OSINT List curation](awesome-osint-list-curated.md) organizes mapping, satellite imagery, image/video provenance and public records; its third-party listings still require independent verification.
 
 [Bellingcat's Online Investigation Toolkit](https://bellingcat.gitbook.io/toolkit) publishes research-tool descriptions; its [repository](https://github.com/bellingcat/toolkit) documents synchronization with GitBook. It can help find tools for page archives, visual verification, geolocation, historical records and media research. A directory listing is **not** an endorsement of the legality, reliability, privacy, continued availability or integrity of each third-party provider.
 
-## A defensible verification workflow
+<a id="a-defensible-verification-workflow"></a>
+## ✅ A Defensible Verification Workflow
 
 ![Acquisition context, preserved bytes, working-copy verification and bounded reporting are separate tasks](../assets/diagrams/source-verification-preservation-vs-claim.svg)
 
@@ -67,7 +74,8 @@ consistent with the case's sensitivity. See [Bellingcat's Wayback review](https:
 The diagrams are teaching aids, not a substitute for documented verification,
 source protection or case-specific evidence requirements.
 
-## Where it connects
+<a id="where-it-connects"></a>
+## 🔍 Where It Connects
 
 [OSINT Tools Catalog](OSINT_TOOLS_CATALOG.md) provides tool choices;
 [Public APIs catalog](../Documentation/security-public-api-catalog.md) covers structured sources; [Investigation Playbook](Playbook/README.md) covers cases; [Press/source protection](../OPSEC/press-freedom/README.md) covers more sensitive investigative work.

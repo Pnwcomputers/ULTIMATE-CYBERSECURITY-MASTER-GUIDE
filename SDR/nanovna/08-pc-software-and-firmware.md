@@ -1,6 +1,6 @@
-<a id="top"></a>
+# 💻 08 — PC Software, Data Export & Firmware
 
-# 💻 08 — PC Software, Data Export, and Firmware
+<a id="top"></a>
 
 <div align="center">
 
@@ -14,7 +14,7 @@
 
 </div>
 
----
+**⚡ Jump to:** [8.4 The Serial Command Interface](#️-84-the-serial-command-interface)
 
 [← NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
@@ -35,22 +35,18 @@ Keep reusable sweep records and understand firmware compatibility before updatin
 - Exporting or comparing sweeps on a computer.
 - Preparing an automation workflow or reviewing firmware procedures.
 
----
-
 ## 📑 Table Of Contents
 
-- [8.1 Why bother with PC software](#81-why-bother-with-pc-software)
-- [8.2 NanoVNA-Saver](#82-nanovna-saver)
-- [8.3 Other software](#83-other-software)
-- [8.4 The serial command interface](#84-the-serial-command-interface)
-- [8.5 Firmware](#85-firmware)
-- [8.6 Suggested workflow for service work](#86-suggested-workflow-for-service-work)
+- [8.1 Why Bother With PC Software](#-81-why-bother-with-pc-software)
+- [8.2 NanoVNA-Saver](#-82-nanovna-saver)
+- [8.3 Other Software](#-83-other-software)
+- [8.4 The Serial Command Interface](#️-84-the-serial-command-interface)
+- [8.5 Firmware](#-85-firmware)
+- [8.6 Suggested Workflow For Service Work](#-86-suggested-workflow-for-service-work)
+- [See Also](#-see-also)
 
----
-
----
-
-## 8.1 Why bother with PC software
+<a id="81-why-bother-with-pc-software"></a>
+## ❓ 8.1 Why Bother With PC Software
 
 The NanoVNA's on-device interface is fine for field work and quick checks. For
 anything you need to keep, compare, or analyze, connect it to a computer:
@@ -63,9 +59,8 @@ anything you need to keep, compare, or analyze, connect it to a computer:
 - **Scriptability** — the serial protocol is plain text over USB CDC, which makes
   automated sweeps trivial
 
----
-
-## 8.2 NanoVNA-Saver
+<a id="82-nanovna-saver"></a>
+## 🔌 8.2 NanoVNA-Saver
 
 The standard companion application. Cross-platform Python (Windows, Linux, macOS).
 
@@ -82,7 +77,7 @@ The standard companion application. Cross-platform Python (Windows, Linux, macOS
    ```
 3. Launch NanoVNA-Saver, pick the port, click **Connect to device**.
 
-### The segmented sweep — the killer feature
+### The Segmented Sweep — The Killer Feature
 
 [NanoVNA-Saver](https://github.com/NanoVNA-Saver/nanovna-saver#basic-usage) divides the selected span into segments and combines their results. The example below assumes hardware and software configured for 101 points per segment.
 
@@ -97,7 +92,7 @@ Segments: 50  →  5050 effective points
 
 Narrower spacing helps characterize high-Q responses such as crystals, magnetic loops and narrow cavity filters. Choose a point spacing that resolves the feature and record the acquisition time.
 
-### Calibration in Saver
+### Calibration In Saver
 
 Saver runs its own calibration, independent of the device's internal slots, and
 stores it on disk. It supports calibration-standard definitions (offset delay,
@@ -106,7 +101,7 @@ loss, and fringing capacitance coefficients) if you have a characterized cal kit
 
 Calibrate in Saver **after** setting the segment count and span you'll use.
 
-### Exporting data
+### Exporting Data
 
 `File → Export → Touchstone` produces:
 
@@ -117,7 +112,7 @@ Calibrate in Saver **after** setting the segment count and span you'll use.
 These are plain-text industry-standard files. They open in Saver, in other RF
 tools, and parse trivially in Python.
 
-### Reading a Touchstone file in Python
+### Reading A Touchstone File In Python
 
 ```python
 # Minimal .s1p reader — no dependencies beyond the stdlib
@@ -182,7 +177,7 @@ With `scikit-rf` installed (`pip install scikit-rf`) this becomes a two-liner an
 you get plotting, de-embedding, and cascade analysis for free — worth it if
 you're doing this regularly.
 
-### Automating baseline comparisons
+### Automating Baseline Comparisons
 
 The natural workflow for service records: sweep a site, export `.s1p`, and diff
 against the stored baseline.
@@ -205,9 +200,8 @@ def compare(baseline_path, current_path, tol_db=2.0):
 Anything that flags is a physical change in the antenna system since the
 baseline: water, corrosion, a loosened connector, a moved element.
 
----
-
-## 8.3 Other software
+<a id="83-other-software"></a>
+## 📡 8.3 Other Software
 
 | Tool | Platform | Notes |
 |---|---|---|
@@ -217,9 +211,8 @@ baseline: water, corrosion, a loosened connector, a moved element.
 | **scikit-rf** | Python library | Post-processing, de-embedding, cascading, plotting |
 | **Direct serial** | Anything | See §8.4 |
 
----
-
-## 8.4 The serial command interface
+<a id="84-the-serial-command-interface"></a>
+## ⌨️ 8.4 The Serial Command Interface
 
 The NanoVNA exposes a plain-text shell over USB CDC at any baud rate (it's USB,
 the rate is ignored). This makes scripted automation straightforward.
@@ -249,7 +242,7 @@ capture                   dump a framebuffer screenshot
 reset                     reboot
 ```
 
-### Minimal Python automation
+### Minimal Python Automation
 
 ```python
 import serial, time
@@ -274,11 +267,10 @@ Useful for: scheduled unattended sweeps of a fixed installation, automated
 production testing of antennas, or logging an antenna's behavior over a weather
 cycle to prove water ingress.
 
----
+<a id="85-firmware"></a>
+## 💾 8.5 Firmware
 
-## 8.5 Firmware
-
-### Check what you have first
+### Check What You Have First
 
 ```
 CONFIG → VERSION
@@ -287,7 +279,7 @@ CONFIG → VERSION
 Note the **board identifier** and the **firmware version string**. Write them
 down before doing anything else.
 
-### Why you might update
+### Why You Might Update
 
 The community firmware (DiSlord's fork is the de facto standard for the H and H4)
 adds over the older factory builds:
@@ -299,19 +291,19 @@ adds over the older factory builds:
 - Extended frequency range on some builds
 - Bug fixes and speed improvements
 
-### Why you might not
+### Why You Might Not
 
 If the unit does what you need, updating firmware is risk for no benefit. Factory
 firmware on a current SEESII H4 is already reasonably capable.
 
-### The one rule that matters
+### The One Rule That Matters
 
 > **Flash only firmware built for your exact board.** NanoVNA-H and NanoVNA-H4
 > are different hardware with different MCUs. Within the H family, 3.x board
 > revisions differ. Loading the wrong binary at best does nothing, at worst
 > requires recovery.
 
-### DFU update procedure
+### DFU Update Procedure
 
 1. **Verify the board type** (`CONFIG → VERSION`).
 2. Download the matching `.dfu` or `.bin` from the firmware author's release
@@ -333,7 +325,7 @@ firmware on a current SEESII H4 is already reasonably capable.
    still loads was taken with the old firmware, so re-verify it against your
    standards before you trust it.
 
-### Recovery from a bad flash
+### Recovery From A Bad Flash
 
 The STM32 bootloader lives in ROM and cannot be erased by a user flash operation.
 Even a completely failed firmware write can be recovered by entering DFU with the
@@ -344,9 +336,8 @@ If the device won't enter DFU via the menu (because the firmware is broken), ope
 the case and use the BOOT0 pad. On most NanoVNA-H/H4 boards it's a labeled test
 point near the MCU.
 
----
-
-## 8.6 Suggested workflow for service work
+<a id="86-suggested-workflow-for-service-work"></a>
+## 🔄 8.6 Suggested Workflow For Service Work
 
 ```
 FIELD (NanoVNA standalone)
@@ -382,6 +373,13 @@ evidence.
 [↑ Back to Top](#top) · [NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 </div>
+
+## 📎 See Also
+
+- [07 — Quick Reference Card](07-quick-reference.md)
+- [09 — Worked Tuning Examples By Band](09-worked-examples-by-band.md)
+- [02 — RF Fundamentals & Display Formats](02-rf-fundamentals.md)
+- [12 — Sources, Scope & Verification Limits](12-sources-and-scope.md)
 
 ---
 

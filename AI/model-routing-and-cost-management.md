@@ -1,10 +1,17 @@
-# AI Model Selection, Routing, Privacy & Cost Management
+# 🔀 AI Model Selection, Routing, Privacy & Cost Management
 
 _Last reviewed: 2026-11-24 · Models, prices, quotas and service terms change; verify before deployment._
 
+**⚡ Jump to:** [5. Practical Benchmark Procedure](#️-5-practical-benchmark-procedure) · [8. Acceptance Checklist](#-8-acceptance-checklist)
+
+## 🎯 Purpose
+
+Choose which local or hosted model handles each kind of work, based on privacy, measured quality, reliability and cost.
+
 A model-routing policy decides which provider or local model should perform a specific class of work based on **required capability, privacy, measured quality, latency, resilience and price**. Cheapest per token is not necessarily cheapest per verified outcome.
 
-## 1. Build a Model/Workload Inventory
+<a id="1-build-a-modelworkload-inventory"></a>
+## 🛠️ 1. Build A Model/Workload Inventory
 
 | Workload | Hard Requirements | Typical Preferred Route |
 |---|---|---|
@@ -18,7 +25,8 @@ A model-routing policy decides which provider or local model should perform a sp
 
 A local model avoids cloud inference calls only if **all** embedding, tool, telemetry, retrieval and fallback paths remain local. Self-hosting is not automatically a privacy guarantee.
 
-## 2. Selection Criteria
+<a id="2-selection-criteria"></a>
+## 🔀 2. Selection Criteria
 
 Evaluate each candidate against a standardized dataset and profile:
 
@@ -36,7 +44,8 @@ Evaluate each candidate against a standardized dataset and profile:
 
 Record date, model ID, provider, API version, settings, quantization (for local models), prompt revision and tool versions. Avoid claims that a specific named model is categorically best forever.
 
-## 3. Routing Policy & Safe Fallback
+<a id="3-routing-policy--safe-fallback"></a>
+## ⚠️ 3. Routing Policy & Safe Fallback
 
 ![Model routing flow from task classification through destination approval, output validation, and bounded fallback](../assets/diagrams/ai-model-routing-policy.svg)
 
@@ -129,7 +138,8 @@ For a controlled pilot, compare four variants on the same held-out synthetic tas
 
 For an applied implementation and learning workflow in Nous Research Hermes Agent, see [Hermes Agent Learning, Model Routing & Weight Training](hermes-agent-learning-and-training.md).
 
-## 4. Calculate Real Costs
+<a id="4-calculate-real-costs"></a>
+## 📊 4. Calculate Real Costs
 
 For a usage-priced API, estimate:
 
@@ -155,7 +165,8 @@ For locally hosted models also count amortized hardware, power, storage, monitor
 
 More meaningful metric: **total cost per independently accepted task**, including failures and rework. Measure both unit economics and quality; a cheap model needing four retries can be worse than a more expensive reliable model.
 
-## 5. Practical Benchmark Procedure
+<a id="5-practical-benchmark-procedure"></a>
+## 🛠️ 5. Practical Benchmark Procedure
 
 1. Choose representative, approved test tasks sized for the decision and risk with explicit success criteria and risk categories.
 2. Include a held-out set, exact identifiers, long-context tasks, tool errors and ambiguous requests.
@@ -168,7 +179,8 @@ More meaningful metric: **total cost per independently accepted task**, includin
 9. Test fallback during controlled outage and rate-limit conditions.
 10. Publish routing decisions with date and re-evaluation triggers.
 
-## 6. Local Model Operations
+<a id="6-local-model-operations"></a>
+## 🤖 6. Local Model Operations
 
 For Ollama or another local stack:
 - Pin model artifact and quantization; verify checksums/provenance.
@@ -181,7 +193,8 @@ For Ollama or another local stack:
 
 Use [Offline LLM Deployment](offline-llm.md) for architecture and installation details; this guide focuses on **routing decisions and measurement**.
 
-## 7. Common Routing Failures
+<a id="7-common-routing-failures"></a>
+## 🩹 7. Common Routing Failures
 
 | Failure | Why | Mitigation |
 |---|---|---|
@@ -193,7 +206,8 @@ Use [Offline LLM Deployment](offline-llm.md) for architecture and installation d
 | Repeated tool loops consume budget | No stop condition | Max turns, calls, time and spend |
 | Prompt cache hides costs | Incorrect usage attribution | Track actual billed usage and cache metadata |
 
-## 8. Acceptance Checklist
+<a id="8-acceptance-checklist"></a>
+## ✅ 8. Acceptance Checklist
 
 A routing decision is ready when (a) target data boundary approved, (b) test suite run and reviewed, (c) measurable quality floor achieved, (d) fallback tested and privacy-preserving, (e) tool permissions validated, (f) costs measured rather than guessed, and (g) owner has an upgrade/rollback plan.
 

@@ -1,24 +1,42 @@
 # 🔓 Unauthorized Access Investigation Playbook
 
-This playbook provides step-by-step procedures for investigating unauthorized access incidents, with a focus on **brute force attacks** and **impossible travel alerts**. These are common indicators of credential compromise and account takeover attempts.
+**⚡ Jump to:** [Quick Reference](#-quick-reference)
 
 ## 🎯 Purpose
+
 A full investigation procedure for the two common access-abuse alert types a SOC sees - brute force/credential stuffing and impossible-travel logins - carried from initial alert through to containment and closure.
 
+This playbook provides step-by-step procedures for investigating unauthorized access incidents, with a focus on **brute force attacks** and **impossible travel alerts**. These are common indicators of credential compromise and account takeover attempts.
+
 ## ⚙️ Function
+
 Structured in parts: alert triage, brute-force-specific investigation, impossible-travel-specific investigation, and containment. Unlike `sop_phishing_analysis.md` (single-sitting, single-email SOP), this is the longer investigation you escalate into when triage confirms likely account compromise - including scenarios that started as a successful phish.
 
 ## 🏆 Goal
+
 Evaluate real account takeover evidence separately from false-positive explanations (e.g., legitimate VPN use triggering impossible-travel), and produce MITRE ATT&CK-mapped (T1110 Brute Force, T1078 Valid Accounts) evidence sufficient to justify containment actions like forced password reset or account lockout.
 
 ## 📋 When To Use
+
 - A SIEM, Microsoft Entra ID (formerly Azure AD), Okta, firewall, or VPN alert fires for repeated failed logins or geographically impossible login sequences
 - Escalating from `sop_phishing_analysis.md` after a phish led to a successful credential capture
 - Investigating a suspected credential-stuffing campaign against multiple accounts
 
 🔴 **Offensive-side companion:** [Checklists/Initial-Access.md](../Checklists/Initial-Access.md)
 
----
+## 📑 Table Of Contents
+
+- [Playbook Overview](#-playbook-overview)
+- [Part 1: Alert Triage](#-part-1-alert-triage)
+- [Part 2: Brute Force Investigation](#-part-2-brute-force-investigation)
+- [Part 3: Impossible Travel Investigation](#-part-3-impossible-travel-investigation)
+- [Part 4: Containment](#-part-4-containment)
+- [Part 5: Post-Compromise Investigation](#-part-5-post-compromise-investigation)
+- [Part 6: Recovery](#-part-6-recovery)
+- [Part 7: Detection Improvements](#-part-7-detection-improvements)
+- [Part 8: Reporting](#-part-8-reporting)
+- [Quick Reference](#-quick-reference)
+- [See Also](#-see-also)
 
 ## 📋 Playbook Overview
 
@@ -37,8 +55,6 @@ This playbook covers:
 - Impossible travel alerts (geographically impossible logins)
 - Account compromise indicators
 - Investigation and containment procedures
-
----
 
 ## 🚨 Part 1: Alert Triage
 
@@ -87,8 +103,6 @@ Answer these to determine priority:
 ```
 
 **If YES to any of the first four questions → Escalate immediately**
-
----
 
 ## 🔨 Part 2: Brute Force Investigation
 
@@ -221,7 +235,8 @@ index=linux sourcetype=linux_secure "Failed password"
 
 For each attacking IP, investigate:
 
-#### Step 1: Geolocation and Reputation
+<a id="step-1-geolocation-and-reputation"></a>
+#### Step 1: Geolocation & Reputation
 
 ```bash
 # Using command line
@@ -299,7 +314,7 @@ Get-MgUser -UserId jsmith@example.com | Format-List
 - Group memberships
 - Recent activity
 
-#### Step 2: Check for Successful Compromise
+#### Step 2: Check For Successful Compromise
 
 **Did the attacker get in?**
 
@@ -369,8 +384,6 @@ SCOPE DETERMINATION
 □ Are other organizations being hit? (threat intel)
 □ How long has this been occurring?
 ```
-
----
 
 ## 🌍 Part 3: Impossible Travel Investigation
 
@@ -464,7 +477,7 @@ index=* (user="jsmith" OR Account_Name="jsmith")
 
 ### 3.4 Investigation Steps
 
-#### Step 1: Map the Timeline
+#### Step 1: Map The Timeline
 
 Create a timeline of all authentications:
 
@@ -497,7 +510,7 @@ Required speed: 9,200 mph (impossible)
 - Check device details
 - Is this location associated with attacks?
 
-#### Step 4: Contact the User
+#### Step 4: Contact The User
 
 **Questions to ask:**
 
@@ -553,8 +566,6 @@ VERDICT DETERMINATION
 □ Unknown activity, user denies → Compromise
 □ User clicked phish → Compromise + phishing IR
 ```
-
----
 
 ## 🔒 Part 4: Containment
 
@@ -643,7 +654,7 @@ New-NetFirewallRule -DisplayName "Block Attacker" -Direction Inbound -Action Blo
 
 ### 4.2 Extended Containment
 
-#### Check for Persistence
+#### Check For Persistence
 
 **Email Rules (Exchange Online):**
 
@@ -731,8 +742,6 @@ VERIFICATION
 □ Prepare account for re-enablement
 ```
 
----
-
 ## 🔎 Part 5: Post-Compromise Investigation
 
 ### 5.1 Determine What Was Accessed
@@ -808,11 +817,9 @@ Mark each box **only** after checking access and audit logs. For unknown outcome
 | Source code | ☐ | ☐ | ☐ | |
 | Credentials | ☐ | ☐ | ☐ | |
 
----
-
 ## 🔄 Part 6: Recovery
 
-### 6.1 Account Re-enablement
+### 6.1 Account Re-Enablement
 
 **Prerequisites before re-enabling:**
 - [ ] New strong password set
@@ -882,8 +889,6 @@ SigninLogs
 - Alert on authentication from new locations
 - Alert on authentication from new devices
 
----
-
 ## 📊 Part 7: Detection Improvements
 
 ### 7.1 Brute Force Detection Rules
@@ -946,8 +951,6 @@ SigninLogs
 | **Monitoring** | Real-time alerts on auth anomalies |
 | **VPN Whitelisting** | Document known VPN IPs to reduce false positives |
 | **User Training** | Phishing awareness, credential hygiene |
-
----
 
 ## 📝 Part 8: Reporting
 
@@ -1053,8 +1056,6 @@ INCIDENT TECHNICAL REPORT
     - Tool output
 ```
 
----
-
 <a id="️-quick-reference"></a>
 ## ⚡ Quick Reference
 
@@ -1119,8 +1120,10 @@ SigninLogs | where RiskEventTypes_V2 contains "impossibleTravel"
 ---
 
 *Part of the Incident Response & Log Aggregation Branch*
+
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - PlayBooks section index
 
 ---

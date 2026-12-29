@@ -2,21 +2,27 @@
 
 _Last reviewed: 2026-12-20_
 
+**⚡ Jump to:** [Troubleshooting & Lessons Learned](#-troubleshooting--lessons-learned)
+
 > [!CAUTION]
 > **Authorized networks only.** A mirror-port sensor records metadata and content from every device whose traffic crosses the mirrored link, including DNS names, TLS server names and unencrypted payloads. Capture only networks you own or administer with permission, tell other users of the network, and keep retention short. See [LEGAL.md](../LEGAL.md).
 
 **Prerequisites:** [LAN TAPs & SPAN](../Documentation/network-taps-and-packet-visibility.md) · [Proxmox Sensor Visibility Checklist](./proxmox-security-monitoring-visibility.md) · [Suricata & Zeek](../IncidentResponse/IDS%26IPS/suricata+zeek.md)
 
 ## 🎯 Purpose
+
 A build record for turning one Raspberry Pi (here a CrowPi-style Pi laptop) into a single "network terminal": a passive IDS/NSM sensor on a switch mirror port, an admin jump box, a LAN dashboard and an always-on NOC screen.
 
 ## ⚙️ Function
+
 Walks through the order that worked on real hardware: silence the capture NIC, move high-write data off the SD card, firewall the management side, then add ntopng, Suricata 7, Zeek 8.0 LTS, a Homepage dashboard and a Chromium kiosk. Each step lists the pitfalls that actually appeared and how they were found.
 
 ## 🏆 Goal
+
 A small, recoverable sensor whose capture interface can never transmit or take an address, whose services all return after a reboot, and whose known gaps (mirror scope, drops, restart delays) are measured and written down instead of assumed.
 
 ## 📋 When To Use
+
 - You have a managed switch that can mirror the uplink to your gateway and a spare Pi with a second (USB) NIC
 - You want Suricata, Zeek and ntopng on one low-power box and need to know whether a Pi 4 can carry them
 - You want a wall or desk display that cycles internal admin pages without clicking through certificate warnings
@@ -24,7 +30,14 @@ A small, recoverable sensor whose capture interface can never transmit or take a
 > [!NOTE]
 > All addresses below are documentation examples from [RFC 5737](https://www.rfc-editor.org/rfc/rfc5737) (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`) and the documentation MAC range from [RFC 7042](https://www.rfc-editor.org/rfc/rfc7042) (`00:00:5e:00:53:xx`). Replace them with your own authorized values. Versions are what the reference build ran on the review date; re-check them before installing.
 
----
+## 📑 Table Of Contents
+
+- [Reference Build](#-reference-build)
+- [Build Order](#-build-order)
+- [Verification & Reboot Test](#-verification--reboot-test)
+- [Observed Resource Use (Reference Build)](#-observed-resource-use-reference-build)
+- [Troubleshooting & Lessons Learned](#-troubleshooting--lessons-learned)
+- [See Also](#-see-also)
 
 ## 🧭 Reference Build
 
@@ -56,8 +69,6 @@ flowchart LR
 
 > [!WARNING]
 > A mirror of the gateway uplink shows traffic that **crosses that link**: internet-bound flows and traffic routed between VLANs. Two hosts talking to each other on the same switch never cross the uplink and stay invisible. Validate coverage with two owned test hosts as described in the [Proxmox visibility checklist](./proxmox-security-monitoring-visibility.md#safe-validation-run).
-
----
 
 ## 🧱 Build Order
 
@@ -311,8 +322,6 @@ Pins follow the **key**, so a certificate renewed with the same key keeps workin
 
 The admin toolset (`nmap`, `tcpdump`, `tshark`, `iperf3`, `mtr`, `iftop`, `nload`, `bmon`, `arp-scan`, `dig`, `traceroute`, `ethtool`, `minicom`, `screen`, `tmux`, `remmina`) comes from the distribution archive. Give the Pi its own `ed25519` key and named `~/.ssh/config` entries; the administrator authorizes the key on each host with `ssh-copy-id`, typing each host's password themselves.
 
----
-
 ## ✅ Verification & Reboot Test
 
 Reboot once everything is configured, then confirm:
@@ -354,6 +363,7 @@ About 4.7-4.9 GB of the 8 GB stayed available with the camera-RTSP exclusion in 
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](./README.md) - Homelab section index
 - [proxmox-security-monitoring-visibility.md](./proxmox-security-monitoring-visibility.md) - Validating what a sensor can actually see on SPAN, TAP or virtual bridges
 - [../Documentation/network-taps-and-packet-visibility.md](../Documentation/network-taps-and-packet-visibility.md) - TAP versus SPAN hardware choices

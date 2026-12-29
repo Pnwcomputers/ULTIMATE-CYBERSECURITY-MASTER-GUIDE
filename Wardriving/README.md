@@ -345,7 +345,7 @@ Hak5 documents PineAP and rogue access point capabilities; their availability va
 4. Stop immediately if any unknown device associates. A lack of association is valid evidence of this one device's behavior, **not** a failure of the exercise.
 5. Document OS/firmware, client privacy settings, exact event timestamps and recommended auto-join policy.
 
-#### Campaign MK7-04 — WIDS Detection of Synthetic Active Rogue AP
+#### Campaign MK7-04 — WIDS Detection Of Synthetic Active Rogue AP
 
 | Field | Value |
 |---|---|
@@ -416,7 +416,7 @@ Alert payloads run **without interactive operator input** and can trigger repeat
 5. Start with no automatically run third-party software, no cloud upload, no rogue AP impersonation, no credential collection, no deauth, and no unapproved networking.
 6. If a script fails after an update, inspect its actual directory, executable permissions and dependencies. Use vendor [recovery](https://documentation.hak5.org/wifi-pineapple-pager/firmware-recovery) rather than an unreviewed erase/install shortcut.
 
-### Sideloading a Harmless User Payload
+### Sideloading A Harmless User Payload
 
 Hak5's [source library](https://github.com/hak5/wifipineapplepager-payloads) organizes payloads under `library/user/`, `library/recon/` and `library/alerts/`. The installed payload file is `payload.sh`, possibly with bundled dependencies. Verify the active installed directory **and the User category** against the device's firmware; copying the file alone does not confirm it is installed.
 
@@ -474,7 +474,7 @@ exit 0
 4. Export only permitted metadata, preserve original hash, redact neighboring identifiers and record GNSS source. Never assume a USB GPS automatically geotags every capture.
 5. Keep uploads to WiGLE and other external services off unless consent explicitly covers disclosure and retention.
 
-### Pager Lab P3 — Review a Sideload Without Executing It
+### Pager Lab P3 — Review A Sideload Without Executing It
 
 1. Pin the exact source commit, not only a community repo name. Inventory `payload.sh`, helper scripts, binaries, dependency manifests, network endpoints, start/stop routines and service modifications.
 2. Flag remote `curl`/`wget`/`eval`, `opkg` package changes, cron/init changes, root SSH exposure, hardcoded URLs or credentials, unauthorized uploads, captive portals, deauth modes or traffic interception.
@@ -489,7 +489,8 @@ exit 0
 3. Confirm no unexpected active APs, email/Cloud uploads or remote listeners are running. Check retained secrets and remove test credentials.
 4. Restore only reviewed custom files. On failure, disable the specific script and use the official firmware-recovery workflow rather than unreviewed system reconfiguration.
 
-### Official and Community Payload Sources
+<a id="official-and-community-payload-sources"></a>
+### Official & Community Payload Sources
 
 | Source | Candidate role | Vetting needed |
 |---|---|---|

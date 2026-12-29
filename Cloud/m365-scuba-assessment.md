@@ -1,4 +1,4 @@
-# Microsoft 365 and Entra Configuration Assessment with CISA ScubaGear
+# ☁️ Microsoft 365 & Entra Configuration Assessment With CISA ScubaGear
 
 _Last reviewed: 2026-11-20 (upstream documentation and visual review; no tenant accessed)_
 
@@ -12,7 +12,12 @@ _Last reviewed: 2026-11-20 (upstream documentation and visual review; no tenant 
 [Cloud identity security](Identity/README.md) ·
 [Client findings workflow](../PlayBooks/assessment-findings-lifecycle.md).
 
-## What CISA's project contributes
+## 🎯 Purpose
+
+Run a controlled Microsoft 365 and Entra configuration assessment with CISA's ScubaGear, and report the results clearly.
+
+<a id="what-cisas-project-contributes"></a>
+## 📌 What CISA's Project Contributes
 
 [CISA ScubaGear](https://github.com/cisagov/ScubaGear) checks supported Microsoft
 365 configurations against
@@ -23,7 +28,8 @@ or vulnerability scanner. Review its
 [official documentation](https://cisagov.github.io/ScubaGear/) for covered
 products and current permissions.
 
-## Pre-assessment record
+<a id="pre-assessment-record"></a>
+## 🗄️ Pre-Assessment Record
 
 ![Approved tenant configuration queries pass through OPA baseline evaluation and reporting](../assets/diagrams/scuba-configuration-assessment.svg)
 
@@ -45,7 +51,8 @@ products and current permissions.
   Conditional Access policy design in
   [Conditional Access and workload identities](Identity/conditional-access-and-workload-identities.md).
 
-## Controlled assessment sequence
+<a id="controlled-assessment-sequence"></a>
+## 🛡️ Controlled Assessment Sequence
 
 1. Read the
    [ScubaGear README and current Quick Start](https://github.com/cisagov/ScubaGear)
@@ -75,7 +82,8 @@ products and current permissions.
 7. Recommend change control with rollback, admin/customer sign-off,
    validation of sign-in/availability, and a dated follow-up assessment.
 
-## Client report fields
+<a id="client-report-fields"></a>
+## 🌐 Client Report Fields
 
 ![Verify a finding and its scope, document applicability and exceptions, then separately approve changes and retest](../assets/diagrams/scuba-findings-to-controlled-change.svg)
 
@@ -99,7 +107,8 @@ Link issues to [DefectDojo/finding workflow](../PlayBooks/assessment-findings-li
 using only approved storage and processing arrangements for tenant-wide exports.
 Keep the client's data-handling requirements and authorization with the report.
 
-## References and limitations
+<a id="references-and-limitations"></a>
+## ⚠️ References & Limitations
 
 **Visual provenance:** Both static SVG figures are original teaching aids; they do not depict a tested tenant or collected report. Baseline and tool coverage must be checked for the installed release.
 
@@ -110,6 +119,13 @@ Keep the client's data-handling requirements and authorization with the report.
 
 No tenant connection, assessment, remediation or licensing verification was
 performed by this documentation change.
+
+## 📎 See Also
+
+- [Azure & Entra ID Security](azure.md)
+- [Client Assessment Findings: DefectDojo & Retesting Workflow](../PlayBooks/assessment-findings-lifecycle.md)
+- [Identity Lifecycle & Privileged Access](Identity/identity-lifecycle-and-privileged-access.md)
+- [Conditional Access & Workload Identities](Identity/conditional-access-and-workload-identities.md)
 
 ---
 

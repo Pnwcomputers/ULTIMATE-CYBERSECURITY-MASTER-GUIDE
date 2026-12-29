@@ -1,12 +1,12 @@
-# FancyGotchi & Pwnagotchi: Image, Theme & CYD Project Boundaries
+# 📟 FancyGotchi & Pwnagotchi: Image, Theme & CYD Project Boundaries
 
-[Portable Device Checkouts](./portable-device-checkouts.md#other-listed-platforms) · [SD Card Data & Resources](./portable-device-sd-data.md)
+_Last reviewed: 2026-11-07_
 
 > [!CAUTION]
 > **Authorized use only.** Use owned hardware and explicitly scoped lab devices.
 > Review the [legal notice](../LEGAL.md), radio limits and data-sharing settings.
 
-_Last reviewed: 2026-11-07_
+[Portable Device Checkouts](./portable-device-checkouts.md#other-listed-platforms) · [SD Card Data & Resources](./portable-device-sd-data.md)
 
 <a id="purpose"></a>
 ## 🎯 Purpose
@@ -15,7 +15,8 @@ The name FancyGotchi now appears in different hardware/software contexts.
 Identify the project before downloading anything: a Pi theme manager, a Linux
 image and an independent ESP32 firmware are not interchangeable artifacts.
 
-## Identify The Project
+<a id="identify-the-project"></a>
+## 🔍 Identify The Project
 
 | Project | Verified Role & Target Limits |
 |---|---|
@@ -24,7 +25,8 @@ image and an independent ESP32 firmware are not interchangeable artifacts.
 | [Xombi3 FancyGotchi CYD Port](https://github.com/Xombi3/Fancygotchi-cyd-port) | Independent ESP32-2432S028R capture firmware; not the Pi theme package. Experimental compatibility should be checked from code/configuration. README includes active deauthentication behavior and board/display-specific wiring. |
 | [Bjorn](./bjorn_pi.md) | Different Pi network-service assessment application, not Pwnagotchi firmware or a FancyGotchi theme. |
 
-## Pi Theme Setup & Rollback
+<a id="pi-theme-setup--rollback"></a>
+## ♻️ Pi Theme Setup & Rollback
 
 1. Record Pi model, CPU/image architecture, Pwnagotchi fork/release, display
    controller/revision, Python environment and installed plugins.
@@ -42,7 +44,8 @@ image and an independent ESP32 firmware are not interchangeable artifacts.
 6. Check display refresh, menus, storage, boot service health and logs. If startup
    fails, restore the known SD image/config rather than layering more unrelated fixes.
 
-## Independent CYD Port Review
+<a id="independent-cyd-port-review"></a>
+## 🌐 Independent CYD Port Review
 
 The CYD project's claimed display driver, SPI assignments, channel-hopping plan
 and active startup behavior must be checked against the actual board and source.
@@ -54,7 +57,8 @@ For any authorized evaluation, use an isolated owned-AP bench and establish
 transmit/default behavior before powering the device in an uncontrolled RF area.
 This guide does not reproduce its automated deauthentication or cracking workflow.
 
-## Compatibility, UI, RF Behavior & Defensive Telemetry
+<a id="compatibility-ui-rf-behavior--defensive-telemetry"></a>
+## 🚨 Compatibility, UI, RF Behavior & Defensive Telemetry
 
 | Build | Firmware / Theme Role | Additional Hardware | Detection Boundary |
 |---|---|---|---|
@@ -66,6 +70,13 @@ For a display failure, restore a known image/theme backup and inspect logs befor
 
 Capture only through a [qualified Wi-Fi radio](./wifi-adapter-selection-guide.md) and correlate with [Wireshark](./wireshark.md), [802.11 Deauth Detection](./wifi-deauthentication-detection.md), [Counter-Surveillance](./counter-surveillance-wireless-threats.md) and [SBC Platform Matrix](./sbc-radio-addon-compatibility.md).
 
+<a id="verification-scope"></a>
+## 🔭 Verification Scope
+
+Primary project documentation and links were reviewed. No firmware build, flash,
+hardware compatibility test or radio test was performed. Follow the selected
+release's target manifest and recovery instructions, and preserve original logs.
+
 <a id="related-guides"></a>
 ## 📎 See Also
 
@@ -75,12 +86,6 @@ Capture only through a [qualified Wi-Fi radio](./wifi-adapter-selection-guide.md
 | [Device Firmware List](./device-firmware-list.md) | Pi versus ESP32/CYD installation paths |
 | [Firmware Catalog](./esp32-security-firmware-catalog.md) | Source/activity records and broader scope |
 | [Documentation Index](./README.md) | Section navigation |
-
-## Verification Scope
-
-Primary project documentation and links were reviewed. No firmware build, flash,
-hardware compatibility test or radio test was performed. Follow the selected
-release's target manifest and recovery instructions, and preserve original logs.
 
 ---
 

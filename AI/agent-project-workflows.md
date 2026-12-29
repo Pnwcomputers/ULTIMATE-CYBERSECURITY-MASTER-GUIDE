@@ -1,4 +1,6 @@
-# Project and Agent Workflows: Goals, Milestones, Lanes and Resuming Work
+# 🤖 Project & Agent Workflows: Goals, Milestones, Lanes & Resuming Work
+
+_Last reviewed: 2026-11-24_
 
 **Developer handbook:** [Software Engineering & Developer Productivity Handbook](../Programming/Handbook/README.md) · [Applied reference](../Programming/Handbook/ai-development-operating-model.md).
 
@@ -6,12 +8,12 @@
 
 **Development reference:** [AI Coding & Self-Hosted Agents](../Programming/ai-assisted-development.md) · [Testing & Release Workflow](../Programming/development-workflow.md).
 
-
-_Last reviewed: 2026-11-24_
+## 🎯 Purpose
 
 Use a few authoritative files to make AI-assisted projects reproducible and resumable. This works with a single assistant or multiple specialist agents.
 
-## Separate Stable Instructions From Current Status
+<a id="separate-stable-instructions-from-current-status"></a>
+## 🗂️ Separate Stable Instructions From Current Status
 
 ![AI project continuity diagram tracing stable project and agent rules through current status, evidence, handoff references, reloading approved context and independently checked work](../assets/diagrams/ai-project-status-evidence-handoff-flow.svg)
 
@@ -28,7 +30,8 @@ Use a few authoritative files to make AI-assisted projects reproducible and resu
 
 These are example filenames, not required platform features. Keep one active source of truth and archive old handoffs; do not paste long transcripts into instructions.
 
-## Charter & Milestones
+<a id="charter--milestones"></a>
+## 🗺️ Charter & Milestones
 
 ```text
 MISSION: [measurable desired outcome]
@@ -46,7 +49,8 @@ ESCALATE BEFORE: [sends, secrets, destructive and production changes].
 
 Local tests do not prove production behavior. A clean narrow run does not clear unresolved broad audit gaps.
 
-## How to Operate Milestones (Not Just Name Them)
+<a id="how-to-operate-milestones-not-just-name-them"></a>
+## 🔄 How To Operate Milestones (Not Just Name Them)
 
 A useful milestone has an **observable outcome**, precise acceptance criteria, owned deliverables, evidence and approval requirements. Writing `M3 VERIFY` in a prompt is only the beginning.
 
@@ -63,7 +67,7 @@ A useful milestone has an **observable outcome**, precise acceptance criteria, o
 | Stop Condition | Unexpected production target, sensitive-data exposure, failed negative check |
 | Gate | No production rollout until owner signs off on M3 and M4 |
 
-### Work One Criterion at a Time
+### Work One Criterion At A Time
 
 1. **Inspect:** Recheck authorization, current commit, environment and criteria.
 2. **Assign:** Select one bounded task and name its responsible lane.
@@ -75,7 +79,8 @@ A useful milestone has an **observable outcome**, precise acceptance criteria, o
 
 If a task fails, leave the milestone open even if earlier criteria pass. A successful build does not prove safe operation, and a locally passing test does not prove production behavior. The [full Milestones & Acceptance Criteria guide](milestones-and-acceptance-criteria.md) provides a six-stage lifecycle, cybersecurity project worked example, reusable charter/status/evidence templates, rollback plan and GitHub milestone distinction.
 
-## How Notes & Hooks Support Progress
+<a id="how-notes--hooks-support-progress"></a>
+## 🤖 How Notes & Hooks Support Progress
 
 Use **notes** to record evidence and decisions, **hooks** to react to supported application events, **schedules** for periodic checks, and **milestones** to decide whether the resulting work meets the project standard. This is a division of responsibilities, not interchangeable terminology.
 
@@ -83,7 +88,8 @@ Use **notes** to record evidence and decisions, **hooks** to react to supported 
 
 Onboarding a new agent/session requires explicitly loading approved context; writing `HANDOFF.md` does not guarantee the next model will see it. Event hooks also require host-specific configuration and trusted execution permissions. See [Notes, Memory, Hooks & Automation](notes-hooks-and-automation.md) for complete setup and troubleshooting procedures.
 
-## Agent & Project Lanes
+<a id="agent--project-lanes"></a>
+## 🤖 Agent & Project Lanes
 
 | Lane | Owns | Must deliver |
 |---|---|---|
@@ -109,7 +115,8 @@ STOP IF: [missing authorization, identity or evidence].
 HANDOFF: [diff, test receipts, unknowns and next step].
 ```
 
-## Execute & Resume
+<a id="execute--resume"></a>
+## 🤖 Execute & Resume
 
 1. Read charter, agent rules, current status and latest handoff.
 2. Inspect actual repository or service state before trusting older reports.
@@ -136,7 +143,8 @@ NEXT SAFE ACTION: [one bounded task]
 
 Use least-privilege tools, source-linked identities, dry-run previews, bounded retries, human approval gates, confirmed API results and post-write readbacks. An AI cannot authorize its own production actions through prompt text.
 
-## Build the Integration, Not Only the Plan
+<a id="build-the-integration-not-only-the-plan"></a>
+## 🛠️ Build The Integration, Not Only The Plan
 
 Once milestones and role assignments are defined, implement bounded execution in this order:
 

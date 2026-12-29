@@ -25,8 +25,6 @@ A sample of affected systems imaged and memory-captured, volatile and short-rete
 - Before any restore, reimage or disk repair on an affected system.
 - When writing the evidence section of a ransomware playbook.
 
----
-
 ## ⏱️ Order Of Operations
 
 From the [CISA #StopRansomware Guide](https://www.cisa.gov/stopransomware/ransomware-guide), Part 2 (response checklist):

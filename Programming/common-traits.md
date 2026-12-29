@@ -1,12 +1,16 @@
-# Common Traits: Structure, Building Blocks & Design Principles Shared Across Languages & Disciplines
-
-**Additional development resources:** [Practical Programming Techniques](./development-techniques.md) · [Program Lifecycle & Self-Cleanup](./program-lifecycle-and-cleanup.md).
+# 🛠️ Common Traits: Structure, Building Blocks & Design Principles Shared Across Languages & Disciplines
 
 _Last reviewed: 2026-12-07_
+
+**Additional development resources:** [Practical Programming Techniques](./development-techniques.md) · [Program Lifecycle & Self-Cleanup](./program-lifecycle-and-cleanup.md).
 
 [Programming Hub](./README.md) · [Languages Compared](./languages-compared.md) · [Code Recipes](./code-recipes.md) · [Script Templates](./templates/README.md)
 
 **Prerequisites:** none. This page is the best first read if you already know one language and want to pick up another, or if you work with code-like files (CAD models, detection rules, firmware sketches) without calling yourself a programmer.
+
+## 🎯 Purpose
+
+Teach the structure that well-written programs share, so that a new language is mostly new syntax.
 
 Languages look different, but well-written programs are organized the same way. Learn the shared shape once and every new language becomes a matter of syntax: *where does the header go, how do I import, how do I declare a constant, where is the entry point, how do I report failure?*
 
@@ -14,7 +18,20 @@ Languages look different, but well-written programs are organized the same way. 
 
 *The rows are the common traits; the cells are just syntax.*
 
-## 1. The Shared Layout Of A Program
+## 📑 Table Of Contents
+
+- [1. The Shared Layout Of A Program](#-1-the-shared-layout-of-a-program)
+- [2. "Define Before Use": Which Languages Care](#-2-define-before-use-which-languages-care)
+- [3. One Program, Four Languages](#-3-one-program-four-languages)
+- [4. Building Blocks Every Language Has](#️-4-building-blocks-every-language-has)
+- [5. Naming & Style Conventions](#-5-naming--style-conventions)
+- [6. Shared Habits Of Trustworthy Programs](#-6-shared-habits-of-trustworthy-programs)
+- [7. Design Principles That Cross Disciplines](#️-7-design-principles-that-cross-disciplines)
+- [8. Learning A New Language In This Order](#-8-learning-a-new-language-in-this-order)
+- [See Also](#-see-also)
+
+<a id="1-the-shared-layout-of-a-program"></a>
+## 💻 1. The Shared Layout Of A Program
 
 Almost every maintainable script or program, in any language, reads top to bottom in this order:
 
@@ -42,7 +59,8 @@ Almost every maintainable script or program, in any language, reads top to botto
 
 Sources: [Python `__main__`](https://docs.python.org/3/library/__main__.html) · [Go spec: program execution](https://go.dev/ref/spec#Program_execution) · [PowerShell about_Functions](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_functions) · [GNU Bash: shell functions](https://www.gnu.org/software/bash/manual/html_node/Shell-Functions.html) · [Rust reference: items](https://doc.rust-lang.org/reference/items.html) · [Node.js process.exitCode](https://nodejs.org/api/process.html#processexitcode_1).
 
-## 2. "Define Before Use": Which Languages Care
+<a id="2-define-before-use-which-languages-care"></a>
+## 🔀 2. "Define Before Use": Which Languages Care
 
 Defining things at the top is a *good habit everywhere*, but in some languages it is a *hard rule*:
 
@@ -59,7 +77,8 @@ Defining things at the top is a *good habit everywhere*, but in some languages i
 
 **Rule of thumb for every language:** header → imports → constants → types → functions → entry point. It satisfies the strict languages and makes the relaxed ones easier to read.
 
-## 3. One Program, Four Languages
+<a id="3-one-program-four-languages"></a>
+## 💻 3. One Program, Four Languages
 
 The same tiny tool (report which lines of a file are not valid port numbers), written in the shared layout. Section numbers in the comments match the table in section 1. The Python, Bash and Go versions were run against the same input and produced identical results for that input (Go's `strconv.Atoi` also accepts a leading `+`/`-`, so the Go version treats `+80` as valid where Python and Bash reject it).
 
@@ -180,7 +199,8 @@ func main() { // 6 entry point
 
 Notice what changed (keywords, braces, how errors are reported) and what did not (the order, the separation of "check one value" from "loop over the file", diagnostics on stderr, the exit code).
 
-## 4. Building Blocks Every Language Has
+<a id="4-building-blocks-every-language-has"></a>
+## 🛠️ 4. Building Blocks Every Language Has
 
 | Concept | What It Is | Bash | PowerShell | Python | Go |
 |---|---|---|---|---|---|
@@ -207,7 +227,8 @@ Notice what changed (keywords, braces, how errors are reported) and what did not
 
 Both models end the same way at the program boundary: a **non-zero exit status** and a message on **stderr**.
 
-## 5. Naming & Style Conventions
+<a id="5-naming--style-conventions"></a>
+## 💻 5. Naming & Style Conventions
 
 | Language | Variables & Functions | Constants | Types / Classes | Official Or Widely Used Guide |
 |---|---|---|---|---|
@@ -221,7 +242,8 @@ Both models end the same way at the program boundary: a **non-zero exit status**
 
 Let a formatter decide spacing: `black`/`ruff format` (Python), `gofmt` (Go), `rustfmt` (Rust), `shfmt` (Shell), `Invoke-Formatter` from PSScriptAnalyzer (PowerShell), `prettier` (JavaScript). Linters catch real bugs: `ruff`, `go vet`, `clippy`, **ShellCheck**, PSScriptAnalyzer, ESLint. This repository runs ShellCheck, `go vet`, `gofmt` and the PowerShell parser in CI for the [Programming section](./README.md).
 
-## 6. Shared Habits Of Trustworthy Programs
+<a id="6-shared-habits-of-trustworthy-programs"></a>
+## 💻 6. Shared Habits Of Trustworthy Programs
 
 These appear in every language and in every program in this section ([Complete Programs](./complete-programs.md)):
 
@@ -238,7 +260,8 @@ These appear in every language and in every program in this section ([Complete P
 | **Version your output** | A `schema_version` field lets consumers detect format changes |
 | **Test the edges** | Empty input, malformed input, huge input, Unicode, missing permissions |
 
-## 7. Design Principles That Cross Disciplines
+<a id="7-design-principles-that-cross-disciplines"></a>
+## 🏗️ 7. Design Principles That Cross Disciplines
 
 The same ideas organize good code, good networks, good circuits, good CAD models and good incident playbooks. Recognizing them lets you transfer skill from one field to another.
 
@@ -265,7 +288,8 @@ The same ideas organize good code, good networks, good circuits, good CAD models
 | **Dockerfile** | Comments, `ARG` | `ENV` | `RUN` layers | `ENTRYPOINT` / `CMD` |
 | **Incident response playbook** | Purpose, scope, owner | Contacts, severity thresholds | Procedures | The trigger that starts it |
 
-## 8. Learning A New Language In This Order
+<a id="8-learning-a-new-language-in-this-order"></a>
+## 🎓 8. Learning A New Language In This Order
 
 1. Run "hello world" and learn how the **entry point** and **exit status** work.
 2. Learn **variables, constants and types**, and how the language represents "nothing" (`""`, `$null`, `None`, `nil`).

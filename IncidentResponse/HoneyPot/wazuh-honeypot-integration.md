@@ -1,21 +1,27 @@
-# Honeypot Telemetry in Wazuh: OpenCanary, Cowrie, DIY and IoT
+# 🍯 Honeypot Telemetry In Wazuh: OpenCanary, Cowrie, DIY & IoT
 
 _Last reviewed: 2026-10-31 · Reference configuration, NOT live deployment_
+
+**⚡ Jump to:** [4. Validation & Troubleshooting](#-4-validation--troubleshooting)
 
 > [!CAUTION]
 > Put decoys on isolated, controlled networks with **deny-by-default outbound access**. Restrict management to a separate administrative network. Do not execute captured payloads. Telemetry contains IP addresses, usernames and potentially passwords: limit access, retention and sharing.
 
-## Architecture
+## 🎯 Purpose
+
+Send OpenCanary, Cowrie and DIY honeypot events to Wazuh, and write rules for them.
+
+<a id="architecture"></a>
+## 🏗️ Architecture
 
 ![Honeypot telemetry flow: decoy event files, enrolled Wazuh agents, manager decoding and rule matching, indexed alerts and independent correlation](../../assets/diagrams/honeypot-wazuh-telemetry-evidence-path.svg)
 
 *Conceptual detection chain.* [Cowrie's output guide](https://docs.cowrie.org/en/stable/README.html) documents its JSON event file; [OpenCanary's configuration guide](https://docs.opencanary.org/en/latest/starting/opencanary.html) documents file handlers; [Wazuh JSON localfile collection](https://documentation.wazuh.com/current/user-manual/reference/ossec-conf/localfile.html) and [Wazuh alert analysis](https://documentation.wazuh.com/current/user-manual/ruleset/) are separate components. An offline rule match alone does **not** verify that agent enrollment, forwarding or indexing succeeded.
 
-
-
 **Avoid an unnecessary forwarder** when the honeypot already writes newline-delimited JSON. Wazuh supports a JSON localfile directly on an enrolled agent. The included [XML custom rules](./lab/honeypot_rules.xml) match actual documented OpenCanary and Cowrie fields, and a [minimal DIY HTTP logger](./lab/diy_http_decoy.py) outputs a namespaced honeypot JSON object.
 
-## Log sources: actual format and limitations
+<a id="log-sources-actual-format-and-limitations"></a>
+## ⚠️ Log Sources: Actual Format & Limitations
 
 | Source | Native event shape | Wazuh integration | Notes |
 | --- | --- | --- | --- |
@@ -29,9 +35,10 @@ _Last reviewed: 2026-10-31 · Reference configuration, NOT live deployment_
 
 Authoritative schemas: [OpenCanary setup and sample JSON](https://github.com/thinkst/opencanary/blob/master/docs/starting/opencanary.rst), [OpenCanary event codes](https://github.com/thinkst/opencanary/blob/master/opencanary/logger.py), [Cowrie output event codes](https://docs.cowrie.org/en/stable/OUTPUT.html) and [Wazuh JSON logcollector](https://documentation.wazuh.com/current/user-manual/reference/ossec-conf/localfile.html).
 
-## 1. Configure direct collection
+<a id="1-configure-direct-collection"></a>
+## ⚙️ 1. Configure Direct Collection
 
-### OpenCanary on the Raspberry Pi or VM
+### OpenCanary On The Raspberry Pi Or VM
 
 First make sure the OpenCanary logger writes **one JSON object per line** to a protected file and verify with a real local test, rather than assuming all stdout or syslog messages are JSON.
 
@@ -64,7 +71,7 @@ Wazuh agent on the **same host**, inside the existing ossec_config root in /var/
 </localfile>
 ~~~
 
-### Cowrie on Pi, VM or mini PC
+### Cowrie On Pi, VM Or Mini PC
 
 Cowrie's supported Python virtualenv install writes **var/log/cowrie/cowrie.json** relative to its initialized work directory, according to the [official Cowrie guide](https://docs.cowrie.org/en/stable/README.html). Use the actual absolute directory for the existing Cowrie account. Example:
 
@@ -77,7 +84,7 @@ Cowrie's supported Python virtualenv install writes **var/log/cowrie/cowrie.json
 
 Cowrie eventid types include cowrie.session.connect, cowrie.login.failed, cowrie.login.success, cowrie.command.input, cowrie.session.file_download and cowrie.session.file_upload. Logs may carry attacker-supplied credentials: restrict access; avoid posting complete real records to support tickets or public dashboards.
 
-### DIY low-interaction HTTP decoy
+### DIY Low-Interaction HTTP Decoy
 
 After reviewing [the DIY guide](./diy-sensor-lab.md), use:
 
@@ -97,7 +104,8 @@ sudo systemctl restart wazuh-agent
 sudo systemctl status wazuh-agent --no-pager
 ~~~
 
-## 2. Wazuh custom rules on the manager
+<a id="2-wazuh-custom-rules-on-the-manager"></a>
+## 💡 2. Wazuh Custom Rules On The Manager
 
 Custom Wazuh IDs **100400–100423**, separate from the Kismet 100300–100340 and nzyme 100350–100354 ranges. Confirm there are no collisions with local rules before installation.
 
@@ -131,7 +139,8 @@ The sample fixtures use **RFC 5737 documentation IPs** and synthetic hostnames. 
 
 For Wazuh JSON field matching and validation: [rule syntax](https://documentation.wazuh.com/current/user-manual/ruleset/ruleset-xml-syntax/rules.html), [custom rules](https://documentation.wazuh.com/current/user-manual/ruleset/rules/custom.html), [wazuh-logtest](https://documentation.wazuh.com/current/user-manual/ruleset/testing.html).
 
-## 3. A shared deception and WIDS dashboard
+<a id="3-a-shared-deception-and-wids-dashboard"></a>
+## 🔌 3. A Shared Deception & WIDS Dashboard
 
 In the Wazuh Dashboard search indexed alerts using **wazuh-alerts-*** or your installed pattern and a suitable time range.
 
@@ -147,7 +156,7 @@ In the Wazuh Dashboard search indexed alerts using **wazuh-alerts-*** or your in
 
 Actual indexed paths **can vary** with Wazuh version and decoder representation; check a real Wazuh alert before saving a terms aggregation. Use keyword variants if required. Do not invent an existing exported dashboard artifact.
 
-### Correlation examples
+### Correlation Examples
 
 - **Potential lateral movement:** A managed workstation's IP contacts an internal decoy SMB/SSH service, shortly after an endpoint/Wazuh alert. Review inventory, health checks, scan schedules, NAC and endpoint telemetry.
 - **Wireless plus decoy:** Kismet DEAUTHFLOOD or nzyme monitored-network anomaly near a Cowrie session from a client IP. This is *time coincidence*, not attack attribution. Verify AP/client/controller evidence, network addressing, NAT and station association.
@@ -156,7 +165,8 @@ Actual indexed paths **can vary** with Wazuh version and decoder representation;
 
 No simplistic source-IP matching across Wi-Fi and Ethernet proves that a wireless transmitter also touched the honeypot. MAC spoofing and NAT make unsupervised joins unreliable.
 
-## 4. Validation and troubleshooting
+<a id="4-validation-and-troubleshooting"></a>
+## ✅ 4. Validation & Troubleshooting
 
 1. Run the repository's unit tests (see [DIY lab](./diy-sensor-lab.md)).
 2. On the Wazuh manager use wazuh-logtest on each synthetic JSON fixture. Confirm the intended rule ID and level.
@@ -173,7 +183,8 @@ No simplistic source-IP matching across Wi-Fi and Ethernet proves that a wireles
 | Duplicate alerts | Check multiple agents/processes watching same file, T-Pot pipeline overlap |
 | False positive | Inventory scan/asset management/approved exercise/monitoring |
 
-## 5. Isolation and retention
+<a id="5-isolation-and-retention"></a>
+## ♻️ 5. Isolation & Retention
 
 Isolate decoy VLAN or Proxmox bridge; allow **only** narrowly scoped egress to Wazuh/updates as required; deny decoy-to-production and unnecessary internet egress. Keep management on a separate trusted channel and maintain patches. Do not log application secrets intentionally. Preserve chain of custody and rotation policy; Wazuh is not a backup of all original honeypot evidence. Do not publicly publish attacker-submitted payloads or passwords.
 

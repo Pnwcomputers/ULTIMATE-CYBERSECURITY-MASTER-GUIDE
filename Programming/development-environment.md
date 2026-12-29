@@ -1,16 +1,19 @@
-# CLI & Reproducible Development Environments
+# ⌨️ CLI & Reproducible Development Environments
 
 **Advanced developer handbook:** [Compiler optimization & build caching](Handbook/compiler-optimization-and-caching.md) · [Reusable AI skills & instructions](Handbook/reusable-ai-development-skills.md).
 
 **Developer handbook:** [Software Engineering & Developer Productivity Handbook](Handbook/README.md) · [Applied reference](Handbook/code-intelligence-and-builds.md).
 
-Set up productive development workstations without mixing dependencies, administrative credentials or customer data.
-
 [Programming Hub](./README.md) · [Development Techniques](./development-techniques.md) · [Testing & Delivery](./testing-and-delivery.md) · [AI Coding](./ai-assisted-development.md)
 
 **Network equipment CLI:** [OpenWrt, MikroTik and Cisco reference library](../Documentation/Network-CLI/README.md).
 
-## Workstation Profiles
+## 🎯 Purpose
+
+Set up productive development workstations without mixing dependencies, administrative credentials or customer data.
+
+<a id="workstation-profiles"></a>
+## 👥 Workstation Profiles
 
 | Profile | Starting stack | Boundary |
 |---|---|---|
@@ -24,7 +27,8 @@ Install tools from trusted package sources or verified vendor downloads. Review 
 
 On supported Windows hosts, Microsoft documents `wsl --install`; administrator rights and a restart may be required. Verify using `wsl --list --verbose`. See [Microsoft WSL](https://learn.microsoft.com/en-us/windows/wsl/install).
 
-## CLI Toolbox
+<a id="cli-toolbox"></a>
+## ⌨️ CLI Toolbox
 
 | Command | Purpose |
 |---|---|
@@ -56,7 +60,8 @@ Terminal multiplexers, fuzzy finders, file finders, diff viewers and task runner
 
 Check `git --version`, `gh --version`, `python3 --version` and Git author configuration. Keep Linux-heavy WSL projects in the Linux filesystem for typical Linux tool performance. Windows PowerShell 5.1 and PowerShell 7 differ; BSD and GNU utilities can differ on macOS and Linux. Review dotfiles and startup scripts; use `.editorconfig` where useful. Verify SSH host keys and use scoped credentials. [GitHub CLI manual](https://cli.github.com/manual/).
 
-## Project Bootstrap
+<a id="project-bootstrap"></a>
+## 📦 Project Bootstrap
 
 ### Suggested Project Layout
 
@@ -115,7 +120,8 @@ pytest returns nonzero when no tests are collected. Commit pyproject.toml and uv
 
 Lockfiles do not guarantee identical builds across OS/architecture/toolchains. Dependency installation can execute code. Verify provenance and record OS, compiler, flags and artifact digest.
 
-## Parallel Work Using Git Worktrees
+<a id="parallel-work-using-git-worktrees"></a>
+## 💻 Parallel Work Using Git Worktrees
 
 From a clean repository with a new branch name and nonexistent sibling path:
 
@@ -127,13 +133,15 @@ git worktree list
 
 Worktrees separate checkouts but share Git objects and refs. They are not security boundaries. Remove a clean finished worktree with `git worktree remove ../report-fix` after preserving its work. See [git worktree](https://git-scm.com/docs/git-worktree).
 
-## Development Containers & Remote Environments
+<a id="development-containers--remote-environments"></a>
+## 🚨 Development Containers & Remote Environments
 
 A [Development Container](https://containers.dev/) definition can make dependencies and editor settings reproducible. Pin reviewed images by digest where practical and inspect lifecycle scripts and extensions. Avoid privileged containers, host Docker socket mounts and sensitive home-directory mounts. Use a VM when stronger isolation is required.
 
 Use a restricted account for remote development, separate CI and deployment credentials, and review SSH agent forwarding, network access, bind mounts and telemetry.
 
-## Daily Workflow
+<a id="daily-workflow"></a>
+## 🔄 Daily Workflow
 
 1. Inspect the current base and create a small branch or worktree.
 2. Bootstrap reviewed dependencies and run baseline tests.
@@ -141,6 +149,23 @@ Use a restricted account for remote development, separate CI and deployment cred
 4. Run formatting, linting, tests and relevant security checks.
 5. Review staged changes, then open a PR.
 6. Retain logs and decisions; clean up scratch resources.
+
+<a id="primary-references"></a>
+## 📚 References
+
+- [VS Code Dev Containers](https://code.visualstudio.com/docs/devcontainers/containers/)
+- [Microsoft WSL environment setup](https://learn.microsoft.com/en-us/windows/wsl/setup/environment)
+- [Git worktree](https://git-scm.com/docs/git-worktree)
+- [Ripgrep](https://github.com/BurntSushi/ripgrep)
+- [jq manual](https://jqlang.org/manual/)
+- [ShellCheck](https://www.shellcheck.net/)
+- [pre-commit](https://pre-commit.com/)
+- [pytest](https://docs.pytest.org/en/stable/)
+- [Development Containers](https://containers.dev/)
+- [Microsoft WSL](https://learn.microsoft.com/en-us/windows/wsl/install)
+- [uv locking and syncing](https://docs.astral.sh/uv/concepts/projects/sync/)
+
+**Verification status (2026-12-07):** Primary documentation checked; commands depend on installed tools and project layout. No workstation provisioned.
 
 <a id="related-guides"></a>
 ## 📎 See Also
@@ -159,23 +184,6 @@ Use a restricted account for remote development, separate CI and deployment cred
 - [Container security](../ContainerSecurity/README.md)
 - [AI coding and local inference](./ai-assisted-development.md)
 - [Code recipes](./code-recipes.md)
-
-<a id="primary-references"></a>
-## 📚 References
-
-- [VS Code Dev Containers](https://code.visualstudio.com/docs/devcontainers/containers/)
-- [Microsoft WSL environment setup](https://learn.microsoft.com/en-us/windows/wsl/setup/environment)
-- [Git worktree](https://git-scm.com/docs/git-worktree)
-- [Ripgrep](https://github.com/BurntSushi/ripgrep)
-- [jq manual](https://jqlang.org/manual/)
-- [ShellCheck](https://www.shellcheck.net/)
-- [pre-commit](https://pre-commit.com/)
-- [pytest](https://docs.pytest.org/en/stable/)
-- [Development Containers](https://containers.dev/)
-- [Microsoft WSL](https://learn.microsoft.com/en-us/windows/wsl/install)
-- [uv locking and syncing](https://docs.astral.sh/uv/concepts/projects/sync/)
-
-**Verification status (2026-12-07):** Primary documentation checked; commands depend on installed tools and project layout. No workstation provisioned.
 
 ---
 

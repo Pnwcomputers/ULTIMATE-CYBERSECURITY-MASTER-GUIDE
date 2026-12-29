@@ -1,28 +1,25 @@
-# Credential Access
+# 🔑 Credential Access
+
+**⚡ Jump to:** [Checklist](#️-checklist)
 
 **Related reading:** [Identity containment and incident response](../Cloud/Identity/identity-incident-response.md)
 _Credential exposure risks and defensive detection coverage mapped to MITRE ATT&CK technique IDs. Source: Pentest Laboratories._
 
-**Purpose:** Summarizes credential exposure paths that defenders can inventory, monitor, and mitigate on Windows and Active Directory systems. The referenced techniques include credential stores, authentication prompts, password-filter changes, and Kerberos configuration weaknesses.
- 
-**Function:** Entries group credential risks into local stores, Kerberos configuration, and changes that could intercept authentication. Each maps to MITRE ATT&CK to support a defensive control review: access restrictions, auditing, alert coverage, and credential rotation.
- 
-**Goal:** Identify and prioritize credential exposure risks without collecting real secrets. Validate monitoring with synthetic accounts and data, and review configuration findings with the system owner.
- 
-**When & how to use this:** Use this as a defensive hunt and control-review checklist. Do not collect credentials from production users or install interception components as routine testing. If active validation is separately approved, use synthetic accounts in an isolated lab with monitoring and cleanup agreed in advance.
+## 🎯 Purpose
 
-```mermaid
-flowchart LR
-    A[Inventory credential stores and policies] --> B[Review access controls and alerts]
-    B --> C[Use synthetic account in isolated lab]
-    C --> D[Validate expected telemetry]
-    D --> E[Rotate test secret and clean up]
-    E --> F[Record gaps and remediation]
-```
+Summarizes credential exposure paths that defenders can inventory, monitor, and mitigate on Windows and Active Directory systems. The referenced techniques include credential stores, authentication prompts, password-filter changes, and Kerberos configuration weaknesses.
 
-#### Retired examples
+## 📋 When To Use
+
+Use this as a defensive hunt and control-review checklist. Do not collect credentials from production users or install interception components as routine testing. If active validation is separately approved, use synthetic accounts in an isolated lab with monitoring and cleanup agreed in advance.
+
+<a id="retired-examples"></a>
+## 🧪 Retired Examples
+
 The linked credential collection and password-testing scripts are retired inert stubs: [cred_hunt.ps1](../Scripts/PowerShell/cred_hunt.ps1), [localbrute.ps1](../Scripts/PowerShell/localbrute.ps1), and [smblogin.ps1](../Scripts/PowerShell/smblogin.ps1). Do not treat historical filenames as runnable tools.
----
+
+## ☑️ Checklist
+
 |Code     |Technique               |Mitre     |
 |---------|------------------------|----------|
 |CA-001   |[Password Filter DLL](https://pentestlab.blog/2020/02/10/credential-access-password-filter-dll/)|[T1556.002](https://attack.mitre.org/techniques/T1556/002/)|
@@ -35,7 +32,27 @@ The linked credential collection and password-testing scripts are retired inert 
 |CA-008   |[Golden Ticket](https://pentestlab.blog/2018/04/09/golden-ticket/)|[T1558.001](https://attack.mitre.org/techniques/T1558/001/)|
 |CA-009   |[Kerberoasting](https://pentestlab.blog/2018/06/12/kerberoast/)|[T1558.003](https://attack.mitre.org/techniques/T1558/003/)|
 
----
+## ⚙️ Function
+
+Entries group credential risks into local stores, Kerberos configuration, and changes that could intercept authentication. Each maps to MITRE ATT&CK to support a defensive control review: access restrictions, auditing, alert coverage, and credential rotation.
+
+```mermaid
+flowchart LR
+    A[Inventory credential stores and policies] --> B[Review access controls and alerts]
+    B --> C[Use synthetic account in isolated lab]
+    C --> D[Validate expected telemetry]
+    D --> E[Rotate test secret and clean up]
+    E --> F[Record gaps and remediation]
+```
+
+## 🏆 Goal
+
+Identify and prioritize credential exposure risks without collecting real secrets. Validate monitoring with synthetic accounts and data, and review configuration findings with the system owner.
+
+<a id="related-files"></a>
+## 📎 See Also
+
+- [README.md](README.md) - Checklists section index
 
 <div align="center">
 
@@ -58,9 +75,6 @@ The linked credential collection and password-testing scripts are retired inert 
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
-<a id="related-files"></a>
-## 📎 See Also
-- [README.md](README.md) - Checklists section index
 
 ---
 

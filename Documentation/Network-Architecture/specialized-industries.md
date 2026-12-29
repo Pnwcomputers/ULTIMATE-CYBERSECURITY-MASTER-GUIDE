@@ -1,4 +1,4 @@
-# Specialized Industry Network Architectures
+# 🏢 Specialized Industry Network Architectures
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
@@ -6,9 +6,16 @@
 
 _Reviewed: 2026-12-15. Reference architecture synthesis; no live deployment, compliance assessment, medical or safety-system testing._
 
+**⚡ Jump to:** [Cross-Sector Deployment Checklist](#️-cross-sector-deployment-checklist)
+
 [Architecture handbook](./README.md) · [Physical infrastructure](./physical-infrastructure.md) · [Configuration workbook](./configuration-workbook.md) · [Deployment templates](./deployment-templates.md)
 
-## Choose by Service Requirements
+## 🎯 Purpose
+
+Compare network needs in hospitality, healthcare, education, industrial and service-provider environments.
+
+<a id="choose-by-service-requirements"></a>
+## 🔀 Choose By Service Requirements
 
 These six profiles illustrate workloads, not universal industry requirements. A hospital may contain a campus, data center, OT network and WAN. A hotel may use a collapsed-core LAN with specialized guest and payment policies. An ISP provides connectivity to subscribers rather than just connecting employees.
 
@@ -17,7 +24,8 @@ These six profiles illustrate workloads, not universal industry requirements. A 
 
 ![Logical hotel, hospital and school layouts showing separate service zones behind a policy layer](../../assets/diagrams/network-industry-institutional.svg)
 
-## Hotels & Hospitality
+<a id="hotels--hospitality"></a>
+## 💼 Hotels & Hospitality
 
 **Where & why:** hotels, resorts, conference centers and mixed-use properties need reliable guest access, payment service, property operations and guest privacy.
 
@@ -40,7 +48,8 @@ Survey room wall attenuation and peak occupancy; prefer wired AP backhaul. A cap
 
 Sources: [Meraki Hospitality Design Guide](https://documentation.meraki.com/Wireless/Design_and_Configure/Deployment_Guides/MR_Hospitality_Design_Guide_%28CVD%29), [PCI SSC segmentation FAQ](https://www.pcisecuritystandards.org/faqs/1135/). Adequate segmentation may reduce PCI scope, but VLAN creation alone does not establish adequate isolation.
 
-## Hospitals & Healthcare
+<a id="hospitals--healthcare"></a>
+## 💼 Hospitals & Healthcare
 
 **Where & why:** hospitals, clinics and multi-site healthcare organizations require continuity of care, privacy, reliable medical-device connectivity and controlled access.
 
@@ -64,7 +73,8 @@ Design redundancy according to clinical risk, including access PoE, identity and
 
 Source: [HHS voluntary healthcare cybersecurity performance goals](https://hhscyber.hhs.gov/cybersecurity-performance-goals.html). These are not a complete HIPAA compliance determination.
 
-## Schools, Colleges & Education
+<a id="schools-colleges--education"></a>
+## 🎓 Schools, Colleges & Education
 
 **Where & why:** K–12 campuses, districts, colleges and universities need reliable instruction, secure administration, dense Wi-Fi and manageable costs.
 
@@ -89,7 +99,8 @@ Sources: [Cisco campus design](https://www.cisco.com/c/en/us/td/docs/solutions/C
 
 ![Industrial IT/OT DMZ, fiber ISP PON and wireless ISP routed-backhaul architectures](../../assets/diagrams/network-industry-provider-ot.svg)
 
-## Industrial OT / ICS
+<a id="industrial-ot--ics"></a>
+## 💼 Industrial OT / ICS
 
 **Where & why:** factories, water treatment, warehouses and utilities prioritize safe physical processes, predictable operation and controlled maintenance. OT means operational technology; ICS means industrial control systems.
 
@@ -112,7 +123,8 @@ Prefer appropriate passive discovery; maintain offline configurations and vendor
 
 Source: [NIST SP 800-82 Rev. 3 final](https://csrc.nist.gov/pubs/sp/800/82/r3/final). [Rev. 4 initial public draft](https://csrc.nist.gov/pubs/sp/800/82/r4/ipd) is not a replacement final publication at review date.
 
-## Internet Service Providers & Fiber Access
+<a id="internet-service-providers--fiber-access"></a>
+## 🔑 Internet Service Providers & Fiber Access
 
 **Where & why:** regional providers, municipal broadband and carrier networks need scalable subscriber provisioning, internet routing, capacity, availability and customer isolation.
 
@@ -135,7 +147,8 @@ Plan IPv6 and delegated prefixes, IPv4 scarcity and public-address service. CGNA
 
 Sources: [RFC 7454 BGP operations and security](https://datatracker.ietf.org/doc/html/rfc7454), [RIPE NCC origin validation](https://www.ripe.net/manage-ips-and-asns/resource-management/rpki/bgp-origin-validation/), [RFC 6598 shared space](https://datatracker.ietf.org/doc/html/rfc6598), [ITU-T G.984.2](https://www.itu.int/rec/T-REC-G.984.2), [ITU-T broadband access overview](https://www.itu.int/epublications/es/publication/itu-t-gstp-bain-2025-03-broadband-access-and-in-premises-networks).
 
-## Wireless Internet Service Providers (WISPs)
+<a id="wireless-internet-service-providers-wisps"></a>
+## 📡 Wireless Internet Service Providers (WISPs)
 
 **Where & why:** rural broadband and remote sites where wired last-mile construction is difficult; reliable backhaul, coverage and subscriber isolation.
 
@@ -160,7 +173,8 @@ Spectrum, licensing, DFS, AFC and permitted equipment/power vary by band and jur
 
 Sources: [Ubiquiti UISP design center](https://help.uisp.com/hc/en-us/articles/22590760757783-ISP-Wireless-Plan-Build-Scale-Your-Business-With-UISP-Design-Center), [FCC fixed technology definitions](https://help.bdc.fcc.gov/hc/en-us/articles/5290793888795-Fixed-Technology-Codes).
 
-## Cross-Sector Deployment Checklist
+<a id="cross-sector-deployment-checklist"></a>
+## ☑️ Cross-Sector Deployment Checklist
 
 1. Identify business, clinical, process or subscriber service owners and legal/safety constraints.
 2. Inventory flows and dependencies; map physical, logical, policy and power paths.

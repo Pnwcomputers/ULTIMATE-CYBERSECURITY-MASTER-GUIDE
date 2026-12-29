@@ -3,15 +3,19 @@
 **Source and visual review:** November 17, 2026. Conceptual response guidance; no live capture, probes, SIEM queries, switch changes or containment actions performed.
 
 ## 🎯 Purpose
+
 Incident response playbook for wireless intrusion scenarios - specifically detecting and responding to a Rogue Access Point (Evil Twin) broadcasting your SSID, or a physical plant device (LAN Turtle, Raspberry Pi, Bjorn Pi) plugged into a wall port.
 
 ## ⚙️ Function
+
 Organizes preparation, detection and triage, controlled containment/recovery, and post-incident review. Connects wireless, identity and wired-attachment evidence to schema-explicit KQL examples, aggregation requirements and artifact preservation.
 
 ## 🏆 Goal
+
 Investigate suspected unauthorized access, limit exposure, establish whether credentials or systems were affected, and preserve evidence through recovery. Detection does not guarantee that prior credential theft or lateral movement was prevented.
 
 ## 📋 When To Use
+
 - Active incident: unknown BSSID broadcasting your SSID, or suspicious device found on a wall port
 - Purple team exercise: testing wireless intrusion detection and response capabilities
 - SIEM rule validation: verifying your alerting fires on Evil Twin or deauth frame patterns
@@ -20,7 +24,8 @@ Investigate suspected unauthorized access, limit exposure, establish whether cre
 **Severity:** Provisional; assign using confirmed access, asset criticality and observed impact.
 **Context:** An unrecognized AP advertises a protected SSID, or a device is found on an unexpected wired port. These are investigation triggers, not proof of an evil twin, a particular hardware tool or unauthorized access.
 
-## 1. 🏗️ Log Aggregation & Visibility (Preparation)
+<a id="1-️-log-aggregation--visibility-preparation"></a>
+## 🏗️ 1. Log Aggregation & Visibility (Preparation)
 
 ![Radio observations, association and identity records, and wired-attachment evidence are correlated with approved inventory](../assets/diagrams/network-intrusion-evidence-correlation.svg)
 
@@ -37,7 +42,7 @@ Before you can respond, you must ensure the correct data is flowing into your SI
 | **RADIUS / NAC / WLAN controller** | Actual product authentication and association events | Identity, endpoint, BSSID, result, policy and time; distinguish an attempted association from authenticated access. |
 | **Network switches** | Port, forwarding-table, VLAN and access-control events | Port transitions and current/historical endpoint attachment, checked against inventory and uplink topology. |
 
-### Aggregation Configuration (Example: Rsyslog to SIEM)
+### Aggregation Configuration (Example: Rsyslog To SIEM)
 
 Use the supported exporter or collector for each source; Kismet's database/packet
 logs are not automatically converted into syslog events. Zeek can add relevant
@@ -50,11 +55,12 @@ The former wildcard UDP syslog example provided neither authenticated transport
 nor assurance that the expected wireless records were exported. See the
 [log aggregation guide](log_agg.md) and [Kismet documentation](https://www.kismetwireless.net/docs/readme/alerts/alerts/).
 
-## 2. 🕵️ Detection & Triage
+<a id="2-️-detection--triage"></a>
+## 🕵️ 2. Detection & Triage
 
 **Trigger:** An alert fires in the SIEM indicating a "New BSSID" or "Unauthorized MAC."
 
-### Step 1: Verification (Is it real?)
+### Step 1: Verification (Is It Real?)
 
 1. **Compare with authoritative inventory:** Include authorized BSSIDs, virtual APs,
    mesh/extender deployments, approved changes, SSID/security configuration and
@@ -71,7 +77,8 @@ nor assurance that the expected wireless records were exported. See the
    gaps. Record uncertainties and distinguish a newly observed device from a
    newly installed one.
 
-## 3. 🛡️ Response & Containment
+<a id="3-️-response--containment"></a>
+## 🛡️ 3. Response & Containment
 
 ![Preserve and confirm evidence, use controlled containment, remediate confirmed access and validate recovery](../assets/diagrams/network-intrusion-containment-recovery.svg)
 
@@ -106,7 +113,8 @@ revoke exposed access as warranted, restore approved configuration and validate
 normal connectivity. Monitor for recurrence and document remaining gaps. A removed
 AP does not establish that affected credentials or endpoints are clean.
 
-## 4. 🔬 Log Review & Post-Mortem
+<a id="4--log-review--post-mortem"></a>
+## 🔬 4. Log Review & Post-Mortem
 
 After the threat is neutralized, analyze the logs to understand the scope.
 
@@ -159,6 +167,7 @@ and [Elastic threshold rule guidance](https://www.elastic.co/docs/solutions/secu
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - IncidentResponse section index: all IR and forensics guides
 - [log_agg.md](log_agg.md) - Log aggregation setup: configure the log sources required by this playbook before an incident occurs
 - [../Documentation/wireshark.md](../Documentation/wireshark.md) - Wireshark filters for analyzing the PCAP captures referenced in the Artifact Collection section

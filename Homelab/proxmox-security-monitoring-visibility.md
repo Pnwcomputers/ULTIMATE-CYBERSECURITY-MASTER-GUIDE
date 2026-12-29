@@ -1,4 +1,10 @@
-# Proxmox IDS / Security Onion: confirm packet visibility
+# 🚨 Proxmox IDS / Security Onion: Confirm Packet Visibility
+
+**Tool placement companion:** [Unified Wazuh, Snort 3, nzyme & NetAlertX Architecture](../IncidentResponse/IDS%26IPS/unified-network-visibility-architecture.md) and [LAN TAPs, SPAN & Great Scott Throwing Star](../Documentation/network-taps-and-packet-visibility.md) describe why a properly rated network TAP or switch mirror is necessary for unrelated physical traffic. NetAlertX's host-network ARP view still does **not** cross routed VLANs without imports or collectors.
+
+## 🎯 Purpose
+
+Confirm that a Security Onion or IDS guest on Proxmox really sees the traffic it is meant to monitor.
 
 _Original PNWC field checklist · [Homelab](README.md) · [IDS/IPS](../IncidentResponse/IDS%26IPS/readme.md) · [SIEM](../IncidentResponse/SIEM/README.md)._
 
@@ -16,9 +22,8 @@ This corrects a common inference when adapting [h4cker's Security Onion / Proxmo
 
 *Conceptual coverage map. Security Onion requires packets to reach its sniffing interface; validate the tested path and document known gaps rather than inferring full-LAN coverage.*
 
-**Tool placement companion:** [Unified Wazuh, Snort 3, nzyme & NetAlertX Architecture](../IncidentResponse/IDS%26IPS/unified-network-visibility-architecture.md) and [LAN TAPs, SPAN & Great Scott Throwing Star](../Documentation/network-taps-and-packet-visibility.md) describe why a properly rated network TAP or switch mirror is necessary for unrelated physical traffic. NetAlertX's host-network ARP view still does **not** cross routed VLANs without imports or collectors.
-
-## Safe validation run
+<a id="safe-validation-run"></a>
+## ⚠️ Safe Validation Run
 
 1. Document topology: gateway, switches, Proxmox host interfaces, vmbr/OVS bridges, target VLANs, VM management NIC and sensor NIC. Confirm physical mirror capability before modifying the host.
 2. Make an isolated management path and a separate monitor interface. Backup Proxmox network configuration and record the rollback plan.
@@ -27,7 +32,8 @@ This corrects a common inference when adapting [h4cker's Security Onion / Proxmo
 5. Send limited synthetic/lab-originated findings to the [Wazuh/Snort/Suricata ecosystem](../IncidentResponse/IDS%26IPS/readme.md), observing classification and false positives. Do not label a detection as confirmed compromise without corroboration.
 6. Archive diagram, test time UTC, capture excerpts, configuration diff, permissions, measured blind spots, data retention and restoration result.
 
-## Acceptance criteria
+<a id="acceptance-criteria"></a>
+## ✅ Acceptance Criteria
 
 - [ ] Authorized devices and captures; no accidental collection of neighbors or clients
 - [ ] Explicit working mirror/TAP/gateway capture demonstrated with two endpoints

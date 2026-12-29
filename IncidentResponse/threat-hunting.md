@@ -1,4 +1,4 @@
-# Threat Hunting
+# 🎯 Threat Hunting
 
 *Part of [Incident Response](./README.md) · [Detection Engineering](./DetectionEngineering/README.md) · [Master Guide](../README.md)*
 
@@ -12,11 +12,13 @@ A repeatable way to look for intrusions your alerts missed, and to turn what you
 > [!NOTE]
 > **ATT&CK version check.** MITRE ATT&CK is on v20 (October 2026). v19 (April 2026) split the old *Defense Evasion* tactic (TA0005) into **Stealth** (keeps TA0005) and **Defense Impairment** (new TA0112). v18 (October 2025) replaced the free-text "Detection" notes with **Detection Strategies** and **Analytics**. Update any hunt or rule that maps to "Defense Evasion" ([v19 notes](https://attack.mitre.org/resources/updates/updates-april-2026/), [version history](https://attack.mitre.org/resources/versions/)).
 
-## What Hunting Is
+<a id="what-hunting-is"></a>
+## 🚨 What Hunting Is
 
 Hunting is a human-led search for threats that automated detection did not catch. Each hunt either finds something, proves something is absent with evidence, or exposes a visibility gap. All three outcomes are useful.
 
-## Three Hunt Types (PEAK Framework)
+<a id="three-hunt-types-peak-framework"></a>
+## 🚨 Three Hunt Types (PEAK Framework)
 
 Splunk's SURGe team published [PEAK](https://www.splunk.com/en_us/blog/security/peak-threat-hunting-framework.html) ("Prepare, Execute, and Act with Knowledge"), which builds on the earlier Sqrrl model and the Dutch [TaHiTI](https://www.betaalvereniging.nl/en/safety/tahiti/) methodology:
 
@@ -26,7 +28,8 @@ Splunk's SURGe team published [PEAK](https://www.splunk.com/en_us/blog/security/
 | **Baseline** (exploratory) | Learning what normal looks like, then looking for outliers | Every scheduled task created across all hosts in 30 days |
 | **Model-assisted (M-ATH)** | A statistical or machine-learning model that ranks oddities for a human to review | Rare parent-child process pairs |
 
-## The Hunt Loop
+<a id="the-hunt-loop"></a>
+## 🚨 The Hunt Loop
 
 ```mermaid
 flowchart LR
@@ -49,7 +52,8 @@ PEAK uses **ABLE** to make hypotheses specific:
 | **L**ocation | Workstations in the finance group |
 | **E**vidence | Process creation (Sysmon Event ID 1, EDR), new services, outbound connections to RMM vendor domains |
 
-## Starter Hunt Library
+<a id="starter-hunt-library"></a>
+## 🚨 Starter Hunt Library
 
 | Hunt | Data Needed | Look For | ATT&CK (v20 naming) |
 |---|---|---|---|
@@ -75,7 +79,8 @@ AND source_image NOT IN (approved_security_tools)
 
 For engine-specific, tested rules, use the repository's [Detection Engineering labs](./DetectionEngineering/README.md) and [Sigma rule conversion guide](./DetectionEngineering/rule-conversion-and-field-mapping.md).
 
-## Tools
+<a id="tools"></a>
+## 🛠️ Tools
 
 | Tool | Use |
 |---|---|
@@ -85,7 +90,8 @@ For engine-specific, tested rules, use the repository's [Detection Engineering l
 | Zeek, Suricata | Network evidence |
 | ATT&CK Navigator | Track which techniques you have hunted |
 
-## Measuring Hunting
+<a id="measuring-hunting"></a>
+## 🚨 Measuring Hunting
 
 | Metric | Why |
 |---|---|
@@ -94,6 +100,12 @@ For engine-specific, tested rules, use the repository's [Detection Engineering l
 | Visibility gaps found and fixed | Data you didn't know you lacked |
 | Incidents found by hunting | Rare but important; zero is a normal result |
 
+<a id="sources"></a>
+## 📚 References
+
+- [Splunk: Introducing PEAK](https://www.splunk.com/en_us/blog/security/peak-threat-hunting-framework.html) · [Hypothesis-driven hunting with PEAK](https://www.splunk.com/en_us/blog/security/peak-hypothesis-driven-threat-hunting.html) · [Baseline hunting with PEAK](https://www.splunk.com/en_us/blog/security/peak-baseline-hunting)
+- [MITRE ATT&CK v19 release notes](https://attack.mitre.org/resources/updates/updates-april-2026/) · [ATT&CK v18 release notes](https://attack.mitre.org/resources/updates/updates-october-2025/) · [ATT&CK version history](https://attack.mitre.org/resources/versions/)
+
 <a id="related-guides"></a>
 ## 📎 See Also
 
@@ -101,12 +113,6 @@ For engine-specific, tested rules, use the repository's [Detection Engineering l
 - [Purple Team Detection Validation](../PlayBooks/purple-team-detection-validation.md)
 - [Ransomware Response Playbook](../PlayBooks/ransomware-response-playbook.md)
 - [Dynamic Malware Analysis](../ReverseEngineering/dynamic-malware-analysis.md), for turning a suspicious sample into new hunt hypotheses
-
-<a id="sources"></a>
-## 📚 References
-
-- [Splunk: Introducing PEAK](https://www.splunk.com/en_us/blog/security/peak-threat-hunting-framework.html) · [Hypothesis-driven hunting with PEAK](https://www.splunk.com/en_us/blog/security/peak-hypothesis-driven-threat-hunting.html) · [Baseline hunting with PEAK](https://www.splunk.com/en_us/blog/security/peak-baseline-hunting)
-- [MITRE ATT&CK v19 release notes](https://attack.mitre.org/resources/updates/updates-april-2026/) · [ATT&CK v18 release notes](https://attack.mitre.org/resources/updates/updates-october-2025/) · [ATT&CK version history](https://attack.mitre.org/resources/versions/)
 
 ---
 

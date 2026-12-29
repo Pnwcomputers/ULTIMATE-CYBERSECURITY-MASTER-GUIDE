@@ -12,24 +12,24 @@
 
 </div>
 
----
-
 ## 🎯 Purpose
+
 Guide for deploying [Fail2Ban](https://github.com/fail2ban/fail2ban), a lightweight host tool that monitors configured logs or a supported backend, matches failures with filters, and runs configured actions when a jail threshold is reached. Firewall rules are a common action; the selected action and platform determine the actual response.
 
 ## ⚙️ Function
+
 Covers install, the jail/filter/action configuration model, protecting SSH (the most common use case) plus other common services, testing a jail actually works, and the operational commands for inspecting and manually unbanning.
 
 ## 🏆 Goal
+
 Configure a jail for a service whose authentication failures are recorded in a supported source and matched by an appropriate filter. Fail2Ban can add a host-level response to repeated failures; it does not replace strong authentication, application rate limits, or network-level monitoring.
 
 ## 📋 When To Use
+
 - Consider it for exposed services when their logs or journal entries are available, a matching filter is appropriate, and the configured action fits the host.
 - Use service-specific jails only after confirming the application’s log format, filter, and supported backend on the installed Fail2Ban version.
 - You want *some* automatic response to brute-forcing without deploying a full network IDS/IPS stack
 - A honeypot or IDS from elsewhere in this repo flagged repeated brute-force attempts and you want the actual mitigation, not just visibility
-
----
 
 ## 📑 Table Of Contents
 
@@ -41,10 +41,9 @@ Configure a jail for a service whose authentication failures are recorded in a s
 - [Protecting Other Services](#-protecting-other-services)
 - [Validating & Operating](#-validating--operating)
 - [Common Gotchas](#-common-gotchas)
-- [⚠️ Security Notes](#️-security-notes)
+- [Security Notes](#️-security-notes)
 - [Resources](#-resources)
-
----
+- [See Also](#-see-also)
 
 ## 🎯 Where This Fits
 
@@ -53,8 +52,6 @@ Fail2Ban is not a replacement for [Suricata/Snort](./suricata+zeek.md) or [Secur
 ![Fail2Ban event-to-action flow: a configured log source is matched by a filter, thresholded by a jail, and passed to a configured action; the action may ban and later unban an address.](../../assets/diagrams/fail2ban-log-to-action-flow.svg)
 
 *Conceptual flow only: the source, filter, thresholds, action, and ban duration depend on the service, installed version, and host configuration.*
-
----
 
 ## 🚀 Deployment Workflow
 
@@ -84,8 +81,6 @@ Fail2Ban is not a replacement for [Suricata/Snort](./suricata+zeek.md) or [Secur
    └─> Unban manually when you lock out something legitimate.
 ```
 
----
-
 ## 🔧 Installation
 
 ```bash
@@ -108,8 +103,6 @@ Key files, all under `/etc/fail2ban/`:
 | `jail.d/` | Additional jail overrides, commonly split into `.conf` or `.local` files |
 
 The pattern throughout Fail2Ban's config is the same as much of this repo's other tooling: never edit the `.conf` shipped by the package, always override in the matching `.local` file so package updates don't silently discard your changes.
-
----
 
 ## 🧩 The Jail / Filter / Action Model
 
@@ -143,8 +136,6 @@ maxretry = 5
 
 **Set `ignoreip` before enabling anything else.** Replace the example subnet with only addresses you administer: every address in an ignored range bypasses these jails. A wrong or overly broad range can protect hostile hosts or leave your management access exposed to lockout.
 
----
-
 ## 🔒 Protecting SSH
 
 Enable the package-provided `sshd` jail and adjust only the policy values below. This minimal override deliberately inherits the installed package's filter, log backend, and log source; those defaults differ between distributions and package versions.
@@ -161,8 +152,6 @@ findtime = 600
 > **Distro-specific source:** Keep the package's `backend` and `logpath` values unless you have verified the host's logging setup. Authentication log locations and backends vary. If you choose the systemd journal backend, it reads journal entries and does not use `logpath`; a file-based backend needs an existing, readable file and a filter that matches its format. Do not combine a guessed file path with a journald backend.
 
 If you moved SSH to a non-standard port (a pattern used elsewhere in this repo's honeypot guides — see [Cowrie](../HoneyPot/cowrie.md) and [OpenCanary](../HoneyPot/opencanary.md)), update `port` to match.
-
----
 
 ## 🌐 Protecting Other Services
 
@@ -187,8 +176,6 @@ bantime = 3600
 ```
 
 Only enable jails for services actually running on the box — an enabled jail watching a log file that never gets written to is harmless but pointless.
-
----
 
 ## ✅ Validating & Operating
 
@@ -227,8 +214,6 @@ sudo fail2ban-client -d
 sudo fail2ban-regex /var/log/auth.log /etc/fail2ban/filter.d/sshd.conf
 ```
 
----
-
 ## 🩹 Common Gotchas
 
 | Symptom | Cause | Fix |
@@ -238,8 +223,6 @@ sudo fail2ban-regex /var/log/auth.log /etc/fail2ban/filter.d/sshd.conf
 | Edits to `jail.conf` disappear after a package update | `jail.conf` is the package-managed default, meant to be read-only | Always edit `jail.local` (or drop files in `jail.d/`) instead — never `jail.conf` directly |
 | Filter doesn't match despite obviously-failed log lines present | Log format differs slightly from what the bundled filter regex expects (common after a service version upgrade) | Use `fail2ban-regex` against the actual log file and filter to see exactly where the match fails |
 | An active ban seems to disappear after a restart | Fail2Ban stores state in SQLite by default and restores bans that are still active; the database and retention settings may be customized | Check the configured `dbfile`, `dbpurgeage`, jail `bantime`, service logs, and `fail2ban-client status <jail>`; expired records are not a permanent ban history |
-
----
 
 ## ⚠️ Security Notes
 
@@ -267,8 +250,6 @@ sudo fail2ban-regex /var/log/auth.log /etc/fail2ban/filter.d/sshd.conf
 ═══════════════════════════════════════════════════════════════
 ```
 
----
-
 ## 📚 Resources
 
 - **Fail2Ban upstream:** [github.com/fail2ban/fail2ban](https://github.com/fail2ban/fail2ban)
@@ -281,6 +262,7 @@ sudo fail2ban-regex /var/log/auth.log /etc/fail2ban/filter.d/sshd.conf
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [IDS&IPS/README.md](readme.md) - Sub-section index and platform comparison
 - [IDS&IPS/suricata+zeek.md](./suricata%2Bzeek.md) - Full network-level IDS/IPS for when log-based banning alone isn't enough
 - [Honeypots/opencanary.md](../HoneyPot/opencanary.md) - A honeypot's SSH-port-move pattern this guide's SSH jail should be updated to match

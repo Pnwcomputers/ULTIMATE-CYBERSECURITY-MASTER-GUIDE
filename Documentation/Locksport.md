@@ -1,45 +1,49 @@
-# Locksport
+# 🔓 Locksport
 
 > **Scope:** The art, sport, and science of lock picking - covering mechanical lock fundamentals, hands-on picking and impressioning techniques, tool selection, and competitive locksport. This section treats lock picking as a legitimate skill and sport, consistent with the laws and ethics of the locksport community.
 
 ## 🎯 Purpose
+
 Standalone reference on physical lock mechanics, picking/impressioning technique, and competitive locksport - the only file in this repo covering physical (non-cyber) security bypass in depth. Complements the Flipper Zero/hardware guides' brief NFC/RFID badge-cloning coverage but doesn't overlap with them: this is entirely about mechanical locks, not electronic access control.
 
 ## ⚙️ Function
+
 Three parts: foundational lock mechanics and legal landscape (Part I), hands-on picking/impressioning/safe-manipulation technique (Part II), and competitive locksport formats and strategy (Part III). Unlike the tool-focused Documentation files, this one is almost entirely technique and physics - there's no firmware, no CLI, no version drift to track.
 
 ## 🏆 Goal
+
 Understand how mechanical locks work well enough to evaluate their security, pick a pin-tumbler lock via single-pin-picking, and know the legal/ethical boundaries of practicing and competing in locksport.
 
 ## 📋 When To Use
+
 - Physical security assessments where lock/access-control mechanisms are in scope
 - Learning locksport as a hobby or preparing for competition
 - Reference for lock terminology and security-pin behavior when picking is part of a physical penetration test
 
----
-
 <a id="table-of-contents"></a>
 ## 📑 Table Of Contents
 
-- [Part I: Locksport Foundations](#part-i-locksport-foundations)
+- [Ethics & Legal Notice](#️-ethics--legal-notice)
+- [Part I: Locksport Foundations](#-part-i-locksport-foundations)
   - [Chapter 1: How Locks Work](#chapter-1-how-locks-work)
-  - [Chapter 2: What Makes a Lock Secure](#chapter-2-what-makes-a-lock-secure)
-  - [Chapter 3: Laws, Competitions, and Community](#chapter-3-laws-competitions-and-community)
-- [Part II: Hands-On Techniques](#part-ii-hands-on-techniques)
+  - [Chapter 2: What Makes A Lock Secure](#chapter-2-what-makes-a-lock-secure)
+  - [Chapter 3: Laws, Competitions & Community](#chapter-3-laws-competitions--community)
+- [Part II: Hands-On Techniques](#️-part-ii-hands-on-techniques)
   - [Chapter 4: Pin Tumbler Picking](#chapter-4-pin-tumbler-picking)
   - [Chapter 5: Lever Locks](#chapter-5-lever-locks)
-  - [Chapter 6: Impressioning and Key Crafting](#chapter-6-impressioning-and-key-crafting)
+  - [Chapter 6: Impressioning & Key Crafting](#chapter-6-impressioning--key-crafting)
   - [Chapter 7: Combination Safe Manipulation](#chapter-7-combination-safe-manipulation)
-  - [Chapter 8: Tools of the Trade](#chapter-8-tools-of-the-trade)
+  - [Chapter 8: Tools Of The Trade](#chapter-8-tools-of-the-trade)
   - [Chapter 9: Advanced Lock Types](#chapter-9-advanced-lock-types)
-- [Part III: Competition Insights](#part-iii-competition-insights)
-  - [Chapter 10: Competition Setup and Hosting](#chapter-10-competition-setup-and-hosting)
-  - [Chapter 11: Strategy, Nerves, and Lock Intel](#chapter-11-strategy-nerves-and-lock-intel)
+- [Part III: Competition Insights](#️-part-iii-competition-insights)
+  - [Chapter 10: Competition Setup & Hosting](#chapter-10-competition-setup--hosting)
+  - [Chapter 11: Strategy, Nerves & Lock Intel](#chapter-11-strategy-nerves--lock-intel)
   - [Chapter 12: Competition Formats](#chapter-12-competition-formats)
+- [Further Reading & Resources](#-further-reading--resources)
+- [See Also](#-see-also)
 
----
-
-## Ethics and Legal Notice
+<a id="ethics-and-legal-notice"></a>
+## ⚖️ Ethics & Legal Notice
 
 Lock picking is a legitimate skill practiced by locksmiths, security professionals, hobbyists, and competitive athletes worldwide. The locksport community operates under a clear ethical framework:
 
@@ -51,9 +55,8 @@ Lock picking is a legitimate skill practiced by locksmiths, security professiona
 
 **Legal context varies by jurisdiction** - see Chapter 3 for a detailed breakdown. In most US states and many countries, possession of lock picks is legal. Intent and context determine legality in ambiguous cases. When in doubt, consult local statute.
 
----
-
-## Part I: Locksport Foundations
+<a id="part-i-locksport-foundations"></a>
+## 🌐 Part I: Locksport Foundations
 
 ### Chapter 1: How Locks Work
 
@@ -161,7 +164,8 @@ See also: [Mechanical Movements](../CAD/OpenSCAD/07-mechanical-movements.md) has
 
 ---
 
-#### Maintenance and Practice Lock Care
+<a id="maintenance-and-practice-lock-care"></a>
+#### Maintenance & Practice Lock Care
 
 Keeping practice locks in good condition extends their life and improves feedback:
 
@@ -177,7 +181,7 @@ Keeping practice locks in good condition extends their life and improves feedbac
 
 ---
 
-### Chapter 2: What Makes a Lock Secure
+### Chapter 2: What Makes A Lock Secure
 
 Security is not binary. Locks exist on a spectrum defined by multiple factors. Understanding this spectrum lets you evaluate targets, select appropriate practice locks for skill building, and understand what the locksport ranking systems measure.
 
@@ -277,7 +281,8 @@ The lock lists change over time; check the current LockPickers United belt list 
 
 ---
 
-### Chapter 3: Laws, Competitions, and Community
+<a id="chapter-3-laws-competitions-and-community"></a>
+### Chapter 3: Laws, Competitions & Community
 
 #### Legal Landscape
 
@@ -327,13 +332,12 @@ Rules on purchasing, possessing, carrying, importing, and using lock tools vary 
 - Share techniques freely - locksport culture strongly favors open knowledge
 - Beginners are welcomed; the community is notably inclusive
 
----
-
-## Part II: Hands-On Techniques
+<a id="part-ii-hands-on-techniques"></a>
+## 🗂️ Part II: Hands-On Techniques
 
 ### Chapter 4: Pin Tumbler Picking
 
-#### The Physics of Single Pin Picking (SPP)
+#### The Physics Of Single Pin Picking (SPP)
 
 SPP exploits a universal manufacturing reality: due to tolerances, pin chambers in a lock plug are never all perfectly aligned with their driver pins simultaneously. When the plug is under light rotational tension, only **one** chamber is binding at any given moment - the rest are loose.
 
@@ -364,7 +368,8 @@ Chamber 5: loose
 | **Lifting speed** | Too fast = overset; too slow = lose the bind |
 | **Pick position** | Must engage the pin stack, not the keyway wall |
 
-#### Feedback and Tactile Vocabulary
+<a id="feedback-and-tactile-vocabulary"></a>
+#### Feedback & Tactile Vocabulary
 
 Experienced pickers describe picking feedback in consistent terms. Developing this vocabulary accelerates skill acquisition:
 
@@ -449,7 +454,8 @@ Warded locks provide almost no security against picking; they are primarily a ke
 
 ---
 
-### Chapter 6: Impressioning and Key Crafting
+<a id="chapter-6-impressioning-and-key-crafting"></a>
+### Chapter 6: Impressioning & Key Crafting
 
 #### Impressioning
 
@@ -486,7 +492,7 @@ Impressioning is the process of creating a working key from a blank by making re
 
 ---
 
-#### Key Crafting from a Blank
+#### Key Crafting From A Blank
 
 When the bitting of a key is known (from a code, a decoded depth-key reading, or a captured original key), you can cut a working key from a blank using files alone.
 
@@ -583,7 +589,7 @@ Once all three gate positions are identified, dial them in sequence using the st
 
 ---
 
-### Chapter 8: Tools of the Trade
+### Chapter 8: Tools Of The Trade
 
 #### Pick Sets
 
@@ -626,7 +632,8 @@ The **Sparrows Tension Packs** provide an excellent range. The **Peterson pry ba
 
 ---
 
-#### Files for Impressioning and Key Cutting
+<a id="files-for-impressioning-and-key-cutting"></a>
+#### Files For Impressioning & Key Cutting
 
 | File Type | Cut | Use |
 |-----------|-----|-----|
@@ -706,7 +713,8 @@ Multiple grooves cut into the driver pin. Each groove creates a potential false 
 
 ---
 
-#### Wards and Keyways
+<a id="wards-and-keyways"></a>
+#### Wards & Keyways
 
 Wards are fixed obstructions in the keyhole that restrict what can enter and where. They serve two purposes: key control (preventing wrong keys from entering) and pick resistance (limiting pick maneuverability).
 
@@ -754,13 +762,13 @@ Antique locks present unique challenges and rewards for locksport practitioners:
 - **Value:** Collectible antique locks can be devalued by damage. When in doubt, don't force it.
 - **Lubrication post-pick:** After manipulation, apply museum-quality oil (Renaissance Wax for external surfaces; light machine oil internally) to prevent future corrosion
 
----
+<a id="part-iii-competition-insights"></a>
+## 🗂️ Part III: Competition Insights
 
-## Part III: Competition Insights
+<a id="chapter-10-competition-setup-and-hosting"></a>
+### Chapter 10: Competition Setup & Hosting
 
-### Chapter 10: Competition Setup and Hosting
-
-#### Types of Locksport Competitions
+#### Types Of Locksport Competitions
 
 | Format | Description | Time Pressure |
 |--------|-------------|--------------|
@@ -833,7 +841,8 @@ Most competitions use a standard tool policy:
 
 ---
 
-### Chapter 11: Strategy, Nerves, and Lock Intel
+<a id="chapter-11-strategy-nerves-and-lock-intel"></a>
+### Chapter 11: Strategy, Nerves & Lock Intel
 
 #### Pre-Competition Lock Intel
 
@@ -903,7 +912,7 @@ Competition anxiety is real and affects even experienced pickers. Physiological 
 
 ---
 
-#### Physical Setup for Competition
+#### Physical Setup For Competition
 
 Often overlooked factors that affect performance:
 
@@ -983,9 +992,8 @@ Common at SAVTA's SAFETECH convention and some locksport championships.
 - Expert competitors may open a standard 3-wheel lock in 1–2 hours; beginners may not open within the time limit
 - Often allows scoping (post-drill borescope inspection) as an alternative for competitors who can't complete manipulation - scored separately
 
----
-
-## Further Reading and Resources
+<a id="further-reading-and-resources"></a>
+## 📚 Further Reading & Resources
 
 **Books:**
 - *Keys to the Kingdom* - Deviant Ollam (lockpicking for physical penetration testing)
@@ -1010,10 +1018,9 @@ Common at SAVTA's SAFETECH convention and some locksport championships.
 - Pinning kits and blanks: Multiplex, Hudson, Arrow (locksmith supply distributors)
 - Impressioning blanks: Ilco, Silca blank catalogs; key blank cross-reference at iLco.com
 
----
-
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Documentation section index: all guides and cheat sheets in this directory
 - [flipper_zero_guide.md](flipper_zero_guide.md) - Flipper Zero physical access features (RFID/NFC cloning, iButton) complement physical lock bypass skills
 - [bruce_firmware.md](bruce_firmware.md) - Bruce firmware includes 125 kHz RFID and 13.56 MHz NFC cloning (electronic complement to physical locksport)

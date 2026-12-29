@@ -1,18 +1,26 @@
-# Ubiquiti UniFi — Gateway and Device CLI Reference
+# ⌨️ Ubiquiti UniFi — Gateway & Device CLI Reference
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
 <!-- /networking-navigation -->
 
+**⚡ Jump to:** [Shell Quick Reference](#️-shell-quick-reference)
+
 [Library](README.md) · [Cross-vendor cheat sheet](cheat-sheet.md) · [Network automation](python-network-automation.md) · [Legal Notice](../../LEGAL.md)
+
+## 🎯 Purpose
+
+Give inspection commands and a safe approach to configuration changes for Ubiquiti UniFi gateways and devices.
 
 Reviewed 2026-12-11; documentation review, not device-tested. Scope: modern UniFi Cloud Gateways (including UCG-Max and Dream Machine families), adopted switches and access points. Legacy USG and EdgeRouter are different environments. A CloudKey is a management console, not a router.
 
-## Access and management model
+<a id="access-and-management-model"></a>
+## 🔑 Access & Management Model
 
 UniFi Network is the configuration authority. Prefer its Debug Console, device statistics, support files and official API. SSH is a privileged troubleshooting channel, not a stable configuration API. Console SSH credentials differ from adopted-device credentials; follow the official connection guide. Enable access only when needed, restrict to the management network and verify host keys. Do not assume root or a single default password on every device.
 
-## Shell quick reference
+<a id="shell-quick-reference"></a>
+## ⌨️ Shell Quick Reference
 
 These are common Linux utilities, not guaranteed UniFi commands. Availability varies by product, firmware and shell; use command -v to check. Run only on an approved device.
 
@@ -36,13 +44,15 @@ These are common Linux utilities, not guaranteed UniFi commands. Availability va
 
 Do not assume the kernel bridge, route or firewall view exposes all hardware-offloaded traffic or controller policy. For a Cloud Gateway, inspect the actual UniFi Network version, WAN status, VLAN assignments, client associations, firewall policy and VPN status in the application. A successful ping does not validate segmentation.
 
-## Configuration and backup
+<a id="configuration-and-backup"></a>
+## ♻️ Configuration & Backup
 
 Make persistent changes in UniFi Network or through a documented API operation supported by that installed version. Avoid direct iptables/nftables edits, database edits, unofficial package installs and legacy config.gateway.json recipes on modern gateways. Controller provisioning can overwrite shell edits. Use a System Config Backup for supported consoles and a Network backup as appropriate for standalone Network deployments; verify the restore procedure and maintain local access.
 
 Lab: record an unused port's name and profile, change only its description in the application, verify provisioning, and restore the original value. For a VLAN exercise, use a spare switch and test clients; document tagged/untagged membership and allowed inter-zone flows.
 
-## Automation
+<a id="automation"></a>
+## 🤖 Automation
 
 Official Network API documentation is available in Network > Integrations on supported versions. Site Manager API is separate. Use a restricted key if the installed API supports appropriate scope, TLS validation and documented endpoints; never assume unofficial controller endpoints are supported. For inventory, select documented read operations only.
 
@@ -55,6 +65,13 @@ Official Network API documentation is available in Network > Integrations on sup
 - [Backups and migration](https://help.ui.com/hc/en-us/articles/360008976393-Backups-and-Migration-in-UniFi)
 - [SSH keys](https://help.ui.com/hc/en-us/articles/235247068-Adding-SSH-Keys-to-UniFi-Devices)
 - [EdgeOS is a separate platform](edgeos.md)
+
+## 📎 See Also
+
+- [Network Device CLI — Cross-Vendor Field Cheat Sheet](cheat-sheet.md)
+- [Python Network Automation — Multivendor Operations](python-network-automation.md)
+- [Ubiquiti EdgeRouter — EdgeOS CLI Reference](edgeos.md)
+- [TP-Link Omada CLI](tp-link-omada.md)
 
 ---
 

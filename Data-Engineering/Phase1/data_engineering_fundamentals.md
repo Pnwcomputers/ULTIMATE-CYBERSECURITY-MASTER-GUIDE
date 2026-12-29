@@ -1,7 +1,5 @@
 # 🧱 Data Engineering Fundamentals
 
-**Section index:** [Phase 1: Data Engineering Foundations](README.md)
-
 <div align="center">
 
 **Lifecycle, requirements, latency decisions, and source-to-destination design**
@@ -17,9 +15,11 @@
 
 </div>
 
----
-
 _Last reviewed: 2026-09-11. Local lab verified on the versions listed in the [Verification Record](#verification-record); adapt before using in your own environment._
+
+**⚡ Jump to:** [Quick Links & Related Guides](#-quick-links--related-guides)
+
+**Section index:** [Phase 1: Data Engineering Foundations](README.md)
 
 ## 🎯 Purpose
 
@@ -41,6 +41,26 @@ Enable a practitioner to describe, for any pipeline they build or inherit: where
 - Explaining to a stakeholder why a request implies batch, micro-batch, or streaming work.
 - Preparing for the [SQL & Data Modeling](./sql_data_modeling.md) and [ETL & ELT Pipeline Design](./etl_elt_pipeline_design.md) guides.
 
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
+
+- [Audience & Prerequisites](#-audience--prerequisites)
+- [1. What Data Engineering Actually Delivers](#-1-what-data-engineering-actually-delivers)
+- [2. Core Terminology](#-2-core-terminology)
+- [3. The Data Lifecycle](#️-3-the-data-lifecycle)
+- [4. Requirements Before Code](#-4-requirements-before-code)
+- [5. Batch, Micro-Batch & Streaming](#️-5-batch-micro-batch--streaming)
+- [6. Source-to-Destination Design](#-6-source-to-destination-design)
+- [7. Lab: File-to-Database Pipeline](#-7-lab-file-to-database-pipeline)
+- [8. Failure Drills](#-8-failure-drills)
+- [9. Self-Check](#-9-self-check)
+- [Verification Record](#-verification-record)
+- [Contributing](#-contributing)
+- [Resources](#-resources)
+- [Quick Links & Related Guides](#-quick-links--related-guides)
+- [Guide Details](#-guide-details)
+- [See Also](#-see-also)
+
 ## 🧰 Audience & Prerequisites
 
 **Audience:** IT practitioners, security engineers, and analysts moving into data engineering work.
@@ -50,31 +70,7 @@ Enable a practitioner to describe, for any pipeline they build or inherit: where
 > [!NOTE]
 > Every command in this guide runs locally against synthetic data. Nothing here contacts a network service, and no example requires elevated privileges.
 
----
-
-<a id="table-of-contents"></a>
-
-## 📑 Table Of Contents
-
-- [🧭 1. What Data Engineering Actually Delivers](#1-what-data-engineering-actually-delivers)
-- [🔤 2. Core Terminology](#2-core-terminology)
-- [♻️ 3. The Data Lifecycle](#3-the-data-lifecycle)
-- [📝 4. Requirements Before Code](#4-requirements-before-code)
-- [⏱️ 5. Batch, Micro-Batch, and Streaming](#5-batch-micro-batch-and-streaming)
-- [🔗 6. Source-to-Destination Design](#6-source-to-destination-design)
-- [🧪 7. Lab: File-to-Database Pipeline](#7-lab-file-to-database-pipeline)
-- [💥 8. Failure Drills](#8-failure-drills)
-- [🎓 9. Self-Check](#9-self-check)
-- [✅ Verification Record](#verification-record)
-- [🤝 Contributing](#contributing)
-- [📚 Resources](#resources)
-- [🔗 Quick Links & Related Guides](#see-also)
-- [📊 Guide Details](#guide-details)
-
----
-
 <a id="1-what-data-engineering-actually-delivers"></a>
-
 ## 🧭 1. What Data Engineering Actually Delivers
 
 A pipeline is not judged by how much data it moves. It is judged by whether a consumer can trust what arrives. Four promises define the work:
@@ -91,7 +87,7 @@ Notice that each failure mode produces a *successful-looking job*. Most of the e
 > [!TIP]
 > When reviewing any pipeline — yours or one you inherited — ask which of the four promises it can currently prove with a query, and which it only asserts in a README.
 
-### 📘 Where this sits next to related disciplines
+### 📘 Where This Sits Next To Related Disciplines
 
 | Discipline | Owns | Boundary |
 | --- | --- | --- |
@@ -100,10 +96,7 @@ Notice that each failure mode produces a *successful-looking job*. Most of the e
 | **Detection engineering** | Which telemetry patterns warrant investigation | Consumes structured events; see [Incident Response](../../IncidentResponse/README.md) |
 | **Platform / infrastructure** | The servers, containers, and networks underneath | Deploys the pipeline; does not define its schema |
 
----
-
 <a id="2-core-terminology"></a>
-
 ## 🔤 2. Core Terminology
 
 These terms recur in every other guide in this section. Definitions here are operational rather than academic.
@@ -135,10 +128,7 @@ These terms recur in every other guide in this section. Definitions here are ope
 
 Acronyms used across this section are defined on first use and collected in the repository [glossary](../../GLOSSARY.md).
 
----
-
 <a id="3-the-data-lifecycle"></a>
-
 ## ♻️ 3. The Data Lifecycle
 
 Every pipeline, regardless of scale, passes through the same seven stages. Small pipelines collapse several stages into one script; large ones assign each to a separate service. The stages do not disappear — they only become less visible.
@@ -153,7 +143,7 @@ Every pipeline, regardless of scale, passes through the same seven stages. Small
 | **6. Serving** | Consumers query or subscribe | Reading half-written state | Atomic publication, documented freshness |
 | **7. Retention** | Data is archived or deleted | Unbounded growth, policy breach | Documented retention rules |
 
-### 📘 Retain the raw layer
+### 📘 Retain The Raw Layer
 
 A recurring beginner mistake is transforming during ingestion and keeping only the result. When the transformation is later found to be wrong, the original is gone and the error is permanent.
 
@@ -169,10 +159,7 @@ data/
 > [!CAUTION]
 > Raw retention is a data-protection decision as well as an engineering one. Raw security logs and customer exports frequently contain sensitive fields. Define access boundaries and a deletion schedule for the raw layer at the same time you create it, and never commit it to Git.
 
----
-
 <a id="4-requirements-before-code"></a>
-
 ## 📝 4. Requirements Before Code
 
 Most pipeline rework traces back to a question that was never asked. The following template takes fifteen minutes and prevents the majority of it. Fill it in before opening an editor.
@@ -209,17 +196,15 @@ Most pipeline rework traces back to a question that was never asked. The followi
 - Sensitivity:          <classification; fields needing masking>
 ```
 
-### 📘 The two questions that change the architecture
+### 📘 The Two Questions That Change The Architecture
 
 **"What is the acceptable delay?"** This single answer determines batch versus streaming more than data volume does. A daily report tolerating 24 hours does not justify a broker.
 
 **"What happens if this runs twice?"** If the honest answer is *"we get duplicates"*, the design is not finished. Idempotence is cheaper to build in at the start than to retrofit after a duplicated month of data.
 
----
-
 <a id="5-batch-micro-batch-and-streaming"></a>
-
-## ⏱️ 5. Batch, Micro-Batch, and Streaming
+<a id="️-5-batch-micro-batch-and-streaming"></a>
+## ⏱️ 5. Batch, Micro-Batch & Streaming
 
 ![The same event arrivals are handled as one large batch, three small batches, or one arrival at a time.](../../assets/diagrams/data-processing-cadence-timeline.svg)
 
@@ -234,7 +219,7 @@ Most pipeline rework traces back to a question that was never asked. The followi
 | **Operational cost** | Lowest | Moderate | Highest |
 | **Typical use** | Reports, exports, reconciliation | Dashboards, near-real-time metrics | Alerting, fraud, live detection |
 
-### 📘 Choosing honestly
+### 📘 Choosing Honestly
 
 Start with batch. Move up only when a specific consumer requirement — not a preference — cannot be met.
 
@@ -255,7 +240,7 @@ Start with batch. Move up only when a specific consumer requirement — not a pr
 > [!WARNING]
 > Streaming does not remove batch work; it adds to it. Streamed data still requires periodic reconciliation, backfills after logic changes, and historical reprocessing. Teams that adopt streaming without keeping a batch correction path end up unable to fix past data.
 
-### 📘 The sizing question people skip
+### 📘 The Sizing Question People Skip
 
 Estimate before you architect:
 
@@ -268,15 +253,12 @@ peak_multiplier  ×  average records/second    =  design target
 
 A source producing 5 million records per day averages roughly 58 records per second. With a peak multiplier of 10, the design target is under 600 per second — a load a single well-written process and an indexed database handle comfortably. Many distributed architectures are built for volumes that were never calculated.
 
----
-
 <a id="6-source-to-destination-design"></a>
-
 ## 🔗 6. Source-to-Destination Design
 
 With requirements written, design the path in five decisions.
 
-### 📘 Decision 1: How is new data identified?
+### 📘 Decision 1: How Is New Data Identified?
 
 | Source capability | Extraction strategy | Watermark stored |
 | --- | --- | --- |
@@ -289,7 +271,7 @@ With requirements written, design the path in five decisions.
 > [!TIP]
 > When using an `updated_at` watermark, re-read a small overlap window (for example, the last 5 minutes) on each run. Clock skew and transactions committing after their timestamp was assigned are common causes of permanently skipped records. The overlap is only safe because writes are idempotent — which is Decision 3.
 
-### 📘 Decision 2: What identifies a record?
+### 📘 Decision 2: What Identifies A Record?
 
 Choose the field combination that makes a record unique *in the real world*, then derive a stable event identifier from it. A deterministic hash makes duplicate detection possible even across systems that never coordinate:
 
@@ -304,7 +286,7 @@ def event_id(*parts: str) -> str:
 
 The separator matters. Concatenating `"ab" + "c"` and `"a" + "bc"` without one produces the same hash for different records. The unit separator (`\x1f`) is used because it does not appear in ordinary field values.
 
-### 📘 Decision 3: How are writes made repeatable?
+### 📘 Decision 3: How Are Writes Made Repeatable?
 
 | Write mode | Mechanism | Use when |
 | --- | --- | --- |
@@ -315,7 +297,7 @@ The separator matters. Concatenating `"ab" + "c"` and `"a" + "bc"` without one p
 
 All four are compatible with reruns. Plain `INSERT` without a key constraint is not.
 
-### 📘 Decision 4: What happens to bad records?
+### 📘 Decision 4: What Happens To Bad Records?
 
 Three options, chosen per-pipeline and written into the contract:
 
@@ -325,7 +307,7 @@ Three options, chosen per-pipeline and written into the contract:
 
 Silent dropping is never one of the options.
 
-### 📘 Decision 5: How is success proven?
+### 📘 Decision 5: How Is Success Proven?
 
 Define, before building, the query that demonstrates the run worked:
 
@@ -335,15 +317,13 @@ Define, before building, the query that demonstrates the run worked:
 
 If no such query exists, the pipeline has no definition of success — only an absence of exceptions.
 
----
-
 <a id="7-lab-file-to-database-pipeline"></a>
-
 ## 🧪 7. Lab: File-to-Database Pipeline
 
 This lab implements every decision above in a complete, runnable pipeline: synthetic CSV assets are validated, quarantined on failure, upserted idempotently into SQLite, and reconciled with a run log. It uses only the standard library.
 
-### 🧪 Step 1: Create the working directory and synthetic source
+<a id="-step-1-create-the-working-directory-and-synthetic-source"></a>
+### 🧪 Step 1: Create The Working Directory & Synthetic Source
 
 ```bash
 mkdir -p ~/de-lab/data/raw ~/de-lab/data/quarantine ~/de-lab/data/warehouse
@@ -394,7 +374,7 @@ wrote data/raw/2026-09-11/assets_export.csv (7 data rows)
 
 Seven rows containing four distinct problems: one exact duplicate, one missing required field, one unparseable timestamp, and one missing natural key. A pipeline that reports "7 rows loaded" has failed.
 
-### 🧪 Step 2: The loader
+### 🧪 Step 2: The Loader
 
 Create `load_assets.py`:
 
@@ -578,7 +558,7 @@ if __name__ == "__main__":
     sys.exit(load(target))
 ```
 
-### 🧪 Step 3: Run it
+### 🧪 Step 3: Run It
 
 ```bash
 python3 load_assets.py
@@ -595,7 +575,7 @@ Expected output (timestamps will differ):
 
 Read the counts carefully. Seven rows produced **three** stored assets, not seven. The duplicate `SN-1002` was accepted as a valid record and then converged onto the existing row through the upsert — it shows as `updated=1`, not as a second asset.
 
-### 🧪 Step 4: Verify with queries
+### 🧪 Step 4: Verify With Queries
 
 ```bash
 sqlite3 data/warehouse/assets.db \
@@ -619,7 +599,7 @@ Inspect what was rejected — the quarantine file preserves the original row and
 python3 -c "import json,sys; [print(json.loads(l)['reason'], '|', json.loads(l)['raw']) for l in open('data/quarantine/2026-09-11/rejects.jsonl')]"
 ```
 
-### 🧪 Step 5: Prove idempotence
+### 🧪 Step 5: Prove Idempotence
 
 ```bash
 python3 load_assets.py
@@ -640,10 +620,7 @@ An accepted row passed validation. An older observation can be accepted and skip
 
 > The quarantine file appends on every run, so a rerun duplicates reject entries. That is intentional here — it keeps a full audit of what each run saw. In production, either include the run identifier in the quarantine filename or add the same event-identifier deduplication used for accepted records.
 
----
-
 <a id="8-failure-drills"></a>
-
 ## 💥 8. Failure Drills
 
 A pipeline is only understood once its failures have been observed deliberately. Run each drill and record what the system actually did.
@@ -660,10 +637,7 @@ A pipeline is only understood once its failures have been observed deliberately.
 > [!TIP]
 > Record drill outcomes in the pipeline's requirements document. A drill that was performed once and written down is worth more than a monitoring dashboard nobody has tested.
 
----
-
 <a id="9-self-check"></a>
-
 ## 🎓 9. Self-Check
 
 Answer in your own words. If an answer requires reading the code, the concept is not yet internalized.
@@ -677,7 +651,7 @@ Answer in your own words. If an answer requires reading the code, the concept is
 7. A stakeholder requests "real-time" data for a report reviewed each Monday. What do you ask next?
 8. The pipeline stored three assets from seven input rows. Explain each of the four rows that did not become a new asset.
 
-### 📘 Suggested next steps
+### 📘 Suggested Next Steps
 
 | Goal | Guide |
 | --- | --- |
@@ -687,10 +661,7 @@ Answer in your own words. If an answer requires reading the code, the concept is
 | Formalize validation and schema change rules | [Data Quality & Schema Contracts](./data_quality_schema_contracts.md) |
 | Apply all of it to security telemetry | [Secure Data Pipelines](../data_pipelines.md) |
 
----
-
 <a id="verification-record"></a>
-
 ## ✅ Verification Record
 
 | Area | Verification performed | Limitation |
@@ -706,10 +677,7 @@ Answer in your own words. If an answer requires reading the code, the concept is
 
 Local checks used Python 3.12.3 and SQLite 3.45.1 on Ubuntu. These identify the verification environment and are not a recommendation to pin to those versions. Revalidate on the releases you deploy.
 
----
-
 <a id="contributing"></a>
-
 ## 🤝 Contributing
 
 **Submission Guidelines:**
@@ -721,10 +689,7 @@ Local checks used Python 3.12.3 and SQLite 3.45.1 on Ubuntu. These identify the 
 5. Keep the distinction between runnable labs and configuration templates explicit.
 6. Update the [section index](../README.md) and [master index](../../README.md) when adding a guide.
 
----
-
 <a id="resources"></a>
-
 ## 📚 Resources
 
 | Area | Official References |
@@ -734,10 +699,7 @@ Local checks used Python 3.12.3 and SQLite 3.45.1 on Ubuntu. These identify the 
 | 🕐 Timestamps | [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339) · [datetime.fromisoformat](https://docs.python.org/3/library/datetime.html#datetime.datetime.fromisoformat) |
 | 📄 Formats | [JSON Lines](https://jsonlines.org/) · [RFC 4180 CSV](https://www.rfc-editor.org/rfc/rfc4180) |
 
----
-
 <a id="see-also"></a>
-
 ## 🔗 Quick Links & Related Guides
 
 - [🗄️ Data Engineering Section Index](../README.md)
@@ -749,10 +711,7 @@ Local checks used Python 3.12.3 and SQLite 3.45.1 on Ubuntu. These identify the 
 - [📖 Repository Glossary](../../GLOSSARY.md)
 - [📏 Repository Style Guide](../../STYLE_GUIDE.md)
 
----
-
 <a id="guide-details"></a>
-
 ## 📊 Guide Details
 
 | Item | Details |
@@ -781,6 +740,14 @@ Local checks used Python 3.12.3 and SQLite 3.45.1 on Ubuntu. These identify the 
 ⭐ **Star the repository if you find it useful!** ⭐
 
 </div>
+
+## 📎 See Also
+
+- [SQL & Data Modeling](sql_data_modeling.md)
+- [ETL & ELT Pipeline Design](etl_elt_pipeline_design.md)
+- [Secure Data Pipelines & Security Automation](../data_pipelines.md)
+- [Streaming & Change Data Capture](../Phase2/streaming_cdc.md)
+- [Python For Data Processing](python_data_processing.md)
 
 ---
 

@@ -1,14 +1,21 @@
-# Cisco IOS XR — Router CLI
+# ⌨️ Cisco IOS XR — Router CLI
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
 <!-- /networking-navigation -->
 
+**⚡ Jump to:** [Inspection Cheat Sheet](#️-inspection-cheat-sheet)
+
 [Library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Python automation](python-network-automation.md) · [Legal notice](../../LEGAL.md)
+
+## 🎯 Purpose
+
+Give inspection commands and a safe approach to configuration changes for Cisco IOS XR routers.
 
 Scope: IOS XR on supported router families; not IOS or IOS XE. Documentation-based reference, reviewed 2026-12-11; not executed on devices. Confirm installed version, model, role and privilege before using commands. Examples assume approved lab or administered systems.
 
-## Inspection cheat sheet
+<a id="inspection-cheat-sheet"></a>
+## ⌨️ Inspection Cheat Sheet
 
 | Command | Purpose |
 |---|---|
@@ -25,7 +32,8 @@ Scope: IOS XR on supported router families; not IOS or IOS XE. Documentation-bas
 | `show configuration commit list` | Commit history |
 | `show logging` | Logs |
 
-## Transaction model
+<a id="transaction-model"></a>
+## 🤖 Transaction Model
 
 IOS XR uses a target/candidate configuration. Enter configure to stage edits and inspect show configuration before commit. A successful normal commit activates the configuration; do not use IOS XE's copy running-config startup-config as the normal persistence procedure. Supported confirmed commits provide timed recovery; check release-specific syntax, units and confirmation procedure. Rollback commands operate on commit history and can affect other changes.
 

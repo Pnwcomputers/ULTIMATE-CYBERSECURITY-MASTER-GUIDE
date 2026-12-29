@@ -1,6 +1,8 @@
-# Proxy Types, DNS Leaks and Froxy Research Reference
+# 🌐 Proxy Types, DNS Leaks & Froxy Research Reference
 
 _Last reviewed: 2026-11-18 (official project docs and protocol references checked; no third-party proxy was tested)_
+
+**⚡ Jump to:** [Read-Only Test Commands For A Trusted Local Proxy](#-read-only-test-commands-for-a-trusted-local-proxy) · [Validation & Leak-Prevention Checklist](#-validation--leak-prevention-checklist)
 
 > [!CAUTION]
 > **Authorized use only.** This reference is for owned lab environments,
@@ -15,7 +17,12 @@ _Last reviewed: 2026-11-18 (official project docs and protocol references checke
 [VPN guide](../Documentation/VPN.md) ·
 [Tor guide](../Documentation/TOR.md).
 
-## What Froxy actually does
+## 🎯 Purpose
+
+Compare proxy types, explain DNS leaks, and review what the Froxy project does.
+
+<a id="what-froxy-actually-does"></a>
+## 🕶️ What Froxy Actually Does
 
 [Froxy](https://github.com/matheusfelipeog/froxy) is an MIT-licensed Python
 package for retrieving/filtering listings of **free public proxies**. Its
@@ -38,7 +45,8 @@ synthetic requests to hosts you control. This repository does not endorse
 Froxy for source protection, engagement infrastructure, credentials or
 production scraping.
 
-## Compare the layers
+<a id="compare-the-layers"></a>
+## 🔀 Compare The Layers
 
 | Layer | What it may do | Critical limitation / correct use |
 | --- | --- | --- |
@@ -57,7 +65,8 @@ production scraping.
 of arbitrary free proxies can **increase**, not reduce, the number of
 untrusted parties who can observe traffic.
 
-## Proxy choice for PNWC workflows
+<a id="proxy-choice-for-pnwc-workflows"></a>
+## 🌐 Proxy Choice For PNWC Workflows
 
 - **Client-authorized active assessment:** use a fixed, agreed egress
   (such as an allowlisted VPS / VPN gateway) with an audit trail. Do not
@@ -72,7 +81,8 @@ untrusted parties who can observe traffic.
 - **Safe network lab:** local HTTP proxy for app behavior testing, or a
   trusted SSH SOCKS proxy to an **owned** host. Keep all test data synthetic.
 
-## Read-only test commands for a trusted local proxy
+<a id="read-only-test-commands-for-a-trusted-local-proxy"></a>
+## 🧪 Read-Only Test Commands For A Trusted Local Proxy
 
 These examples **do not discover or select public proxies**. Replace
 `approved-gateway.example` with an SSH server you operate. The SSH
@@ -107,7 +117,8 @@ TLS verification to force a proxy to work. Note that environment proxy
 variables, `NO_PROXY` rules and application-specific behavior can override
 your intended network path.
 
-## Froxy interface: documentation-only illustration
+<a id="froxy-interface-documentation-only-illustration"></a>
+## 📝 Froxy Interface: Documentation-Only Illustration
 
 The upstream project documents a public-list discovery interface:
 
@@ -132,7 +143,8 @@ control. Froxy's PyPI package and source may have changed since its README
 examples; examine dependencies, provenance and installed API before use.
 No package or proxy has been installed or configured in this repo.
 
-## Validation and leak-prevention checklist
+<a id="validation-and-leak-prevention-checklist"></a>
+## ✅ Validation & Leak-Prevention Checklist
 
 - Confirm the proxy belongs to a trusted party, its protocol, egress IP,
   credentials, logging and retention agreement.

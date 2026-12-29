@@ -1,9 +1,18 @@
-# CLI Field Cheat Sheet: Devhints-Informed Quick Reference
+# ⌨️ CLI Field Cheat Sheet: Devhints-Informed Quick Reference
+
+**⚡ Jump to:** [9. Screen, tmux & Scheduled-Job Troubleshooting](#-9-screen-tmux--scheduled-job-troubleshooting)
+
+> [!IMPORTANT]
+> Examples are written for this guide, not copied from Devhints. They are illustrative
+> and have **not** been executed across every distribution or tool version. Review
+> commands before running them; limit collection to systems and data you are
+> authorized to access. Replace example paths and hostnames, and protect sensitive
+> command output. Do not disable TLS verification or execute unreviewed remote
+> shell scripts.
 
 **Network device commands:** [OpenWrt, MikroTik and Cisco CLI reference library](./Network-CLI/README.md).
 
 **Development reference:** [CLI & Development Environments](../Programming/development-environment.md).
-
 
 **Section index:** [Technical Documentation](README.md)
 
@@ -17,15 +26,26 @@ authorized IT administration, security assessments and incident-response labs.
 [Container security](../ContainerSecurity/README.md) ·
 [Repository home](../README.md)
 
-> [!IMPORTANT]
-> Examples are written for this guide, not copied from Devhints. They are illustrative
-> and have **not** been executed across every distribution or tool version. Review
-> commands before running them; limit collection to systems and data you are
-> authorized to access. Replace example paths and hostnames, and protect sensitive
-> command output. Do not disable TLS verification or execute unreviewed remote
-> shell scripts.
+## 🎯 Purpose
 
-## 1. Shell and Bash safety checks
+Give quick, checked commands for shell work, file search, network diagnosis and transfers.
+
+## 📑 Table Of Contents
+
+- [1. Shell & Bash Safety Checks](#️-1-shell--bash-safety-checks)
+- [2. File Discovery & Log Triage](#-2-file-discovery--log-triage)
+- [3. HTTP & TLS Diagnostics With curl](#-3-http--tls-diagnostics-with-curl)
+- [4. Hosts, Sockets & Routing](#-4-hosts-sockets--routing)
+- [5. File Transfer & Backup Verification](#-5-file-transfer--backup-verification)
+- [6. GnuPG Keys, Encryption & Signature Verification](#-6-gnupg-keys-encryption--signature-verification)
+- [7. Git Change Review & Provenance](#-7-git-change-review--provenance)
+- [8. Docker & Compose Inspection](#️-8-docker--compose-inspection)
+- [9. Screen, tmux & Scheduled-Job Troubleshooting](#-9-screen-tmux--scheduled-job-troubleshooting)
+- [10. Next References & Maintenance](#️-10-next-references--maintenance)
+- [See Also](#-see-also)
+
+<a id="1-shell-and-bash-safety-checks"></a>
+## ⚠️ 1. Shell & Bash Safety Checks
 
 ```bash
 bash -n script.sh                    # Syntax check; does not execute the script
@@ -67,7 +87,8 @@ Source pointers:
 [Devhints Bash](https://devhints.io/bash) ·
 [GNU Bash manual](https://www.gnu.org/software/bash/manual/).
 
-## 2. File discovery and log triage
+<a id="2-file-discovery-and-log-triage"></a>
+## 🚨 2. File Discovery & Log Triage
 
 ```bash
 find /var/log -type f -name '*.log' -print
@@ -91,7 +112,8 @@ Source pointers:
 [Devhints grep](https://devhints.io/grep) ·
 [GNU findutils](https://www.gnu.org/software/findutils/manual/).
 
-## 3. HTTP and TLS diagnostics with curl
+<a id="3-http-and-tls-diagnostics-with-curl"></a>
+## 🩹 3. HTTP & TLS Diagnostics With curl
 
 Use a test domain, a service you operate, or an explicitly authorized target.
 
@@ -116,7 +138,8 @@ Source pointers:
 [curl documentation](https://curl.se/docs/manpage.html) ·
 [OpenSSL s_client](https://docs.openssl.org/master/man1/openssl-s_client/).
 
-## 4. Hosts, sockets and routing
+<a id="4-hosts-sockets-and-routing"></a>
+## 🌐 4. Hosts, Sockets & Routing
 
 ```bash
 ip -br address                       # Short interface/address listing
@@ -134,7 +157,8 @@ process is secure. For packet filters and investigation, use the
 [Wireshark field reference](wireshark-cheatsheet.md); for service conventions,
 see [ports and regex](references.md).
 
-## 5. File transfer and backup verification
+<a id="5-file-transfer-and-backup-verification"></a>
+## ✅ 5. File Transfer & Backup Verification
 
 ```bash
 rsync -aHvn --stats ./evidence/ ./staging/       # Dry run first
@@ -159,7 +183,8 @@ Source pointers:
 [Devhints scp](https://devhints.io/scp) ·
 [rsync manual](https://download.samba.org/pub/rsync/rsync.1).
 
-## 6. GnuPG keys, encryption and signature verification
+<a id="6-gnupg-keys-encryption-and-signature-verification"></a>
+## ✅ 6. GnuPG Keys, Encryption & Signature Verification
 
 ```bash
 gpg --list-keys --keyid-format LONG
@@ -184,7 +209,8 @@ Source pointers:
 [Devhints GnuPG](https://devhints.io/gnupg) ·
 [GnuPG manual](https://gnupg.org/documentation/manuals/gnupg/).
 
-## 7. Git change review and provenance
+<a id="7-git-change-review-and-provenance"></a>
+## 🧾 7. Git Change Review & Provenance
 
 ```bash
 git status --short
@@ -209,7 +235,8 @@ Source pointers:
 [Devhints Git branches](https://devhints.io/git-branch) ·
 [Git reference](https://git-scm.com/docs).
 
-## 8. Docker and Compose inspection
+<a id="8-docker-and-compose-inspection"></a>
+## ☁️ 8. Docker & Compose Inspection
 
 These are **inspection-first** commands. Docker daemon access is effectively
 privileged on many hosts; inspect only systems you manage or may assess.
@@ -238,7 +265,8 @@ Source pointers:
 [Devhints Compose](https://devhints.io/docker-compose) ·
 [Docker CLI reference](https://docs.docker.com/reference/cli/docker/).
 
-## 9. Screen, tmux and scheduled-job troubleshooting
+<a id="9-screen-tmux-and-scheduled-job-troubleshooting"></a>
+## 🩹 9. Screen, tmux & Scheduled-Job Troubleshooting
 
 ```bash
 screen -ls
@@ -261,7 +289,8 @@ Source pointers:
 [Devhints tmux](https://devhints.io/tmux) ·
 [Devhints cron](https://devhints.io/cron).
 
-## 10. Next references and maintenance
+<a id="10-next-references-and-maintenance"></a>
+## 🛠️ 10. Next References & Maintenance
 
 - [Bash scripting](../Scripts/Bash/bash_scripting_cheat-sheet.md) for program structure,
   trap handling and reusable scripts.
@@ -282,6 +311,14 @@ metadata when checked; this page is **not a mirror, transcription or bulk import
 of upstream cheat sheets. Commands represent common CLI syntax, not an
 endorsement that every example fits every platform. Check upstream/official
 docs when the installed version differs.
+
+## 📎 See Also
+
+- [CLI & Reproducible Development Environments](../Programming/development-environment.md)
+- [Linux Command Cheat Sheet & Reference _(Debian Based)_](LinuxCheatSheet.md)
+- [Bash Scripting Cheat Sheet](../Scripts/Bash/bash_scripting_cheat-sheet.md)
+- [Wireshark Field Cheat Sheet](wireshark-cheatsheet.md)
+- [Security & Networking Reference Guide](references.md)
 
 ---
 

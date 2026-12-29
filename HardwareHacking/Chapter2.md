@@ -1,16 +1,19 @@
-
-# Chapter 2: Electrical Fundamentals
+# 🔋 Chapter 2: Electrical Fundamentals
 
 ## 🎯 Purpose
+
 Reference for the electrical concepts underlying hardware hacking - covering voltage/current/power, digital logic levels, bus protocols (UART, SPI, I2C, JTAG), oscilloscope/logic-analyzer measurement, and signal integrity issues that affect hardware security work.
 
 ## ⚙️ Function
+
 Covers: V/I/R/P relationships, digital logic levels (CMOS vs TTL, 1.8/3.3/5V), Ohm's law for shunt measurement, UART framing, SPI modes, I2C addressing, JTAG TAP state machine, oscilloscope setup, logic analyzer configuration, and practical probe tips for hardware analysis.
 
 ## 🏆 Goal
+
 Provide the minimum electrical knowledge needed to safely connect to, measure, and communicate with an embedded target without damaging it or the test equipment.
 
 ## 📋 When To Use
+
 - Before connecting any hardware tool (Bus Pirate, logic analyzer, oscilloscope) to an unknown target
 - Reference during fault injection or power analysis setup (shunt calculation, probe loading)
 - When interpreting logic analyzer captures and troubleshooting protocol issues
@@ -19,7 +22,8 @@ Provide the minimum electrical knowledge needed to safely connect to, measure, a
 
 ---
 
-### Voltage, Current, and Power
+<a id="voltage-current-and-power"></a>
+### Voltage, Current & Power
 
 Understanding the relationships between electrical quantities is foundational for measurement, probing, and side-channel work.
 
@@ -45,7 +49,8 @@ P = V²/R         (power across a resistor)
 
 ---
 
-### Logic Levels and Signaling
+<a id="logic-levels-and-signaling"></a>
+### Logic Levels & Signaling
 
 A logic-level mismatch can produce invalid captures; a voltage beyond an input's absolute-maximum rating can damage hardware. Check the target and instrument specifications before connecting or driving a signal.
 
@@ -202,7 +207,7 @@ openocd -f interface/cmsis-dap.cfg -f target/nrf52.cfg
 
 ### Measurement Equipment
 
-#### Oscilloscope Selection for Hardware Hacking
+#### Oscilloscope Selection For Hardware Hacking
 
 Choose a scope for the signal and measurement question, including the probe or differential front end. Clock rate by itself does not determine the required bandwidth or sample rate.
 
@@ -223,9 +228,7 @@ Choose a scope for the signal and measurement question, including the probe or d
 
 *The figure shows the measurement relationship, not a fixed resistor value or tested circuit. Use the target and instrument documentation to select a safe topology and operating limits.*
 
-
-
-#### Shunt Resistors for Power Measurement
+#### Shunt Resistors For Power Measurement
 
 Place the shunt **in series** with the target supply and measure the voltage across it with an instrument/probe configuration suitable for the common-mode voltage and bandwidth. Estimate current using Ohm's law:
 
@@ -266,10 +269,9 @@ Signal integrity problems can cause misleading captures, missed transitions, and
 - **Decoupling and power analysis:** Keep the target's decoupling capacitors in place unless the exact measurement design and target documentation call for a change. In a shunt-based power measurement, capacitors on the measured side of the shunt can divert fast current transients around the measurement resistor. Some purpose-built side-channel targets therefore specify which capacitors to omit or remove; this is a topology-specific modification, not a general rule. For example, [NewAE's CW305 documentation](https://rtfm.newae.com/Targets/CW305%20Artix%20FPGA/) identifies optional capacitors on a particular shunt measurement path.
 - **50 Ω termination:** Do not use a fixed frequency threshold. Termination depends on the interconnect, edge rise time, impedance, and source/probe/scope arrangement. A scope's 50 Ω input is a substantial load: select it only when the source, cable, probe, and test point are designed for that termination. Otherwise, use a suitable high-impedance probe/input and follow the instrument documentation. See [Tektronix's probe primer](https://www.tek.com/en/documents/whitepaper/abcs-probes-primer).
 
----
-
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [Onity Locks (2012) — Service Interface Case Study](../CaseStudies/hardware/onity-locks-2012.md) - Service-port trust boundaries and fleet remediation
 - [BusPirate.md](BusPirate.md) - Implements the UART/SPI/I2C protocols described in this chapter
 - [HiLetgo.md](HiLetgo.md) - Logic analyzer for capturing the digital signals described in this chapter

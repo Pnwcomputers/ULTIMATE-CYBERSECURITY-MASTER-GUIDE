@@ -1,6 +1,10 @@
-# PNWC Staged Security Assessment: Integration Blueprint
+# 🏗️ PNWC Staged Security Assessment: Integration Blueprint
 
 _Last reviewed: 2026-11-02 (documentation architecture only; no services deployed)_
+
+**⚡ Jump to:** [Workflow Stages & Source-Backed Procedures](#-workflow-stages--source-backed-procedures)
+
+## 🎯 Purpose
 
 This guide provides a **process map**, not a claim of automated software
 integration. The goal is to make separate source-backed tools useful together
@@ -11,7 +15,8 @@ cybersecurity guide into an unmaintainable product catalogue.
 
 *Conceptual process map. Phases are selected per engagement; this does not represent an automated integration or observed client deployment.*
 
-## Workflow stages and source-backed procedures
+<a id="workflow-stages-and-source-backed-procedures"></a>
+## 📚 Workflow Stages & Source-Backed Procedures
 
 | Phase | Main guide | Candidate sources and result |
 | --- | --- | --- |
@@ -32,7 +37,8 @@ collection. Not every client needs every phase.
 
 **Optional portable radio verification:** [Flipper Zero expansion board procedures](../Documentation/flipper_zero_guide.md#flipper-zero-expansion-boards-selection-setup--field-assessment-labs) document bounded CC1101/nRF24 fixture tests, independent ESP32-C5/Realtek BW16 Wi-Fi observations, firmware provenance, operator approval and cleanup. Use independent WIDS/controller logs for a validated finding; no unattended or broad RF transmission is assumed.
 
-## Portable cyberdeck / lab design
+<a id="portable-cyberdeck--lab-design"></a>
+## 🧪 Portable Cyberdeck / Lab Design
 
 - **Operator workstation / cyberdeck:** consent capture and secure project
   workspace; do not silently collect customer data or run arbitrary tests.
@@ -48,7 +54,8 @@ collection. Not every client needs every phase.
   network-invasive or privileged operation. Build resumable steps and log
   both successful and rejected actions.
 
-## Suggested manifest schema
+<a id="suggested-manifest-schema"></a>
+## 🗄️ Suggested Manifest Schema
 
 | Field | Suggested representation |
 | --- | --- |
@@ -67,11 +74,20 @@ DefectDojo import was created by this change. Treat those as separate
 implementation projects with threat modeling, customer-approved testing
 and operational acceptance criteria.
 
-## Sources and further reading
+<a id="sources-and-further-reading"></a>
+## 📚 Sources & Further Reading
 
 The [source integration register](../Documentation/upstream-security-projects-register.md)
 links to all upstream projects, licenses and internal landing pages.
 For operational security see [OPSEC](../OPSEC/README.md) and
+
+## 📎 See Also
+
+- [Wireless & Network Security Audit Playbook](NetworkAuditPlayBook.md)
+- [OWASP Standards, Test Cases & Nuclei Template Review](../WebAppSecurity/owasp-assessment-and-nuclei.md)
+- [Microsoft 365 & Entra Configuration Assessment With CISA ScubaGear](../Cloud/m365-scuba-assessment.md)
+- [Software Supply-Chain Assessment & SBOM Workflow](../ContainerSecurity/software-supply-chain-assessment.md)
+- [SBOM & Dependency Analysis](../ContainerSecurity/sbom-and-dependency-analysis.md)
 
 ---
 

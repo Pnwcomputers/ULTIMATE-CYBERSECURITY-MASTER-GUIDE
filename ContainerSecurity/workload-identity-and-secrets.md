@@ -2,36 +2,39 @@
 
 _Last reviewed: 2026-11-29 (bound-token RBAC behaviour observed in [k8s-admission lab](labs/k8s-admission/README.md) CI run 46226561778; project versions and external-secret behavior were rechecked against official release and project documentation; external stores and cloud workload identity were not tested here)_
 
+**⚡ Jump to:** [Review Checklist](#️-review-checklist)
+
 **Prerequisites:** [Kubernetes security](kubernetes.md) · [Kubernetes admission, RBAC & network policy](kubernetes-admission-rbac-and-network-policy.md) · [Conditional access & workload identities](../Cloud/Identity/conditional-access-and-workload-identities.md).
 
 ## 🎯 Purpose
+
 Explain how Kubernetes workloads prove who they are, how to keep their credentials short-lived, and how to protect Secret objects at rest and outside the cluster.
 
 ## ⚙️ Function
+
 Covers bound ServiceAccount tokens, encryption of Secrets in etcd, external secret stores (External Secrets Operator and the Secrets Store CSI Driver), and the managed workload identity features of EKS, GKE and AKS.
 
 ## 🏆 Goal
+
 Let a reader remove long-lived credentials from Pods, encrypt Secrets at rest with a key held outside etcd, and map a Pod's identity to a cloud role with the narrowest possible trust.
 
 ## 📋 When To Use
+
 - Reviewing how a workload authenticates to the API server or to a cloud provider
 - Enabling or auditing Secret encryption at rest
 - Choosing between native Secrets and an external secret store
 
----
-
 ## 📑 Table Of Contents
 
-- [ServiceAccount Tokens](#serviceaccount-tokens)
-- [Secrets At Rest](#secrets-at-rest)
-- [External Secret Stores](#external-secret-stores)
-- [Cloud Workload Identity](#cloud-workload-identity)
-- [Review Checklist](#review-checklist)
+- [ServiceAccount Tokens](#-serviceaccount-tokens)
+- [Secrets At Rest](#-secrets-at-rest)
+- [External Secret Stores](#-external-secret-stores)
+- [Cloud Workload Identity](#-cloud-workload-identity)
+- [Review Checklist](#️-review-checklist)
 - [See Also](#-see-also)
 
----
-
-## ServiceAccount Tokens
+<a id="serviceaccount-tokens"></a>
+## 🔑 ServiceAccount Tokens
 
 Since v1.22 the kubelet mounts a short-lived, automatically rotating token from the TokenRequest API as a projected volume ([service accounts](https://kubernetes.io/docs/concepts/security/service-accounts/)). Older Secret-based tokens "don't expire and don't rotate" and are not recommended. Automatic generation of them was switched off by the `LegacyServiceAccountTokenNoAutoGeneration` feature gate, which went GA in v1.26 and was later removed (the feature-gate reference lists it as stable from v1.26 to v1.28).
 
@@ -54,7 +57,8 @@ Controls:
 - **Issue short tokens by hand only for tests.** The lab used `kubectl create token lab-reader -n k8s-lab-rbac --duration 10m` and called the API with it: `list pods` succeeded and `list secrets` was `Forbidden`. `kubectl create token` can also bind a token to an object with `--bound-object-kind`, `--bound-object-name` and `--bound-object-uid`, so it stops working when that object is deleted.
 - **Scope RBAC per ServiceAccount.** A token is only as dangerous as the roles bound to it. See [RBAC design](kubernetes-admission-rbac-and-network-policy.md#rbac-design).
 
-## Secrets At Rest
+<a id="secrets-at-rest"></a>
+## 🔑 Secrets At Rest
 
 A Secret is base64-encoded, not encrypted. Unless the API server is started with `--encryption-provider-config`, it stores resources in etcd in plain text. From [Encrypting confidential data at rest](https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/):
 
@@ -92,7 +96,8 @@ The docs verify the result by reading the raw etcd value and checking it starts 
 > [!NOTE]
 > Encryption at rest was not configured or tested in the repository's kind lab. kind does not document an encryption setup.
 
-## External Secret Stores
+<a id="external-secret-stores"></a>
+## 🔑 External Secret Stores
 
 Keeping the source of truth in a dedicated secret manager gives you rotation, access logs and revocation that Kubernetes Secrets lack.
 
@@ -115,7 +120,8 @@ Whenever either path creates a native Kubernetes Secret, follow [Kubernetes Secr
 
 The operator or provider's identity to the external store is itself high value. Prefer a narrowly scoped workload identity over a static key; pin its namespace, ServiceAccount, audience and allowed provider paths. Rotation changes stored or mounted bytes—it does not prove the application has reopened its connection, reloaded the file, or stopped accepting the old credential. Test those application-specific outcomes.
 
-## Cloud Workload Identity
+<a id="cloud-workload-identity"></a>
+## 🔑 Cloud Workload Identity
 
 Each managed Kubernetes service maps a ServiceAccount to a cloud identity using a projected token. None of these were tested in this repository.
 
@@ -138,7 +144,8 @@ Review the cloud side the same way as GitHub Actions OIDC: the `sub` must name o
 > [!WARNING]
 > Workload identity narrows which credentials a Pod *should* use. It does not by itself stop a Pod from reaching node-level credentials, such as an instance metadata endpoint, if the platform and network policy allow it. Check what a Pod *can* reach as well.
 
-## Review Checklist
+<a id="review-checklist"></a>
+## ☑️ Review Checklist
 
 - [ ] Pods that do not call the API server set `automountServiceAccountToken: false`.
 - [ ] No legacy `kubernetes.io/service-account-token` Secrets remain in use.
@@ -150,8 +157,6 @@ Review the cloud side the same way as GitHub Actions OIDC: the `sub` must name o
 - [ ] ESO refresh policy or CSI rotation settings match the intended credential lifecycle.
 - [ ] Applications reload mounted files, and workloads using environment variables are safely restarted after rotation.
 - [ ] Windows CSI nodes have an explicit control for the driver's potentially persistent node-filesystem material.
-
----
 
 <a id="see-also"></a>
 <a id="related-files"></a>

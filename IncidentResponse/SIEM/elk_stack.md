@@ -1,6 +1,6 @@
 # 🦌 ELK Stack SIEM Deployment Guide
 
-**Section index:** [SIEM Deployment Guides](README.md)
+**⚡ Jump to:** [Part 10: Troubleshooting](#-part-10-troubleshooting) · [Quick Reference](#-quick-reference)
 
 > **SECURITY STATUS — ISOLATED LAB ONLY**
 >
@@ -14,16 +14,22 @@
 > and operational testing. A warning banner or loopback binding alone
 > does not satisfy those requirements.
 
+**Section index:** [SIEM Deployment Guides](README.md)
+
 ## 🎯 Purpose
+
 ELK Stack SIEM deployment guide - covering Elasticsearch, Logstash, and Kibana installation, Beats configuration, index templates, dashboards, and detection rule setup for a self-hosted security operations platform.
 
 ## ⚙️ Function
+
 Covers: single-node Elasticsearch setup with Docker Compose, Kibana configuration, Logstash pipelines, Filebeat/Winlogbeat deployment, Kibana data views and prebuilt dashboards, Elastic Security detection rules, useful KQL queries, index lifecycle management, TLS/user hardening, and troubleshooting.
 
 ## 🏆 Goal
+
 Deploy a fully functional self-hosted SIEM on the ELK Stack that ingests Sysmon, auditd, network, and application logs and surfaces security-relevant events through dashboards and detection rules.
 
 ## 📋 When To Use
+
 - Building a self-hosted SIEM for a homelab or small SOC
 - Setting up threat detection infrastructure for a purple team exercise
 - Learning SIEM operations for professional development
@@ -33,9 +39,25 @@ Deploy a fully functional self-hosted SIEM on the ELK Stack that ingests Sysmon,
 
 This guide provides an isolated-lab ELK example for learning deployment and telemetry workflows. It is not a validated production deployment.
 
----
+## 📑 Table Of Contents
 
-## 🎯 What is the ELK Stack?
+- [What Is The ELK Stack?](#-what-is-the-elk-stack)
+- [Prerequisites](#-prerequisites)
+- [Part 1: Server Preparation](#️-part-1-server-preparation)
+- [Part 2: Docker Compose Deployment](#-part-2-docker-compose-deployment)
+- [Part 3: Firewall Configuration](#-part-3-firewall-configuration)
+- [Part 4: Windows Agent Deployment (Winlogbeat)](#️-part-4-windows-agent-deployment-winlogbeat)
+- [Part 5: Linux Agent Deployment (Filebeat)](#-part-5-linux-agent-deployment-filebeat)
+- [Part 6: Kibana Configuration](#-part-6-kibana-configuration)
+- [Part 7: Useful Kibana Queries (KQL)](#-part-7-useful-kibana-queries-kql)
+- [Part 8: Index Lifecycle Management (ILM)](#-part-8-index-lifecycle-management-ilm)
+- [Part 9: Security Hardening](#️-part-9-security-hardening)
+- [Part 10: Troubleshooting](#-part-10-troubleshooting)
+- [Part 11: Additional Resources](#-part-11-additional-resources)
+- [Quick Reference](#-quick-reference)
+- [See Also](#-see-also)
+
+## 🎯 What Is The ELK Stack?
 
 ![Elastic Stack ingestion flow with Beats/Elastic Agent on endpoints, optional Logstash transformations, Elasticsearch indexing and Kibana investigation, with independent validation](../../assets/diagrams/elastic-stack-log-ingest-index-search.svg)
 
@@ -51,8 +73,6 @@ This guide provides an isolated-lab ELK example for learning deployment and tele
 ### ELK vs Elastic Security
 
 Elastic (the company) offers **Elastic Security** (formerly SIEM) as part of their stack. This guide focuses on the core ELK components, but the same deployment can be extended with Elastic Security features.
-
----
 
 ## 🧰 Prerequisites
 
@@ -85,8 +105,6 @@ Elastic (the company) offers **Elastic Security** (formerly SIEM) as part of the
 | 5044 | Logstash | Beats input |
 | 5000 | Logstash | TCP/UDP syslog input |
 | 9600 | Logstash | Monitoring API |
-
----
 
 ## 🛠️ Part 1: Server Preparation
 
@@ -142,8 +160,6 @@ mkdir -p ~/elk-stack/logstash/{config,pipeline}
 mkdir -p ~/elk-stack/elasticsearch/data
 cd ~/elk-stack
 ```
-
----
 
 ## 🚀 Part 2: Docker Compose Deployment
 
@@ -238,7 +254,7 @@ networks:
 
 > **HTTP vs HTTPS:** Because `xpack.security.enabled` is set explicitly, Elasticsearch skips [security auto-configuration](https://www.elastic.co/guide/en/elasticsearch/reference/8.12/configuring-stack-security.html), so no HTTP TLS certificates are generated and port 9200 serves plaintext HTTP with authentication - which is why the healthcheck, Logstash and Kibana use `http://`. The ports are bound to `127.0.0.1` for that reason. Enable `xpack.security.http.ssl.*` (Part 9) and switch these URLs to `https://` before exposing Elasticsearch beyond the host. (`xpack.security.enrollment.enabled` is omitted because enrollment applies only to auto-configured nodes.)
 
-### Step 2.2: Generate the Environment File
+### Step 2.2: Generate The Environment File
 
 Do not reuse sample values. Generate unique random secrets on the Docker host.
 This creates `.env` with owner-only permissions (`0600`) and refuses to overwrite
@@ -407,7 +423,8 @@ docker compose up -d elasticsearch
 docker compose ps elasticsearch   # wait for "healthy" (can take 1-2 minutes)
 ```
 
-### Step 2.6: Set Service Account Passwords and the Logstash Role
+<a id="step-26-set-service-account-passwords-and-the-logstash-role"></a>
+### Step 2.6: Set Service Account Passwords & The Logstash Role
 
 Set the `kibana_system` password and create a least-privilege Logstash writer
 from the values in `.env`. Passwords travel on stdin rather than on a command
@@ -491,8 +508,6 @@ Remote administrative access requires a separately secured access method.
 - Username: `elastic`
 - Password: the `ELASTIC_PASSWORD` value from your `.env` (copy it from your password manager; do not print it in shared terminals)
 
----
-
 ## 🔥 Part 3: Firewall Configuration
 
 This lab example intentionally binds published ports to the Docker host's
@@ -506,8 +521,6 @@ Remote Windows/Linux agents cannot use these loopback-only host mappings.
 The remote-agent sections below require a separately designed and tested
 TLS-protected ingestion path; they are not ready-to-run instructions for
 this local-only configuration.
-
----
 
 ## 🖥️ Part 4: Windows Agent Deployment (Winlogbeat)
 
@@ -619,8 +632,6 @@ Get-Service winlogbeat
 # Load pre-built dashboards
 .\winlogbeat.exe setup --dashboards -E output.logstash.enabled=false -E output.elasticsearch.hosts=["<ELK-SERVER-IP>:9200"] -E output.elasticsearch.username=<setup-user> -E output.elasticsearch.password=$env:ES_SETUP_PASSWORD -E setup.kibana.host=<ELK-SERVER-IP>:5601
 ```
-
----
 
 ## 🐧 Part 5: Linux Agent Deployment (Filebeat)
 
@@ -774,11 +785,9 @@ sudo systemctl start filebeat
 sudo systemctl status filebeat
 ```
 
----
-
 ## 📊 Part 6: Kibana Configuration
 
-### Step 6.1: Create Data Views (formerly Index Patterns)
+### Step 6.1: Create Data Views (Formerly Index Patterns)
 
 1. Navigate to **Stack Management → Data Views** (Kibana 8.x+; was "Index Patterns" in Kibana 7.x)
 2. Click **Create data view**
@@ -828,8 +837,6 @@ Navigate to **Security → Rules → Create new rule**
   "risk_score": 75
 }
 ```
-
----
 
 ## 🔍 Part 7: Useful Kibana Queries (KQL)
 
@@ -896,8 +903,6 @@ winlog.event_id:7045 or winlog.event_id:4697
 winlog.event_id:13 and winlog.event_data.TargetObject:*CurrentVersion\\Run*
 ```
 
----
-
 ## 🔄 Part 8: Index Lifecycle Management (ILM)
 
 Manage index retention to control storage.
@@ -943,7 +948,7 @@ Navigate to **Stack Management → Index Lifecycle Policies → Create policy**
 }
 ```
 
-### Apply Policy to Indices
+### Apply Policy To Indices
 
 ```bash
 # Via API
@@ -952,8 +957,6 @@ curl -X PUT "localhost:9200/_ilm/policy/logs-policy" \
   --user elastic \
   -d @ilm-policy.json
 ```
-
----
 
 ## 🛡️ Part 9: Security Hardening
 
@@ -973,7 +976,7 @@ docker exec -it elasticsearch /usr/share/elasticsearch/bin/elasticsearch-certuti
 docker exec -it elasticsearch /usr/share/elasticsearch/bin/elasticsearch-certutil cert --ca /usr/share/elasticsearch/config/elastic-stack-ca.p12 --out /usr/share/elasticsearch/config/elastic-certificates.p12 --pass ""
 ```
 
-#### Update Docker Compose for TLS
+#### Update Docker Compose For TLS
 
 Add to elasticsearch service environment:
 
@@ -1004,8 +1007,6 @@ curl -X POST "localhost:9200/_security/user/analyst" \
 - Place ELK stack in a dedicated management VLAN
 - Use firewall rules to restrict access to ports 9200/5601
 - Consider using a reverse proxy (nginx) for Kibana
-
----
 
 ## ❗ Part 10: Troubleshooting
 
@@ -1082,8 +1083,6 @@ Get-ChildItem "C:\ProgramData\winlogbeat\logs\winlogbeat*" | Sort-Object LastWri
 curl --user elastic "localhost:9200/_cat/indices?v"
 ```
 
----
-
 ## 📚 Part 11: Additional Resources
 
 ### Documentation
@@ -1103,8 +1102,6 @@ curl --user elastic "localhost:9200/_cat/indices?v"
 
 - [Elastic Community](https://discuss.elastic.co/)
 - [Elastic GitHub](https://github.com/elastic)
-
----
 
 <a id="️-quick-reference"></a>
 ## ⚡ Quick Reference
@@ -1150,6 +1147,7 @@ curl --user elastic "localhost:9200/_cat/indices?v"
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [../README.md](../README.md) - IncidentResponse section index
 - [graylog.md](graylog.md) - Alternative self-hosted SIEM
 - [wazuh.md](wazuh.md) - Wazuh integrates natively with ELK

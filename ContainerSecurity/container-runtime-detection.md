@@ -5,34 +5,35 @@ _Last reviewed: 2026-11-29 (source and release review only; Falco, Tetragon and 
 **Prerequisites:** [Container security](containers.md) · [Kubernetes security](kubernetes.md) · [Detection content validation](../IncidentResponse/SIEM/detection-content-validation.md).
 
 ## 🎯 Purpose
+
 Explain what runtime sensors and Kubernetes audit logs can see after a workload is admitted, which events are worth alerting on, and the operational limits of each source.
 
 ## ⚙️ Function
+
 Covers [Falco](https://github.com/falcosecurity/falco) and [Tetragon](https://github.com/cilium/tetragon) (kernel-level sensors), Kubernetes API audit logging, a starting alert list mapped to Falco's stable rules and to audit events, and why this repository has no CI lab for them.
 
 ## 🏆 Goal
+
 Let a reader choose a sensor, configure an audit policy that captures security-relevant API calls without logging Secret contents, and set honest expectations about what an alert proves.
 
 ## 📋 When To Use
+
 - Planning detection for a Kubernetes cluster after admission controls are in place
 - Reviewing whether an audit policy captures `exec`, Secret reads and RBAC changes
 - Deciding between Falco and Tetragon
 
----
-
 ## 📑 Table Of Contents
 
-- [Detection Sources](#detection-sources)
-- [Falco](#falco)
-- [Tetragon](#tetragon)
-- [Kubernetes Audit Logs](#kubernetes-audit-logs)
-- [What To Alert On](#what-to-alert-on)
-- [Why This Is Not CI-Verified Here](#why-this-is-not-ci-verified-here)
+- [Detection Sources](#-detection-sources)
+- [Falco](#-falco)
+- [Tetragon](#-tetragon)
+- [Kubernetes Audit Logs](#-kubernetes-audit-logs)
+- [What To Alert On](#-what-to-alert-on)
+- [Why This Is Not CI-Verified Here](#-why-this-is-not-ci-verified-here)
 - [See Also](#-see-also)
 
----
-
-## Detection Sources
+<a id="detection-sources"></a>
+## 🚨 Detection Sources
 
 | Source | Sees | Misses |
 | --- | --- | --- |
@@ -43,7 +44,8 @@ Let a reader choose a sensor, configure an audit policy that captures security-r
 
 Use more than one. An attacker who `exec`s into a Pod shows up in the audit log (the `pods/exec` request) *and* in the sensor (a shell process). Correlating the two is stronger evidence than either alone.
 
-## Falco
+<a id="falco"></a>
+## 📦 Falco
 
 - **Latest release:** 0.45.2 (2026-10-29). CNCF graduated project (2024-02-29). Apache-2.0.
 - **Drivers** ([kernel event sources](https://falco.org/docs/concepts/event-sources/kernel/)): the **modern eBPF probe** is the default and is bundled in the binary. It needs a BPF ring buffer and BTF; kernels 5.8 and later are usually enough. Its minimal capabilities are `CAP_BPF`, `CAP_PERFMON`, `CAP_SYS_RESOURCE` and `CAP_SYS_PTRACE`. The **kernel module** "requires full privileges and cannot run with Linux capabilities".
@@ -63,7 +65,8 @@ Pin the image by digest in production; this repository did not record a digest f
 
 **Rules.** The [falcosecurity/rules](https://github.com/falcosecurity/rules) repository ships three maturity levels: stable (`falco_rules.yaml`, the only file bundled with Falco by default), incubating and sandbox. Its README says only the latest rules release is guaranteed to work with the latest Falco, and advises treating the rules "as examples" that need tuning. The latest rules release on 2026-11-29 was `falco-rules-5.2.0`.
 
-## Tetragon
+<a id="tetragon"></a>
+## 📦 Tetragon
 
 - **Latest release:** v1.8.0 (2026-10-30), a Cilium sub-project. Apache-2.0.
 - **Requirements** ([FAQ](https://tetragon.io/docs/installation/faq/)): kernel 4.19 or later (5.10 or later recommended on arm64) and BTF (`/sys/kernel/btf/vmlinux`, `CONFIG_DEBUG_INFO_BTF=y`).
@@ -71,7 +74,8 @@ Pin the image by digest in production; this repository did not record a digest f
 
 Falco is rule-driven with a large maintained rule set; Tetragon is closer to a programmable tracing layer where you write the policy. Neither was deployed here.
 
-## Kubernetes Audit Logs
+<a id="kubernetes-audit-logs"></a>
+## 📜 Kubernetes Audit Logs
 
 From [Auditing](https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/):
 
@@ -106,7 +110,8 @@ rules:
 
 Rules are matched in order and the first match wins, so put narrow rules first. On managed clusters, enable the provider's control plane audit logging instead of setting flags. For kind, the [kind auditing guide](https://kind.sigs.k8s.io/docs/user/auditing/) mounts a policy file with `kubeadmConfigPatches`. That guide uses map-style `extraArgs`; kind v0.32.0 and later use kubeadm `v1beta4` (list-style `extraArgs`) for Kubernetes 1.36+ and state that they translate old-style patches automatically. This was not tested.
 
-## What To Alert On
+<a id="what-to-alert-on"></a>
+## 🚨 What To Alert On
 
 A starting set. Tune each against your own baseline before paging anyone.
 
@@ -127,7 +132,8 @@ Rule names were read from `rules/falco_rules.yaml` at tag `falco-rules-5.2.0`. T
 > [!NOTE]
 > An alert is an observation that a rule condition matched, not proof of compromise or of prevention. Corroborate it with the audit log, the image digest and the workload owner before acting. To turn these into SIEM content, follow the [detection content validation](../IncidentResponse/SIEM/detection-content-validation.md) workflow.
 
-## Why This Is Not CI-Verified Here
+<a id="why-this-is-not-ci-verified-here"></a>
+## ✅ Why This Is Not CI-Verified Here
 
 This repository's other container labs run on GitHub-hosted runners with evidence committed from CI. Runtime sensors do not fit that model well:
 
@@ -136,8 +142,6 @@ This repository's other container labs run on GitHub-hosted runners with evidenc
 - A test that only proves "an alert fired on a synthetic shell" says little about tuning on real workloads.
 
 The [k8s-admission lab](labs/k8s-admission/README.md) states the same boundary: runtime, audit and encryption-at-rest controls are outside its scope. A future lab would need to record the kernel version, driver, sensor version and rule release with every result.
-
----
 
 <a id="see-also"></a>
 <a id="related-files"></a>

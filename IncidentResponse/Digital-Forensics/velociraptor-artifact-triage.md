@@ -1,6 +1,8 @@
-# Velociraptor and ForensicArtifacts: Endpoint Evidence Triage
+# 🧾 Velociraptor & ForensicArtifacts: Endpoint Evidence Triage
 
 _Last reviewed: 2026-11-02 (source/API documentation review; no collection executed)_
+
+**⚡ Jump to:** [Evidence Capture Worksheet](#-evidence-capture-worksheet)
 
 > [!CAUTION]
 > Live endpoint collection can expose personal data, privileged account traces,
@@ -13,7 +15,12 @@ _Last reviewed: 2026-11-02 (source/API documentation review; no collection execu
 [Live data preservation](LiveData/live_data_collection.md) ·
 [Autopsy/KAPE](Disks/autopsy_kape.md).
 
-## Project roles
+## 🎯 Purpose
+
+Collect and record endpoint evidence with Velociraptor and defined forensic artifacts.
+
+<a id="project-roles"></a>
+## 👥 Project Roles
 
 - [Velociraptor](https://github.com/Velocidex/velociraptor): endpoint visibility
   and targeted collection via artifacts and Velociraptor Query Language (VQL).
@@ -26,7 +33,8 @@ _Last reviewed: 2026-11-02 (source/API documentation review; no collection execu
 - [Volatility 3](Memory/volatility_cheatsheet.md): memory analysis, complementary
   to disk/live endpoint collection; does not substitute for it.
 
-## Controlled deployment and triage
+<a id="controlled-deployment-and-triage"></a>
+## 🚨 Controlled Deployment & Triage
 
 1. Write the investigative question (e.g., suspicious persistence, lateral
    movement, unusual process launch) and define the authorized hosts,
@@ -60,7 +68,8 @@ _Last reviewed: 2026-11-02 (source/API documentation review; no collection execu
 
 *Conceptual workflow only. A Flow ID identifies a collection; it does not prove complete coverage or prove that unobserved activity did not occur.*
 
-## Evidence capture worksheet
+<a id="evidence-capture-worksheet"></a>
+## 🧾 Evidence Capture Worksheet
 
 | Item | Expected record |
 | --- | --- |
@@ -72,7 +81,8 @@ _Last reviewed: 2026-11-02 (source/API documentation review; no collection execu
 | Custody | Person/system handling evidence, encrypted storage location |
 | Retention | Preservation order, disposal/review date and restoration plan |
 
-## Practical safety checks
+<a id="practical-safety-checks"></a>
+## ⚠️ Practical Safety Checks
 
 Never enroll an unmanaged/customer device or use remote endpoint execution
 without documented approval. Review artifact collection SQL/VQL before running:
@@ -92,6 +102,14 @@ client deployment, cloud connection, collection or VQL execution.
 - [Tsurugi Bento](tsurugi-bento-portable-dfir-guide.md) ·
   [Sysmon](../Endpoint-Visibility/Windows/sysmon.md) ·
   [Osquery](../Endpoint-Visibility/Linux/osquery.md).
+
+## 📎 See Also
+
+- [Live Response Collection Guide](LiveData/live_data_collection.md)
+- [Disk Forensics Guide (Autopsy & KAPE)](Disks/autopsy_kape.md)
+- [Volatility 3 Memory Forensics Guide](Memory/volatility_cheatsheet.md)
+- [Tsurugi Bento — Portable DFIR & Live-Response Field Guide](tsurugi-bento-portable-dfir-guide.md)
+- [Windows Sysmon Deployment Guide](../Endpoint-Visibility/Windows/sysmon.md)
 
 ---
 

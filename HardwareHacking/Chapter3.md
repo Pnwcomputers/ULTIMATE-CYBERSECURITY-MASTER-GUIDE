@@ -1,16 +1,19 @@
-
-# Chapter 3: Fault Injection Attacks
+# ⚡ Chapter 3: Fault Injection Attacks
 
 ## 🎯 Purpose
+
 Explain how transient hardware disturbances can affect device behavior, how to evaluate fault-injection resilience on authorized development targets, and how to interpret results without treating a single outcome as proof of exploitability.
 
 ## ⚙️ Function
+
 Covers clock, supply-voltage, electromagnetic, and optical fault-injection concepts; target-dependent timing and coupling; controlled evaluation; outcome classification; and defensive validation.
 
 ## 🏆 Goal
+
 Assess whether a device detects, tolerates, or mishandles faults under a documented and authorized test scope, and produce repeatable evidence for remediation.
 
 ## 📋 When To Use
+
 - Evaluating a device or development board you own or are explicitly authorized to test
 - Reviewing secure-boot, authentication, or cryptographic fault countermeasures
 - Planning a specialist laboratory assessment and defining measurable outcomes
@@ -133,6 +136,7 @@ plt.show()
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [Chapter2.md](Chapter2.md) - Electrical fundamentals: voltage supply manipulation and oscilloscope setup required for fault injection
 - [Chapter4.md](Chapter4.md) - Power analysis: passive counterpart to active fault injection; complementary techniques
 - [Chapter1.md](Chapter1.md) - Threat modeling: fault injection is one of the key attack classes to model in scope

@@ -9,44 +9,46 @@
 **Standards and reporting companion:** [OWASP ASVS 5.0.0, WSTG scenarios and reviewed Nuclei templates](owasp-assessment-and-nuclei.md) provide versioned controls and source provenance for the testing phases below; [findings workflow](../PlayBooks/assessment-findings-lifecycle.md) tracks verification and retests.
 
 ## 🎯 Purpose
+
 A repeatable, phase-by-phase methodology for authorized web application assessments -
 from scoping through reporting - aligned with the OWASP Web Security Testing Guide.
 
 ## ⚙️ Function
+
 Covers pre-engagement scoping, reconnaissance and mapping, a practical Burp Suite
 workflow, configuration/authentication/authorization/input/business-logic testing,
 API and GraphQL testing, and reporting. Complements the
 [OWASP Top 10 deep-dive](owasp-top-10.md), which details the individual risk classes.
 
 ## 🏆 Goal
+
 Enable a tester to run a consistent, thorough web assessment that maps findings to
 OWASP/CWE with reproducible evidence and actionable remediation.
 
 ## 📋 When To Use
+
 - Executing an authorized web application or API penetration test
 - Standardizing a team's web testing workflow and tooling
 - Preparing a scoped methodology for a client engagement
 
----
-
 ## 📑 Table Of Contents
 
-- [Phase 0: Scoping & Rules of Engagement](#phase-0-scoping--rules-of-engagement)
-- [Phase 1: Reconnaissance & Mapping](#phase-1-reconnaissance--mapping)
-- [Phase 2: Burp Suite Workflow](#phase-2-burp-suite-workflow)
-- [Phase 3: Configuration & Deployment Testing](#phase-3-configuration--deployment-testing)
-- [Phase 4: Authentication & Session Testing](#phase-4-authentication--session-testing)
-- [Phase 5: Authorization Testing](#phase-5-authorization-testing)
-- [Phase 6: Input & Injection Testing](#phase-6-input--injection-testing)
-- [Phase 7: Business Logic Testing](#phase-7-business-logic-testing)
-- [Phase 8: API & GraphQL Testing](#phase-8-api--graphql-testing)
-- [Phase 9: Reporting](#phase-9-reporting)
+- [Phase 0: Scoping & Rules Of Engagement](#-phase-0-scoping--rules-of-engagement)
+- [Phase 1: Reconnaissance & Mapping](#-phase-1-reconnaissance--mapping)
+- [Phase 2: Burp Suite Workflow](#-phase-2-burp-suite-workflow)
+- [Phase 3: Configuration & Deployment Testing](#-phase-3-configuration--deployment-testing)
+- [Phase 4: Authentication & Session Testing](#-phase-4-authentication--session-testing)
+- [Phase 5: Authorization Testing](#️-phase-5-authorization-testing)
+- [Phase 6: Input & Injection Testing](#-phase-6-input--injection-testing)
+- [Phase 7: Business Logic Testing](#-phase-7-business-logic-testing)
+- [Phase 8: API & GraphQL Testing](#-phase-8-api--graphql-testing)
+- [Phase 9: Reporting](#-phase-9-reporting)
 - [Tooling Reference](#️-tooling-reference)
 - [Resources](#-resources)
+- [See Also](#-see-also)
 
----
-
-## Phase 0: Scoping & Rules of Engagement
+<a id="phase-0-scoping--rules-of-engagement"></a>
+## 🔭 Phase 0: Scoping & Rules Of Engagement
 
 Do not send test traffic until the engagement owner has documented the
 authorization, target boundary, allowed methods, and safeguards.
@@ -76,9 +78,8 @@ flowchart LR
   clarification. See [LEGAL.md](../LEGAL.md) and the
   [OSINT Playbook](../OSINT/Playbook/README.md) for related guidance.
 
----
-
-## Phase 1: Reconnaissance & Mapping
+<a id="phase-1-reconnaissance--mapping"></a>
+## 🔍 Phase 1: Reconnaissance & Mapping
 
 Map the approved application before vulnerability testing. Discovery produces
 leads and an assessment inventory; it does not expand the authorized target set.
@@ -110,9 +111,8 @@ flowchart LR
 - **Reference:** [OWASP WSTG v4.2 — Identify Application Entry Points](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/01-Information_Gathering/06-Identify_Application_Entry_Points/)
   and the [Domain/IP Recon guide](../OSINT/scripts/Domain_IP_Recon.md).
 
----
-
-## Phase 2: Burp Suite Workflow
+<a id="phase-2-burp-suite-workflow"></a>
+## 🔄 Phase 2: Burp Suite Workflow
 
 Burp Suite is one option for intercepting and reviewing web traffic. Its settings
 are operational safeguards; they do not replace written authorization, target
@@ -155,9 +155,8 @@ verification, or the agreed rules of engagement.
 > authorization or business-logic coverage; manually verify results against the
 > application's intended behavior and approved test identities.
 
----
-
-## Phase 3: Configuration & Deployment Testing
+<a id="phase-3-configuration--deployment-testing"></a>
+## 🧪 Phase 3: Configuration & Deployment Testing
 
 Maps to [A02 Security Misconfiguration](owasp-top-10.md#a02-security-misconfiguration)
 and [A04 Cryptographic Failures](owasp-top-10.md#a04-cryptographic-failures).
@@ -196,9 +195,8 @@ flowchart LR
 **Canonical reference:** cookie attributes, prefixes and `SameSite` are covered in
 [Session & token lifecycle](session-and-token-lifecycle.md); error-page and stack-trace exposure in [Secure error handling](secure-error-handling.md).
 
----
-
-## Phase 4: Authentication & Session Testing
+<a id="phase-4-authentication--session-testing"></a>
+## 🧪 Phase 4: Authentication & Session Testing
 
 Maps to [A07 Authentication Failures](owasp-top-10.md#a07-authentication-failures).
 Use preapproved synthetic accounts and the agreed rate limits; do not run
@@ -238,9 +236,8 @@ or JWT validation are in [OAuth 2.0 & OIDC implementation](oauth-oidc-implementa
 refresh-token rotation are in [Session & token lifecycle](session-and-token-lifecycle.md). Both are exercised in the
 [secure API lab](labs/secure-api/README.md).
 
----
-
-## Phase 5: Authorization Testing
+<a id="phase-5-authorization-testing"></a>
+## ⚠️ Phase 5: Authorization Testing
 
 ![Web authorization model contrasting authorized regular-user owned records, another user's records and privileged functions with a server-side subject-object-action decision](../assets/diagrams/webapp-object-authorization-role-matrix.svg)
 
@@ -268,9 +265,8 @@ written scope. Use known test fixtures rather than broad identifier enumeration.
 **Canonical reference:** [API authorization](api-authorization.md) covers object, function and property-level
 authorization (OWASP API1, API5 and API3:2023) for APIs.
 
----
-
-## Phase 6: Input & Injection Testing
+<a id="phase-6-input--injection-testing"></a>
+## 🧪 Phase 6: Input & Injection Testing
 
 Maps to [A05 Injection](owasp-top-10.md#a05-injection). Work from the endpoint
 inventory and approved data set; use representative, context-specific tests
@@ -310,9 +306,8 @@ flowchart LR
 **Canonical reference:** uploads, archive extraction and XML parsing are covered in
 [File upload & parser boundaries](file-upload-and-parser-boundaries.md).
 
----
-
-## Phase 7: Business Logic Testing
+<a id="phase-7-business-logic-testing"></a>
+## 🧪 Phase 7: Business Logic Testing
 
 Maps to [A06 Insecure Design](owasp-top-10.md#a06-insecure-design). These
 application-specific flaws abuse legitimate functions and require understanding
@@ -351,9 +346,8 @@ them.
 **Canonical reference:** [API threat modeling](api-threat-modeling.md) turns intended rules into abuse cases;
 [Rate limiting & resource exhaustion](rate-limiting-and-resource-exhaustion.md) covers automated abuse of sensitive business flows (API6:2023).
 
----
-
-## Phase 8: API & GraphQL Testing
+<a id="phase-8-api--graphql-testing"></a>
+## 🧪 Phase 8: API & GraphQL Testing
 
 Use the approved API inventory, specification, and test identities; API routes and
 schemas are in scope only when the rules of engagement include them.
@@ -395,14 +389,15 @@ flowchart LR
 
 ---
 
-### Starred references for authorized web/API assessments
+### Starred References For Authorized web/API Assessments
 
 - [GraphQLmap](https://github.com/swisskyrepo/GraphQLmap) — scriptable GraphQL endpoint exploration and field testing for the approved target scope; use test accounts, non-destructive queries, and rate limits.
 - [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings) and [HackTricks](https://github.com/HackTricks-wiki/hacktricks) — technique references for planning test cases and finding corresponding mitigations. These contain potentially disruptive examples; **review and adapt**, rather than copying or executing them against production services.
 
 See the API/GraphQL phase above, and record authorization, inputs, impact and reproduction requirements before conducting tests.
 
-## Phase 9: Reporting
+<a id="phase-9-reporting"></a>
+## 📝 Phase 9: Reporting
 
 ```mermaid
 flowchart LR
@@ -434,8 +429,6 @@ flowchart LR
   record the result; track accepted residual risk with an owner and review date.
   See the repository's [assessment findings lifecycle](../PlayBooks/assessment-findings-lifecycle.md).
 
----
-
 ## 🛠️ Tooling Reference
 
 | Tool | Role |
@@ -448,8 +441,6 @@ flowchart LR
 | [Postman](https://www.postman.com/) | API request crafting |
 | [jwt_tool](https://github.com/ticarpi/jwt_tool) | JWT analysis and attacks |
 
----
-
 ## 📚 Resources
 
 - [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/) - the definitive methodology
@@ -457,10 +448,9 @@ flowchart LR
 - [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) - verification requirements
 - [PortSwigger Web Security Academy](https://portswigger.net/web-security) - hands-on labs
 
----
-
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [WebAppSecurity/owasp-cheat-sheet-series.md](./owasp-cheat-sheet-series.md#finding--fix-quick-lookup) - OWASP Cheat Sheet Series: remediation reference for each finding type
 - [README.md](README.md) - Web Application Security section index
 - [owasp-top-10.md](owasp-top-10.md) - the risk classes this methodology tests for

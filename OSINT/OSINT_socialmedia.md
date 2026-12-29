@@ -1,27 +1,28 @@
 # 🕵️ Social Media OSINT
 
 ## 🎯 Purpose
+
 Methodology and tooling for collecting **publicly available** intelligence from social platforms during authorized engagements - covering cross-platform pivots, per-platform collection notes, and defensible evidence handling for the OSINT Investigator Playbook.
 
 ## ⚙️ Function
+
 Documents the durable social media OSINT workflow: investigator OPSEC (research accounts, compartmentalization, behavioral hygiene), platform-agnostic pivots (username enumeration, numeric ID anchoring, search-engine dorking, reverse image search, archive recovery, contact enumeration), and platform-specific collection for Meta, X, TikTok, LinkedIn, Reddit, the Fediverse/Bluesky, and Snapchat/Telegram/Discord - plus evidence capture and chain-of-custody practices.
 
 ## 🏆 Goal
+
 Serve as the authoritative social media reference for the OSINT Investigator Playbook, providing a repeatable method for authorized discovery, identity leads, source preservation and transparent reporting. Formal evidentiary sufficiency and attribution require independent verification and applicable legal procedures.
 
 ## 📋 When To Use
+
 - Building a subject's social media footprint during an investigation
 - Pivoting a known username, real name, or profile image across platforms
 - Recovering deleted, renamed, or archived accounts and posts
 - Capturing social media artifacts for a client report or legal process
 - Deciding which platform and collection method fits the available selectors
 
----
-
 ## ⚠️ Read This First
+
 **Cross-source corroboration:** [Awesome OSINT List curated workflow](awesome-osint-list-curated.md) adds reverse-media searches, date-aware geolocation and company verification. Do not infer identity from a shared handle or reused profile image alone.
-
-
 
 Social media OSINT is the most volatile discipline in this guide. Platforms actively fight enumeration and scraping, kill undocumented endpoints without notice, and rotate URL structures. **Assume any platform-specific trick below has a shelf life measured in months.** The *methodology* is durable; the *implementation details* are not.
 
@@ -30,8 +31,6 @@ Nothing here requires exploiting a vulnerability or bypassing authentication - e
 - **Stay in scope.** Only collect against targets covered by your rules of engagement, warrant, or client authorization. "Publicly available" is not the same as "in scope."
 - **Minimize.** Collect what the objective requires. Incidental third-party data (friends, commenters, bystanders) should be handled and retained accordingly.
 - **Know your jurisdiction.** Pretexting, ToS violations, and automated collection carry different legal weight depending on where you and the target sit. Consult the Legal & Ethical Notice in the [OSINT section README](README.md) before an engagement.
-
----
 
 ## 🧰 Toolkit
 
@@ -53,9 +52,7 @@ The workflow leans on the following tools for enumeration, capture, and recovery
 
 > Third-party "downloader" and "analytics" sites (story downloaders, follower auditors, engagement analyzers) are convenient but insert an untrusted party between you and your target, and they break constantly. Fine for triage; go to the source for anything that ends up in a report or a courtroom.
 
----
-
-## 🛡️ Operational Security for the Investigator
+## 🛡️ Operational Security For The Investigator
 
 You are the easiest thing for a target to detect. Collection posture leaks intent.
 
@@ -70,8 +67,6 @@ You are the easiest thing for a target to detect. Collection posture leaks inten
 
 **Automation is a tripwire.** Aggressive auto-scrolling, headless scraping, and rapid sequential requests are exactly what anti-abuse systems look for. Pace collection like a human. Where you must automate, test against your own accounts first to learn the detection threshold.
 
----
-
 ## 🔗 Cross-Platform Methodology
 
 ![Fictional social profiles with similar usernames and copied content flowing into source-origin analysis and independent corroboration before identity attribution](../assets/diagrams/social-osint-account-provenance-verification.svg)
@@ -80,13 +75,13 @@ You are the easiest thing for a target to detect. Collection posture leaks inten
 
 Platform-specific tricks come and go. These pivots work everywhere and should form the backbone of any social media workup.
 
-### Username pivoting
+### Username Pivoting
 People reuse handles across platforms. For each match in an authorized investigation, document the source and look for independent, consented corroboration. A matching handle alone establishes neither common ownership nor identity.
 
-### Numeric ID vs. handle
+### Numeric ID vs. Handle
 Nearly every major platform assigns each account a **stable numeric ID** internally while exposing a **mutable handle** publicly. The handle is what changes when a target rebrands or tries to disappear; the numeric ID does not. Capture the numeric ID early - it lets you re-locate an account after a handle change and correlate the same account across a platform's various endpoints. IDs are typically recoverable from page source, an info/API endpoint, or the URL of a piece of content. Because many platforms assign IDs sequentially or in dateable ranges, the ID can also bound an account's **creation date**.
 
-### Search-engine dorking
+### Search-Engine Dorking
 A platform's internal search is usually worse than Google or Bing pointed at the same platform. Use `site:` scoping plus quoted selectors:
 
 ```
@@ -99,20 +94,18 @@ site:threads.com OR site:bsky.app OR site:mastodon.social "targethandle"   # Thr
 
 Repeat across Google, Bing, and Yandex - index coverage differs, and each surfaces content the others miss. Quoting a comment string or bio phrase, rather than a handle, catches mentions the target doesn't control.
 
-### Reverse image search on profile media
+### Reverse Image Search On Profile Media
 Profile photos and avatars are frequently reused across platforms and dating/forum accounts. Pull the **highest-resolution** version available (thumbnails defeat the match) and run it through Google Lens, Yandex, PimEyes, and TinEye. This is often the fastest way to jump from one account to a target's broader footprint. See [OSINT_TOOLS_CATALOG.md](OSINT_TOOLS_CATALOG.md) for the reverse-image and facial-recognition tooling.
 
-### Deleted & historical content
+### Deleted & Historical Content
 Deletion on the client is not deletion everywhere.
 - **Wayback Machine** (`web.archive.org/web/*/URL`) - profile snapshots, sometimes including removed posts and, historically, likes/activity pages.
 - **Search-engine caches** - largely degraded now that Google retired its cache button, but other engines retain limited functionality.
 - **Handle-history services** (e.g., `memory.lol` for X) - map current numeric IDs back to prior handles and vice versa. The project README states that public access is in most cases limited to facts observed in the past 60 days (full history for a trusted group of researchers, journalists and activists), so check its current access terms.
 - Pull the numeric ID *before* content disappears; it's your anchor for archive lookups afterward.
 
-### Contact-import enumeration
+### Contact-Import Enumeration
 Some services may upload address-book data or notify contacts when using discovery features. Avoid uploading third-party contact lists to enumerate accounts. Use only documented, consent-based features for accounts and contacts you control, after reviewing what data is uploaded and who may be notified.
-
----
 
 ## 🌐 Platform Notes
 
@@ -171,8 +164,6 @@ Pivot known handles here whenever a target's primary platform activity drops off
 - **Telegram** - public channel/group content is broadly searchable and a major venue for leaked/breach data; treat channel names and forwarded-message provenance as selectors. Handle any breach material per your engagement's data-handling policy; see breach tooling (H8mail, Intelligence X, LeakLookup) in [OSINT_TOOLS_CATALOG.md](OSINT_TOOLS_CATALOG.md).
 - **Discord** - largely closed; public intelligence is limited to invite-linked public servers and third-party server directories. Membership enumeration generally requires being in the server.
 
----
-
 ## 🗄️ Evidence Handling
 
 If collection might support a report, a client deliverable, or legal process, capture it so a third party can trust it.
@@ -184,10 +175,16 @@ If collection might support a report, a client deliverable, or legal process, ca
 - **Screenshot *and* save source/media.** A screenshot shows context; the saved file and its metadata prove content. Keep both.
 - **Don't alter accounts.** Any like, follow, or comment you leave is both an OPSEC failure and a contamination of the evidentiary record.
 
----
+## 📚 Further Reading
+
+- Michael Bazzell, *Open Source Intelligence Techniques* - the standard reference for platform-by-platform social media collection; his `inteltechniques.com/tools` offline suite automates much of the URL construction described above. Treat any specific technique in print as a snapshot in time.
+- [OSINT Framework](https://osintframework.com/) - curated tool directory.
+- [Bellingcat's Online Investigation Toolkit](https://bit.ly/bcattools) - practitioner-maintained.
+- [Sherlock: Username OSINT, Verification & Ethical Investigation](./sherlock-guide.md)
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - OSINT section index (contains the Legal, Ethical & OPSEC framework)
 - [OSINT_GUIDE.md](OSINT_GUIDE.md) - Master OSINT methodology guide
 - [OSINT_CHEATSHEET.md](OSINT_CHEATSHEET.md) - Quick command reference
@@ -198,12 +195,6 @@ If collection might support a report, a client deliverable, or legal process, ca
 ---
 
 *This document covers publicly available information collection during authorized engagements only. See the Legal & Ethical Notice in the [OSINT section README](README.md) and the [Tradecraft](../Tradecraft/osint-threat-intel.md) guide for scope, authorization, and OPSEC requirements.*
-
-## 📚 Further Reading
-- Michael Bazzell, *Open Source Intelligence Techniques* - the standard reference for platform-by-platform social media collection; his `inteltechniques.com/tools` offline suite automates much of the URL construction described above. Treat any specific technique in print as a snapshot in time.
-- [OSINT Framework](https://osintframework.com/) - curated tool directory.
-- [Bellingcat's Online Investigation Toolkit](https://bit.ly/bcattools) - practitioner-maintained.
-- [Sherlock: Username OSINT, Verification & Ethical Investigation](./sherlock-guide.md)
 
 ---
 

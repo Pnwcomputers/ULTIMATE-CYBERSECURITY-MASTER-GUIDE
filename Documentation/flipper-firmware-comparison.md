@@ -1,12 +1,17 @@
-# Flipper Zero Firmware & App Compatibility
+# 💾 Flipper Zero Firmware & App Compatibility
 
 **Section index:** [Technical Documentation](README.md)
 
 [Flipper Zero Field Guide](flipper_zero_guide.md) · [Device Firmware Catalog](device-firmware-list.md) · [SD Card Data & Resources](portable-device-sd-data.md)
 
+## 🎯 Purpose
+
+Compare Flipper Zero firmware families, and test and restore one safely.
+
 ![Flipper firmware migration and restore checkpoints](../assets/diagrams/flipper-firmware-migration.svg)
 
-## Compare The Firmware Families
+<a id="compare-the-firmware-families"></a>
+## 🔀 Compare The Firmware Families
 
 | Family | What changes | Choose and verify |
 | --- | --- | --- |
@@ -18,7 +23,8 @@
 
 **Three versions matter.** Flipper system firmware runs on the handheld, a `.fap` is a compiled app that targets an API/build, and supported GPIO boards may run firmware of their own. An app update does not update an ESP32 companion. Keep the handset version, app build and peripheral firmware in the same record. Verify each addon against its own documentation.
 
-## Back Up, Test And Restore
+<a id="back-up-test-and-restore"></a>
+## 🧪 Back Up, Test And Restore
 
 1. Start on a working official release. Record its version, SD format and known-good app versions. Save the qFlipper internal backup and independently copy the entire SD card, including hidden files. Check that both backups can be opened.
 2. Format a spare card in the device using the official storage workflow. Download the candidate from the maintainer and verify its checksum if provided. Use the documented updater type for that release. A source archive, SDK, update bundle and recovery image have different roles.
@@ -27,6 +33,12 @@
 5. If the device fails to boot with a clean card, follow the official DFU and qFlipper repair procedure. Return to official Release, verify firmware and card mounting, then restore personal files across a second test cycle.
 
 [Official qFlipper guide](https://docs.flipper.net/zero/qflipper) · [Official microSD setup](https://docs.flipper.net/zero/basics/sd-card) · [Flipper support and DFU recovery](https://support.flipper.net/hc/en-us/articles/14114283967005-Troubleshooting)
+
+## 📎 See Also
+
+- [Flipper Zero: Ultimate Field Guide](flipper_zero_guide.md)
+- [Device-First Firmware List](device-firmware-list.md)
+- [Portable Device SD Card Data & Resources](portable-device-sd-data.md)
 
 ---
 

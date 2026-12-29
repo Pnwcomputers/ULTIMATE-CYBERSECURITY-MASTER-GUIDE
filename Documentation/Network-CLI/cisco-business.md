@@ -1,4 +1,4 @@
-# Cisco Business 350 & Catalyst 1300 CLI
+# ⌨️ Cisco Business 350 & Catalyst 1300 CLI
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
@@ -6,14 +6,21 @@
 
 _Last reviewed: 2026-12-11_
 
-[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+**⚡ Jump to:** [Inspection Cheat Sheet](#️-inspection-cheat-sheet) · [Commands That Change State](#️-commands-that-change-state)
 
 > [!NOTE]
 > Documentation review of the Cisco Business 350 CLI guide (firmware 3.5 family) and the Catalyst 1300 CLI guide (firmware 4.1 family). Commands were read in those guides and were not executed on switches. The CBS250 and Catalyst 1200 guides were not opened separately.
 
+[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+
+## 🎯 Purpose
+
+Give inspection commands and a safe approach to configuration changes for Cisco Business 350 and Catalyst 1300 switches.
+
 Scope: Cisco's small-business managed switches. The CLI looks like Cisco IOS, and that resemblance is the main hazard: several familiar IOS commands do not exist or behave differently. For Catalyst 9000 and IOS routers see [Cisco IOS & IOS XE](cisco-ios-xe.md).
 
-## Inspection Cheat Sheet
+<a id="inspection-cheat-sheet"></a>
+## ⌨️ Inspection Cheat Sheet
 
 | Command | Purpose |
 |---|---|
@@ -47,7 +54,8 @@ Scope: Cisco's small-business managed switches. The CLI looks like Cisco IOS, an
 
 Interface names take the form unit/slot/port with the slot always 0, for example `gi1/0/1`; port channels are `po1`.
 
-## Differences From Cisco IOS
+<a id="differences-from-cisco-ios"></a>
+## 🖥️ Differences From Cisco IOS
 
 | IOS Habit | On These Switches |
 |---|---|
@@ -59,13 +67,15 @@ Interface names take the form unit/slot/port with the slot always 0, for example
 | OSPF and BGP | The only routing-protocol chapter in either guide is RIP |
 | SSH on a new switch | The SSH server and Telnet are both disabled by default; SSH is enabled with `ip ssh server` |
 
-## Configuration Model & Change Control
+<a id="configuration-model--change-control"></a>
+## 🛡️ Configuration Model & Change Control
 
 Configuration commands change the running configuration immediately. They persist only after `write`, `write memory` or `copy running-config startup-config`. There is no candidate configuration, commit or rollback timer in either guide.
 
 Copying a file to the running configuration adds its commands to what is already there; it does not replace the running configuration. To return to a known state, the saved file has to become the startup configuration and the switch has to reload.
 
-## Commands That Change State
+<a id="commands-that-change-state"></a>
+## ⌨️ Commands That Change State
 
 > [!CAUTION]
 > None of these belongs in a read-only review.
@@ -79,23 +89,27 @@ Copying a file to the running configuration adds its commands to what is already
 | `switchport trunk allowed vlan LIST` | Replaces trunk VLAN membership; anything not in the list is dropped from the trunk |
 | `reload` | Reboots the switch |
 
-## Backup & Rollback
+<a id="backup--rollback"></a>
+## ♻️ Backup & Rollback
 
 - `copy running-config URL` or `copy startup-config URL` exports a configuration. The `exclude`, `include-encrypted` and `include-plaintext` keywords control how secrets are written; prefer `exclude` or encrypted output, and store the file as sensitive.
 - The switch keeps a mirror configuration; `boot config mirror-config` installs it as the startup configuration.
 - With no rollback timer, a change that cuts management access needs console access or a planned reload to recover. Save only after verifying.
 
-## Automation
+<a id="automation"></a>
+## 🤖 Automation
 
 The Catalyst 1200 and 1300 series document an XML management interface over HTTP and HTTPS. No equivalent API document was found for CBS350, where SSH and SNMP are the practical options. See [Python network automation](python-network-automation.md) and treat parser output for these switches as unverified until tested against your firmware: IOS templates do not necessarily match.
 
-## Pitfalls
+<a id="pitfalls"></a>
+## 🚫 Pitfalls
 
 - A bare VLAN list on `switchport trunk allowed vlan` silently removes every other VLAN from the trunk. Check `show interfaces switchport` first and use `add`.
 - General mode ports can carry several untagged VLANs. Read the operational state, not only the configured mode.
 - A switch that was configured only through the web interface may have SSH disabled; plan console access.
 
-## Not Verified
+<a id="not-verified"></a>
+## ⚠️ Not Verified
 
 - Behavior on CBS250 and Catalyst 1200 models.
 - Whether `show cdp neighbors` matches on Catalyst 1300; only the CBS350 chapter was checked.

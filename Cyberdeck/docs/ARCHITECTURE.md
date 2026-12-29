@@ -1,8 +1,13 @@
-# Cyberdeck Architecture & Network Zones
+# 🏗️ Cyberdeck Architecture & Network Zones
 
 [Cyberdeck Home](../README.md) · [Portable Wireless Field Devices](PORTABLE_WIRELESS_FIELD_DEVICES.md) · [Device & Platform References](../README.md#device--platform-references) · [Hardware & Status](HARDWARE_AND_STATUS.md) · [Evidence & Privacy](EVIDENCE_AND_PRIVACY.md)
 
-## Design Intent
+## 🎯 Purpose
+
+Describe the cyberdeck's network zones, what traffic each one can really see, and a safe order for bringing it up.
+
+<a id="design-intent"></a>
+## 🏗️ Design Intent
 
 A portable field system separates operator management from sensor work, a controlled lab and any approved customer test interface. The topology below is **illustrative**, and deployments must use the *actual* model, firmware, port maps and network policies of the chosen equipment.
 
@@ -21,7 +26,8 @@ A portable field system separates operator management from sensor work, a contro
 | CLIENT TEST | Dedicated interface for a named authorized customer environment | Written scope, interface approval, no unauthorized DHCP/RA or bridging |
 | STORAGE | Independently verified encrypted drive or vault | Distinct cases, access controls, integrity logs, tested backups and restores |
 
-## Traffic-Visibility Realities
+<a id="traffic-visibility-realities"></a>
+## 🚨 Traffic-Visibility Realities
 
 - A GL.iNet WISP/repeater configuration usually routes rather than transparently bridges; verify the exact operating mode.
 - Devices directly on a GL.iNet-side subnet may bypass a downstream MikroTik; a downstream access point can be needed to place clients within MikroTik policy.
@@ -30,7 +36,8 @@ A portable field system separates operator management from sensor work, a contro
 - Separate **true external vantage** testing from observations made inside a client LAN. No external scan runner is shipped here.
 - RF surveys must distinguish passive reception from active transmission and respect applicable law, privacy and client scope.
 
-## Safe Bring-Up Sequence
+<a id="safe-bring-up-sequence"></a>
+## ⚠️ Safe Bring-Up Sequence
 
 | Step | Verification Evidence |
 | --- | --- |
@@ -43,7 +50,8 @@ A portable field system separates operator management from sensor work, a contro
 | 7. Test disconnect, emergency stop and independent device shutdown | Documented stop result for each separately running device |
 | 8. Attach a client interface only after written, verified and specific authorization | Signed ROE, exclusion list, time window and emergency contacts |
 
-## Recommended Reading
+<a id="recommended-reading"></a>
+## 📚 Recommended Reading
 
 ## 📎 See Also
 

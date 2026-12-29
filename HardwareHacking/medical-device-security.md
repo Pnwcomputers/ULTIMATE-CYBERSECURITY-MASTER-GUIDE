@@ -1,4 +1,4 @@
-# Medical Device Security
+# ⚕️ Medical Device Security
 
 *Part of [Hardware Hacking](./README.md) · [Master Guide](../README.md)*
 
@@ -12,7 +12,8 @@ _Last reviewed: 2026-12-10_
 
 Help IT staff and consultants who support clinics and hospitals protect networked medical devices they cannot patch or reconfigure freely, and explain what the FDA now requires of manufacturers.
 
-## Why Medical Devices Are Hard To Secure
+<a id="why-medical-devices-are-hard-to-secure"></a>
+## 🛡️ Why Medical Devices Are Hard To Secure
 
 | Challenge | Why |
 |---|---|
@@ -24,7 +25,8 @@ Help IT staff and consultants who support clinics and hospitals protect networke
 
 Research such as [Barnaby Jack's insulin-pump and pacemaker work](../CaseStudies/notable-hackers-and-researchers.md#barnaby-jack) helped push manufacturers and the FDA toward today's requirements.
 
-## What The FDA Requires Of Manufacturers
+<a id="what-the-fda-requires-of-manufacturers"></a>
+## 🔧 What The FDA Requires Of Manufacturers
 
 | Requirement | Detail |
 |---|---|
@@ -34,7 +36,8 @@ Research such as [Barnaby Jack's insulin-pump and pacemaker work](../CaseStudies
 
 For healthcare organizations, the practical benefit is that newer devices come with an SBOM and a documented vulnerability-handling process you can ask for.
 
-## Protecting Devices In A Clinic Or Hospital
+<a id="protecting-devices-in-a-clinic-or-hospital"></a>
+## 🛡️ Protecting Devices In A Clinic Or Hospital
 
 | Control | How |
 |---|---|
@@ -47,6 +50,13 @@ For healthcare organizations, the practical benefit is that newer devices come w
 | **Procurement** | Require an SBOM, a support period and a vulnerability-disclosure policy in purchase contracts |
 | **Plan for downtime** | Clinical downtime procedures if devices or networks must be isolated during an incident |
 
+<a id="sources"></a>
+## 📚 References
+
+- [FDA: Cybersecurity resources for medical device manufacturers](https://www.fda.gov/medical-devices/medical-device-cybersecurity/cybersecurity-resources-medical-device-manufacturers-guidance-resources-and-faqs)
+- [Federal Register: final premarket cybersecurity guidance (June 27, 2025)](https://www.govinfo.gov/content/pkg/FR-2025-06-27/html/2025-11669.htm) · [FDA guidance listing (February 2026 version)](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cybersecurity-networked-medical-devices-containing-shelf-ots-software)
+- [RAPS: FDA replaces cybersecurity guidance (2025)](https://www.raps.org/resource/fda-replaces-cybersecurity-guidance-for-medical-de.html) · [Emergo by UL summary](https://emergobyul.com/news/fda-releases-final-guidance-medical-device-cybersecurity)
+
 <a id="related-guides"></a>
 ## 📎 See Also
 
@@ -54,13 +64,6 @@ For healthcare organizations, the practical benefit is that newer devices come w
 - [OT, ICS & SCADA Security](../Hardening/ot-ics-security.md), which covers similar "can't patch, must stay up" constraints
 - [Ransomware Response Playbook](../PlayBooks/ransomware-response-playbook.md)
 - [Automotive & CAN Bus Security](./automotive-can-bus-security.md), the same regulator-driven secure-by-design shift in vehicles
-
-<a id="sources"></a>
-## 📚 References
-
-- [FDA: Cybersecurity resources for medical device manufacturers](https://www.fda.gov/medical-devices/medical-device-cybersecurity/cybersecurity-resources-medical-device-manufacturers-guidance-resources-and-faqs)
-- [Federal Register: final premarket cybersecurity guidance (June 27, 2025)](https://www.govinfo.gov/content/pkg/FR-2025-06-27/html/2025-11669.htm) · [FDA guidance listing (February 2026 version)](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cybersecurity-networked-medical-devices-containing-shelf-ots-software)
-- [RAPS: FDA replaces cybersecurity guidance (2025)](https://www.raps.org/resource/fda-replaces-cybersecurity-guidance-for-medical-de.html) · [Emergo by UL summary](https://emergobyul.com/news/fda-releases-final-guidance-medical-device-cybersecurity)
 
 ---
 

@@ -1,7 +1,5 @@
 # 🗃️ SQL & Data Modeling
 
-**Section index:** [Phase 1: Data Engineering Foundations](README.md)
-
 <div align="center">
 
 **Queries, joins, aggregates, window functions, constraints, transactions, indexes, and analytical models**
@@ -17,9 +15,11 @@
 
 </div>
 
----
-
 _Last reviewed: 2026-09-11. Every query in this guide was executed against the lab database; outputs shown are actual results. See the [Verification Record](#verification-record)._
+
+**⚡ Jump to:** [Quick Links & Related Guides](#-quick-links--related-guides)
+
+**Section index:** [Phase 1: Data Engineering Foundations](README.md)
 
 **Prerequisites:** [Data Engineering Fundamentals](./data_engineering_fundamentals.md) for keys, identity, and idempotence vocabulary.
 
@@ -43,6 +43,28 @@ Enable a practitioner to design a schema whose constraints make a duplicate or o
 - Diagnosing a query that became slow as data volume grew.
 - Preparing the staging and warehouse layers in [ETL & ELT Pipeline Design](./etl_elt_pipeline_design.md).
 
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
+
+- [Audience & Prerequisites](#-audience--prerequisites)
+- [1. The Lab Schema](#-1-the-lab-schema)
+- [2. Keys & Constraints](#-2-keys--constraints)
+- [3. Filtering & NULL Semantics](#-3-filtering--null-semantics)
+- [4. Joins](#-4-joins)
+- [5. Aggregation](#-5-aggregation)
+- [6. Window Functions](#-6-window-functions)
+- [7. Transactions](#-7-transactions)
+- [8. Indexes & Query Plans](#-8-indexes--query-plans)
+- [9. Analytical Modeling](#-9-analytical-modeling)
+- [10. Lab: Build The Star Schema](#-10-lab-build-the-star-schema)
+- [11. Self-Check](#-11-self-check)
+- [Verification Record](#-verification-record)
+- [Contributing](#-contributing)
+- [Resources](#-resources)
+- [Quick Links & Related Guides](#-quick-links--related-guides)
+- [Guide Details](#-guide-details)
+- [See Also](#-see-also)
+
 ## 🧰 Audience & Prerequisites
 
 **Audience:** Practitioners who can write a `SELECT` and now need schemas and queries that stay correct under production conditions.
@@ -52,33 +74,7 @@ Enable a practitioner to design a schema whose constraints make a duplicate or o
 > [!NOTE]
 > SQL dialects differ. The concepts here are standard; the syntax is SQLite. Notable substitutions for other engines are called out inline — particularly `IS NOT` (§3), `AUTOINCREMENT` versus `IDENTITY`/`SERIAL`, and `EXPLAIN QUERY PLAN` versus `EXPLAIN ANALYZE`.
 
----
-
-<a id="table-of-contents"></a>
-
-## 📑 Table Of Contents
-
-- [🧱 1. The Lab Schema](#1-the-lab-schema)
-- [🔑 2. Keys and Constraints](#2-keys-and-constraints)
-- [🔍 3. Filtering and NULL Semantics](#3-filtering-and-null-semantics)
-- [🔗 4. Joins](#4-joins)
-- [📊 5. Aggregation](#5-aggregation)
-- [🪟 6. Window Functions](#6-window-functions)
-- [🔒 7. Transactions](#7-transactions)
-- [⚡ 8. Indexes and Query Plans](#8-indexes-and-query-plans)
-- [⭐ 9. Analytical Modeling](#9-analytical-modeling)
-- [🧪 10. Lab: Build the Star Schema](#10-lab-build-the-star-schema)
-- [🎓 11. Self-Check](#11-self-check)
-- [✅ Verification Record](#verification-record)
-- [🤝 Contributing](#contributing)
-- [📚 Resources](#resources)
-- [🔗 Quick Links & Related Guides](#see-also)
-- [📊 Guide Details](#guide-details)
-
----
-
 <a id="1-the-lab-schema"></a>
-
 ## 🧱 1. The Lab Schema
 
 Create `schema.sql`:
@@ -166,11 +162,9 @@ Three deliberate features carry through the whole guide: asset 6 has a `NULL` si
 > [!CAUTION]
 > SQLite does **not** enforce foreign keys unless `PRAGMA foreign_keys = ON` is issued on every connection. It is a per-connection setting, not a property of the file. A schema with `REFERENCES` clauses that is written to by a client which omits the pragma will silently accumulate orphaned rows.
 
----
-
 <a id="2-keys-and-constraints"></a>
-
-## 🔑 2. Keys and Constraints
+<a id="-2-keys-and-constraints"></a>
+## 🔑 2. Keys & Constraints
 
 Constraints are not documentation. They are the only guarantee that survives a bug in the loader, a manual fix applied at 2 a.m., and a future maintainer who never read the README.
 
@@ -183,17 +177,17 @@ Constraints are not documentation. They are the only guarantee that survives a b
 | `FOREIGN KEY` | The referenced row exists | `checkins.asset_id → assets.asset_id` |
 | `DEFAULT` | A sensible value when unspecified | `is_current DEFAULT 1` in §9 |
 
-### 📘 Natural versus surrogate keys
+### 📘 Natural Versus Surrogate Keys
 
 `serial` is the **natural key** — it identifies the asset in the physical world. `asset_id` is the **surrogate key** — a system-generated integer used for joins.
 
 Use both. The surrogate key keeps joins narrow and stable if a serial is ever corrected; the `UNIQUE` constraint on the natural key is what actually prevents the same physical machine appearing twice. A schema with only a surrogate key has no defense against duplicate loads, because every insert generates a new identifier and therefore always succeeds.
 
-### 📘 The composite unique key defines the grain
+### 📘 The Composite Unique Key Defines The Grain
 
 `UNIQUE (asset_id, checked_at)` states that an asset has at most one checkin per timestamp. This single line is what makes the loader's `INSERT ... ON CONFLICT` idempotent — without it, rerunning a load duplicates every row. Choosing this constraint *is* choosing the table's grain.
 
-### 📘 Observed constraint behavior
+### 📘 Observed Constraint Behavior
 
 Each of the following was executed against the lab database:
 
@@ -210,11 +204,9 @@ That last row is the point of referential actions. `ON DELETE RESTRICT` on `asse
 > [!WARNING]
 > `CASCADE` is genuinely destructive and cascades transitively. Deleting one site row can remove millions of downstream records in a single statement with no confirmation. Before adding cascade to a table that grows, write down what a mistaken parent delete would destroy.
 
----
-
 <a id="3-filtering-and-null-semantics"></a>
-
-## 🔍 3. Filtering and NULL Semantics
+<a id="-3-filtering-and-null-semantics"></a>
+## 🔍 3. Filtering & NULL Semantics
 
 `NULL` means *unknown*, not *empty* and not *zero*. Every comparison to an unknown value is itself unknown, and `WHERE` keeps only rows that evaluate to true — so unknown rows are dropped.
 
@@ -259,10 +251,7 @@ Three further consequences worth internalizing:
 - `NULL` in arithmetic propagates: `74.2 + NULL` is `NULL`, so a `SUM` column containing one unknown is not automatically unknown (aggregates skip nulls) but a row-level expression is.
 - Sort order for `NULL` differs by engine. Specify `NULLS FIRST` / `NULLS LAST` where supported when the placement matters.
 
----
-
 <a id="4-joins"></a>
-
 ## 🔗 4. Joins
 
 | Join | Returns | Use when |
@@ -313,7 +302,7 @@ Use `LEFT JOIN` when the report should retain every asset, including assets with
 > [!TIP]
 > With an outer join, `ON` determines which right-side rows match. `WHERE` filters the result after unmatched left rows receive `NULL` values. For example, `WHERE s.region = 'pacific-northwest'` removes the unmatched assets. Put the region condition in `ON` if the report should keep those assets. A predicate such as `WHERE s.site_id IS NULL` can deliberately keep only the unmatched rows. See [SQLite SELECT processing](https://sqlite.org/lang_select.html#whereclause).
 
-### 📘 The fan-out trap
+### 📘 The Fan-Out Trap
 
 ![The raw left join returns twelve rows from eleven matching checkins and one unmatched asset. Grouping checkins by asset before joining restores six rows.](../../assets/diagrams/sql-asset-checkin-join-grain.svg)
 
@@ -333,10 +322,7 @@ ORDER BY a.asset_id;
 
 The query returns six rows with report counts `3, 2, 3, 1, 2, 0`. The spare asset stays in the report even though it has no checkin.
 
----
-
 <a id="5-aggregation"></a>
-
 ## 📊 5. Aggregation
 
 ```sql
@@ -370,7 +356,7 @@ VAN         2
 
 `WHERE` filters rows before grouping; `HAVING` filters groups after. Using `WHERE` for a condition on an aggregate is an error; using `HAVING` for a condition on a raw column works but scans more rows than necessary.
 
-### 📘 Conditional aggregation
+### 📘 Conditional Aggregation
 
 Counting subsets without multiple queries:
 
@@ -398,15 +384,12 @@ Note `COUNT(c.checkin_id)` rather than `COUNT(*)`. With a `LEFT JOIN`, a site wi
 > [!WARNING]
 > Most engines reject a `SELECT` column that is neither grouped nor aggregated. SQLite and older MySQL configurations accept it and return an arbitrary row's value — producing a report that looks correct and is not. Group by every non-aggregated column, or aggregate it explicitly with `MIN`/`MAX`.
 
----
-
 <a id="6-window-functions"></a>
-
 ## 🪟 6. Window Functions
 
 An aggregate collapses rows. A window function computes across a set of rows while keeping each row. This is the tool for "latest per group", "change since previous", and "running total" — the three questions telemetry constantly asks.
 
-### 📘 Latest record per group
+### 📘 Latest Record Per Group
 
 ```sql
 WITH ranked AS (
@@ -442,7 +425,7 @@ The three ranking functions differ on ties:
 
 When ties are possible and correctness matters, add a deterministic tiebreaker to `ORDER BY` — for example `ORDER BY checked_at DESC, checkin_id DESC`.
 
-### 📘 Change since the previous row
+### 📘 Change Since The Previous Row
 
 ```sql
 SELECT a.hostname, c.checked_at, c.cpu_pct,
@@ -463,7 +446,7 @@ ws-acct-01   2026-09-10T14:00:00+00:00   74.2      56.2
 
 The first row's delta is `NULL` because no previous row exists — correct, and distinct from a delta of zero. That 56.2-point jump is exactly the kind of signal a detection rule consumes; see [Log Aggregation & Visibility](../../IncidentResponse/log_agg.md).
 
-### 📘 Moving average with a frame
+### 📘 Moving Average With A Frame
 
 ```sql
 SELECT c.checked_at, c.cpu_pct,
@@ -485,10 +468,7 @@ checked_at                  cpu_pct   avg2
 > [!NOTE]
 > The frame clause matters. With `ORDER BY` and no explicit frame, the default is `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`, which produces a running aggregate — and which groups peer rows with equal sort keys together. `ROWS` counts physical rows and is what most people mean by "the last N". State the frame explicitly whenever the result is not a simple running total.
 
----
-
 <a id="7-transactions"></a>
-
 ## 🔒 7. Transactions
 
 A transaction makes a group of statements atomic: all of them apply, or none do. This is what prevents a half-loaded batch.
@@ -513,7 +493,7 @@ count before 11 after 11
 
 The first insert succeeded and was then rolled back with the second. The table is exactly as it was. Without the transaction, the row from the first statement would remain — a partial batch that a rerun would then have to reconcile.
 
-### 📘 ACID in one line each
+### 📘 ACID In One Line Each
 
 | Property | Meaning for a pipeline |
 | --- | --- |
@@ -522,7 +502,7 @@ The first insert succeeded and was then rolled back with the second. The table i
 | **Isolation** | Concurrent readers do not see a half-written batch |
 | **Durability** | A committed batch survives a crash |
 
-### 📘 Practical guidance
+### 📘 Practical Guidance
 
 - **Size batches deliberately.** One transaction per row is slow; one transaction for ten million rows holds locks and can exhaust the write-ahead log. Commit every few thousand records, and make each batch independently idempotent so a failure resumes cleanly.
 - **Do not hold a transaction open across network I/O.** Fetching an API page inside an open write transaction blocks other writers for the duration of the request.
@@ -531,11 +511,9 @@ The first insert succeeded and was then rolled back with the second. The table i
 > [!CAUTION]
 > SQLite permits exactly one writer at a time for the whole database. It is an excellent destination for single-process pipelines and labs, and the wrong choice for concurrent multi-writer workloads. Move to PostgreSQL when more than one process must write.
 
----
-
 <a id="8-indexes-and-query-plans"></a>
-
-## ⚡ 8. Indexes and Query Plans
+<a id="-8-indexes-and-query-plans"></a>
+## ⚡ 8. Indexes & Query Plans
 
 Do not guess whether an index is used. Ask the engine.
 
@@ -557,7 +535,7 @@ SEARCH checkins USING COVERING INDEX idx_checkins_status (status=?)
 
 `SCAN` reads every row. `SEARCH` seeks directly. `COVERING` means the index alone satisfied the query and the table was never touched — the fastest outcome, achieved because the only selected column is part of the index or the row identifier.
 
-### 📘 Indexes you already have
+### 📘 Indexes You Already Have
 
 ```sql
 EXPLAIN QUERY PLAN SELECT * FROM checkins WHERE asset_id = 3;
@@ -569,7 +547,7 @@ SEARCH checkins USING INDEX sqlite_autoindex_checkins_1 (asset_id=?)
 
 The `UNIQUE (asset_id, checked_at)` constraint from §1 created an index automatically. Every `PRIMARY KEY` and `UNIQUE` constraint does. Before adding an index, check whether a constraint already provides it — a redundant index costs write throughput and storage for no gain.
 
-### 📘 Column order in composite indexes
+### 📘 Column Order In Composite Indexes
 
 An index on `(asset_id, checked_at)` serves:
 
@@ -579,7 +557,7 @@ An index on `(asset_id, checked_at)` serves:
 
 It does **not** efficiently serve `WHERE checked_at > ?` alone. This is the leftmost-prefix rule: an index is usable from the left. Order composite index columns with equality predicates first, then the range or sort column.
 
-### 📘 What disables an index
+### 📘 What Disables An Index
 
 ```sql
 EXPLAIN QUERY PLAN SELECT * FROM checkins WHERE substr(checked_at,1,10) = '2026-09-10';
@@ -600,10 +578,7 @@ The same applies to leading wildcards (`LIKE '%fail'`), implicit type conversion
 > [!TIP]
 > Index the columns used in `WHERE`, `JOIN`, and `ORDER BY` — not every column. Each index must be updated on every write, so an over-indexed table ingests slowly. Add indexes in response to a measured plan, then re-measure. In PostgreSQL use `EXPLAIN (ANALYZE, BUFFERS)` to get real timings rather than estimates.
 
----
-
 <a id="9-analytical-modeling"></a>
-
 ## ⭐ 9. Analytical Modeling
 
 The normalized schema in §1 is designed for **writes**: each fact stored once, constraints enforcing correctness. Analytical queries want something different — few joins, wide rows, and stable history. That is dimensional modeling.
@@ -616,20 +591,21 @@ The normalized schema in §1 is designed for **writes**: each fact stored once, 
 | History | Current state | Preserved over time |
 | Typical table | `assets` | `fact_checkin`, `dim_asset` |
 
-### 📘 Grain first
+### 📘 Grain First
 
 Before writing any dimensional DDL, state the grain in one sentence: **"one row per asset per day."** Everything else follows — which dimensions apply, which measures are additive, and what the fact table's unique constraint must be.
 
 A fact table without a stated grain eventually accumulates rows at two different grains, and every aggregate over it is wrong in a way no constraint catches.
 
-### 📘 Facts and dimensions
+<a id="-facts-and-dimensions"></a>
+### 📘 Facts & Dimensions
 
 - **Fact table** — the measurements. Numeric, many rows, foreign keys to dimensions. Here: `status`, `cpu_pct`.
 - **Dimension table** — the descriptive context by which facts are sliced. Fewer rows, wide, text-heavy. Here: asset, site, date.
 
 A **star schema** is one fact table joined directly to its dimensions. A **snowflake schema** normalizes the dimensions further; it saves storage and costs joins. Prefer the star unless a dimension is genuinely enormous.
 
-### 📘 Slowly changing dimensions
+### 📘 Slowly Changing Dimensions
 
 An asset moves from Vancouver to Portland. Should last month's checkins now report as Portland?
 
@@ -641,11 +617,8 @@ An asset moves from Vancouver to Portland. Should last month's checkins now repo
 
 The `dim_site` table in the lab below carries Type 2 columns. The cost is that every fact must join on the dimension row that was current *at the time of the fact*, not simply the current one — which is precisely the accuracy that Type 2 exists to provide.
 
----
-
 <a id="10-lab-build-the-star-schema"></a>
-
-## 🧪 10. Lab: Build the Star Schema
+## 🧪 10. Lab: Build The Star Schema
 
 Build a dimensional model from the normalized tables and query it.
 
@@ -723,17 +696,14 @@ SELECT COUNT(*), COUNT(DISTINCT asset_key || '-' || date_key) FROM fact_checkin;
 
 Equal counts prove one row per asset per day. Run this check after every load — it is the dimensional equivalent of the reconciliation query from [Data Engineering Fundamentals](./data_engineering_fundamentals.md#6-source-to-destination-design).
 
-### 📘 Design notes on this model
+### 📘 Design Notes On This Model
 
 - **`date_key` as an integer** (`20260910`) is a long-standing convention: compact, naturally sortable, and readable in raw output. A full `dim_date` table with weekday, month, quarter, and holiday flags is the usual companion and removes date arithmetic from every query.
 - **The site key is stored on the fact** rather than looked up through `dim_asset`. That is deliberate: it freezes where the asset *was* at checkin time, so a later site reassignment does not silently rewrite history. This is the Type 2 benefit in practice.
 - **`SUM(f.status = 'fail')`** relies on SQLite returning 1/0 for booleans. Use `SUM(CASE WHEN ... THEN 1 ELSE 0 END)` for portable SQL.
 - **The fact table is rebuildable** from the normalized tables at any time, which is what makes a backfill after a modeling change safe.
 
----
-
 <a id="11-self-check"></a>
-
 ## 🎓 11. Self-Check
 
 1. Why did `WHERE site_id <> 2` exclude `ws-spare-01`, and what are three correct rewrites?
@@ -747,10 +717,7 @@ Equal counts prove one row per asset per day. Run this check after every load �
 9. Why is `site_key` stored on the fact table rather than looked up through `dim_asset`?
 10. The star schema reported 11 rows and 11 distinct grain keys. What would unequal counts indicate?
 
----
-
 <a id="verification-record"></a>
-
 ## ✅ Verification Record
 
 | Area | Verification performed | Limitation |
@@ -767,10 +734,7 @@ Equal counts prove one row per asset per day. Run this check after every load �
 
 Local checks used Python 3.12.3 with SQLite 3.45.1 on Ubuntu. Statements were executed through the Python `sqlite3` module; the `sqlite3` CLI was unavailable in the verification environment. These identify the verification environment and are not a version recommendation.
 
----
-
 <a id="contributing"></a>
-
 ## 🤝 Contributing
 
 **Submission Guidelines:**
@@ -782,10 +746,7 @@ Local checks used Python 3.12.3 with SQLite 3.45.1 on Ubuntu. Statements were ex
 5. Keep example datasets small enough to reason about by hand.
 6. Update the [section index](../README.md) when adding a guide.
 
----
-
 <a id="resources"></a>
-
 ## 📚 Resources
 
 | Area | Official References |
@@ -795,10 +756,7 @@ Local checks used Python 3.12.3 with SQLite 3.45.1 on Ubuntu. Statements were ex
 | 🔒 Transactions | [SQLite transactions](https://www.sqlite.org/lang_transaction.html) · [PostgreSQL isolation levels](https://www.postgresql.org/docs/current/transaction-iso.html) |
 | 🐍 Driver | [Python sqlite3](https://docs.python.org/3/library/sqlite3.html) |
 
----
-
 <a id="see-also"></a>
-
 ## 🔗 Quick Links & Related Guides
 
 - [🗄️ Data Engineering Section Index](../README.md)
@@ -810,10 +768,7 @@ Local checks used Python 3.12.3 with SQLite 3.45.1 on Ubuntu. Statements were ex
 - [📊 Log Aggregation & Visibility](../../IncidentResponse/log_agg.md)
 - [📖 Repository Glossary](../../GLOSSARY.md)
 
----
-
 <a id="guide-details"></a>
-
 ## 📊 Guide Details
 
 | Item | Details |
@@ -842,6 +797,14 @@ Local checks used Python 3.12.3 with SQLite 3.45.1 on Ubuntu. Statements were ex
 ⭐ **Star the repository if you find it useful!** ⭐
 
 </div>
+
+## 📎 See Also
+
+- [Data Engineering Fundamentals](data_engineering_fundamentals.md)
+- [ETL & ELT Pipeline Design](etl_elt_pipeline_design.md)
+- [Log Aggregation & Visibility Guide](../../IncidentResponse/log_agg.md)
+- [Python For Data Processing](python_data_processing.md)
+- [Data Quality & Schema Contracts](data_quality_schema_contracts.md)
 
 ---
 

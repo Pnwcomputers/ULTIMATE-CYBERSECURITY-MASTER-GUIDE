@@ -1,4 +1,4 @@
-# TP-Link Omada CLI
+# ⌨️ TP-Link Omada CLI
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
@@ -6,14 +6,21 @@
 
 _Last reviewed: 2026-12-11_
 
-[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+**⚡ Jump to:** [Inspection Cheat Sheet — Switches](#️-inspection-cheat-sheet--switches) · [Inspection Cheat Sheet — Gateways & Access Points](#-inspection-cheat-sheet--gateways--access-points) · [Commands That Change State](#️-commands-that-change-state)
 
 > [!NOTE]
 > Documentation review of the Omada switch CLI reference (REV2.0.0, 2026), gateway CLI reference (REV2.0.0, 2025), EAP CLI reference and the controller's CLI-configuration articles, with Omada Software Controller 6.3 current at review time. Commands were read in those documents and were not executed on devices.
 
+[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+
+## 🎯 Purpose
+
+Give inspection commands and a safe approach to configuration changes for TP-Link Omada devices.
+
 Scope: TP-Link Omada switches, gateways and access points, standalone or adopted by an Omada controller. The controller is the authority for adopted devices, as with [UniFi](unifi.md).
 
-## What Each Device Offers
+<a id="what-each-device-offers"></a>
+## 🔌 What Each Device Offers
 
 | Device | CLI | Notes |
 |---|---|---|
@@ -21,7 +28,8 @@ Scope: TP-Link Omada switches, gateways and access points, standalone or adopted
 | Gateways | Smaller CLI | Console on some models, or SSH. SSH requires Remote Assistance to be enabled in the web interface |
 | Access points (EAP) | Inspection only | SSH or the controller's terminal. The documentation states that APs cannot be configured through CLI commands |
 
-## Inspection Cheat Sheet — Switches
+<a id="inspection-cheat-sheet--switches"></a>
+## ⌨️ Inspection Cheat Sheet — Switches
 
 | Command | Purpose |
 |---|---|
@@ -50,14 +58,16 @@ Scope: TP-Link Omada switches, gateways and access points, standalone or adopted
 | `show running-config` | Running configuration (sensitive) |
 | `show startup-config` | Saved configuration (sensitive) |
 
-## Inspection Cheat Sheet — Gateways & Access Points
+<a id="inspection-cheat-sheet--gateways--access-points"></a>
+## 🔑 Inspection Cheat Sheet — Gateways & Access Points
 
 | Device | Commands |
 |---|---|
 | Gateway | `show system-info`, `show interface status`, `show vlan`, `show ip route static`, `show arp`, `show access-list`, `show crypto ipsec sa map_name` |
 | Access point | `show version`, `show network status`, `show routing table`, `show arp table`, `show station info`, `show controller-ip` |
 
-## Configuration Model & Change Control
+<a id="configuration-model--change-control"></a>
+## 🛡️ Configuration Model & Change Control
 
 Standalone switch: commands change the running configuration, and `copy running-config startup-config` saves it.
 
@@ -71,7 +81,8 @@ Adopted device: the controller owns the configuration.
 
 For adopted devices, make changes in the controller and use the device CLI to confirm what the device is actually doing.
 
-## Commands That Change State
+<a id="commands-that-change-state"></a>
+## ⌨️ Commands That Change State
 
 > [!CAUTION]
 > None of these belongs in a read-only review.
@@ -86,17 +97,20 @@ For adopted devices, make changes in the controller and use the device CLI to co
 | `clear mac address-table dynamic` | Flushes learned MAC addresses |
 | `controller inform-url ...` | Changes which controller the device reports to |
 
-## Backup & Rollback
+<a id="backup--rollback"></a>
+## ♻️ Backup & Rollback
 
 - A standalone switch can export its startup configuration with `copy startup-config tftp ...`. TFTP is unauthenticated and unencrypted; use it only on an isolated management network, and treat the file as sensitive.
 - For adopted devices, back up the controller. Device-level import and export are blocked in CLI profiles.
 - There is no commit or rollback timer. A CLI profile that fails part-way reports an error and continues; earlier commands are not undone.
 
-## Automation
+<a id="automation"></a>
+## 🤖 Automation
 
 The Omada Open API is REST, enabled in the controller under Platform Integration, with API-key or OAuth2 authentication. Use a read-only role for inventory and state collection.
 
-## Pitfalls
+<a id="pitfalls"></a>
+## 🚫 Pitfalls
 
 - TP-Link warns against using CLI profiles for functions the GUI already provides. VLANs, VLAN interfaces, addresses and ACLs set through CLI profiles can take a device offline.
 - Deleting a CLI profile does not remove the settings it applied; they have to be removed with `no` commands.
@@ -104,7 +118,8 @@ The Omada Open API is REST, enabled in the controller under Platform Integration
 - Several switch features do not work in controller mode, including MAC, IP and IPv6 ACLs configured on the device, IP-MAC binding and DoS defend.
 - `show logging buffer` filter syntax changed between the 2025 and 2026 revisions of the CLI guide.
 
-## Not Verified
+<a id="not-verified"></a>
+## ⚠️ Not Verified
 
 - What happens to changes typed over SSH on an adopted switch; the documentation covers only controller-pushed profiles.
 - Controller backup and restore procedures.

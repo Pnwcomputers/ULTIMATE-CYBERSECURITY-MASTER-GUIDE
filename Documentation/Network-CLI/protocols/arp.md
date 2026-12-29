@@ -1,4 +1,4 @@
-# ARP — Address Resolution Protocol
+# 🌐 ARP — Address Resolution Protocol
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,11 +6,18 @@
 
 _Last reviewed: 2026-12-11_
 
+**⚡ Jump to:** [At A Glance](#-at-a-glance) · [Wireshark Display Filters](#-wireshark-display-filters) · [What To Check](#-what-to-check)
+
 [Protocol library](README.md) · [Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md) · [Wireshark cheat sheet](../../wireshark-cheatsheet.md)
+
+## 🎯 Purpose
+
+Explain how ARP maps IPv4 addresses to MAC addresses, and what to look for in a capture.
 
 Maps an IPv4 address to a MAC address on the local segment. IPv6 uses [Neighbor Discovery](ipv6-ndp.md) instead.
 
-## At a Glance
+<a id="at-a-glance"></a>
+## ⚡ At A Glance
 
 | Item | Value |
 |---|---|
@@ -21,7 +28,8 @@ Maps an IPv4 address to a MAC address on the local segment. IPv6 uses [Neighbor 
 | Reply | Unicast to the requester |
 | Standards | RFC 826; RFC 5227 (address conflict detection) |
 
-## Packet Layout
+<a id="packet-layout"></a>
+## 🌐 Packet Layout
 
 Ethernet and IPv4 form, 28 bytes after the Ethernet header.
 
@@ -53,7 +61,8 @@ Ethernet and IPv4 form, 28 bytes after the Ethernet header.
 | Gratuitous ARP | Sender and target protocol address are the same; announces or refreshes a mapping |
 | ARP probe | Sender protocol address 0.0.0.0; checks whether an address is already in use |
 
-## Wireshark Display Filters
+<a id="wireshark-display-filters"></a>
+## 🌐 Wireshark Display Filters
 
 | Filter | Shows |
 |---|---|
@@ -67,7 +76,8 @@ Ethernet and IPv4 form, 28 bytes after the Ethernet header.
 | `arp.duplicate-address-detected` | Frames where Wireshark saw one IP claimed by two MAC addresses |
 | `arp.opcode == 1 and arp.src.proto_ipv4 == 0.0.0.0` | ARP probes |
 
-## What To Check
+<a id="what-to-check"></a>
+## ❓ What To Check
 
 - Requests with no reply: the target is down, in another VLAN, filtered, or the mask on one side is wrong. Start with the [connectivity playbook](../troubleshooting/connectivity.md).
 - Two MAC addresses answering for one IP is a duplicate address or ARP spoofing. See [MITM detection and prevention](../../mitm-detection-prevention.md).
@@ -80,6 +90,13 @@ Ethernet and IPv4 form, 28 bytes after the Ethernet header.
 - [RFC 826](https://www.rfc-editor.org/rfc/rfc826)
 - [RFC 5227](https://www.rfc-editor.org/rfc/rfc5227)
 - [Wireshark ARP display filter reference](https://www.wireshark.org/docs/dfref/a/arp.html)
+
+## 📎 See Also
+
+- [Wireshark Field Cheat Sheet](../../wireshark-cheatsheet.md)
+- [IPv6, ICMPv6 & Neighbor Discovery](ipv6-ndp.md)
+- [Connectivity Troubleshooting Playbook](../troubleshooting/connectivity.md)
+- [Man-in-the-Middle Detection, Prevention & Packet-Analysis Playbook](../../mitm-detection-prevention.md)
 
 ---
 

@@ -1,8 +1,46 @@
-# OSINT Investigation Procedures Guide
+# 🔍 OSINT Investigation Procedures Guide
+
+**⚡ Jump to:** [Pre-Investigation Checklist](#️-pre-investigation-checklist) · [Email Investigation Procedure](#-email-investigation-procedure) · [Phone Investigation Procedure](#-phone-investigation-procedure) · [Domain Investigation Procedure](#️-domain-investigation-procedure) · [IP Address Investigation Procedure](#-ip-address-investigation-procedure) · [Username Investigation Procedure](#-username-investigation-procedure)
+
+## 🎯 Purpose
+
+Step-by-step scam/fraud investigation procedures (email, phone, domain, IP, username, cryptocurrency) built around the `osint_investigator.sh` toolkit referenced throughout, ending in evidence preservation and abuse/IC3 reporting workflows. Distinct from [../OSINT_CHEATSHEET.md](../OSINT_CHEATSHEET.md) (generic command reference) and [../OSINT_GUIDE.md](../OSINT_GUIDE.md) (methodology/background) - this is specifically the scam-investigation playbook with a defined case workflow from intake to law enforcement referral.
 
 This guide provides step-by-step procedures for conducting thorough OSINT investigations on scam and fraud cases.
 
-## Investigation flow
+## ⚙️ Function
+
+Ten sections following a single investigation from pre-investigation checklist through six identifier-specific procedures (email/phone/domain/IP/username/crypto), then evidence preservation, report generation, abuse reporting, and an IC3 submission checklist.
+
+## 🏆 Goal
+
+Prepare a well-supported scam/fraud complaint from intake through evidence preservation to a **human-reviewed** abuse or IC3 report when appropriate. Hashes and timestamps help document integrity but do **not** establish full chain of custody, authorship or attribution on their own; an actual submission requires operator action and a service receipt.
+
+## 📋 When To Use
+
+- Investigating a specific scam/fraud case (phishing, romance scam, tech support scam, investment fraud) end-to-end
+- Needing the exact abuse-reporting workflow (registrar/hosting/email provider) after identifying responsible parties
+- Preparing an IC3 submission for a fraud case involving financial loss
+
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
+
+- [Investigation Flow](#-investigation-flow)
+- [Pre-Investigation Checklist](#️-pre-investigation-checklist)
+- [Email Investigation Procedure](#-email-investigation-procedure)
+- [Phone Investigation Procedure](#-phone-investigation-procedure)
+- [Domain Investigation Procedure](#️-domain-investigation-procedure)
+- [IP Address Investigation Procedure](#-ip-address-investigation-procedure)
+- [Username Investigation Procedure](#-username-investigation-procedure)
+- [Cryptocurrency Investigation Procedure](#-cryptocurrency-investigation-procedure)
+- [Evidence Preservation](#-evidence-preservation)
+- [Report Generation](#-report-generation)
+- [Abuse Reporting Workflow](#️-abuse-reporting-workflow)
+- [IC3 Submission Checklist](#️-ic3-submission-checklist)
+- [See Also](#-see-also)
+
+<a id="investigation-flow"></a>
+## 🔍 Investigation Flow
 
 ```mermaid
 flowchart TD
@@ -18,37 +56,8 @@ flowchart TD
     I --> J[Human review before reporting]
 ```
 
-## 🎯 Purpose
-Step-by-step scam/fraud investigation procedures (email, phone, domain, IP, username, cryptocurrency) built around the `osint_investigator.sh` toolkit referenced throughout, ending in evidence preservation and abuse/IC3 reporting workflows. Distinct from [../OSINT_CHEATSHEET.md](../OSINT_CHEATSHEET.md) (generic command reference) and [../OSINT_GUIDE.md](../OSINT_GUIDE.md) (methodology/background) - this is specifically the scam-investigation playbook with a defined case workflow from intake to law enforcement referral.
-
-## ⚙️ Function
-Ten sections following a single investigation from pre-investigation checklist through six identifier-specific procedures (email/phone/domain/IP/username/crypto), then evidence preservation, report generation, abuse reporting, and an IC3 submission checklist.
-
-## 🏆 Goal
-Prepare a well-supported scam/fraud complaint from intake through evidence preservation to a **human-reviewed** abuse or IC3 report when appropriate. Hashes and timestamps help document integrity but do **not** establish full chain of custody, authorship or attribution on their own; an actual submission requires operator action and a service receipt.
-
-## 📋 When To Use
-- Investigating a specific scam/fraud case (phishing, romance scam, tech support scam, investment fraud) end-to-end
-- Needing the exact abuse-reporting workflow (registrar/hosting/email provider) after identifying responsible parties
-- Preparing an IC3 submission for a fraud case involving financial loss
-
-<a id="table-of-contents"></a>
-## 📑 Table Of Contents
-
-1. [Pre-Investigation Checklist](#pre-investigation-checklist)
-2. [Email Investigation Procedure](#email-investigation-procedure)
-3. [Phone Investigation Procedure](#phone-investigation-procedure)
-4. [Domain Investigation Procedure](#domain-investigation-procedure)
-5. [IP Address Investigation Procedure](#ip-address-investigation-procedure)
-6. [Username Investigation Procedure](#username-investigation-procedure)
-7. [Cryptocurrency Investigation Procedure](#cryptocurrency-investigation-procedure)
-8. [Evidence Preservation](#evidence-preservation)
-9. [Report Generation](#report-generation)
-10. [Abuse Reporting Workflow](#abuse-reporting-workflow)
-
----
-
-## Pre-Investigation Checklist
+<a id="pre-investigation-checklist"></a>
+## ☑️ Pre-Investigation Checklist
 
 ![Scam and fraud OSINT evidence workflow from authorized case intake through scoped queries, provenance and corroboration to privacy-reviewed reporting](../../assets/diagrams/osint-fraud-investigation-source-confidence.svg)
 
@@ -75,16 +84,15 @@ Examples:
 - 2024-004-INVESTMENT_FRAUD
 ```
 
----
-
-## Email Investigation Procedure
+<a id="email-investigation-procedure"></a>
+## 📧 Email Investigation Procedure
 
 ### Objective
 Identify accounts associated with an email address, discover breach exposure, and gather intelligence for abuse reporting.
 
 ### Step-by-Step Procedure
 
-#### Step 1: Account Discovery with Holehe
+#### Step 1: Account Discovery With Holehe
 
 ```bash
 holehe target@example.invalid --only-used
@@ -110,7 +118,7 @@ Use an authorized breach-notification service that returns breach names and expo
 
 **Document:** Breach exposure summary
 
-#### Step 3: HaveIBeenPwned Check (if API configured)
+#### Step 3: HaveIBeenPwned Check (If API Configured)
 
 HIBP is not queried by the main `osint_investigator.sh` email module (it runs Holehe and h8mail only). With `HAVEIBEENPWNED_API_KEY` (or `HIBP_KEY`) configured, run `scripts/email_audit.sh -e <address>` (or use the HIBP website or API directly).
 
@@ -129,7 +137,7 @@ Use the provider’s current authenticated client or dashboard. Store the API ke
 - SMTP check results
 - Disposable email detection
 
-#### Step 5: Email Header Analysis (if headers available)
+#### Step 5: Email Header Analysis (If Headers Available)
 
 If you have the original scam email:
 
@@ -145,16 +153,16 @@ If you have the original scam email:
 
 Extract the domain from the email address and proceed to Domain Investigation.
 
----
-
-## Phone Investigation Procedure
+<a id="phone-investigation-procedure"></a>
+## 📱 Phone Investigation Procedure
 
 ### Objective
 Record provider-reported numbering metadata as a lead, with uncertainty and privacy limits clearly documented.
 
 ### Step-by-Step Procedure
 
-#### Step 1: Normalize and Validate
+<a id="step-1-normalize-and-validate"></a>
+#### Step 1: Normalize & Validate
 
 Use a maintained numbering-plan library such as Google's libphonenumber to parse the supplied number with an explicit region when needed. “Possible” or “valid” means it matches numbering metadata; it does not prove that the number is assigned, reachable, or controlled by the investigated person.
 
@@ -174,9 +182,8 @@ Reverse-lookup sites and social networks receive the queried phone number and ma
 
 Record the normalized number, source, timestamp, returned metadata, and confidence/limitations. Store only the minimum necessary information, redact reports where appropriate, and do not reproduce passwords or unrelated personal details.
 
----
-
-## Domain Investigation Procedure
+<a id="domain-investigation-procedure"></a>
+## 🖥️ Domain Investigation Procedure
 
 ### Objective
 Map the complete infrastructure behind a scam domain, identify hosting providers, and gather abuse contacts.
@@ -267,16 +274,16 @@ theHarvester -d scam-domain.example -l 500 -b all
 - Employee names
 - Related domains/hosts
 
----
-
-## IP Address Investigation Procedure
+<a id="ip-address-investigation-procedure"></a>
+## 🌐 IP Address Investigation Procedure
 
 ### Objective
 Identify the hosting provider, abuse contacts, and reputation of IP addresses.
 
 ### Step-by-Step Procedure
 
-#### Step 1: ASN and Abuse Contact Lookup
+<a id="step-1-asn-and-abuse-contact-lookup"></a>
+#### Step 1: ASN & Abuse Contact Lookup
 
 ```bash
 asn 192.0.2.10
@@ -346,16 +353,15 @@ host 192.0.2.10
 - Shared hosting indicators
 - VPS/cloud provider names
 
----
-
-## Username Investigation Procedure
+<a id="username-investigation-procedure"></a>
+## 🔍 Username Investigation Procedure
 
 ### Objective
 Discover all accounts associated with a username across social media and other platforms.
 
 ### Step-by-Step Procedure
 
-#### Step 1: Maigret (Comprehensive - 2500+ sites)
+#### Step 1: Maigret (Comprehensive - 2500+ Sites)
 
 ```bash
 maigret scammer_username --pdf --html --folderoutput ./username_results/
@@ -368,7 +374,7 @@ maigret scammer_username --pdf --html --folderoutput ./username_results/
 - Professional profiles
 - Gaming accounts
 
-#### Step 2: Sherlock (Fast - 400+ sites)
+#### Step 2: Sherlock (Fast - 400+ Sites)
 
 ```bash
 sherlock scammer_username --csv
@@ -403,9 +409,8 @@ For each confirmed profile:
 # Upload profile photos to find other uses
 ```
 
----
-
-## Cryptocurrency Investigation Procedure
+<a id="cryptocurrency-investigation-procedure"></a>
+## 🔐 Cryptocurrency Investigation Procedure
 
 ### Objective
 Trace cryptocurrency transactions and identify connections to known scam wallets.
@@ -462,9 +467,8 @@ Record:
 - Abuse database results
 - Transaction screenshots
 
----
-
-## Evidence Preservation
+<a id="evidence-preservation"></a>
+## 🧾 Evidence Preservation
 
 ### Golden Rules
 
@@ -497,9 +501,8 @@ Add to evidence_log.md:
 | 2024-01-15 10:30:00 UTC | Archive | Scam homepage capture | abc123... | monolith |
 ```
 
----
-
-## Report Generation
+<a id="report-generation"></a>
+## 🌐 Report Generation
 
 ### Final Report Contents
 
@@ -531,9 +534,8 @@ Add to evidence_log.md:
    - Law enforcement referral
    - Client advisories
 
----
-
-## Abuse Reporting Workflow
+<a id="abuse-reporting-workflow"></a>
+## ⚔️ Abuse Reporting Workflow
 
 ### Step 1: Identify Responsible Parties
 
@@ -591,9 +593,8 @@ Record in case file:
 - Document all communications
 - Escalate if necessary
 
----
-
-## IC3 Submission Checklist
+<a id="ic3-submission-checklist"></a>
+## ☑️ IC3 Submission Checklist
 
 For FBI Internet Crime Complaint Center (ic3.gov):
 
@@ -615,6 +616,7 @@ Submit at: https://www.ic3.gov/
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Playbook index
 - [../OSINT_CHEATSHEET.md](../OSINT_CHEATSHEET.md) - Quick command reference during investigation
 - [../scripts/Domain_IP_Recon.md](../scripts/Domain_IP_Recon.md) - Automated domain investigation

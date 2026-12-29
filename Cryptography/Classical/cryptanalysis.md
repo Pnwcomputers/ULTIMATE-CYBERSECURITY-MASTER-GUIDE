@@ -9,20 +9,23 @@ _Last reviewed: 2026-11-19 (source and reproducibility review)_
 
 [← Building Your Own Alphabet](build-your-own.md) · [🏠 Classical Index](README.md) · [Security Relevance →](security.md)
 
+**On this page:**
+
+- [Breaking Simple Substitution](#breaking-simple-substitution)
+- [Breaking Polyalphabetic Ciphers](#breaking-polyalphabetic-ciphers)
+
+## 🎯 Purpose
+
+Show how classical substitution and polyalphabetic ciphers are broken by hand.
+
 Frequency analysis, n-grams, Kasiski examination, and the Index of Coincidence with a worked key-length attack.
 
 ![Historical ciphertext triage separates monoalphabetic frequency-pattern analysis from Vigenere period estimates using Kasiski and the Index of Coincidence before plaintext checking](../../assets/diagrams/classical-cipher-frequency-vigenere-ic-analysis.svg)
 
 *Conceptual historical cryptanalysis workflow.* Candidate frequencies and key lengths are evidence to test, not proof of a unique key. English-letter statistics depend on text length, genre, language and normalization. For the worked implementation, see [cipher_toolkit.py](cipher_toolkit.py) and the [deciphering workbook](deciphering-workbook.md).
 
-**On this page:**
-
-- [Breaking Simple Substitution](#breaking-simple-substitution)
-- [Breaking Polyalphabetic Ciphers](#breaking-polyalphabetic-ciphers)
-
----
-
-## Breaking Simple Substitution
+<a id="breaking-simple-substitution"></a>
+## 🔐 Breaking Simple Substitution
 
 ### English Letter Frequency
 
@@ -66,9 +69,8 @@ Z   0.07%
 * **Word-pattern matching:** `THAT` has the pattern `1-2-3-1`, `PEOPLE` has `1-2-3-1-4-2`. A ciphertext word with the same pattern is a candidate.
 * **Brute force:** A Caesar cipher has only 25 non-trivial keys, so try them all. A general substitution alphabet has 26! (about 4 × 10²⁶) keys, which is too many to brute-force, but frequency analysis and heuristic search can often recover sufficiently long natural-language messages. Runtime and success depend on the sample, language model, and search; short messages may remain ambiguous.
 
----
-
-## Breaking Polyalphabetic Ciphers
+<a id="breaking-polyalphabetic-ciphers"></a>
+## 🔐 Breaking Polyalphabetic Ciphers
 
 A common approach to a conventional **repeating-key** Vigenère cipher is to estimate candidate key periods *L*. For each candidate, grouping positions modulo *L* yields columns that may each be analyzed as a Caesar shift. Validate the inferred shifts and complete plaintext; the method does not guarantee a unique key.
 
@@ -76,7 +78,7 @@ A common approach to a conventional **repeating-key** Vigenère cipher is to est
 
 Common words (like `THE`) sometimes line up with the same part of the repeating key and produce identical ciphertext sequences. Measure the distances between repeated sequences; look for recurring factors across several distances. Repeats can also occur by chance.
 
-### The Index of Coincidence (IC)
+### The Index Of Coincidence (IC)
 
 William F. Friedman's Index of Coincidence (published 1922) estimates the probability that two *distinct positions* sampled uniformly from the text contain the same letter. [Friedman's technical paper](https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/publications/folder_233/41761039080018.pdf).
 

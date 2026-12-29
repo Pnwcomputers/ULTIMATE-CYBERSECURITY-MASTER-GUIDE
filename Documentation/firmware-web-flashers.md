@@ -1,28 +1,13 @@
-# Firmware Web Flashers & Installers
+# 📦 Firmware Web Flashers & Installers
 
-**Section index:** [Technical Documentation](README.md)
+_Last reviewed: 2026-11-24 (targeted LAB5/Biscuit follow-up; other vendor entries were not rechecked)._
 
 > [!CAUTION]
 > **Authorized use only.** Flash hardware you own or are authorized to modify.
 > Flashing may erase keys, settings and logs. Review [LEGAL.md](../LEGAL.md) and
 > identify the exact board, chip, revision and recovery procedure first.
 
-_Last reviewed: 2026-11-24 (targeted LAB5/Biscuit follow-up; other vendor entries were not rechecked)._
-
-## Biscuit Release & Recovery Routes
-
-| Resource | Description / Boundary |
-|---|---|
-| [Biscuit Release Downloads](https://github.com/CodeHedge/diy_node_web_flasher/releases) | Vendor docs link raw DIY/Node images and layouts here. Installer repository is archived; prefer current vendor flasher and verify release provenance. |
-| [Biscuit Desktop Recovery Utility](https://github.com/CodeHedge/biscuit_flasher) | Python utility for named Pro/Ultra/Crumb products; not a browser flasher or the DIY workflow. |
-
-## After Installation: Validate The Selected Firmware
-
-A successful write only verifies part of the setup. Use the
-[dedicated firmware lab routes](./esp32-security-firmware-catalog.md#dedicated-setup--validation-guides)
-to confirm the board, runtime interface, log destination and a harmless expected
-result. In particular, GhostESP capture, C5/Piglet coordinator modes, Pico-Ducky
-setup mode and Evil Crow web assets require checks beyond the flash progress bar.
+**Section index:** [Technical Documentation](README.md)
 
 <a id="purpose"></a>
 ## 🎯 Purpose
@@ -31,14 +16,31 @@ setup mode and Evil Crow web assets require checks beyond the flash progress bar
 
 *Conceptual firmware-safety sequence.* Browser flashing depends on a supported [Web Serial API and user-granted port permission](https://developer.chrome.com/docs/capabilities/serial/). The correct image, bootloader and partition layout vary by chip and project; follow the [Espressif flash documentation](https://docs.espressif.com/projects/esptool/en/latest/esp32/esptool/flashing-firmware.html) rather than copying offsets across devices. A successful write does not prove functional compatibility or trustworthiness.
 
-
 Companion to the [firmware master catalog](./esp32-security-firmware-catalog.md).
 Dedicated installers below select builds for a named project. The separate
 multi-device/multi-firmware list covers catalog tools and general uploaders.
 A flasher can write an incompatible or untrusted image successfully; a completed
 write is not evidence that the firmware is safe or supports your hardware.
 
-## Navigation
+<a id="biscuit-release--recovery-routes"></a>
+## ♻️ Biscuit Release & Recovery Routes
+
+| Resource | Description / Boundary |
+|---|---|
+| [Biscuit Release Downloads](https://github.com/CodeHedge/diy_node_web_flasher/releases) | Vendor docs link raw DIY/Node images and layouts here. Installer repository is archived; prefer current vendor flasher and verify release provenance. |
+| [Biscuit Desktop Recovery Utility](https://github.com/CodeHedge/biscuit_flasher) | Python utility for named Pro/Ultra/Crumb products; not a browser flasher or the DIY workflow. |
+
+<a id="after-installation-validate-the-selected-firmware"></a>
+## ✅ After Installation: Validate The Selected Firmware
+
+A successful write only verifies part of the setup. Use the
+[dedicated firmware lab routes](./esp32-security-firmware-catalog.md#dedicated-setup--validation-guides)
+to confirm the board, runtime interface, log destination and a harmless expected
+result. In particular, GhostESP capture, C5/Piglet coordinator modes, Pico-Ducky
+setup mode and Evil Crow web assets require checks beyond the flash progress bar.
+
+<a id="navigation"></a>
+## 🗂️ Navigation
 
 | Resource | Description |
 |---|---|
@@ -48,7 +50,8 @@ write is not evidence that the firmware is safe or supports your hardware.
 | [Browser & Image Checks](#browser--image-checks) | Connection prerequisites, image layout & provenance |
 | [Verification Notes](#verification-notes) | What was checked & unresolved limitations |
 
-## Dedicated Project Installers
+<a id="dedicated-project-installers"></a>
+## 📦 Dedicated Project Installers
 
 Several dedicated installers support many boards but only one firmware family;
 that does not make them multi-firmware catalogs. Links were established from
@@ -106,7 +109,8 @@ flowchart LR
 > [!CAUTION]
 > The [official JanOS C5 flasher](https://c5lab.github.io/projectZero/janos_flash.html) documents that its optional **Erase** action clears the full flash, including NVS settings. Normal flashing writes both OTA app slots. Back up first; use full erase only when the upstream recovery instructions call for it.
 
-## Multi-Device / Multi-Firmware Web Flashers
+<a id="multi-device--multi-firmware-web-flashers"></a>
+## 🌐 Multi-Device / Multi-Firmware Web Flashers
 
 This is the separate general-purpose list. **Uploader** means you supply a
 compatible binary/layout; **catalog** means the tool offers firmware selections;
@@ -129,7 +133,8 @@ Use its dedicated official installer or upstream binaries even when a generic
 uploader or catalog advertises GhostESP support. Catalog presence alone does not
 establish upstream endorsement, freshness or integrity.
 
-## Other Update Methods
+<a id="other-update-methods"></a>
+## 🔄 Other Update Methods
 
 | Resource | Why It Is Separate |
 |---|---|
@@ -143,7 +148,8 @@ establish upstream endorsement, freshness or integrity.
 | [Proxmark3](https://github.com/RfidResearchGroup/proxmark3) | Dedicated flashing tool and matching host/firmware builds. |
 | [ChameleonUltra](https://github.com/RfidResearchGroup/ChameleonUltra) | Upstream-linked GUI/CLI updater. A browser console alone does not establish firmware-update capability. |
 
-## Browser & Image Checks
+<a id="browser--image-checks"></a>
+## 💾 Browser & Image Checks
 
 1. Use HTTPS and a browser explicitly supported by the chosen installer. Desktop
    Chrome/Edge commonly support Web Serial; Firefox/Safari/mobile support varies
@@ -165,7 +171,8 @@ establish upstream endorsement, freshness or integrity.
 6. After flashing, confirm device identity/version, reboot normally and run a
    benign functional check. Keep the recovery image and documented recovery path.
 
-## Verification Notes
+<a id="verification-notes"></a>
+## ✅ Verification Notes
 
 Installer association was checked against upstream/vendor documentation and the
 pages were retrieved on 2026-11-07. All listed dedicated installer pages and

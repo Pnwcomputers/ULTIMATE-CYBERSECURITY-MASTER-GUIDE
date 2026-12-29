@@ -1,10 +1,50 @@
-# WIRELESS & NETWORK SECURITY AUDIT PLAYBOOK
+# 📡 Wireless & Network Security Audit Playbook
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](./README.md)
 <!-- /networking-navigation -->
 
-## Professional Penetration Testing Procedures
+**⚡ Jump to:** [Professional Penetration Testing Procedures](#-professional-penetration-testing-procedures) · [Section 1: Pre-Engagement Checklist](#️-section-1-pre-engagement-checklist) · [Section 2: Wireless-Specific Testing Procedures](#-section-2-wireless-specific-testing-procedures) · [Section 3: Internal Network Testing Procedures](#-section-3-internal-network-testing-procedures) · [Section 4: External Perimeter Testing Procedures](#-section-4-external-perimeter-testing-procedures) · [Emergency Procedures](#-emergency-procedures)
+
+## 🎯 Purpose
+
+Provide a complete, engagement-ready procedure for auditing an organization's wireless and network security posture - from pre-engagement paperwork through evidence collection to final reporting - so that nothing gets skipped under time pressure and every finding is defensible.
+
+## ⚙️ Function
+
+Structured as eight sequential sections covering pre-engagement authorization, wireless-specific testing, internal network testing, external perimeter testing, documentation standards, evidence/screenshot requirements, post-testing analysis, and a tool reference guide. Each section is a checklist-style procedure meant to be followed in order during a live engagement, not just read once.
+
+## 🏆 Goal
+
+Ensure every network/wireless penetration test produces (1) legally defensible evidence, obtained under signed authorization, (2) consistent, comparable results across engagements and testers, and (3) a report that a client can act on.
+
+## 📋 When To Use
+
+- Running an internal network penetration test
+- Conducting a wireless security assessment (WPA2/WPA3, rogue AP detection, deauth testing)
+- Performing external perimeter testing
+- Onboarding a new tester who needs a standardized procedure to follow
+- Preparing engagement documentation and reports for a client
+
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
+
+- [Professional Penetration Testing Procedures](#-professional-penetration-testing-procedures)
+- [Section 1: Pre-Engagement Checklist](#️-section-1-pre-engagement-checklist)
+- [Section 2: Wireless-Specific Testing Procedures](#-section-2-wireless-specific-testing-procedures)
+- [Section 3: Internal Network Testing Procedures](#-section-3-internal-network-testing-procedures)
+- [Section 4: External Perimeter Testing Procedures](#-section-4-external-perimeter-testing-procedures)
+- [Section 5: Documentation Standards During Testing](#-section-5-documentation-standards-during-testing)
+- [Section 6: Evidence Collection & Screenshot Requirements](#-section-6-evidence-collection--screenshot-requirements)
+- [Section 7: Post-Testing Analysis & Reporting](#-section-7-post-testing-analysis--reporting)
+- [Section 8: Tool Reference Guide](#️-section-8-tool-reference-guide)
+- [Professional Standards & Ethics](#️-professional-standards--ethics)
+- [Emergency Procedures](#-emergency-procedures)
+- [End Of Playbook](#-end-of-playbook)
+- [See Also](#-see-also)
+
+<a id="professional-penetration-testing-procedures"></a>
+## 🧪 Professional Penetration Testing Procedures
 
 **Version 1.1**  
 **Last Reviewed: November 2026**
@@ -15,44 +55,12 @@
 
 **Device inventory and read-only configuration checks:** [Network Device CLI Reference & Cheat Sheets](../Documentation/Network-CLI/README.md).
 
-## 🎯 Purpose
-Provide a complete, engagement-ready procedure for auditing an organization's wireless and network security posture - from pre-engagement paperwork through evidence collection to final reporting - so that nothing gets skipped under time pressure and every finding is defensible.
-
-## ⚙️ Function
-Structured as eight sequential sections covering pre-engagement authorization, wireless-specific testing, internal network testing, external perimeter testing, documentation standards, evidence/screenshot requirements, post-testing analysis, and a tool reference guide. Each section is a checklist-style procedure meant to be followed in order during a live engagement, not just read once.
-
-## 🏆 Goal
-Ensure every network/wireless penetration test produces (1) legally defensible evidence, obtained under signed authorization, (2) consistent, comparable results across engagements and testers, and (3) a report that a client can act on.
-
-## 📋 When To Use
-- Running an internal network penetration test
-- Conducting a wireless security assessment (WPA2/WPA3, rogue AP detection, deauth testing)
-- Performing external perimeter testing
-- Onboarding a new tester who needs a standardized procedure to follow
-- Preparing engagement documentation and reports for a client
-
----
-
-<a id="table-of-contents"></a>
-## 📑 Table Of Contents
-
-1. [Pre-Engagement Checklist](#section-1-pre-engagement-checklist)
-2. [Wireless-Specific Testing Procedures](#section-2-wireless-specific-testing-procedures)
-3. [Internal Network Testing Procedures](#section-3-internal-network-testing-procedures)
-4. [External Perimeter Testing Procedures](#section-4-external-perimeter-testing-procedures)
-5. [Documentation Standards During Testing](#section-5-documentation-standards-during-testing)
-6. [Evidence Collection & Screenshot Requirements](#section-6-evidence-collection--screenshot-requirements)
-7. [Post-Testing Analysis & Reporting](#section-7-post-testing-analysis--reporting)
-8. [Tool Reference Guide](#section-8-tool-reference-guide)
-
----
-
-## SECTION 1: PRE-ENGAGEMENT CHECKLIST
+<a id="section-1-pre-engagement-checklist"></a>
+## ☑️ Section 1: Pre-Engagement Checklist
 
 ### Before Beginning Any Assessment:
 
 For every active technique, confirm the exact assets, allowed methods, time window, rate or attempt limits, impact tolerance, emergency contact, and stop condition in the signed scope. A general authorization to assess the network does not automatically authorize credential collection, service disruption, persistence, or testing third-party systems. Use dedicated test accounts and synthetic data; stop if activity affects an out-of-scope user or service.
-
 
 - [ ] Define and record the engagement objectives (what is being tested, and what question the client needs answered)
 - [ ] Obtain signed authorization letter with specific scope (IP ranges, domains, and systems explicitly in and out of scope)
@@ -85,7 +93,7 @@ Before any active technique, build a short threat model from the scope and recon
 - **Assess vulnerabilities:** known or suspected weaknesses that could expose those assets
 - **Prioritize risks:** rank combinations by likely impact and plausibility, and plan test order and depth accordingly
 
-### Engagement Phases at a Glance:
+### Engagement Phases At A Glance:
 
 | Phase | Key activities | Where it is covered in this playbook |
 |---|---|---|
@@ -99,9 +107,8 @@ Before any active technique, build a short threat model from the scope and recon
 
 The planning-to-reporting structure follows [NIST SP 800-115, *Technical Guide to Information Security Testing and Assessment*](https://csrc.nist.gov/pubs/sp/800/115/final), which covers planning and conducting technical tests, analyzing findings, and developing mitigation strategies. Tool output is evidence to validate, not a verdict by itself.
 
----
-
-## SECTION 2: WIRELESS-SPECIFIC TESTING PROCEDURES
+<a id="section-2-wireless-specific-testing-procedures"></a>
+## 🧪 Section 2: Wireless-Specific Testing Procedures
 
 ![Wireless security audit workflow](../assets/wireless_auditing.png)
 
@@ -109,12 +116,11 @@ The planning-to-reporting structure follows [NIST SP 800-115, *Technical Guide t
 
 For a focused GPS-tagged **AP inventory** before any separately authorized active testing, follow the [Wardriving Field Workflow](../Wardriving/field-workflow.md) and select a tool in the [Wardriving Index](../Wardriving/README.md). The [Kismet guide](../Wardriving/kismet.md) documents its lightweight wardrive overlay; [Data Handling](../Wardriving/data-handling.md) distinguishes private records from public WiGLE uploads.
 
-
 ![Wireless assessment split between receive-only observation and separately authorized active testing](../assets/diagrams/wireless-passive-active-boundary.svg)
 
 *Pwnagotchi AUTO mode and deauthentication can transmit frames. Keep them outside receive-only observation; authorize active tests separately and isolate the test AP and client.*
 
-### 2.1 PASSIVE RECONNAISSANCE PHASE
+### 2.1 Passive Reconnaissance Phase
 
 **Objective:** Identify wireless networks, access points, clients, and security configurations without actively engaging targets.
 
@@ -163,7 +169,7 @@ For a focused GPS-tagged **AP inventory** before any separately authorized activ
 - Timestamp logs of all activities
 - Photographs of physical locations where testing occurred
 
-### 2.2 ACTIVE WIRELESS TESTING PHASE
+### 2.2 Active Wireless Testing Phase
 
 **Objective:** Actively test wireless security controls, authentication mechanisms, and network access.
 
@@ -227,7 +233,7 @@ Using Reaver/Bully on Kali:
 - Test alert thresholds and tuning
 - Document detection rates
 
-### 2.3 POST-CAPTURE ANALYSIS
+### 2.3 Post-Capture Analysis
 
 **Objective:** Analyze captured data for security weaknesses.
 
@@ -270,11 +276,10 @@ for that protocol; do not infer WPA3 password recoverability from a WPA2 capture
 - Identify devices using weak security protocols
 - Document devices attempting to connect to suspicious SSIDs
 
----
+<a id="section-3-internal-network-testing-procedures"></a>
+## 🧪 Section 3: Internal Network Testing Procedures
 
-## SECTION 3: INTERNAL NETWORK TESTING PROCEDURES
-
-### 3.1 NETWORK DISCOVERY & ENUMERATION
+### 3.1 Network Discovery & Enumeration
 
 **Objective:** Map internal network topology and identify active hosts.
 
@@ -338,10 +343,9 @@ Using Wireshark:
   - Spanning tree topology
   - Internal routing protocols
 
-### 3.2 VULNERABILITY ASSESSMENT
+### 3.2 Vulnerability Assessment
 
 NSE vulnerability checks can probe services and may create load or trigger fragile behavior. Select targets and scripts individually from the written scope, agree on rate and timing limits, and prefer non-invasive checks first. Do not run broad script categories against production assets without explicit approval and a stop plan.
-
 
 **Objective:** Identify security weaknesses in internal systems.
 
@@ -385,7 +389,7 @@ Using Responder only on an isolated, explicitly approved test segment:
 - Validate the relevant name-resolution protections and alerting using the approved test scenario.
 - Document the control result without including challenge-response material or secrets.
 
-### 3.3 PRIVILEGE ESCALATION & LATERAL MOVEMENT
+### 3.3 Privilege Escalation & Lateral Movement
 
 **Objective:** Test ability to escalate privileges and move laterally.
 
@@ -425,11 +429,10 @@ After gaining initial access (authorized):
 - Test for Kerberoasting opportunities
 - Verify network segmentation effectiveness
 
----
+<a id="section-4-external-perimeter-testing-procedures"></a>
+## 🧪 Section 4: External Perimeter Testing Procedures
 
-## SECTION 4: EXTERNAL PERIMETER TESTING PROCEDURES
-
-### 4.1 RECONNAISSANCE
+### 4.1 Reconnaissance
 
 **Objective:** Gather information about external attack surface.
 
@@ -468,7 +471,7 @@ After gaining initial access (authorized):
   - Service banners and versions
   - Potential entry points
 
-### 4.2 EXTERNAL VULNERABILITY ASSESSMENT
+### 4.2 External Vulnerability Assessment
 
 **Objective:** Identify vulnerabilities in external-facing systems.
 
@@ -505,21 +508,20 @@ After gaining initial access (authorized):
 - Mail server security testing
 - Open relay testing (authorized)
 
----
+<a id="section-5-documentation-standards-during-testing"></a>
+## 🧪 Section 5: Documentation Standards During Testing
 
-## SECTION 5: DOCUMENTATION STANDARDS DURING TESTING
-
-### 5.1 REAL-TIME DOCUMENTATION REQUIREMENTS
+### 5.1 Real-Time Documentation Requirements
 
 All testing activities must be documented in real-time with the following standards:
 
-#### TIMESTAMP FORMAT:
+#### Timestamp Format:
 
 - All entries must include: `YYYY-MM-DD HH:MM:SS [Timezone]`
 - Use synchronized time source (NTP)
 - Document timezone in all logs
 
-#### ACTIVITY LOG STRUCTURE:
+#### Activity Log Structure:
 
 For each testing activity, document:
 
@@ -546,7 +548,7 @@ Screenshot: IMG_20251023_143215_airodump.png
 Notes: Strong WPA2 encryption on all corporate APs, detected one rogue AP
 ```
 
-### 5.2 EVIDENCE CHAIN OF CUSTODY
+### 5.2 Evidence Chain Of Custody
 
 Maintain strict chain of custody for all evidence:
 
@@ -567,11 +569,11 @@ Maintain strict chain of custody for all evidence:
 - Never modify original evidence files
 - Use write-blocking where appropriate
 
-### 5.3 TESTING NOTES FORMAT
+### 5.3 Testing Notes Format
 
 Maintain a master testing log with sections:
 
-#### DAILY LOG STRUCTURE:
+#### Daily Log Structure:
 
 ```
 Date: [YYYY-MM-DD]
@@ -593,13 +595,12 @@ Follow-up Required:
 [Items needing additional testing or clarification]
 ```
 
----
+<a id="section-6-evidence-collection--screenshot-requirements"></a>
+## 🧾 Section 6: Evidence Collection & Screenshot Requirements
 
-## SECTION 6: EVIDENCE COLLECTION & SCREENSHOT REQUIREMENTS
+### 6.1 Screenshot Standards
 
-### 6.1 SCREENSHOT STANDARDS
-
-#### Required Elements in Every Screenshot:
+#### Required Elements In Every Screenshot:
 
 1. Timestamp visible (system clock or terminal timestamp)
 2. Tool name and version visible
@@ -635,7 +636,7 @@ Follow-up Required:
 - Deauthentication attack results
 - Rogue AP connection logs
 
-### 6.2 PACKET CAPTURE REQUIREMENTS
+### 6.2 Packet Capture Requirements
 
 #### For All Wireless Testing:
 
@@ -658,9 +659,9 @@ Follow-up Required:
 - File size
 - SHA-256 hash
 
-### 6.3 LOG FILE COLLECTION
+### 6.3 Log File Collection
 
-#### Required Logs to Collect:
+#### Required Logs To Collect:
 
 **Tool Logs:**
 - All terminal output saved to log files
@@ -682,9 +683,9 @@ Follow-up Required:
 - Responder captured hashes and logs
 - Any custom script output
 
-### 6.4 EVIDENCE ORGANIZATION
+### 6.4 Evidence Organization
 
-#### Directory Structure for Each Engagement:
+#### Directory Structure For Each Engagement:
 
 ```
 [CLIENT_NAME]_[ENGAGEMENT_DATE]/
@@ -730,23 +731,22 @@ Follow-up Required:
 
 `Evidence_ID, Filename, SHA256_Hash, Date_Collected, Collector, Description`
 
----
+<a id="section-7-post-testing-analysis--reporting"></a>
+## 🧪 Section 7: Post-Testing Analysis & Reporting
 
-## SECTION 7: POST-TESTING ANALYSIS & REPORTING
-
-### 7.1 VULNERABILITY CLASSIFICATION
+### 7.1 Vulnerability Classification
 
 For software and hardware vulnerabilities, use the client's required scoring policy; prefer CVSS v4.0 for new findings and include the vector string. Use CVSS v3.1 only when a client or reporting system requires it or for explicit comparison with legacy results. For control gaps that are not vulnerabilities, use a qualitative rating and explain the rationale rather than forcing a CVSS score. The following severity bands are a reporting aid:
 
-#### CRITICAL (CVSS 9.0-10.0):
+#### Critical (CVSS 9.0-10.0):
 - Requires immediate remediation
 - Examples: Unauthenticated remote code execution, complete system compromise
 
-#### HIGH (CVSS 7.0-8.9):
+#### High (CVSS 7.0-8.9):
 - Requires urgent remediation (within 30 days)
 - Examples: Authenticated RCE, critical data exposure, weak wireless encryption
 
-#### MEDIUM (CVSS 4.0-6.9):
+#### Medium (CVSS 4.0-6.9):
 - Requires remediation within 90 days
 - Examples: Information disclosure, missing security controls, outdated software
 
@@ -754,14 +754,14 @@ For software and hardware vulnerabilities, use the client's required scoring pol
 - Requires remediation within 180 days
 - Examples: Minor misconfigurations, informational findings
 
-#### INFORMATIONAL:
+#### Informational:
 - No immediate risk but worth noting
 - Best practice recommendations
 
 > [!NOTE]
 > The day counts above are this playbook's default reporting aid, not a universal deadline. NIST SP 800-115 and CISA SSVC set no day counts; record the remediation date agreed with the client and owner. The [report templates' limits note](../Templates/README.md#-limits) explains how the templates apply these bands.
 
-### 7.2 FINDING DOCUMENTATION TEMPLATE
+### 7.2 Finding Documentation Template
 
 For Each Finding:
 
@@ -805,7 +805,7 @@ The validated fill-in version adds CVSS v4.0 nomenclature (CVSS-B/BT/BE/BTE), op
 
 **Canonical reference:** [Vulnerability Finding Template](../Templates/vulnerability-finding.md) — this section is a summary.
 
-### 7.3 REPORT STRUCTURE
+### 7.3 Report Structure
 
 #### Recommended Section Order:
 1. **Introduction:** scope, methodology, and testing limitations
@@ -815,7 +815,7 @@ The validated fill-in version adds CVSS v4.0 nomenclature (CVSS-B/BT/BE/BTE), op
 5. **Recommendations:** prioritized remediation steps
 6. **Conclusion:** summary and next steps, including any approved retest
 
-#### Executive Summary (2-3 pages):
+#### Executive Summary (2-3 Pages):
 - Engagement overview
 - Scope and methodology
 - Key findings summary and business impact
@@ -845,18 +845,18 @@ Companion templates cover the [executive summary](../Templates/executive-summary
 
 ---
 
-### Report-building and quality review references
+<a id="report-building-and-quality-review-references"></a>
+### Report-Building & Quality Review References
 
 - [PwnDoc](https://github.com/pwndoc/pwndoc) supports reusable findings, audit review, CVSS v3/v4, collaborative authoring and configurable DOCX report templates. It is a **report-authoring option**, not an automated substitute for evidence validation, severity review, client-specific remediation or secure storage of engagement data.
 - [Public Penetration Testing Reports](https://github.com/juliocesarfort/public-pentesting-reports) provides publicly released examples for studying structure, scope statements, evidence presentation and executive summaries. Treat third-party report formats as examples, not reusable client data or permission to copy protected content.
 
 Before delivery, review redactions, attachments, timestamps, scope and finding ownership; retain the final signed-off version and evidence manifest under the engagement retention policy.
 
----
+<a id="section-8-tool-reference-guide"></a>
+## 🛠️ Section 8: Tool Reference Guide
 
-## SECTION 8: TOOL REFERENCE GUIDE
-
-### 8.1 PWNAGOTCHI
+### 8.1 Pwnagotchi
 
 **Purpose:** Automated WPA handshake capture using AI  
 **Use Cases:** Passive wireless reconnaissance, long-term monitoring  
@@ -864,13 +864,13 @@ Before delivery, review redactions, attachments, timestamps, scope and finding o
 **Documentation:** All captured handshakes saved to `/root/handshakes/`  
 **Evidence:** Session logs, captured .pcap files with handshakes
 
-### 8.2 BJORN (IF APPLICABLE)
+### 8.2 Bjorn (IF Applicable)
 
 **Purpose:** Multi-functional wireless security testing platform  
 **Use Cases:** Combined wireless assessment tool  
 **Key Features:** Check device-specific capabilities and documentation
 
-### 8.3 WIFI PINEAPPLE
+### 8.3 WIFI Pineapple
 
 **Purpose:** Wireless auditing platform for authorized testing  
 **Use Cases:** Rogue AP testing, evil twin attacks, wireless MitM  
@@ -878,7 +878,7 @@ Before delivery, review redactions, attachments, timestamps, scope and finding o
 **Access:** Web interface at `172.16.42.1:1471`  
 **Evidence:** Database exports, client connection logs, captured credentials
 
-### 8.4 ESP32 MARAUDER
+### 8.4 ESP32 Marauder
 
 **Purpose:** Portable wireless attack/testing device  
 **Use Cases:** Deauth attacks, beacon flooding, probe sniffing  
@@ -893,9 +893,9 @@ Before delivery, review redactions, attachments, timestamps, scope and finding o
 **Access:** Web interface when deployed  
 **Evidence:** Payload execution logs, collected credentials, screenshots
 
-### 8.6 KALI LINUX TOOLS
+### 8.6 Kali Linux Tools
 
-#### Aircrack-ng Suite:
+#### Aircrack-Ng Suite:
 - **airmon-ng:** Enable monitor mode
 - **airodump-ng:** Capture wireless traffic
 - **aireplay-ng:** Inject packets, deauth attacks
@@ -923,7 +923,7 @@ Before delivery, review redactions, attachments, timestamps, scope and finding o
 - **Nikto:** Web server scanning
 - **Burp Suite:** Web application testing
 
-### 8.7 TOOL VERSION TRACKING
+### 8.7 Tool Version Tracking
 
 Maintain a tools manifest for each engagement:
 
@@ -934,9 +934,8 @@ Maintain a tools manifest for each engagement:
 | Wireshark | Record installed version | Record verification date | Authorized packet analysis |
 | Additional approved tool (engagement-specific) | Record installed version | Record actual verification date | Describe authorized purpose |
 
----
-
-## PROFESSIONAL STANDARDS & ETHICS
+<a id="professional-standards--ethics"></a>
+## ⚖️ Professional Standards & Ethics
 
 **Remember at all times:**
 
@@ -949,9 +948,8 @@ Maintain a tools manifest for each engagement:
 - Follow industry standards (PTES, OWASP, OSSTMM)
 - Document everything - if it's not documented, it didn't happen
 
----
-
-## EMERGENCY PROCEDURES
+<a id="emergency-procedures"></a>
+## 🚨 Emergency Procedures
 
 **If you cause a system outage or incident:**
 
@@ -962,9 +960,8 @@ Maintain a tools manifest for each engagement:
 5. Assist in restoration efforts as requested
 6. Include incident in final report with full transparency
 
----
-
-## END OF PLAYBOOK
+<a id="end-of-playbook"></a>
+## 🏁 End Of Playbook
 
 This playbook should be reviewed at least quarterly and updated to reflect:
 
@@ -981,8 +978,10 @@ This playbook should be reviewed at least quarterly and updated to reflect:
 - **Owner:** Pacific Northwest Computers
 
 For questions or suggestions, contact: [Your Contact Information]
+
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - PlayBooks section index
 - [Penetration Testing Methodology summary](../ultimate_cybersecurity_master_guide.md#penetration-testing-methodology) - Master guide summary hub that points to this playbook as the operational procedure
 - [assessment-findings-lifecycle.md](assessment-findings-lifecycle.md) - Findings tracking, remediation, retest and closure

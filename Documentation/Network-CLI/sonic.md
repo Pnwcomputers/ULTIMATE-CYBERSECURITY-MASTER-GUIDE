@@ -1,4 +1,4 @@
-# SONiC CLI
+# ⌨️ SONiC CLI
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
@@ -6,14 +6,21 @@
 
 _Last reviewed: 2026-12-11_
 
-[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+**⚡ Jump to:** [Inspection Cheat Sheet](#️-inspection-cheat-sheet) · [Commands That Change State](#️-commands-that-change-state)
 
 > [!NOTE]
 > Documentation review of the community SONiC command reference and configuration guide on GitHub (master branch; release branches 202505 to 202611 existed at review time). Commands were not executed on switches. Vendor distributions of SONiC add, remove and rename commands; check the vendor's own guide.
 
+[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+
+## 🎯 Purpose
+
+Give inspection commands and a safe approach to configuration changes for SONiC switches.
+
 Scope: community SONiC (Software for Open Networking in the Cloud) on a supported switch or in a virtual switch image. SONiC is Linux with containers; routing is [FRRouting](frrouting.md).
 
-## Inspection Cheat Sheet
+<a id="inspection-cheat-sheet"></a>
+## ⌨️ Inspection Cheat Sheet
 
 `show` commands do not need root.
 
@@ -51,7 +58,8 @@ Scope: community SONiC (Software for Open Networking in the Cloud) on a supporte
 
 The command reference documents `show ip bgp summary`; it does not list `show bgp summary`.
 
-## Configuration Model & Change Control
+<a id="configuration-model--change-control"></a>
+## 🛡️ Configuration Model & Change Control
 
 | Store | Role |
 |---|---|
@@ -67,7 +75,8 @@ Two commands load a file, and they are not interchangeable:
 | `sudo config load FILE` | Applies the file on top of the running configuration without clearing it |
 | `sudo config reload FILE` | Clears the configuration, stops and restarts services, then loads the file. Traffic and SSH sessions are interrupted; the documentation recommends running it from the console |
 
-## Commands That Change State
+<a id="commands-that-change-state"></a>
+## ⌨️ Commands That Change State
 
 > [!CAUTION]
 > None of these belongs in a read-only review. `config reload` and `config load_minigraph` restart the dataplane services.
@@ -83,25 +92,29 @@ Two commands load a file, and they are not interchangeable:
 | `sonic-clear fdb all` | Flushes the forwarding database |
 | `sudo warm-reboot` | Restarts the control plane |
 
-## Backup & Rollback
+<a id="backup--rollback"></a>
+## ♻️ Backup & Rollback
 
 - `sudo config save -y /etc/sonic/config-backup.json` writes a copy without touching the startup file. A file saved under another name is used at boot only if it is copied to `/etc/sonic/config_db.json`.
 - The Generic Config Update design documents `config checkpoint NAME`, `config rollback NAME` and `config apply-patch FILE`, each with `--dry-run`. They are described in a design document and are not in the command reference, so confirm they exist on the installed image before planning around them.
 
-## Automation
+<a id="automation"></a>
+## 🤖 Automation
 
 - `show runningconfiguration all` and `/etc/sonic/config_db.json` are JSON, which makes offline comparison straightforward. See [configuration management](configuration-management.md).
 - The management framework design describes REST/RESTCONF and gNMI servers; availability depends on the image and enabled features.
 - Read routing state through `vtysh -c` with the `json` keyword as described on the [FRRouting page](frrouting.md).
 
-## Pitfalls
+<a id="pitfalls"></a>
+## 🚫 Pitfalls
 
 - Unsaved ConfigDB changes disappear at reboot, and nothing warns that the running and saved states differ.
 - How FRRouting configuration is managed depends on `docker_routing_config_mode`. In the default mode the FRR files are generated from ConfigDB, and edits made in `vtysh` can be overwritten.
 - The community command reference has no spanning-tree or multi-chassis LAG commands. Vendor distributions that add them use their own syntax.
 - Interface names are `Ethernet0`, `Ethernet4` and so on, and numbering depends on the platform's lane mapping, not on front-panel labels. Use `show interfaces status` and its alias column.
 
-## Not Verified
+<a id="not-verified"></a>
+## ⚠️ Not Verified
 
 - Dell Enterprise SONiC and other vendor distributions.
 - `config replace`, `fast-reboot`, and spanning-tree or MCLAG show commands.

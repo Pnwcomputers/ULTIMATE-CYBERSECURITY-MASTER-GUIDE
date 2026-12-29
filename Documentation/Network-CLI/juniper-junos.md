@@ -1,4 +1,4 @@
-# Juniper Junos OS — CLI Reference
+# ⌨️ Juniper Junos OS — CLI Reference
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
@@ -6,9 +6,14 @@
 
 [Library](README.md) · [Cross-vendor cheat sheet](cheat-sheet.md) · [Network automation](python-network-automation.md) · [Legal Notice](../../LEGAL.md)
 
+## 🎯 Purpose
+
+Give inspection commands and a safe approach to configuration changes for Juniper devices running Junos OS.
+
 Reviewed 2026-12-11; vendor documentation reviewed, no live tests. Scope: Junos OS routers, EX/QFX switches and SRX firewalls; Junos OS Evolved and non-ELS switching can differ. Use model-specific command references.
 
-## CLI modes
+<a id="cli-modes"></a>
+## ⌨️ CLI Modes
 
 Operational mode ends in >. Enter configure (or configure private/exclusive according to your change-control policy) for candidate configuration mode, which ends in #. In configuration mode, run executes operational commands. Use question mark and Tab for help, and exit to move up or leave. Do not confuse operational show configuration with candidate show.
 
@@ -40,7 +45,8 @@ Operational mode ends in >. Enter configure (or configure private/exclusive acco
 
 Junos firewall filters and SRX stateful policies differ. Inspect policy direction, zones, attachment and forwarding behavior. Interface family, switching style and VLAN syntax depend on hardware. Operational output modifiers include match, except, display set and display xml where supported.
 
-## Candidate and rollback lab
+<a id="candidate-and-rollback-lab"></a>
+## 🧪 Candidate & Rollback Lab
 
 Use a spare interface on an isolated lab device; ge-0/0/1 is illustrative. Record the original description and ensure nobody else has pending edits.
 
@@ -58,7 +64,8 @@ This validates and discards an uncommitted candidate. Do not use rollback 0 when
 
 Rollback 1 loads a prior committed configuration into the candidate; it does not activate it until commit. Verify the intended revision with commit history and compare, and avoid reverting unrelated changes. Use protected configuration exports and supported restore workflows.
 
-## Automation
+<a id="automation"></a>
+## 🤖 Automation
 
 Use supported NETCONF/XML RPCs or Junos PyEZ for structured data, with verified SSH keys and scoped accounts. CLI display xml can aid controlled parsing; feature and schema support depend on release. See [Python automation](python-network-automation.md).
 
@@ -70,6 +77,11 @@ Use supported NETCONF/XML RPCs or Junos PyEZ for structured data, with verified 
 - [Commit workflow](https://www.juniper.net/documentation/us/en/software/junos/cli/topics/topic-map/junos-configuration-commit.html)
 - [Rollback](https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/rollback.html)
 - [NETCONF confirmed commit](https://www.juniper.net/documentation/us/en/software/junos/netconf/topics/ref/tag/netconf-commit.html)
+
+## 📎 See Also
+
+- [Network Device CLI — Cross-Vendor Field Cheat Sheet](cheat-sheet.md)
+- [Python Network Automation — Multivendor Operations](python-network-automation.md)
 
 ---
 

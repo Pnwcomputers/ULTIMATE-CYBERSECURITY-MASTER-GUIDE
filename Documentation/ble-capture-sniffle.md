@@ -1,19 +1,13 @@
-# BLE Capture: Sniffle Setup & Scanner Selection
+# 📡 BLE Capture: Sniffle Setup & Scanner Selection
+
+_Last reviewed: 2026-11-07_
+
+**⚡ Jump to:** [Interpretation & Troubleshooting](#-interpretation--troubleshooting)
 
 > [!CAUTION]
 > **Authorized use only.** Use owned devices or an explicitly authorized lab.
 > Define permitted collection, transmissions and data retention before testing.
 > Read the [legal notice](../LEGAL.md). Device-owner permission does not override radio law.
-
-_Last reviewed: 2026-11-07_
-
-## Additional BLE Firmware
-
-| Resource | Description / Boundary |
-|---|---|
-| [ChimeraBLE](./chimerable.md) | Active discovery/GATT research; distinct from receive-only Sniffle capture. |
-| [SquachWatch](https://github.com/skizzophrenic/SquachWatch-CYD) | Signature-based detection; confirm suspected device identity independently. |
-| [nyanBOX](https://github.com/jbohack/nyanBOX) | Device-specific wireless toolkit; NRF24 hardware is not a universal BLE decoder. |
 
 <a id="purpose"></a>
 ## 🎯 Purpose
@@ -23,7 +17,17 @@ an owned BLE beacon with [NCC Group Sniffle](https://github.com/nccgroup/Sniffle
 Bluetooth Low Energy (BLE), Bluetooth Classic and USB/BLE keyboard emulation are
 different protocols and functions. A device list is not a connection trace.
 
-## Select The Right Firmware
+<a id="additional-ble-firmware"></a>
+## 📡 Additional BLE Firmware
+
+| Resource | Description / Boundary |
+|---|---|
+| [ChimeraBLE](./chimerable.md) | Active discovery/GATT research; distinct from receive-only Sniffle capture. |
+| [SquachWatch](https://github.com/skizzophrenic/SquachWatch-CYD) | Signature-based detection; confirm suspected device identity independently. |
+| [nyanBOX](https://github.com/jbohack/nyanBOX) | Device-specific wireless toolkit; NRF24 hardware is not a universal BLE decoder. |
+
+<a id="select-the-right-firmware"></a>
+## 🔀 Select The Right Firmware
 
 ![BLE capture architecture distinguishing owned advertising beacons, TI Sniffle radio hardware, host PCAP decoding and advertisement-only versus connection-following observations](../assets/diagrams/ble-sniffle-advertising-connection-path.svg)
 
@@ -38,7 +42,8 @@ different protocols and functions. A device list is not a connection trace.
 | [Btlejack Firmware](https://github.com/virtualabs/btlejack-firmware) | Legacy micro:bit v1/nRF51822 research; PHY and BLE 5 limitations apply. |
 | [InternalBlue](https://github.com/seemoo-lab/internalblue) | Broadcom/Cypress chip/ROM-specific instrumentation; not an off-the-shelf sniffer image. |
 
-## Sniffle Setup
+<a id="sniffle-setup"></a>
+## 📦 Sniffle Setup
 
 1. Select a TI target explicitly listed upstream, such as an appropriate
    CC26x2/CC1352 LaunchPad, supported SONOFF dongle or CatSniffer revision.
@@ -60,7 +65,8 @@ python sniff_receiver.py --help
    receiver settings. Upstream's `scanner.py` can actively scan; it is not the
    receive-only starting point for this exercise.
 
-## Advertisement-Only Validation
+<a id="advertisement-only-validation"></a>
+## ✅ Advertisement-Only Validation
 
 1. Use an owned beacon with a known public/static advertisement address for the
    first check; randomized addresses need a separate identification method.
@@ -79,7 +85,8 @@ python sniff_receiver.py -m 12:34:56:78:9A:BC -a -o owned-beacon.pcap
 5. Preserve the original PCAP with version, board, receiver settings, time range
    and hash. Keep unrelated observations out of shared examples.
 
-## Interpretation & Troubleshooting
+<a id="interpretation--troubleshooting"></a>
+## 🩹 Interpretation & Troubleshooting
 
 | Finding | Response |
 |---|---|
@@ -87,6 +94,14 @@ python sniff_receiver.py -m 12:34:56:78:9A:BC -a -o owned-beacon.pcap
 | Advertisements present, no connection | Expected in advertisement-only mode. Connection following is a different test requiring a permitted connection and appropriate capture setup. |
 | Encrypted traffic | Packet capture is not automatic decryption; use a separate authorized key-management and analysis plan. |
 | Many changing identifiers | Address randomization and duplicate advertisements complicate device counts. Do not equate addresses with people. |
+
+<a id="review-scope"></a>
+## 🔭 Review Scope
+
+This is an original PNWC setup and benign validation workflow based on the linked
+primary documentation. Source and navigation were reviewed; no physical board was
+flashed, firmware compiled or radio behavior measured. Confirm current target
+manifests and release notes before use; menu names and build requirements can change.
 
 <a id="related-guides"></a>
 ## 📎 See Also
@@ -97,13 +112,6 @@ python sniff_receiver.py -m 12:34:56:78:9A:BC -a -o owned-beacon.pcap
 | [Firmware Catalog](./esp32-security-firmware-catalog.md) | Source/activity notes and hardware boundaries |
 | [Wardriving Data Handling](../Wardriving/data-handling.md) | BLE identifiers, privacy and retention |
 | [Wireshark Filters](./wireshark-master-filters.md) | Analysis context; verify protocol fields in the actual capture |
-
-## Review Scope
-
-This is an original PNWC setup and benign validation workflow based on the linked
-primary documentation. Source and navigation were reviewed; no physical board was
-flashed, firmware compiled or radio behavior measured. Confirm current target
-manifests and release notes before use; menu names and build requirements can change.
 
 ---
 

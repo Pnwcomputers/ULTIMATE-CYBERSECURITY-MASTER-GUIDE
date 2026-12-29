@@ -1,4 +1,4 @@
-# Synthetic Packet Capture & Complementary Detection Lab
+# 🧪 Synthetic Packet Capture & Complementary Detection Lab
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](./README.md)
@@ -10,11 +10,17 @@ _Reviewed: 2026-12-16. Five offline fixture tests executed; native engine checks
 
 [Companion](./README.md) · [Purple-team exercise](./purple-team-exercise.md) · [Canonical detection engineering](../../IncidentResponse/DetectionEngineering/README.md)
 
-## Scope & Safety
+## 🎯 Purpose
+
+Generate synthetic packet captures and compare what Wireshark, TShark, Zeek and detection rules find in them.
+
+<a id="scope--safety"></a>
+## ⚠️ Scope & Safety
 
 All data is invented. The generator writes Ethernet, IPv4, UDP and DNS bytes to files only. It does not open a socket, perform DNS resolution, send packets, execute a canary executable or modify a firewall. Documentation IPv4 addresses and reserved test names are used. The text and JSON fixtures are inert. Never replay these packets onto a network; analyze the files offline. Use the disposable Wazuh manager in the canonical lab, not a production manager.
 
-## Generate The Captures
+<a id="generate-the-captures"></a>
+## 🌐 Generate The Captures
 
 From the repository root, with Python 3.10 or newer:
 
@@ -46,7 +52,8 @@ flowchart LR
 
 The first two nodes describe synthetic packet fields, not running hosts. The response is a synthetic successful reply; it is not a statement that a real DNS resolver or domain exists. No link to a live host is needed.
 
-## Wireshark & TShark Analysis
+<a id="wireshark--tshark-analysis"></a>
+## 🌐 Wireshark & TShark Analysis
 
 Open each PCAP in Wireshark with name resolution disabled. Inspect the Ethernet II, IPv4, UDP and DNS layers; compare source/destination, ports, DNS transaction ID, QR flag, question type, answer and TTL. The positive request has transaction ID 0x4200, the paired response has the same ID, and the second negative transaction uses 0x4201. All responses carry the documentation address 203.0.113.42 with TTL 60 seconds.
 
@@ -66,7 +73,8 @@ tshark -n -r stn-output/negative.pcap -Y 'dns.flags.response == 0 && dns.qry.nam
 
 Expected results above are fixture-derived; do not label them TShark-observed until the tool executes. The CI runner checks the last filter on both files. See [TShark manual](https://www.wireshark.org/docs/man-pages/tshark.html) and [Wireshark display filter reference](https://www.wireshark.org/docs/man-pages/wireshark-filter.html).
 
-## Zeek Analysis
+<a id="zeek-analysis"></a>
+## 📊 Zeek Analysis
 
 With a supported installed Zeek, use two new output directories so their logs never overwrite one another. The commands below are Bash, from the same directory that contains stn-output:
 
@@ -86,7 +94,8 @@ python -B CaseStudies/Stealing-the-Network/labs/packet-detection/run_engines.py 
 
 Zeek was not available locally and is not installed by this CI workflow; this branch does not yet establish Zeek engine results. References: [Zeek 8.2.1 offline invocation](https://docs.zeek.org/en/v8.2.1/tutorial/invoking-zeek.html), [DNS log reference](https://docs.zeek.org/en/v7.1.1/logs/dns.html).
 
-## Four Complementary Detection Rules
+<a id="four-complementary-detection-rules"></a>
+## 🚨 Four Complementary Detection Rules
 
 | Rule | Input | Positive expectation | Negative expectation |
 |---|---|---|---|
@@ -111,7 +120,8 @@ Omit the sudo flag when the Suricata config and log directory are readable witho
 
 Primary references: [Sigma specification](https://sigmahq.io/sigma-specification/specification/sigma-rules-specification.html), [YARA rules](https://yara.readthedocs.io/en/stable/writingrules.html), [Suricata 8.0.9 payload keywords](https://docs.suricata.io/en/suricata-8.0.9/rules/payload-keywords.html), [Suricata 8.0.9 rules](https://docs.suricata.io/en/suricata-8.0.9/rules/), [Wazuh JSON decoder](https://documentation.wazuh.com/current/user-manual/ruleset/decoders/json-decoder.html), [Wazuh logtest](https://documentation.wazuh.com/current/user-manual/reference/tools/wazuh-logtest.html).
 
-## Evidence & Limitations
+<a id="evidence--limitations"></a>
+## ⚠️ Evidence & Limitations
 
 | Evidence | Status |
 |---|---|
@@ -122,6 +132,12 @@ Primary references: [Sigma specification](https://sigmahq.io/sigma-specification
 | Live sensor, endpoint, collection, delivery and analyst response | NOT_RUN |
 
 The verifier and generator share checksum code; this is structural/model validation, not an independent protocol engine. The original canary lab has separate recorded engine results that do not certify these new rules. A successful replay would show engine behavior for these exact inputs only. The expected hash manifest also makes changes to the fixtures explicit.
+
+## 📎 See Also
+
+- [Expanded Protocol, Detection & Forensic Evidence Labs](expanded-evidence-labs.md)
+- [Purple Team: From Assessment To Recovery](purple-team-exercise.md)
+- [Reproducible Offline Defensive Labs](reproducible-labs.md)
 
 ---
 

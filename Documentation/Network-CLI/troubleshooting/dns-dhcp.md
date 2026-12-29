@@ -1,4 +1,4 @@
-# DNS & DHCP Troubleshooting Playbook
+# 🩹 DNS & DHCP Troubleshooting Playbook
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,14 +6,19 @@
 
 _Last reviewed: 2026-12-11_
 
-[Playbook index](README.md) · [Network CLI library](../README.md) · [Protocol library](../protocols/README.md) · [Field cheat sheet](../cheat-sheet.md)
-
-Use this when clients receive no address, the wrong address, or the wrong options, or when names fail to resolve, resolve slowly, or resolve to the wrong answer.
+**⚡ Jump to:** [Decision Path](#-decision-path) · [Step By Step — DHCP](#-step-by-step--dhcp) · [Step By Step — DNS](#-step-by-step--dns) · [Commands By Platform](#️-commands-by-platform)
 
 > [!NOTE]
 > Every command in the tables displays state. Queries marked **active** send a DNS request. Nothing here was executed on production systems.
 
-## Decision Path
+[Playbook index](README.md) · [Network CLI library](../README.md) · [Protocol library](../protocols/README.md) · [Field cheat sheet](../cheat-sheet.md)
+
+## 🎯 Purpose
+
+Use this when clients receive no address, the wrong address, or the wrong options, or when names fail to resolve, resolve slowly, or resolve to the wrong answer.
+
+<a id="decision-path"></a>
+## 🔀 Decision Path
 
 ```text
 Does the client have an address from the expected pool?
@@ -29,21 +34,24 @@ Does the client have an address from the expected pool?
            Answer is correct?                     no -> stale cache, wrong view, tampering
 ```
 
-## Step by Step — DHCP
+<a id="step-by-step--dhcp"></a>
+## 🌐 Step By Step — DHCP
 
 1. **Read the client.** Does it have a lease, from which server, with which gateway and DNS servers, and when does it expire? A self-assigned address means no offer arrived.
 2. **Find the server or relay for the VLAN.** On a routed VLAN the gateway relays broadcasts to the server. Confirm the relay address is configured on the right interface and that the server is reachable from the relay's address.
 3. **Read the server.** Scope for the subnet present, addresses free, no conflicting reservation, and a log entry for the client's MAC.
 4. **Check protections.** DHCP snooping drops server messages arriving on untrusted ports. An uplink that was not marked trusted blocks every offer.
 
-## Step by Step — DNS
+<a id="step-by-step--dns"></a>
+## 🌐 Step By Step — DNS
 
 1. **Read the client's resolver configuration**, including any per-interface or VPN-supplied resolvers and search suffixes.
 2. **Ask each resolver directly** for the failing name and for a name that is known to work.
 3. **Compare** the answer from the internal resolver with the answer from the authoritative server. A difference is a cache, forwarding or split-horizon issue.
 4. **Retry over TCP.** Large answers are truncated over UDP and retried over TCP; a firewall that allows only UDP 53 breaks exactly those names.
 
-## Commands by Platform
+<a id="commands-by-platform"></a>
+## ⌨️ Commands By Platform
 
 | Platform | DHCP Lease or Bindings | Resolver Configuration |
 |---|---|---|
@@ -69,7 +77,8 @@ Does the client have an address from the expected pool?
 
 `dig +trace` queries root and authoritative servers directly and is often blocked by egress policy; a failure there may be the policy working.
 
-## Reading the Evidence
+<a id="reading-the-evidence"></a>
+## 🧾 Reading The Evidence
 
 | Observation | Likely Cause | Next |
 |---|---|---|
@@ -85,7 +94,8 @@ Does the client have an address from the expected pool?
 | Small answers work and large ones fail | TCP 53 or large UDP blocked; truncation | Retry with TCP |
 | Answers differ from the authoritative data | Cache poisoning, interception or a filtering resolver | [DNS hijacking & secure DNS](../../dns-hijacking-secure-dns.md) |
 
-## In a Capture
+<a id="in-a-capture"></a>
+## 🌐 In A Capture
 
 Capture on the client and on the server side of the relay. See [DHCP](../protocols/dhcp.md) and [DNS](../protocols/dns.md).
 
@@ -100,7 +110,8 @@ Capture on the client and on the server side of the relay. See [DHCP](../protoco
 | `dns.flags.truncated == 1` | Truncated answers that should be followed by a TCP retry |
 | `dns.time > 1` | Responses that took more than a second |
 
-## Changes That Need Approval
+<a id="changes-that-need-approval"></a>
+## 🆕 Changes That Need Approval
 
 - Editing scopes, reservations, options or lease times.
 - Adding or changing a relay address or DHCP snooping trust.

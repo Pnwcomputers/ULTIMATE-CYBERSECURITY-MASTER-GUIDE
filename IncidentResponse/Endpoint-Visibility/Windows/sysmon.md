@@ -1,17 +1,23 @@
 # 🪟 Windows Sysmon Deployment Guide
 
+**⚡ Jump to:** [Part 10: Troubleshooting](#-part-10-troubleshooting) · [Quick Reference](#-quick-reference)
+
 **Section index:** [Endpoint Visibility (Edr / Telemetry)](../README.md)
 
 ## 🎯 Purpose
+
 Windows Sysmon deployment guide - covering installation, configuration (SwiftOnSecurity, Olaf Hartong configs), and key event IDs for endpoint visibility, threat hunting, and incident response.
 
 ## ⚙️ Function
+
 Covers: Sysmon installation and update, configuration XML structure, critical event IDs (1/process create, 3/network, 7/image load, 8/CreateRemoteThread, 10/access, 11/file create, 22/DNS), hash algorithms, log forwarding to SIEM, and detection use cases per event type.
 
 ## 🏆 Goal
+
 Configure Sysmon to emit selected endpoint events for collection and investigation. Coverage depends on the installed version, XML filters, Windows Event Log retention, and the collector; Sysmon does not analyze or classify attacks by itself.
 
 ## 📋 When To Use
+
 - Setting up Windows endpoint visibility for a SOC or purple team environment
 - Investigating a Windows compromise and auditing what Sysmon events are available
 - Tuning Sysmon configuration to reduce noise while preserving detection coverage
@@ -25,7 +31,24 @@ This guide covers installing, configuring, and maintaining Sysmon across your en
 
 *Conceptual flow: Sysmon reports selected telemetry into the Windows event log; a collector forwards it for analysis. This does not imply every event is enabled or successfully collected.*
 
----
+## 📑 Table Of Contents
+
+- [Why Sysmon?](#-why-sysmon)
+- [Prerequisites](#-prerequisites)
+- [Part 1: Downloading Standalone Sysmon](#-part-1-downloading-standalone-sysmon)
+- [Part 2: Configuration Options](#️-part-2-configuration-options)
+- [Part 3: Installation](#-part-3-installation)
+- [Part 4: Enterprise Deployment](#-part-4-enterprise-deployment)
+- [Part 5: Key Event IDs](#-part-5-key-event-ids)
+- [Part 6: Testing & Verification](#-part-6-testing--verification)
+- [Part 7: Configuration Updates](#-part-7-configuration-updates)
+- [Part 8: SIEM Integration](#-part-8-siem-integration)
+- [Part 9: Log Management](#-part-9-log-management)
+- [Part 10: Troubleshooting](#-part-10-troubleshooting)
+- [Part 11: Protect & Monitor Sysmon](#️-part-11-protect--monitor-sysmon)
+- [Additional Resources](#-additional-resources)
+- [Quick Reference](#-quick-reference)
+- [See Also](#-see-also)
 
 ## 🎯 Why Sysmon?
 
@@ -40,8 +63,6 @@ Windows provides several logging sources. Sysmon can add configurable endpoint e
 | File and registry activity | Selected event types | Coverage depends on filters and can be incomplete |
 | Central analysis | Can be collected by WEC or SIEM agents | Sysmon does not analyze events or guarantee delivery |
 
----
-
 ## 🧰 Prerequisites
 
 ### System Requirements
@@ -53,7 +74,7 @@ Windows provides several logging sources. Sysmon can add configurable endpoint e
 | Privileges | Local Administrator |
 | Disk Space | ~5 MB (plus log storage) |
 
-### Choose a deployment type
+### Choose A Deployment Type
 
 - **Built-in Windows feature:** Available on supported Windows 11 and Windows Server 2025 systems. It does not coexist with standalone Sysmon. Follow Microsoft's [enable and configure guide](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/how-to-enable-sysmon), including checking for and removing a standalone installation first. The built-in feature uses the same Sysmon event channel, but its event payload behavior and update lifecycle can differ; validate your collector against the platform you deploy.
 - **Standalone Sysinternals package:** Use the download and installation steps below for supported client and server versions. Do not install this on a device already using built-in Sysmon.
@@ -72,12 +93,10 @@ sysmon -i
 
 If `Get-Service` returns an existing Sysmon service, identify which implementation is installed before proceeding. Do not enable the optional feature beside standalone Sysmon.
 
-### Required Downloads (standalone package)
+### Required Downloads (Standalone Package)
 
 1. **Sysmon Binary:** [Microsoft Sysinternals](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
 2. **Configuration File:** Choose based on your needs (see Configuration Options below)
-
----
 
 ## 📥 Part 1: Downloading Standalone Sysmon
 
@@ -101,7 +120,7 @@ Invoke-WebRequest -Uri "https://download.sysinternals.com/files/Sysmon.zip" -Out
 Expand-Archive -Path "C:\Tools\Sysmon\Sysmon.zip" -DestinationPath "C:\Tools\Sysmon" -Force
 ```
 
-### Verify the Download
+### Verify The Download
 
 Always verify the binary before deployment:
 
@@ -114,8 +133,6 @@ Get-AuthenticodeSignature "C:\Tools\Sysmon\Sysmon64.exe"
 ```
 
 The signer should be `CN=Microsoft Corporation`.
-
----
 
 ## ⚙️ Part 2: Configuration Options
 
@@ -174,8 +191,6 @@ Start with a minimal config and build from there:
 </Sysmon>
 ```
 
----
-
 ## 🚀 Part 3: Installation
 
 ### Single Machine Installation
@@ -218,13 +233,11 @@ sc.exe query Sysmon64
 sc.exe query SysmonDrv
 ```
 
----
-
 ## 🏢 Part 4: Enterprise Deployment
 
 ### Method 1: Group Policy Deployment
 
-#### Step 4.1: Create a Network Share
+#### Step 4.1: Create A Network Share
 
 ```powershell
 # On a file server, create and share the Sysmon folder
@@ -234,7 +247,7 @@ New-SmbShare -Name "Sysmon$" -Path "C:\Deploy\Sysmon" -ReadAccess "Domain Comput
 
 Copy `Sysmon64.exe` (and `Sysmon64a.exe` if you have ARM64 hosts) and `sysmonconfig.xml` to this share.
 
-#### Step 4.2: Create the Installation Script
+#### Step 4.2: Create The Installation Script
 
 Create `Install-Sysmon.bat`:
 
@@ -309,13 +322,11 @@ foreach ($computer in $computers) {
 4. **Detection Method:** Registry key `HKLM\SYSTEM\CurrentControlSet\Services\Sysmon64`
 5. Deploy to target collection
 
----
-
 ## 📝 Part 5: Key Event IDs
 
 Sysmon Event IDs identify event types. They are observations to investigate, not conclusions about intent.
 
-### Critical Events for Security Monitoring
+### Critical Events For Security Monitoring
 
 Event IDs identify telemetry types; they are not enabled uniformly and are not findings by themselves. Network Event ID 3 is disabled by default. Confirm each event's filter, platform support, log retention and collector coverage for the installed version before building detections.
 
@@ -414,9 +425,8 @@ Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
 - High entropy domain names (DGA)
 - Unusually long subdomains (DNS tunneling)
 
----
-
-## 🧪 Part 6: Testing and Verification
+<a id="-part-6-testing-and-verification"></a>
+## 🧪 Part 6: Testing & Verification
 
 ### Basic Functionality Test
 
@@ -459,11 +469,9 @@ Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" -MaxEvents 50 |
 
 Atomic Red Team tests can alter system state, require dependencies, trigger security controls, or leave artifacts. Use them only on a dedicated, disposable system you are authorized to test. Before running one, read its full test definition, prerequisites and cleanup steps; pin and review the selected test/framework version. Confirm that Sysmon collection is active, run only the selected test, then verify and clean up its effects. Do not pipe a remote installer script directly into PowerShell or run an entire technique by default. See the [official getting-started guidance](https://github.com/redcanaryco/atomic-red-team/wiki/Getting-started) and [Invoke-AtomicRedTeam documentation](https://github.com/redcanaryco/invoke-atomicredteam/wiki).
 
----
-
 ## 🔄 Part 7: Configuration Updates
 
-### Update Configuration on Running System
+### Update Configuration On Running System
 
 ```cmd
 REM Update config without reinstalling
@@ -486,7 +494,7 @@ Before deploying, validate your XML:
 Write-Host "Configuration is valid XML" -ForegroundColor Green
 ```
 
-### Automated Config Updates via GPO
+### Automated Config Updates Via GPO
 
 Create `Update-SysmonConfig.bat`:
 
@@ -497,8 +505,6 @@ C:\Windows\Sysmon\Sysmon64.exe -c "%CONFIG_SHARE%"
 ```
 
 Schedule via Group Policy Preferences → Scheduled Tasks.
-
----
 
 ## 🔗 Part 8: SIEM Integration
 
@@ -545,8 +551,6 @@ winlogbeat.event_logs:
     event_id: 1, 3, 6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 22, 23, 25
 ```
 
----
-
 ## 📊 Part 9: Log Management
 
 ### Event Log Size Configuration
@@ -562,7 +566,8 @@ Via Group Policy:
 - The built-in **Administrative Templates → Windows Components → Event Log Service** policies cover only the Application, Security, Setup and System logs; there is no built-in Sysmon node.
 - Apply the `wevtutil sl` command above through a startup script or another managed configuration method, then confirm the size with `wevtutil gl Microsoft-Windows-Sysmon/Operational`.
 
-### Log Rotation and Archival
+<a id="log-rotation-and-archival"></a>
+### Log Rotation & Archival
 
 ```powershell
 # Export only under approved evidence-retention procedures
@@ -582,8 +587,6 @@ wevtutil epl "Microsoft-Windows-Sysmon/Operational" "C:\Logs\Sysmon-$date.evtx"
 | 1,000,000 | ~5 GB | ~150 GB |
 
 Tune your configuration to reduce noise and manage storage effectively.
-
----
 
 ## ❗ Part 10: Troubleshooting
 
@@ -605,7 +608,7 @@ Look for the Sysmon driver in the output.
 sysmon64.exe -c
 ```
 
-### High CPU or Memory Usage
+### High CPU Or Memory Usage
 
 Do not apply blanket exclusions for common Windows processes as a generic performance fix; they can remove security-relevant telemetry. Measure event volume and resource use, identify the specific noisy rule, then tune it while documenting the coverage you give up.
 
@@ -655,9 +658,8 @@ If you've used a custom driver name and forgot it:
 Get-WmiObject Win32_SystemDriver | Where-Object { $_.PathName -like "*sysmon*" }
 ```
 
----
-
-## 🛡️ Part 11: Protect and Monitor Sysmon
+<a id="️-part-11-protect-and-monitor-sysmon"></a>
+## 🛡️ Part 11: Protect & Monitor Sysmon
 
 Sysmon does not hide itself from attackers, and renaming its driver is not a substitute for endpoint protection or tamper monitoring. Use approved endpoint controls, restrict administrative access, centrally collect service/configuration events, and alert on unexpected stops or configuration changes. Test hardening against supported update and recovery procedures before broad deployment.
 
@@ -671,11 +673,10 @@ Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" |
     Select-Object TimeCreated, Message
 ```
 
-### Protect the Binary and Configuration
+<a id="protect-the-binary-and-configuration"></a>
+### Protect The Binary & Configuration
 
 Manage write permissions through endpoint-management and application-control policy. Do not apply an example ACL blindly: installed paths, service identity, update method and recovery requirements vary. Keep the binary and XML configuration versioned, verify their publisher/hash, and test update and rollback on a representative endpoint.
-
----
 
 ## 📚 Additional Resources
 
@@ -686,8 +687,6 @@ Manage write permissions through endpoint-management and application-control pol
 - [Sysmon Modular (Olaf Hartong)](https://github.com/olafhartong/sysmon-modular)
 - [TrustedSec Sysmon Community Guide](https://github.com/trustedsec/SysmonCommunityGuide)
 - [MITRE ATT&CK Sysmon Mappings](https://attack.mitre.org/datasources/)
-
----
 
 <a id="️-quick-reference"></a>
 ## ⚡ Quick Reference
@@ -729,6 +728,7 @@ Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" | Where-Object {$_.
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [../../../README.md](../../../README.md) - IncidentResponse section index
 - [../Linux/auditd_syslog.md](../Linux/auditd_syslog.md) - Linux equivalent: auditd
 - [../Linux/osquery.md](../Linux/osquery.md) - Cross-platform endpoint visibility

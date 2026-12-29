@@ -1,10 +1,15 @@
-# Automated Release Engineering & Software Distribution
+# 🤖 Automated Release Engineering & Software Distribution
 
 _Last source review: 2026-12-08. This is a design and dry-run guide, not an enabled publishing workflow._
 
 [Handbook](README.md) · [Testing and delivery](../testing-and-delivery.md) · [Compiler and cache lab](compiler-optimization-and-caching.md) · [Project templates](project-templates.md)
 
-## Build once, verify, promote the same artifact
+## 🎯 Purpose
+
+Build a release once, verify it, and promote the same artifact with a clear record.
+
+<a id="build-once-verify-promote-the-same-artifact"></a>
+## 🧾 Build Once, Verify, Promote The Same Artifact
 
 ~~~mermaid
 flowchart LR
@@ -32,7 +37,8 @@ Keep pull-request validation separate from publishing. Run untrusted PRs without
 
 Cross-compilation does not prove compatibility; test supported OS/architecture and target devices. Use a versioning policy (e.g. SemVer for a declared public API), changelog, migration notes, support matrix and immutable release identifiers. Do not silently replace published binaries.
 
-## Local packaging rehearsal (Python)
+<a id="local-packaging-rehearsal-python"></a>
+## 💻 Local Packaging Rehearsal (Python)
 
 In a trusted Python project with configured pyproject.toml, a clean build environment, and reviewed pinned build/twine dependencies installed:
 
@@ -43,7 +49,8 @@ python -m twine check dist/*
 
 Use a fresh dist directory containing only current artifacts. Twine check validates distribution metadata/rendering; it does not install or test the package. Install the exact wheel into a clean venv, run smoke tests, and record artifact digest. The above does not publish anything.
 
-## Artifact manifest
+<a id="artifact-manifest"></a>
+## 🧾 Artifact Manifest
 
 ~~~json
 {
@@ -61,7 +68,8 @@ Use a fresh dist directory containing only current artifacts. Twine check valida
 
 Replace placeholders with observed values. Compute SHA-256 over final distributed bytes, verify exact filenames, and protect the expected hash with a trusted signature or authenticated provenance. Checksums alone establish integrity relative to an expected digest, not publisher identity. SBOM inventory, vulnerability scans and provenance are complementary, not evidence that software is harmless.
 
-## GitHub Actions release blueprint
+<a id="github-actions-release-blueprint"></a>
+## 🏗️ GitHub Actions Release Blueprint
 
 | Job | Trigger and authority | Evidence |
 |---|---|---|
@@ -76,13 +84,22 @@ Use official registry-supported OIDC Trusted Publishing for PyPI or npm where av
 
 Automated release notes and version bumps can use reviewed tools such as release-please, Changesets or GoReleaser when suitable; pin versions and dry-run. Choose one version authority and review generated changes. Keep workflow examples in documentation until reviewed for a real project's environment.
 
-## Recovery and distribution safety
+<a id="recovery-and-distribution-safety"></a>
+## ⚠️ Recovery & Distribution Safety
 
 Keep previous signed known-good releases and documented migrations. Roll back only when compatible with data/schema and hardware state; sometimes a forward fix is necessary. Stage rollout, monitor error rates and verify downloads. For firmware, signed-image verification, partition layout, anti-rollback and key provisioning must match the device configuration; do not disable verification or bypass anti-rollback to recover a device. Record incidents, revocations or advisories when appropriate.
 
 [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use) · [Workflow artifacts](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts) · [Python publishing guide](https://packaging.python.org/en/latest/guides/publishing-package-distribution-releases-using-github-actions-ci-cd-workflows/) · [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) · [PyPI attestations](https://docs.pypi.org/attestations/producing-attestations/)
 
 [CI/CD threat model](../../ContainerSecurity/ci-cd-threat-model-and-github-actions.md) · [SBOM](../../ContainerSecurity/sbom-and-dependency-analysis.md) · [Signing and provenance](../../ContainerSecurity/signing-and-provenance.md) · [Project playbooks](project-playbooks.md)
+
+## 📎 See Also
+
+- [Debugging, Testing, Secure Delivery & Maintenance](../testing-and-delivery.md)
+- [Compiler Optimization & Build Caching](compiler-optimization-and-caching.md)
+- [Copyable Developer Productivity Templates](project-templates.md)
+- [CI/CD Threat Model & GitHub Actions Hardening](../../ContainerSecurity/ci-cd-threat-model-and-github-actions.md)
+- [SBOM & Dependency Analysis](../../ContainerSecurity/sbom-and-dependency-analysis.md)
 
 ---
 

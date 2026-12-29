@@ -1,45 +1,46 @@
 # 🛡️ Kubernetes Admission, RBAC & Network Policy
 
-**Related reading:** [Software supply-chain assessment](software-supply-chain-assessment.md)
-
 _Last reviewed: 2026-11-29 (release metadata rechecked; worked examples observed in [k8s-admission lab](labs/k8s-admission/README.md) CI run 46226561778, 24 of 24 cases, on a disposable kind v0.33.0 / Kubernetes v1.37.0 cluster; other statements are from Kubernetes and project documentation)_
-
-**Prerequisites:** [Kubernetes security](kubernetes.md) · [Container security](containers.md) · [Glossary](../GLOSSARY.md).
 
 > [!CAUTION]
 > **Authorized use only.** Apply and test these controls only on clusters you own or are explicitly permitted to change. Admission policies with `failurePolicy: Fail` and default-deny network policies can stop existing workloads; try them on a disposable cluster first. See [LEGAL.md](../LEGAL.md).
 
+**Related reading:** [Software supply-chain assessment](software-supply-chain-assessment.md)
+
+**Prerequisites:** [Kubernetes security](kubernetes.md) · [Container security](containers.md) · [Glossary](../GLOSSARY.md).
+
 ## 🎯 Purpose
+
 Show how to design RBAC, enforce Pod Security Standards, write admission policy, and isolate Pod traffic, using output from a real cluster rather than documentation alone.
 
 ## ⚙️ Function
+
 Covers RBAC role design and checks, Pod Security Admission (PSA), ValidatingAdmissionPolicy (VAP) compared with Kyverno and OPA Gatekeeper, image-signature admission, and NetworkPolicy. Each section points to the lab case that exercised it and states what the lab did not test.
 
 ## 🏆 Goal
+
 Let a reader build a namespace baseline (least-privilege roles, `restricted` Pod Security, an image policy, default-deny ingress) and verify each control with a command whose exit code proves the result.
 
 ## 📋 When To Use
+
 - Hardening a namespace or cluster before onboarding workloads
 - Choosing between built-in admission and a policy engine
 - Verifying that a policy actually blocks what it claims to
 
----
-
 ## 📑 Table Of Contents
 
-- [Where Each Control Acts](#where-each-control-acts)
-- [RBAC Design](#rbac-design)
-- [Pod Security Admission](#pod-security-admission)
-- [ValidatingAdmissionPolicy](#validatingadmissionpolicy)
-- [VAP, Kyverno Or Gatekeeper](#vap-kyverno-or-gatekeeper)
-- [Image-Signature Admission](#image-signature-admission)
-- [NetworkPolicy](#networkpolicy)
-- [What The Lab Did Not Cover](#what-the-lab-did-not-cover)
+- [Where Each Control Acts](#️-where-each-control-acts)
+- [RBAC Design](#-rbac-design)
+- [Pod Security Admission](#️-pod-security-admission)
+- [ValidatingAdmissionPolicy](#-validatingadmissionpolicy)
+- [VAP, Kyverno Or Gatekeeper](#-vap-kyverno-or-gatekeeper)
+- [Image-Signature Admission](#-image-signature-admission)
+- [NetworkPolicy](#-networkpolicy)
+- [What The Lab Did Not Cover](#-what-the-lab-did-not-cover)
 - [See Also](#-see-also)
 
----
-
-## Where Each Control Acts
+<a id="where-each-control-acts"></a>
+## 🛡️ Where Each Control Acts
 
 ```mermaid
 flowchart LR
@@ -53,7 +54,8 @@ flowchart LR
 
 RBAC decides *who* may make a request. Admission decides whether *this object* is acceptable. NetworkPolicy acts after the Pod runs and depends entirely on the network plugin. A gap in one layer is not covered by the others.
 
-## RBAC Design
+<a id="rbac-design"></a>
+## 🔑 RBAC Design
 
 Principles, from the [RBAC documentation](https://kubernetes.io/docs/reference/access-authn-authz/rbac/):
 
@@ -96,7 +98,8 @@ Error from server (Forbidden): secrets is forbidden: User "system:serviceaccount
 
 Test negative grants as well as positive ones. A role that "works" may also allow far more than intended.
 
-## Pod Security Admission
+<a id="pod-security-admission"></a>
+## 🛡️ Pod Security Admission
 
 PSA has been stable since v1.25 ([docs](https://kubernetes.io/docs/concepts/security/pod-security-admission/)). Namespaces opt in with labels `pod-security.kubernetes.io/<MODE>: <LEVEL>` and `pod-security.kubernetes.io/<MODE>-version: <VERSION>`, where MODE is `enforce`, `audit` or `warn`, and LEVEL is `privileged`, `baseline` or `restricted`.
 
@@ -149,7 +152,8 @@ spec:
 
 `runAsNonRoot: true` alone is not enough if the image's default user is root: set a non-zero `runAsUser` or use an image built to run as non-root.
 
-## ValidatingAdmissionPolicy
+<a id="validatingadmissionpolicy"></a>
+## ✅ ValidatingAdmissionPolicy
 
 VAP is stable since v1.30 (`admissionregistration.k8s.io/v1`, [docs](https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/)). Rules are Common Expression Language (CEL) expressions evaluated in the API server, with no webhook to run. A policy has no effect until a `ValidatingAdmissionPolicyBinding` selects where it applies. `validationActions` takes `Deny`, `Warn` and `Audit`, and `Deny` and `Warn` may not be combined.
 
@@ -200,7 +204,8 @@ Observed in CI:
 
 Gaps to close in a real policy: this one does not match `ephemeralContainers` (added through the `pods/ephemeralcontainers` subresource) or workload objects such as Deployments, and a registry prefix says nothing about who built the image.
 
-## VAP, Kyverno Or Gatekeeper
+<a id="vap-kyverno-or-gatekeeper"></a>
+## 📦 VAP, Kyverno Or Gatekeeper
 
 | | ValidatingAdmissionPolicy | [Kyverno](https://github.com/kyverno/kyverno) | [OPA Gatekeeper](https://github.com/open-policy-agent/gatekeeper) |
 | --- | --- | --- | --- |
@@ -214,7 +219,8 @@ Gaps to close in a real policy: this one does not match `ephemeralContainers` (a
 
 Use VAP for structural rules (labels, fields, image references) because it has no extra component that can fail. Add a policy engine when you need mutation beyond what CEL-based `MutatingAdmissionPolicy` offers, signature verification, generation of resources, or reports on objects that already exist. Both Kyverno and Gatekeeper are Apache-2.0 licensed. Neither was deployed in this repository's lab.
 
-## Image-Signature Admission
+<a id="image-signature-admission"></a>
+## 🔐 Image-Signature Admission
 
 Admission is where a [verification policy](signing-and-provenance.md#verification-policy) gets enforced. Options documented upstream (none tested here):
 
@@ -223,7 +229,8 @@ Admission is where a [verification policy](signing-and-provenance.md#verificatio
 
 Whatever you choose: require digests (the VAP above can do that without a webhook), pin the signer identity and issuer, decide the `failurePolicy` deliberately, and exempt the policy engine's own namespace with care.
 
-## NetworkPolicy
+<a id="networkpolicy"></a>
+## 🌐 NetworkPolicy
 
 NetworkPolicy works only if the CNI plugin enforces it. kind's default CNI, kindnetd, has enforced it since kind v0.24.0 ("Out-of-the-box support for network policy via sigs.k8s.io/kube-network-policies"), which is what the lab relied on. Per the [concepts page](https://kubernetes.io/docs/concepts/services-networking/network-policies/), Pods are non-isolated until a policy selects them, and policies are additive (allow rules only).
 
@@ -276,14 +283,13 @@ Practical notes from the documentation:
 - Policy programming is eventually consistent: there is "no way to tell from the Kubernetes API when exactly that happens", and new Pods may start before they are protected. The lab polls until the expected state appears and then requires it to hold.
 - "A default deny-all egress policy also blocks DNS traffic". If you add `Egress` to `policyTypes`, add an explicit allow to the cluster DNS Pods. The lab did not test egress.
 
-## What The Lab Did Not Cover
+<a id="what-the-lab-did-not-cover"></a>
+## 🧪 What The Lab Did Not Cover
 
 - One single-node kind cluster with kindnetd. Managed clusters (EKS, GKE, AKS), other CNIs (Calico, Cilium) and multi-node routing behave differently.
 - PSA `audit` mode, cluster-wide `AdmissionConfiguration` defaults and exemptions.
 - Egress, DNS, Service traffic, `namespaceSelector` and `ipBlock` rules.
 - Kyverno, Gatekeeper and signature-verifying admission.
-
----
 
 <a id="see-also"></a>
 <a id="related-files"></a>

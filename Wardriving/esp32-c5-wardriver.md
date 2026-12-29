@@ -1,11 +1,13 @@
-# ESP32 C5 Wardriver: Setup, Modes & Log Validation
+# ✅ ESP32 C5 Wardriver: Setup, Modes & Log Validation
+
+_Last reviewed: 2026-11-07_
+
+**⚡ Jump to:** [Troubleshooting](#-troubleshooting)
 
 > [!CAUTION]
 > **Authorized use only.** Use owned devices or an explicitly authorized lab.
 > Define permitted collection, transmissions and data retention before testing.
 > Read the [legal notice](../LEGAL.md). Device-owner permission does not override radio law.
-
-_Last reviewed: 2026-11-07_
 
 <a id="purpose"></a>
 ## 🎯 Purpose
@@ -15,7 +17,8 @@ collects Wi-Fi/BLE survey observations and saves WiGLE-format records to SD.
 Use the [field workflow](./field-workflow.md) and [data rules](./data-handling.md).
 It is separate from Marauder, Biscuit and the Flipper SigRoam application.
 
-## Select Hardware & Mode
+<a id="select-hardware--mode"></a>
+## 🔀 Select Hardware & Mode
 
 ![ESP32-C5 Wardriver in Normal mode logging GNSS-tagged observations locally, Node mode forwarding radio observations and Core mode receiving, geotagging and logging observations from nodes](../assets/diagrams/esp32-c5-wardriver-normal-node-core.svg)
 
@@ -29,7 +32,8 @@ It is separate from Marauder, Biscuit and the Flipper SigRoam application.
 | Core mode | Receives node observations, applies location and logs; upstream says the Core does not itself collect survey observations. |
 | Power | Follow the upstream DevKit 3V3-jumper warning for host-board/3V3-powered builds before energizing the assembly. |
 
-## Installation & Privacy Setup
+<a id="installation--privacy-setup"></a>
+## 🕶️ Installation & Privacy Setup
 
 1. Record the board revision, GPS/SD wiring and power arrangement from the
    upstream hardware tables. Do not copy T-Dongle pins onto the DevKit build.
@@ -46,7 +50,8 @@ It is separate from Marauder, Biscuit and the Flipper SigRoam application.
 6. Keep update binaries off the SD root during a normal survey: upstream documents
    automatic installation of a new root `.bin` at boot. Stage updates deliberately.
 
-## Validate One Local Session
+<a id="validate-one-local-session"></a>
+## ✅ Validate One Local Session
 
 1. Select **Normal** for the initial single-device test. Record whether the choice
    was made in the WebUI (persistent) or on-device menu (temporary at review).
@@ -68,6 +73,14 @@ It is separate from Marauder, Biscuit and the Flipper SigRoam application.
 | Missing 5 GHz AP | Target/channel plan, regional permissions, channel dwell and firmware version; verify with a known AP. |
 | Boots into an unexpected mode | Persistent WebUI mode versus temporary on-device selection and startup settings. |
 
+<a id="review-scope"></a>
+## 🔭 Review Scope
+
+This is an original PNWC setup and benign validation workflow based on the linked
+primary documentation. Source and navigation were reviewed; no physical board was
+flashed, firmware compiled or radio behavior measured. Confirm current target
+manifests and release notes before use; menu names and build requirements can change.
+
 <a id="related-guides"></a>
 ## 📎 See Also
 
@@ -78,13 +91,6 @@ It is separate from Marauder, Biscuit and the Flipper SigRoam application.
 | [Marauder](./esp32-marauder.md) | Broad wireless toolkit rather than dedicated survey firmware |
 | [Biscuit](./biscuit.md) | Phone-centric controller and export workflow |
 | [Wardriving Index](./README.md) | Platform selection and field preparation |
-
-## Review Scope
-
-This is an original PNWC setup and benign validation workflow based on the linked
-primary documentation. Source and navigation were reviewed; no physical board was
-flashed, firmware compiled or radio behavior measured. Confirm current target
-manifests and release notes before use; menu names and build requirements can change.
 
 ---
 

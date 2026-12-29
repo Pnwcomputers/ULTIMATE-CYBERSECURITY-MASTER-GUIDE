@@ -1,12 +1,32 @@
-# M5Stack CardputerZero Field Guide
+# 📟 M5Stack CardputerZero Field Guide
+
+**⚡ Jump to:** [Troubleshooting & Field Checklist](#️-troubleshooting--field-checklist)
 
 [Portable Device Checkouts](../../Documentation/portable-device-checkouts.md) · [SD Card Data & Resources](../../Documentation/portable-device-sd-data.md)
 
 [Main Repository](../../README.md) · [Cyberdeck Home](../README.md) · [Device & Firmware Catalog](../../Documentation/device-firmware-list.md) · [Evidence & Privacy](EVIDENCE_AND_PRIVACY.md) · [Wireshark Filters](../../Documentation/wireshark-master-filters.md)
 
+## 🎯 Purpose
+
 Use the CardputerZero as a pocket Linux terminal for network troubleshooting, supervised administration, offline packet review and field notes. Procedures below target the M5Stack CardputerZero image and use an isolated lab or a known, authorized endpoint. Hardware controls were checked against M5Stack documentation. The labs require validation on your image and hardware before field deployment.
 
-## Guide Contents
+## 📑 Table Of Contents
+
+- [Guide Contents](#️-guide-contents)
+- [Hardware & Compatibility](#-hardware--compatibility)
+- [Install & Recover The System](#️-install--recover-the-system)
+- [Daily Controls & Preflight](#️-daily-controls--preflight)
+- [Apps & Store](#-apps--store)
+- [Recommended Apps & Software](#-recommended-apps--software)
+- [Choose A Field Kit](#-choose-a-field-kit)
+- [Lab 1 — Trace A Known Network Path](#-lab-1--trace-a-known-network-path)
+- [Lab 2 — Use The Zero As An SSH Console](#-lab-2--use-the-zero-as-an-ssh-console)
+- [Lab 3 — Review A Small Packet Capture Offline](#-lab-3--review-a-small-packet-capture-offline)
+- [Troubleshooting & Field Checklist](#️-troubleshooting--field-checklist)
+- [See Also & Sources](#-see-also--sources)
+
+<a id="guide-contents"></a>
+## 🗂️ Guide Contents
 
 - [Hardware & Compatibility](#hardware--compatibility)
 - [Install & Recover The System](#install--recover-the-system)
@@ -20,7 +40,8 @@ Use the CardputerZero as a pocket Linux terminal for network troubleshooting, su
 - [Troubleshooting & Field Checklist](#troubleshooting--field-checklist)
 - [See Also & Sources](#-see-also--sources)
 
-## Hardware & Compatibility
+<a id="hardware--compatibility"></a>
+## 🔌 Hardware & Compatibility
 
 | Component | What to expect |
 | --- | --- |
@@ -77,7 +98,8 @@ For the difference between a USB device connection, charge input and negotiated 
 
 For recovery and accessory cables, see [Wiring, Network Connectors & Data Cables](../../HardwareHacking/CircuitDesign/README.md#wiring-network-connectors--data-cables).
 
-## Install & Recover The System
+<a id="install--recover-the-system"></a>
+## ♻️ Install & Recover The System
 
 1. For a stock standard unit, first try its supplied card. For Lite or a clean installation, use a spare microSD and a reader on a trusted computer. Back up any existing data before writing.
 2. Download [M5 Imager](https://github.com/CardputerZero/m5stack-imager/releases) for the workstation OS. Select **CardputerZero** and the corresponding vendor image. Record the selected version and verify a publisher-provided digest if available.
@@ -97,7 +119,8 @@ For recovery and accessory cables, see [Wiring, Network Connectors & Data Cables
 - Copy only approved, non-secret notes and configuration to an encrypted workstation. Do not clone client credentials into a test image. See [Portable Device SD Card Data & Resources](../../Documentation/portable-device-sd-data.md).
 - Verify the restored card boots, connects to the lab network, performs a clean shutdown and opens core apps before calling a backup usable.
 
-## Daily Controls & Preflight
+<a id="daily-controls--preflight"></a>
+## 🛡️ Daily Controls & Preflight
 
 | Action | Control |
 | --- | --- |
@@ -124,7 +147,8 @@ ss -lntu
 
 Record the image build, installed architecture and kernel with your notes. Before collecting evidence, check time synchronization and free space. Keep vendor app updates (Settings → System → Software) and OS maintenance in the same maintenance window, but review Debian package changes with `apt list --upgradable` after `sudo apt update` before accepting them on the vendor image. Check the display, keyboard, networking and clean shutdown after changes. Retain the bootable spare until those checks pass.
 
-## Apps & Store
+<a id="apps--store"></a>
+## 💰 Apps & Store
 
 CardputerZero software is a set of Linux apps opened from the HOME launcher. Nothing here is flashed firmware, and ESP32 Cardputer binaries do not apply. Apps come from three places: the system image, the on-device **Store**, and `.deb` packages you install yourself. App details below were read from the upstream pages on 2026-12-26. None of these apps was installed or run for this guide.
 
@@ -166,7 +190,8 @@ Connect to a network, open **Store**, open an app's details page and follow the 
 
 To publish your own app, see the [CardputerZero developer documents](https://cardputer.cc/#/documents) and [AppBuilder](https://github.com/CardputerZero/AppBuilder).
 
-## Recommended Apps & Software
+<a id="recommended-apps--software"></a>
+## 💡 Recommended Apps & Software
 
 The Zero has three distinct software layers: the Linux operating system, native launcher apps, and normal Linux command-line packages. A launcher app can invoke system tools under the hood, but a Store listing is **not** an independent security audit or evidence that a particular build runs on your image.
 
@@ -246,7 +271,8 @@ Install only missing, reviewed packages; do not install an entire penetration-te
 
 For custom Zero-native apps, use the [official CardputerZero developer resources](https://github.com/CardputerZero), which link the app template, app packaging tools and developer guide. Start with a small keyboard-first app that reads a synthetic local text file, test on a workstation simulator if the template supports it, review any build dependencies and validate the arm64 package on a spare card. Design for the 320 × 170 screen and normal-user execution. ESP-IDF/Arduino projects for the original Cardputer or ADV require a separate Linux port, not just a new build flag.
 
-## Choose A Field Kit
+<a id="choose-a-field-kit"></a>
+## 🔀 Choose A Field Kit
 
 | Scenario | Start with | Only add when justified |
 | --- | --- | --- |
@@ -258,7 +284,8 @@ For custom Zero-native apps, use the [official CardputerZero developer resources
 
 For each kit, record OS build, app/package versions, exact peripherals, authorization boundaries, expected network destinations, storage location, a safe test result, and rollback. Verify independently against a known endpoint or bench instrument; no marketplace listing or “working” status replaces physical acceptance.
 
-## Lab 1 — Trace A Known Network Path
+<a id="lab-1--trace-a-known-network-path"></a>
+## 🧪 Lab 1 — Trace A Known Network Path
 
 1. In host mode, connect Ethernet to an approved lab port, or join an approved **2.4 GHz** SSID. Open **IP Panel** and record the address of the link you intend to test.
 2. In CLI, inspect the route to a known lab server. These IPs and hostname are placeholders for your own lab. Use a service that you already know is running and approve a single connection to it.
@@ -274,7 +301,8 @@ For each kit, record OS build, app/package versions, exact peripherals, authoriz
 3. Check the route's `dev` and `src` against IP Panel. If the interface is down, check cabling, USB mode or the Wi-Fi association. If the interface is up but has no expected address, check DHCP and the access port or SSID. If route and IP are correct but name lookup fails, check the lab DNS configuration. If HTTPS fails after resolution, record the error and check time, certificate name, trust chain and server status. Keep certificate validation enabled.
 4. Save the interface, UTC time and shortest useful output in the ticket. When both Ethernet and Wi-Fi are present, use the route result to document which path was actually tested. An HTTP response such as 405 can still confirm the network and TLS path when the endpoint rejects HEAD.
 
-## Lab 2 — Use The Zero As An SSH Console
+<a id="lab-2--use-the-zero-as-an-ssh-console"></a>
+## 🧪 Lab 2 — Use The Zero As An SSH Console
 
 1. Use a trusted admin network and an approved low-privilege account on a single known lab server. Obtain the server's host-key fingerprint by a trusted channel, such as its local console. For an Ed25519 host key, an admin can run `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` on that server.
 2. Open **SSH Client** on the CardputerZero, or use CLI. Save connection details only if your handling policy allows it. Compare any first-connect fingerprint prompt to the independently recorded fingerprint before accepting.
@@ -286,7 +314,8 @@ ssh -o ConnectTimeout=5 operator@lab.example.test
 3. Run a read-only check such as `hostname` and `uptime`, document the outcome, then `exit`. Investigate unexpected host-key changes through the trusted channel before reconnecting.
 4. Enable inbound SSH to the CardputerZero only for workstation management, with a trusted management network and key authentication. Check the listener with `ss -lnt` and test key login before tightening any server settings. Leave ADB disabled when unused. For local debugging, follow the vendor's Developer menu and use USB-C2 in device mode.
 
-## Lab 3 — Review A Small Packet Capture Offline
+<a id="lab-3--review-a-small-packet-capture-offline"></a>
+## 🧪 Lab 3 — Review A Small Packet Capture Offline
 
 Use a short approved capture exported from your own sensor, or a synthetic capture from a classroom lab. Keep the original on the evidence workstation and copy only the necessary review sample to the Zero. For production monitoring, use a dedicated sensor with an approved mirror/TAP or compatible radio. The built-in wired connection on a normal switch port shows traffic at that port's vantage point. Listening to Wi-Fi as a client does not establish raw 802.11 monitor-mode support.
 
@@ -307,7 +336,8 @@ Use a short approved capture exported from your own sensor, or a synthetic captu
 
 [Wireshark filter reference](../../Documentation/wireshark-master-filters.md) · [Cyberdeck evidence handling](EVIDENCE_AND_PRIVACY.md)
 
-## Troubleshooting & Field Checklist
+<a id="troubleshooting--field-checklist"></a>
+## ☑️ Troubleshooting & Field Checklist
 
 | Symptom | Check in order |
 | --- | --- |

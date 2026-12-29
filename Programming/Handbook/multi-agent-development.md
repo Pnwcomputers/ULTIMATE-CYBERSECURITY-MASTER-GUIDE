@@ -1,10 +1,15 @@
-# Multi-Agent Software Development Workflows
+# 🤖 Multi-Agent Software Development Workflows
 
 _Last source review: 2026-12-08._
 
 [Handbook](README.md) · [AI operating model](ai-development-operating-model.md) · [Spec and test-driven AI](spec-and-test-driven-ai.md) · [Reusable skills](reusable-ai-development-skills.md)
 
-## When to use several agents
+## 🎯 Purpose
+
+Decide when several AI agents help a software project, and hand work between them cleanly.
+
+<a id="when-to-use-several-agents"></a>
+## 🤖 When To Use Several Agents
 
 Use a single agent for a tightly coupled change. Parallelize independent investigations, test design, documentation, or implementation tasks with stable interfaces. More agents increase context, integration cost and the chance of conflicting edits. Subagents and worktrees are organizational mechanisms, not security sandboxes.
 
@@ -34,7 +39,8 @@ flowchart TD
  G -->|Yes| H[Authorized human release gate]
 ~~~
 
-## Git worktree lab
+<a id="git-worktree-lab"></a>
+## 🧪 Git Worktree Lab
 
 In a clean trusted repository, inspect state and use the same verified baseline for each new lane:
 
@@ -50,7 +56,8 @@ Use distinct directories and unique branch names. Each agent checks its actual b
 
 Integrate through normal PR review or a dedicated integration branch. Resolve interface conflicts explicitly, rerun combined tests, and do not reuse a passing status from a different commit. Remove clean worktrees with git worktree remove after verifying no uncommitted or untracked work is needed. Do not force removal.
 
-## Handoff contract
+<a id="handoff-contract"></a>
+## 📝 Handoff Contract
 
 ~~~text
 Task ID / baseline SHA:
@@ -65,13 +72,15 @@ Recommended next action:
 
 If a lane times out, retain its branch and record what is actually committed. Reassign only after checking ownership. On restart, inspect real branch and CI state rather than trusting chat memory. For agents without durable runtime, create explicit checkpoints; do not assume work continues after a session ends.
 
-## Example: installer ecosystem
+<a id="example-installer-ecosystem"></a>
+## 🧪 Example: Installer Ecosystem
 
 Coordinator defines schema for component plan, status and errors. Implementation lane owns OS detection and dependency planning. Separate lane owns synthetic fixtures and rerun/failure tests. Read-only reviewer checks privilege boundaries and config preservation. Integrator combines only compatible commits and executes VM smoke tests. Release remains blocked until supported OS/architecture tests, rollback documentation and user approval are present.
 
 For ESP32 work, split pure state machine logic from USB/BLE/storage adapters; interface changes require agreement. Hardware flash, provisioning, eFuse changes and production distribution remain distinct approval gates.
 
-## Tooling
+<a id="tooling"></a>
+## 🛠️ Tooling
 
 Codex and Claude Code document subagent features; exact configuration and availability vary by client/version. Use official documentation for current syntax. A manual worktree workflow is tool-independent. Use skills for repeatable procedures, hooks for deterministic checks, and MCP for narrow tool access. Never put unrestricted shell or production credentials in a shared agent configuration.
 

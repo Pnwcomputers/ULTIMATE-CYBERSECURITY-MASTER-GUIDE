@@ -1,21 +1,23 @@
-# LAN TAPs, Passive & Active Network Taps, SPAN & Packet Visibility
+# 🚨 LAN TAPs, Passive & Active Network Taps, SPAN & Packet Visibility
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](README.md)
 <!-- /networking-navigation -->
-
-**Related reading:** [VLAN and segment boundaries](network-segmentation-dmz-acl-vlan.md)
-**Resilient network design:** [Redundant network architecture, WAN failover & 5G](./redundant-network-architecture.md) covers monitoring both forwarding paths and inline IPS failure policy.
-
-
-Use the [Wiring, Network Connectors & Data Cables guide](../HardwareHacking/CircuitDesign/README.md#wiring-network-connectors--data-cables) to verify copper category, optical media and polarity before selecting a TAP. Use [Cable Selection & Signal Integrity](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md) to check whether the live optical link has enough margin for the splitter before scheduling an insertion.
 
 _Reviewed: 2026-11-24. Product claims were checked against manufacturer documentation; no Ethernet link or throughput was physically tested._
 
 > [!CAUTION]
 > **Authorized in-line work only.** Inserting a network TAP means unplugging a production link, which can interrupt service and alter negotiation. Treat changes as scheduled maintenance with rollback and packet-data confidentiality controls. A monitoring tool's access to copied packets is sensitive. See [Legal Notice](../LEGAL.md).
 
-## Overview: Where a TAP Fits
+**Related reading:** [VLAN and segment boundaries](network-segmentation-dmz-acl-vlan.md)
+**Resilient network design:** [Redundant network architecture, WAN failover & 5G](./redundant-network-architecture.md) covers monitoring both forwarding paths and inline IPS failure policy.
+
+## 🎯 Purpose
+
+Use the [Wiring, Network Connectors & Data Cables guide](../HardwareHacking/CircuitDesign/README.md#wiring-network-connectors--data-cables) to verify copper category, optical media and polarity before selecting a TAP. Use [Cable Selection & Signal Integrity](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md) to check whether the live optical link has enough margin for the splitter before scheduling an insertion.
+
+<a id="overview-where-a-tap-fits"></a>
+## 🌐 Overview: Where A TAP Fits
 
 A **network TAP (test access point)** provides a copy of link traffic to a separate capture/monitoring system. It can be installed between a router and switch, firewall and router, server and switch, or another **specifically authorized** pair of endpoints. Not all taps are electrically passive, and no TAP makes traffic decrypted by itself.
 
@@ -31,7 +33,8 @@ A **network TAP (test access point)** provides a copy of link traffic to a separ
 
 **The observation point matters.** A TAP between firewall and switch sees traffic crossing that link, not necessarily east–west traffic between two hosts on the switch. Inter-VLAN routing and Wi-Fi controller traffic can take different paths. A TAP is also not a cure for an incorrectly bridged or NAT-only VM sensor.
 
-## TAP Categories & What They Mean
+<a id="tap-categories--what-they-mean"></a>
+## 🌐 TAP Categories & What They Mean
 
 | Type | Media / Operating Principle | Monitoring Outputs | Power & Failure Behavior | Typical Use |
 |---|---|---|---|---|
@@ -62,7 +65,8 @@ alignment before using the merged timeline.
 
 For full-duplex 1 Gbps links, each direction can individually reach 1 Gbps. Aggregating both into **one** 1 Gbps tool port may lose packets when simultaneous traffic exceeds output capacity. Choose adequate output bandwidth and record packet drops before claiming complete visibility.
 
-## Great Scott Gadgets Throwing Star LAN Tap
+<a id="great-scott-gadgets-throwing-star-lan-tap"></a>
+## 🌐 Great Scott Gadgets Throwing Star LAN Tap
 
 The [Throwing Star LAN Tap](https://greatscottgadgets.com/throwingstar/) from **Great Scott Gadgets** is an educational, open-hardware **passive 10/100 Ethernet** TAP. It exists as a DIY kit and as an assembled **Throwing Star LAN Tap Pro**; Great Scott states the Pro is electrically equivalent to the kit. This is not GreatFET One or HackRF.
 
@@ -82,7 +86,8 @@ The original design targets **10BASE-T and 100BASE-TX** and **does not transpare
 
 See the [manufacturer's theory/usage instructions](https://greatscottgadgets.com/throwingstar/) and the [open hardware source](https://github.com/greatscottgadgets/throwing-star-lan-tap).
 
-## Product & Architecture Comparison
+<a id="product--architecture-comparison"></a>
+## 🏗️ Product & Architecture Comparison
 
 These are **categories and examples**, not current pricing recommendations. Validate a model's link speeds, break-out/aggregation, power failure and connector compatibility from its current datasheet.
 
@@ -97,7 +102,8 @@ These are **categories and examples**, not current pricing recommendations. Vali
 | Managed switch SPAN | Software-managed copy | Existing lab switch and initial IDS PoC | Switch can filter/drop/reshape mirrored traffic |
 | Virtual switch mirror | Hypervisor/software copy | Observe VM-to-VM flows without extra box | **Only** traffic on mirrored virtual switching plane |
 
-## Pros & Cons by Approach
+<a id="pros--cons-by-approach"></a>
+## 📌 Pros & Cons By Approach
 
 | Approach | Advantages | Tradeoffs and failure considerations |
 |---|---|---|
@@ -107,7 +113,8 @@ These are **categories and examples**, not current pricing recommendations. Vali
 | **DIY passive kit (for example, Throwing Star)** | Low-cost hands-on learning; published design; no power required for the passive tap itself | The Throwing Star is designed for 10/100, not transparent gigabit; signal quality is reduced; physical insertion still affects the link; use a documented design and rated components, never assume a generic Ethernet splitter is a TAP |
 | **DIY active Linux bridge** | Flexible for a controlled lab; can reuse available Linux hardware and provide explicit forwarding/capture points | It is an **in-path active bridge, not a passive TAP**; the OS and NICs forward production packets, so configuration, reboot, overload or failure can interrupt or alter traffic. Keep experiments on an isolated test link and validate forwarding before relying on captures |
 
-## Passive vs Active: What to Buy or Build For Each Task
+<a id="passive-vs-active-what-to-buy-or-build-for-each-task"></a>
+## 🛠️ Passive vs Active: What To Buy Or Build For Each Task
 
 | Scenario | Most Suitable Starting Option | Why |
 |---|---|---|
@@ -133,7 +140,8 @@ These are **categories and examples**, not current pricing recommendations. Vali
 
 For fiber: insertion of a splitter reduces available optical power on the production path and the monitor path. Check transmitter power, link budget, splitter ratio, receiver sensitivity, patch-cord losses and transceiver optics first. **A passive splitter does not make the link lossless.**
 
-## Snort, Suricata, Zeek & Wireshark Integration
+<a id="snort-suricata-zeek--wireshark-integration"></a>
+## 🚨 Snort, Suricata, Zeek & Wireshark Integration
 
 The basic architecture is:
 
@@ -176,7 +184,8 @@ sha256sum ./lab-tap-capture.pcap
 
 A data diode or a receive-only monitor output can prevent sensor-originated frames from entering the tapped link **by physical design**. In contrast, a mirrored switch port still has its own switch-dependent configuration and security properties; don't describe all SPAN ports as hardware one-way taps.
 
-## Preflight, Acceptance & Evidence Record
+<a id="preflight-acceptance--evidence-record"></a>
+## 🧾 Preflight, Acceptance & Evidence Record
 
 Before installing: identify link endpoints, scheduled maintenance, service owner, port/interface labels, link speed/duplex, cable category/length, PoE or industrial power, fiber connectors, routing visibility, data restrictions, rollback and permission to see each direction.
 
@@ -192,7 +201,8 @@ Before installing: identify link endpoints, scheduled maintenance, service owner
 | Security | Tool interface isolated, no bridge back to production, evidence access controlled |
 | Recovery | Unplugging/reversion procedure and post-change validation |
 
-## Common Errors & Limitations
+<a id="common-errors--limitations"></a>
+## ⚠️ Common Errors & Limitations
 
 | Symptom | Likely Explanation | Next Step |
 |---|---|---|
@@ -205,7 +215,8 @@ Before installing: identify link endpoints, scheduled maintenance, service owner
 | Active TAP loses power and path drops | Model lacks bypass or failure behavior differs | Restore link, review vendor power-fail spec |
 | Fiber link fails after splitter | Optical loss budget exhausted or connector error | Recalculate budget/clean and inspect optics |
 
-## Sources & Existing Repository Guides
+<a id="sources--existing-repository-guides"></a>
+## 📚 Sources & Existing Repository Guides
 
 - [Great Scott Gadgets Throwing Star / Pro](https://greatscottgadgets.com/throwingstar/) & [open hardware](https://github.com/greatscottgadgets/throwing-star-lan-tap)
 - [Datacom Systems: Copper Network TAPs 101](https://www.datacomsystems.com/copper-network-taps-101/)

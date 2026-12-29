@@ -2,38 +2,46 @@
 
 _Last reviewed: 2026-11-28_
 
+**⚡ Jump to:** [Remediation Checklist](#️-remediation-checklist)
+
 > [!CAUTION]
 > **Authorized use only.** The tests below swap object IDs and roles on purpose. Run them against your own code or the local [Secure API lab](labs/secure-api/README.md) only, or under a written scope. See [LEGAL.md](../LEGAL.md).
 
 **Prerequisites:** [API threat modeling](api-threat-modeling.md) · [Methodology Phase 5: Authorization Testing](methodology.md#phase-5-authorization-testing)
 
 ## 🎯 Purpose
+
 Show how to implement and test the three authorization checks every API needs: per object, per function and per property. These map to OWASP API Security Top 10 2023 API1, API5 and API3. The guide also covers how to keep those checks in one deny-by-default policy instead of scattered `if` statements.
 
 ## ⚙️ Function
+
 Explains each check with the matching code from the lab's [`impl/fixed_api.py`](labs/secure-api/impl/fixed_api.py). Gives a small, centralized policy module with unit tests (stdlib only, run as written on Python 3.14.10). Lists the test matrix an API needs before release.
 
 ## 🏆 Goal
+
 Every request is authorized on the server for the specific object, function and fields it touches. A missing rule or a broken rule means "deny", and CI proves it.
 
 ## 📋 When To Use
+
 - Adding a route, resolver or RPC method that reads or writes user-owned data
 - Adding an admin or support function
 - Accepting JSON bodies that bind to model objects
 - Reviewing an IDOR, BOLA or mass-assignment finding
 
----
-
 ## 📑 Table Of Contents
-- [The Three Checks](#the-three-checks)
-- [Object Level: API1](#object-level-api1)
-- [Function Level: API5](#function-level-api5)
-- [Property Level: API3](#property-level-api3)
-- [Centralized Deny-by-Default Policy](#centralized-deny-by-default-policy)
-- [Verification Tests](#verification-tests)
-- [Remediation Checklist](#remediation-checklist)
 
-## The Three Checks
+- [The Three Checks](#-the-three-checks)
+- [Object Level: API1](#-object-level-api1)
+- [Function Level: API5](#-function-level-api5)
+- [Property Level: API3](#-property-level-api3)
+- [Centralized Deny-by-Default Policy](#-centralized-deny-by-default-policy)
+- [Verification Tests](#-verification-tests)
+- [Remediation Checklist](#️-remediation-checklist)
+- [References](#-references)
+- [See Also](#-see-also)
+
+<a id="the-three-checks"></a>
+## 🌐 The Three Checks
 
 | Check | Question | OWASP API 2023 | ASVS 5.0.0 |
 | --- | --- | --- | --- |
@@ -43,7 +51,8 @@ Every request is authorized on the server for the specific object, function and 
 
 ASVS 8.3.1 adds that the rules must be enforced "at a trusted service layer", never by client-side code. ASVS 8.1.1 and 8.1.2 ask for the rules to be documented, which is also what makes them testable.
 
-## Object Level: API1
+<a id="object-level-api1"></a>
+## 🌐 Object Level: API1
 
 Load the object, then check it against the caller, in the same function, on every access. A guessable or sequential ID is not the vulnerability by itself. The vulnerability is the missing check. The OWASP Authorization Cheat Sheet makes the same point: randomizing IDs "is generally not sufficient by itself".
 
@@ -60,7 +69,8 @@ if invoice is None or (invoice["owner_id"] != user["id"] and user["role"] != "ad
 - In list endpoints, filter in the query (`WHERE owner_id = ?`), not after loading every row.
 - In multi-tenant systems, scope every query by tenant as well (ASVS 8.4.1).
 
-## Function Level: API5
+<a id="function-level-api5"></a>
+## 💻 Function Level: API5
 
 Admin and support functions need an explicit role or permission check, in addition to authentication. From `_require_admin`:
 
@@ -75,7 +85,8 @@ if user["role"] != "admin":
 - Do not rely on an `/admin` URL prefix, a hidden UI button or an `X-Admin` header. In `bfla-admin-route`, the vulnerable twin let any logged-in user list users and disable Bob (200/200). The fixed twin returned 403/403.
 - Check the HTTP method too. A route that checks the role on `GET` but not on `DELETE` is a function-level flaw (ASVS 4.1.4 also asks that unsupported methods are blocked).
 
-## Property Level: API3
+<a id="property-level-api3"></a>
+## 🌐 Property Level: API3
 
 API3:2023 merges two older problems: writing fields you should not (mass assignment) and reading fields you should not (excessive data exposure).
 
@@ -99,7 +110,8 @@ return json_response(200, {k: user[k] for k in PUBLIC_PROFILE_FIELDS})
 
 Never serialize the storage model directly. In `bopla-excessive-data-exposure`, the vulnerable twin returned `email`, `mfa_secret` and `password_hash`, and the fixed twin returned only `id` and `display_name`. If different callers may see different fields (owner versus public), make the field list a function of the policy decision, not of the client's request.
 
-## Centralized Deny-by-Default Policy
+<a id="centralized-deny-by-default-policy"></a>
+## 🩹 Centralized Deny-by-Default Policy
 
 The OWASP Authorization Cheat Sheet asks applications to "deny access by default" and to validate permissions "on every request", using a mechanism that allows "global, application-wide configuration". One way to do that in plain Python is a single table of rules keyed by action and resource type, where a missing key or a rule that raises an exception both mean "deny":
 
@@ -140,7 +152,8 @@ Design notes:
 - If the decision comes from a remote policy service, an exception or timeout must also deny. The lab's `get_report` returns 503 with `Retry-After` when the policy service is down. Its vulnerable twin served the report (`fail-closed-authz-exception`). See [secure error handling](secure-error-handling.md#fail-closed).
 - Decide from the originating caller's identity, not from the identity of a service in between (ASVS 8.3.3). Apply changes to roles immediately, or add a mitigation where tokens carry stale claims (ASVS 8.3.2).
 
-## Verification Tests
+<a id="verification-tests"></a>
+## ✅ Verification Tests
 
 Write the matrix of subject, action and expected result as data and test all of it. This test runs against the policy above (`python3 -m unittest`):
 
@@ -182,7 +195,8 @@ At the HTTP level, add these for every route:
 
 The lab's `bola-*`, `bfla-*` and `bopla-*` cases follow this pattern over HTTP on `127.0.0.1`, including the "state unchanged" check after a write.
 
-## Remediation Checklist
+<a id="remediation-checklist"></a>
+## ☑️ Remediation Checklist
 
 - [ ] One policy module; handlers call it; missing rules deny
 - [ ] Object ownership or tenant check on every read **and** write, in the data query for lists
@@ -193,6 +207,7 @@ The lab's `bola-*`, `bfla-*` and `bopla-*` cases follow this pattern over HTTP o
 - [ ] Matrix tests in CI, with positive controls
 
 ## 📚 References
+
 - [OWASP API Security Top 10 2023](https://owasp.org/API-Security/editions/2023/en/0x11-t10/): API1, API3, API5
 - [OWASP ASVS 5.0.0 V8 Authorization](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md)
 - [OWASP Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
@@ -201,6 +216,7 @@ The lab's `bola-*`, `bfla-*` and `bopla-*` cases follow this pattern over HTTP o
 <a id="see-also"></a>
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [OWASP Cheat Sheet Series](./owasp-cheat-sheet-series.md#authorization--access-control): authorization, IDOR and mass-assignment cheat sheets
 - [OWASP Top 10:2025 A01 Broken Access Control](owasp-top-10.md#a01-broken-access-control)
 - [Secure error handling](secure-error-handling.md)

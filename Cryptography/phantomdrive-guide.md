@@ -1,13 +1,18 @@
-# PhantomDrive: Experimental Hidden Encrypted USB Research Guide
+# 👻 PhantomDrive: Experimental Hidden Encrypted USB Research Guide
 
 _Last reviewed: 2026-11-20 (upstream documentation reviewed; build and hardware not tested)_
-
-**Prerequisites:** [Encrypted storage fundamentals](./encrypted-storage.md) · [Applied cryptography](./applied-crypto.md)
 
 > [!WARNING]
 > **Research-only project.** The [upstream PhantomDrive project](https://github.com/o7-machinehum/phantomdrive) explicitly states that its code has **not been professionally audited**. Use only a disposable microSD card and **non-sensitive synthetic files**. Do not deploy it for client records, regulated data, or irreplaceable material without independent security evaluation and an appropriate recovery plan.
 
-## Purpose and architecture
+**Prerequisites:** [Encrypted storage fundamentals](./encrypted-storage.md) · [Applied cryptography](./applied-crypto.md)
+
+<a id="purpose-and-architecture"></a>
+## 🎯 Purpose
+
+Review the experimental PhantomDrive hidden-volume USB project, and study it safely in a lab.
+
+## 🏗️ Architecture
 
 For the difference between **locked ciphertext**, **mounted plaintext**, and the host's remaining attack surface, review the [encrypted-storage protection-boundary diagram](../assets/encrypted-storage-protection-boundaries.svg) before experimenting with firmware variants.
 
@@ -22,7 +27,8 @@ PhantomDrive is an open-source encrypted USB drive experiment with a decoy or vi
 > [!IMPORTANT]
 > **Verify the firmware actually flashed.** Do not assume XTS simply because it appears in the main README. CTR and XTS have materially different storage-security considerations, and changing the AES mode or PBKDF2 settings can make existing data inaccessible without migration.
 
-### Conceptual device and host boundary
+<a id="conceptual-device-and-host-boundary"></a>
+### Conceptual Device & Host Boundary
 
 This diagram summarizes the documented concept, not an independently verified firmware trace. The exposed view and cryptographic behavior depend on the exact board, firmware revision, and build options.
 
@@ -36,11 +42,12 @@ flowchart LR
     E -. No proof of deniability or authenticated writes .-> W[Security limits]
 ```
 
-## Why it is interesting
+<a id="why-it-is-interesting"></a>
+## ❓ Why It Is Interesting
 
 PhantomDrive is a useful lab for investigating USB mass storage presentation, on-device key derivation, AES encryption modes, FAT32 decoy volumes, microcontroller firmware trust and the gap between hidden storage and independently verified confidentiality.
 
-### Main security limitations
+### Main Security Limitations
 
 | Concern | Why it matters |
 |---|---|
@@ -53,7 +60,8 @@ PhantomDrive is a useful lab for investigating USB mass storage presentation, on
 | Hidden partition | Not a guarantee against forensic discovery, physical attack, tamper detection or compelled disclosure |
 | Sudden removal / corruption | In-place operations and FAT filesystems need controlled testing and recoverable backups |
 
-## Safe hands-on research workflow
+<a id="safe-hands-on-research-workflow"></a>
+## ⚠️ Safe Hands-on Research Workflow
 
 1. Read the current upstream README and any test documentation **at the commit you will use**.
 2. Assemble only supported hardware according to published schematics and bill of materials; verify the board revision and power requirements.
@@ -74,7 +82,7 @@ git submodule status
 9. Power-cycle, test correct and incorrect credentials, file readability, and SHA-256 hashes. Treat any corruption or unexpected unlock as a test failure.
 10. Record findings, securely dispose of the lab-only media or reinitialize it as appropriate, and preserve independent copies of your dummy test set.
 
-### Read-only device identification
+### Read-Only Device Identification
 
 ```bash
 lsusb
@@ -84,7 +92,8 @@ sha256sum ./test-files/example.bin
 
 The final hash command is for a **local dummy test file**. Compare it with the hash of its independently retained original; hashing alone does not prove encryption safety.
 
-## Questions for a hardware/firmware review
+<a id="questions-for-a-hardwarefirmware-review"></a>
+## 💾 Questions For A Hardware/Firmware Review
 
 - Does firmware authenticate itself or support secure boot? If so, is the mechanism independently verified?
 - Is the password derivation salted per device or per volume? How are salt, keys and reset conditions handled?
@@ -94,7 +103,8 @@ The final hash command is for a **local dummy test file**. Compare it with the h
 - What is actually tested: encryption round trips, repeated-sector rewrites, corrupted sectors, power cycling, and filesystem recovery?
 - Does a claimed decoy partition withstand the specific forensic adversary in your threat model? **Do not assume so.**
 
-## Lab Evidence Template
+<a id="lab-evidence-template"></a>
+## 🧾 Lab Evidence Template
 
 **Operator input only:** Record real measurements, revision, sources and timestamps in a private lab record. For a skipped or unavailable test write **Not tested** with a reason; for unknown device provenance write **Not recorded**. Blank cells are not a successful unlock/cryptographic validation.
 

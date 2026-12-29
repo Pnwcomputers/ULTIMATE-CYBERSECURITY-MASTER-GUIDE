@@ -1,10 +1,15 @@
-# Platform Compatibility
+# 🖥️ Platform Compatibility
 
 **Related reading:** [Installation steps](INSTALLATION.md)
 
 **Section index:** [OSINT (Open Source Intelligence) Resources](../README.md)
 
-## Compatibility Targets
+## 🎯 Purpose
+
+Show which systems, Python and Go versions, and tools the OSINT Investigator supports.
+
+<a id="compatibility-targets"></a>
+## 🔍 Compatibility Targets
 
 | Platform | Support target | Notes |
 |----------|----------------|-------|
@@ -19,9 +24,8 @@
 
 These entries are compatibility **targets**, not evidence that the complete toolkit was run successfully on every listed operating-system release. The repository does not currently publish a cross-platform CI matrix or dated end-to-end test record for these combinations. Record the OS release, architecture, Python and Go versions, exact tool pins, and observed results before describing a platform as tested.
 
----
-
-## Tool Availability by Platform
+<a id="tool-availability-by-platform"></a>
+## 🛠️ Tool Availability By Platform
 
 | Tool | Kali/Tsurugi | Ubuntu/Debian | Arch | macOS |
 |------|:---:|:---:|:---:|:---:|
@@ -39,9 +43,8 @@ These entries are compatibility **targets**, not evidence that the complete tool
 | whois | ✅ apt | ✅ apt | ✅ pacman | ✅ brew |
 | wkhtmltopdf | ⚠️ not in Kali Rolling | ⚠️ apt on Debian 12 and Ubuntu 22.04/24.04 (universe); not in Debian 13 | ⚠️ AUR only | ⚠️ brew |
 
----
-
-## Python Version
+<a id="python-version"></a>
+## 💻 Python Version
 
 The complete pinned installer currently requires **Python 3.10+**. Although some individual scripts and packages support older Python releases, the exact manifest includes packages whose publisher metadata requires Python 3.9+ and `maigret==0.6.6`, which requires Python 3.10+. Re-check [`Scripts/tool_pins.conf`](../../Scripts/tool_pins.conf) and the corresponding package metadata whenever pins change.
 
@@ -49,9 +52,8 @@ The complete pinned installer currently requires **Python 3.10+**. Although some
 python3 --version
 ```
 
----
-
-## Go Version
+<a id="go-version"></a>
+## 🆕 Go Version
 
 Go requirements vary by tool and release; **Go 1.20+ is not a reliable minimum** for the current ProjectDiscovery tools. Before building or updating subfinder, httpx, nuclei, or dnsx, check that release's official install guide and declared Go version:
 [Subfinder](https://docs.projectdiscovery.io/tools/subfinder/install) · [httpx](https://docs.projectdiscovery.io/tools/httpx/install) · [Nuclei](https://docs.projectdiscovery.io/tools/nuclei/install) · [dnsx](https://docs.projectdiscovery.io/tools/dnsx/install).
@@ -60,15 +62,20 @@ Go requirements vary by tool and release; **Go 1.20+ is not a reliable minimum**
 go version
 ```
 
----
-
-## Known Issues
+<a id="known-issues"></a>
+## 🔍 Known Issues
 
 - **masscan** needs raw-socket privileges — if an authorized test requires it, run that one command with `sudo masscan …`. `osint_investigator.sh` does not call masscan; do not run it or its installer as root
 - **wkhtmltopdf** was removed from Debian testing on 2025-02-05 and is not packaged for Debian 13 or Kali Rolling (Debian 12 still has 0.12.6); the upstream project is archived, so prefer another pandoc PDF engine where possible ([Debian tracker](https://tracker.debian.org/pkg/wkhtmltopdf))
 - **holehe** may show false negatives on some platforms due to anti-bot measures — results are best-effort
 - **theHarvester** from apt on Kali may lag behind the GitHub version; install from source for the latest data sources
 - **PhoneInfoga** OSINT scanners (NumVerify, etc.) require API keys; the binary itself installs fine on all platforms
+
+## 📎 See Also
+
+- [Installation Guide](INSTALLATION.md)
+- [OSINT Investigator — Frequently Asked Questions](FAQ.md)
+- [OSINT Investigator — Troubleshooting & Failure Diagnosis](TROUBLESHOOTING.md)
 
 ---
 

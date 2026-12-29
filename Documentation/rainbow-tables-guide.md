@@ -1,11 +1,18 @@
-# Rainbow Tables, Precomputed Lookups & Modern Password-Hash Protection
+# 🛡️ Rainbow Tables, Precomputed Lookups & Modern Password-Hash Protection
 
 _Reference review: 2026-11-21. No real-user tables were generated or distributed._
+
+**⚡ Jump to:** [Assessment Checklist](#️-assessment-checklist)
 
 > [!CAUTION]
 > **Authorized research only.** Never obtain or share tables containing unauthorized real-user credential material. The examples use fictional values and explain defensive design. See [Legal Notice](../LEGAL.md).
 
-## Purpose & Theory
+<a id="purpose--theory"></a>
+## 🎯 Purpose
+
+Explain how rainbow tables work, why salts and slow hashes defeat them, and what to check in an assessment.
+
+## 📖 Theory
 
 ![Rainbow-chain precomputation stores chain starts and endpoints rather than every intermediate pair; lookup extends a candidate chain, checks for an endpoint, then regenerates and verifies a matching chain](../assets/diagrams/rainbow-chain-time-memory-tradeoff.svg)
 
@@ -15,7 +22,8 @@ A **rainbow table** is a **time–memory tradeoff** approach for password-hash r
 
 A rainbow table is **not** a wordlist, an offline password dictionary, an exhaustive database or Hashcat's newer *table attack* candidate generator. See the [Wordlist Guide](./wordlists-password-auditing.md).
 
-## Comparison
+<a id="comparison"></a>
+## 🔀 Comparison
 
 | Method | Reusable Precomputation? | Storage & Cost | Salt Resistance |
 |---|---|---|---|
@@ -25,7 +33,8 @@ A rainbow table is **not** a wordlist, an offline password dictionary, an exhaus
 | Rules & masks | Candidates computed at runtime | Low disk; compute intensive | Each hash still requires work |
 | Modern password KDF | Defensive salted, costly derivation | Cost per guess | Designed to resist precomputation |
 
-## Minimal Toy Illustration
+<a id="minimal-toy-illustration"></a>
+## 📌 Minimal Toy Illustration
 
 This is an explicit hash-to-word dictionary, **not** an implementation of rainbow chains. It demonstrates why a fixed unsalted digest lets the same attacker work be reused.
 
@@ -50,7 +59,8 @@ assert a != b
 
 **Important:** `SHA256(salt + password)` is for concept illustration **only** and is **not** a secure production password-storage construction. Use Argon2id, scrypt or appropriately configured PBKDF2 through vetted libraries.
 
-## Tool & Historical Context
+<a id="tool--historical-context"></a>
+## 🕰️ Tool & Historical Context
 
 | Resource | What It Covers | Caveat |
 |---|---|---|
@@ -59,11 +69,13 @@ assert a != b
 | [Hashcat](./hashcat-guide.md) | Modern offline candidate evaluation | Not a rainbow table implementation |
 | [John the Ripper](https://github.com/openwall/john) | Alternative offline auditing | Not a substitute for salts or a proper KDF |
 
-## Why Modern Defenses Work
+<a id="why-modern-defenses-work"></a>
+## 🛡️ Why Modern Defenses Work
 
 A unique per-user salt means an attacker cannot reuse one unsalted precomputation table across all users. A slow, tunable and preferably memory-hard password KDF increases the cost of every guess. The defender must additionally control credential exposure, phishing, session theft and online rate limits; strong hashing **cannot** protect a password that was directly stolen.
 
-## Assessment Checklist
+<a id="assessment-checklist"></a>
+## ☑️ Assessment Checklist
 
 | Question | Evidence |
 |---|---|

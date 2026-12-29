@@ -25,8 +25,6 @@ Find every app that holds delegated or application access it should not, remove 
 - An alert fires on "Consent to application" or on new app credentials
 - Periodic review of OAuth grants (Microsoft suggests weekly in large organizations)
 
----
-
 ## 🎣 Why Consent Abuse Is Different
 
 In an illicit consent grant, the attacker registers an app, tricks a user into consenting, and the app then reads data through its own tokens. Microsoft's [Defender for Office 365 guidance](https://learn.microsoft.com/defender-office-365/detect-and-remediate-illicit-consent-grants) notes that resetting passwords or requiring MFA isn't effective against this attack, because the app is external to the organization. Phishing-resistant sign-in also does not help: the user really did sign in to Microsoft and really did approve the app.

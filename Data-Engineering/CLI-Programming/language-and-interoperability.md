@@ -1,10 +1,15 @@
-# Choose a CLI language and make tools interoperate
+# 🛠️ Choose A CLI Language & Make Tools Interoperate
 
 [CLI Programming](./README.md) · [Worked labs](./worked-labs.md) · [Recipes and templates](./recipes-and-templates.md)
 
+## 🎯 Purpose
+
+Choose a language for a command-line tool, and design output that other tools can read.
+
 A CLI is a way to run a program, not a language family. The shell launches programs and interprets quoting and pipes. A runtime or compiled executable performs the work. Choose for the environment that will maintain the tool, not just the environment that will write it.
 
-## Language selection
+<a id="language-selection"></a>
+## 🔀 Language Selection
 
 | Language or tool | Reach for it when… | Common trap |
 |---|---|---|
@@ -18,7 +23,8 @@ A CLI is a way to run a program, not a language family. The shell launches progr
 | `jq` / `awk` | Use jq for a small JSON transformation and awk for predictable text fields or fixed delimiters. | Don't split CSV blindly on commas: quoted commas and multiline fields are legal CSV. Shell quoting for jq filters varies. |
 | C / C++ | You must integrate with native interfaces or maintain a legacy utility. | Explicitly review buffer bounds, ownership, compiler flags and target ABI. Prefer a safer language for a new parser unless an integration constraint requires otherwise. |
 
-## Design an interchange contract
+<a id="design-an-interchange-contract"></a>
+## 🏗️ Design An Interchange Contract
 
 Try the contract with a second runtime: the [PowerShell inventory lab](./worked-labs.md#4-powershell-swap-the-consumer-without-changing-the-python-producer) reads the same Python-produced records as the Node.js tool.
 
@@ -31,7 +37,8 @@ Two tools can usually work together without sharing source, types, or runtimes. 
 5. **Provenance:** attach a digest or immutable reference for the source, record the tool version, and distinguish observation from inference. A digest identifies bytes; it does not authenticate where they came from.
 6. **Limits:** bound input and diagnostics; plan timeouts, permissions and cleanup. Prefer files or well-defined protocols to interpolating data into a command string.
 
-### Compatible and incompatible combinations
+<a id="compatible-and-incompatible-combinations"></a>
+### Compatible & Incompatible Combinations
 
 | Combination | Works when | Common failure / fix |
 |---|---|---|
@@ -42,13 +49,18 @@ Two tools can usually work together without sharing source, types, or runtimes. 
 | `sh` → a Bash script | Execute it with Bash or honor a correct interpreter line. | Running `sh bash-script.sh` overrides the interpreter request; Bash-specific syntax may fail. |
 | Windows command line → portable CLI | The executable and arguments are appropriate for the current shell. | Quoting and path syntax differ between cmd.exe, PowerShell, and Bash. Test each supported entry point; don't assume command strings are portable. |
 
-### Operational controls
+### Operational Controls
 
 Start with one wrapper, one real parser, and a clear success check. Add a second runtime only when it earns its maintenance cost. If you invoke another program, pass an argument list (Python's `subprocess.run([...], check=True, timeout=...)`), keep shell evaluation off, and use a trusted executable. That does not remove the need to validate allowed argument values, control where binaries come from, and run without unnecessary privileges.
 
 For repeat jobs, log schema version, tool version, source fingerprint, output row count, and exit status. Store timestamps in UTC or with an explicit offset. Don't log raw customer exports, secrets or access tokens. Use a private staging area and delete transient material under the applicable retention policy.
 
 Primary references: [Python argparse](https://docs.python.org/3/library/argparse.html), [Bash reference manual](https://www.gnu.org/software/bash/manual/bash.html), [Microsoft: PowerShell pipelines](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pipelines), [Node.js process](https://nodejs.org/api/process.html), [Go encoding/json](https://pkg.go.dev/encoding/json), [SQLite CLI](https://www.sqlite.org/cli.html), [jq manual](https://jqlang.org/manual/).
+
+## 📎 See Also
+
+- [Worked Labs: Local Inventory, Backup Review & Saved HTML](worked-labs.md)
+- [CLI Recipes & Reusable Templates](recipes-and-templates.md)
 
 ---
 

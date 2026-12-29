@@ -1,11 +1,11 @@
-# NEMO Firmware: M5Stack Setup & Observation Lab
+# 🧪 NEMO Firmware: M5Stack Setup & Observation Lab
+
+_Last reviewed: 2026-11-07_
 
 > [!CAUTION]
 > **Authorized use only.** Use owned devices or an explicitly authorized lab.
 > Define permitted collection, transmissions and data retention before testing.
 > Read the [legal notice](../LEGAL.md). Device-owner permission does not override radio law.
-
-_Last reviewed: 2026-11-07_
 
 <a id="purpose"></a>
 ## 🎯 Purpose
@@ -15,7 +15,8 @@ Wi-Fi/BLE/IR research toolkit. This guide establishes a board-specific install
 and harmless observation test; portal collection, BLE floods and disruptive IR
 functions are outside the exercise.
 
-## Hardware & Installation
+<a id="hardware--installation"></a>
+## 📦 Hardware & Installation
 
 | Check | Requirement |
 |---|---|
@@ -34,7 +35,8 @@ functions are outside the exercise.
 4. Reboot, confirm version, display and button mapping. Inspect stored/startup
    options before choosing an app. Test on a dedicated bench network first.
 
-## First Observation Exercise
+<a id="first-observation-exercise"></a>
+## 🏋️ First Observation Exercise
 
 1. Prepare an owned AP and BLE advertiser; note their identifiers and the expected
    band/channel. Set a short collection period and exclude other people's data.
@@ -47,7 +49,8 @@ functions are outside the exercise.
 5. Record version, board, settings, expected devices and observed results. If the
    build provides an export, inspect the saved data instead of relying on counters.
 
-## Interpretation & Recovery
+<a id="interpretation--recovery"></a>
+## ♻️ Interpretation & Recovery
 
 | Observation | What It Does & Does Not Establish |
 |---|---|
@@ -55,6 +58,14 @@ functions are outside the exercise.
 | A USB device exposes only storage | That does not prove its firmware or files are safe. Use disposable test equipment. |
 | No SD logs on a StickC | Check actual SD hardware/build support; Cardputer behavior does not transfer automatically. |
 | Blank screen after install | Recheck the image/model and upstream recovery sequence; do not repeatedly flash unrelated targets. |
+
+<a id="review-scope"></a>
+## 🔭 Review Scope
+
+This is an original PNWC setup and benign validation workflow based on the linked
+primary documentation. Source and navigation were reviewed; no physical board was
+flashed, firmware compiled or radio behavior measured. Confirm current target
+manifests and release notes before use; menu names and build requirements can change.
 
 <a id="related-guides"></a>
 ## 📎 See Also
@@ -65,13 +76,6 @@ functions are outside the exercise.
 | [Bruce](./bruce_firmware.md) | Multi-radio alternatives and external modules |
 | [Evil-M5](./evil_m5.md) | Separate firmware family and SD asset requirements |
 | [Documentation Index](./README.md) | Section navigation |
-
-## Review Scope
-
-This is an original PNWC setup and benign validation workflow based on the linked
-primary documentation. Source and navigation were reviewed; no physical board was
-flashed, firmware compiled or radio behavior measured. Confirm current target
-manifests and release notes before use; menu names and build requirements can change.
 
 ---
 
