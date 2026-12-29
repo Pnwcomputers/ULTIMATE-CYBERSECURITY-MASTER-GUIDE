@@ -423,7 +423,7 @@ Mifare Classic uses 48-bit sector keys (Key A and Key B). Default keys (FFFFFFFF
 
 **Method 1: MFKey App (requires a real reader)**
 1. Install MFKey from Flipper Lab
-2. NFC → Detect Reader - hold Flipper near the target reader (badge reader on a door)
+2. NFC → Extract MF Keys (older firmware: Detect Reader) - hold Flipper near the target reader (badge reader on a door)
 3. The reader will challenge the Flipper, which captures the crypto nonces
 4. Apps → NFC → MFKey → Run
 5. MFKey performs offline CRYPTO1 cryptanalysis to recover the sector keys
@@ -437,9 +437,11 @@ Manually enter/edit sector keys and data blocks after recovery.
 
 ### Writing NFC Cards
 
-**NFC → Saved → [card] → Write**
+**Magic cards:** **Apps → NFC → NFC Magic** (install it from Flipper Lab). This is the way to put a saved card, including its UID, on a Gen1 or Gen2 card ([Flipper docs](https://docs.flipper.net/zero/nfc/magic-cards)).
 
-Writes saved card data to a blank writable card. Requires:
+**Same card:** **NFC → Saved → [card] → Write** puts saved data back on the *original* card. It does not turn a blank card into a clone.
+
+Card types:
 - Mifare Classic: "Magic" Gen1 or Gen2 card (available cheaply online)
 - NTAG: Any blank NTAG of correct type
 - Ultralight: Blank Ultralight card
@@ -675,7 +677,10 @@ Important for special characters - `@`, `\`, `/` vary by locale. US layout is de
 
 ### PNWC Payload Library
 
-See the PNWC BadUSB library (separate document) for a complete set of ready-to-deploy payloads covering:
+> [!NOTE]
+> **The `win-*.txt` payloads named in this guide are not in this repository.** They belong to a separate PNWC library, so the workflows and the field card below need your own copies. Check that `win-cleanup.txt` is on the SD card before you run anything it has to undo.
+
+The PNWC BadUSB library (separate, not published here) covers:
 - Windows full system recon
 - Network enumeration
 - Security posture audit
@@ -1181,7 +1186,7 @@ hcxpcapngtool -o hash.hc22000 -E essids capture.pcap
 hashcat -m 22000 hash.hc22000 /usr/share/wordlists/rockyou.txt
 
 # With rules for better coverage
-hashcat -m 22000 hash.hc22000 rockyou.txt -r /usr/share/hashcat/rules/best64.rule
+hashcat -m 22000 hash.hc22000 rockyou.txt -r /usr/share/hashcat/rules/best66.rule   # hashcat 7 and newer; on 6.x the file is best64.rule
 
 # -a 0 (straight/dictionary) is the default; mode 22000 covers both PMKID and EAPOL lines.
 # To crack PMKID lines only, filter first: hcxhashtool -i hash.hc22000 --type=1 -o pmkid.hc22000
@@ -1339,7 +1344,7 @@ Before any physical pentest engagement:
 - `NFC → Saved → [card] → Read (full)`
 
 **Step 5: Cloning**
-- Write to Gen2 magic card: `NFC → Saved → [card] → Write`
+- Write to a Gen1 or Gen2 magic card: `Apps → NFC → NFC Magic`
 - Test clone at reader
 - Write to T5577 for LF cards: `125kHz RFID → Saved → [card] → Write`
 

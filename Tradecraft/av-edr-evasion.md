@@ -586,7 +586,9 @@ Ask vendors specifically: *How does your product detect direct syscalls? How doe
 # Enable via GPO: Computer Config → Admin Templates → System → Device Guard
 
 # 2. LSASS Protected Process Light (PPL) - 1 = enabled with UEFI lock when Secure Boot is on; 2 = enabled without UEFI lock (Windows 11 22H2+)
-Set-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Control\Lsa" -Name "RunAsPPL" -Value 1
+#    Use 2 while piloting. With 1 and Secure Boot, changing the registry back does not turn it off; Microsoft's LsaPplConfig.efi opt-out tool is needed.
+#    LSA plug-ins that are not Microsoft-signed (some smart card and password-filter drivers) stop loading, so audit first.
+Set-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Control\Lsa" -Name "RunAsPPL" -Type DWord -Value 2
 
 # 3. Disable WDigest - prevents cleartext credentials in LSASS
 Set-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\WDigest" `
@@ -614,9 +616,11 @@ $asr = @(
     "75668c1f-73b5-4cf0-bb93-3ecf5cb7cc84",  # Block Office apps from injecting code into other processes
     "d1e49aac-8f56-4280-b9ba-993a6d77406c"   # Block PSExec/WMI process creation
 )
+# Start in audit mode, review events 1121/1122 in the Defender operational log, then change AuditMode to Enabled.
+# Leave the PSExec/WMI rule off computers managed by Configuration Manager: Microsoft warns that its client relies heavily on WMI.
 foreach ($id in $asr) {
     Add-MpPreference -AttackSurfaceReductionRules_Ids $id `
-        -AttackSurfaceReductionRules_Actions Enabled
+        -AttackSurfaceReductionRules_Actions AuditMode
 }
 ```
 
@@ -835,8 +839,13 @@ From Hex → Disassemble x86 (32-bit or 64-bit)
 # Enable Windows Sandbox (requires Windows 10/11 Pro or Enterprise)
 Enable-WindowsOptionalFeature -FeatureName "Containers-DisposableClientVM" -Online -NoRestart
 
-# Launch: Start Menu → Windows Sandbox
-# Drop suspicious file in, run it, observe behavior
+# Networking is ON by default, so malware in the sandbox can reach your LAN and the internet.
+# Save this as analysis.wsb and open that file instead of using the Start Menu entry:
+#   <Configuration>
+#     <Networking>Disable</Networking>
+#     <vGPU>Disable</vGPU>
+#   </Configuration>
+# Drop suspicious file in, run it, observe behavior. Do not map host folders into it.
 # Sandbox is fully disposable - wiped on close
 # Limitation: no persistence across sessions, limited network visibility
 ```

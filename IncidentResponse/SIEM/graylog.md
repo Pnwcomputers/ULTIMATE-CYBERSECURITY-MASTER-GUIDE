@@ -554,10 +554,11 @@ Start-Service winlogbeat
 Edit `/etc/rsyslog.d/60-graylog.conf`:
 
 ```bash
-# Forward all logs to Graylog via UDP
-*.* @<GRAYLOG-SERVER-IP>:1514;RSYSLOG_SyslogProtocol23Format
+# Use ONE of these two lines; with both active every message arrives twice
+# UDP:
+# *.* @<GRAYLOG-SERVER-IP>:1514;RSYSLOG_SyslogProtocol23Format
 
-# Or via TCP (more reliable)
+# TCP (more reliable; needs a Syslog TCP input in Graylog):
 *.* @@<GRAYLOG-SERVER-IP>:1514;RSYSLOG_SyslogProtocol23Format
 ```
 

@@ -138,7 +138,7 @@ Ubertooth One was [retired from Great Scott Gadgets' hardware catalog in Decembe
 On a **Linux host with a normal owned HCI adapter**, the commands below only inspect local device information. Avoid scanning for people or capturing non-consenting devices.
 
 ```bash
-lsusb -nn
+lsusb
 bluetoothctl list
 bluetoothctl show
 btmon --help

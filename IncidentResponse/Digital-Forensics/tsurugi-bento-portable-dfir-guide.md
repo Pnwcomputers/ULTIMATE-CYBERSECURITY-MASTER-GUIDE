@@ -134,7 +134,7 @@ This table is based on the official menu inventory **still labeled 2025.8**, not
 | Network endpoints | **Network/Wi-Fi:** CurrPorts, LiveTcpUdpWatch, TCPView; built-in `Get-NetTCPConnection` | Current connections; snapshots are transient and don't prove maliciousness |
 | Volatile memory | **Imaging:** Magnet RAM Capture, WinPmem, RamCapture | May require separate download/elevation; sensitive, large, and not risk-free |
 | Storage images | **Imaging:** FTK Imager Lite, DMDE, other acquisition options | Confirm product-specific capabilities, disk targeting and legal authorization |
-| Artifact collecting | **Live IR:** gKAPE, CyLR, AChoir, DFIRTriage | Some tools need separate installations; test config/targets beforehand |
+| Artifact collecting | **Live IR:** gKAPE (not for paid engagements since January 1, 2026; see the [license note](./Disks/autopsy_kape.md#step-1-confirm-permission-then-download-kape)), CyLR, AChoir, DFIRTriage | Some tools need separate installations; test config/targets beforehand |
 | Event logs | **Artifacts Analysis → Log:** FullEventLogView; native `wevtutil` | Review safely; preserve original `.evtx` through export |
 | File hashing | **Hashing:** HashMyFiles, QuickHash GUI; native `Get-FileHash` | SHA-256/SHA-512 of source and destination |
 | Local history | **Artifacts Analysis:** browser, JumpListsView, LastActivityView, USBDeview | Personal data; minimize scope and validate tool/version |

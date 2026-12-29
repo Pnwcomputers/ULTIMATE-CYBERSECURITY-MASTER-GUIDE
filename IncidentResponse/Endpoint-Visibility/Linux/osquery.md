@@ -165,8 +165,8 @@ SELECT pid, name, path, cmdline
 FROM processes 
 WHERE path LIKE '/tmp/%' 
    OR path LIKE '/var/tmp/%'
-   OR path LIKE '%\\Temp\\%'
-   OR path LIKE '%\\AppData\\Local\\Temp\\%';
+   OR path LIKE '%\Temp\%'
+   OR path LIKE '%\AppData\Local\Temp\%';
 
 -- Processes with suspicious names (common malware)
 SELECT pid, name, path, cmdline 
@@ -282,7 +282,7 @@ WHERE path LIKE '/tmp/%'
 -- Files with suspicious extensions (Windows)
 SELECT path, filename, size, mtime 
 FROM file 
-WHERE path LIKE 'C:\\Users\\%\\Downloads\\%'
+WHERE path LIKE 'C:\Users\%\Downloads\%'
   AND (filename LIKE '%.exe' 
     OR filename LIKE '%.dll' 
     OR filename LIKE '%.ps1' 
@@ -831,8 +831,8 @@ SELECT * FROM authorized_keys;
 -- PsExec-like activity
 SELECT * FROM processes 
 WHERE name IN ('psexec.exe', 'psexesvc.exe', 'paexec.exe', 'winexesvc.exe')
-   OR cmdline LIKE '%\\admin$%'
-   OR cmdline LIKE '%\\c$%';
+   OR cmdline LIKE '%\admin$%'
+   OR cmdline LIKE '%\c$%';
 ```
 
 ### Detect Exfiltration
@@ -1146,7 +1146,7 @@ Fleet endpoint paths and certificate handling depend on the server/proxy deploym
 <a id="related-files"></a>
 ## 📎 See Also
 
-- [../../../README.md](../../../README.md) - IncidentResponse section index
+- [../../README.md](../../README.md) - IncidentResponse section index
 - [auditd_syslog.md](auditd_syslog.md) - Kernel-level auditing to pair with osquery
 - [../Windows/sysmon.md](../Windows/sysmon.md) - Windows equivalent endpoint visibility
 - [../../SIEM/wazuh.md](../../SIEM/wazuh.md) - Wazuh can ingest osquery results

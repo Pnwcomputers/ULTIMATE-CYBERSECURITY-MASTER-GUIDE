@@ -69,7 +69,8 @@ $Catalog = @(
   # Core: runtimes and utilities the other tools depend on
   @{ Group = 'Core'; Id = 'Git.Git';                          Name = 'Git' }
   @{ Group = 'Core'; Id = 'Python.Python.3.13';               Name = 'Python 3.13' }
-  @{ Group = 'Core'; Id = 'EclipseAdoptium.Temurin.21.JDK';   Name = 'Temurin JDK 21 (Java for ZAP and Ghidra)' }
+  @{ Group = 'Core'; Id = 'EclipseAdoptium.Temurin.21.JDK';   Name = 'Temurin JDK 21 (Java for ZAP)' }
+  @{ Group = 'Core'; Id = 'EclipseAdoptium.Temurin.25.JDK';   Name = 'Temurin JDK 25 (Java for Ghidra 12.2+)' }
   @{ Group = 'Core'; Id = 'Microsoft.VisualStudioCode';       Name = 'Visual Studio Code' }
   @{ Group = 'Core'; Id = '7zip.7zip';                        Name = '7-Zip' }
 
@@ -96,7 +97,7 @@ $Catalog = @(
 # VM tools that need a manual download (not on winget, stale on winget, or vendor sign-up).
 $ManualTools = @(
   @{ Name = 'Nmap + Npcap';          Url = 'https://nmap.org/download.html';                           Note = 'winget only has Nmap 7.80 (2019). Use bridged networking when scanning a real lab subnet.' }
-  @{ Name = 'Ghidra';                Url = 'https://github.com/NationalSecurityAgency/ghidra/releases'; Note = 'Unzip and run ghidraRun.bat. Uses the Temurin JDK 21 from the Core group.' }
+  @{ Name = 'Ghidra';                Url = 'https://github.com/NationalSecurityAgency/ghidra/releases'; Note = 'Unzip and run ghidraRun.bat. Ghidra 12.2+ needs Java 25: use the Temurin JDK 25 from the Core group.' }
   @{ Name = 'John the Ripper';       Url = 'https://www.openwall.com/john/';                           Note = 'Community "jumbo" Windows build (CPU cracking; GPU cracking stays on the host).' }
   @{ Name = 'CyberChef';             Url = 'https://gchq.github.io/CyberChef/';                        Note = 'Use the offline download inside isolated VMs.' }
   @{ Name = 'Velociraptor';          Url = 'https://github.com/Velocidex/velociraptor/releases';        Note = 'winget only has 0.65.3, which is outdated.' }

@@ -215,6 +215,9 @@ glxinfo -B
 <a id="7-source-built-gpu-diagnostic-tools"></a>
 ## 🩹 7. Source-Built GPU Diagnostic Tools
 
+> [!TIP]
+> [`install_testbench_tools.sh`](./install_testbench_tools.sh) builds both tools from reviewed, pinned commits. Prefer it on a customer bench. The manual steps below use whatever is on each project's main branch that day.
+
 ### 7.1 `memtest_vulkan` - Cross-Vendor Vulkan VRAM Stability Test
 
 `memtest_vulkan` is used by the GPU scripts for VRAM stability testing. It is useful for AMD, NVIDIA, and Intel GPUs as long as the system exposes a working Vulkan device.

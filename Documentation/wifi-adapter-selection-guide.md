@@ -89,7 +89,7 @@ Check **before** installing community drivers or purchasing a specific revision:
 
 ```bash
 uname -r
-lsusb -nn
+lsusb
 ip -brief link
 iw dev
 iw list | sed -n '/Supported interface modes:/,/Band 1:/p'
@@ -121,7 +121,7 @@ No adapter can be identified as "best" without knowing host kernel, radio bands,
 | Field | Record |
 |---|---|
 | Adapter brand/model/revision | e.g. exact printed model and hardware revision |
-| USB VID:PID | `lsusb -nn` output |
+| USB VID:PID | `lsusb` output |
 | Chipset & driver | `ethtool -i IFACE` when supported |
 | Host | OS, kernel, CPU architecture, USB controller |
 | Firmware | Driver firmware filename/version |

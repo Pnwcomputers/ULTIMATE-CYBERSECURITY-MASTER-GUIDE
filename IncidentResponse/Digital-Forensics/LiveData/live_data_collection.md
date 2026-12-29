@@ -110,6 +110,9 @@ E:\IR_Toolkit\
 
 ## 🖥️ Part 1: Windows Live Response
 
+> [!IMPORTANT]
+> **Capture memory first.** None of the scripts in Parts 1 and 2 capture RAM, even though two of them create a `Memory` folder. If the incident plan calls for a memory image, take it with [Part 3: Memory Acquisition](#-part-3-memory-acquisition) **before** you run a script, because every command overwrites some of it.
+
 ### Method 1: Manual Collection Script
 
 > [!WARNING]
@@ -266,9 +269,14 @@ reg query "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run" >> "%OUTPUT_DIR%\
 reg query "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce" >> "%OUTPUT_DIR%\Persistence\startup_registry.txt" 2>&1
 reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunServices" >> "%OUTPUT_DIR%\Persistence\startup_registry.txt" 2>&1
 reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunServicesOnce" >> "%OUTPUT_DIR%\Persistence\startup_registry.txt" 2>&1
+:: HKCU is the account running this script. HKU covers every user who is signed in now.
+for /f "tokens=*" %%S in ('reg query HKU') do (
+    reg query "%%S\SOFTWARE\Microsoft\Windows\CurrentVersion\Run" >> "%OUTPUT_DIR%\Persistence\startup_registry.txt" 2>nul
+    reg query "%%S\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce" >> "%OUTPUT_DIR%\Persistence\startup_registry.txt" 2>nul
+)
 
 echo --- Startup Folder --- > "%OUTPUT_DIR%\Persistence\startup_folder.txt"
-dir "%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup" >> "%OUTPUT_DIR%\Persistence\startup_folder.txt" 2>&1
+for /d %%U in ("%SystemDrive%\Users\*") do dir /a "%%~U\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup" >> "%OUTPUT_DIR%\Persistence\startup_folder.txt" 2>nul
 dir "%PROGRAMDATA%\Microsoft\Windows\Start Menu\Programs\Startup" >> "%OUTPUT_DIR%\Persistence\startup_folder.txt" 2>&1
 
 echo --- Drivers --- > "%OUTPUT_DIR%\Persistence\drivers.txt"
@@ -291,14 +299,14 @@ echo --- Files Modified Today (forfiles /D +0 = on or after today's date, not a 
 forfiles /P C:\ /S /D +0 /C "cmd /c echo @path @fdate @ftime" >> "%OUTPUT_DIR%\FileSystem\recent_modified.txt" 2>&1
 
 echo --- Temp Directory --- > "%OUTPUT_DIR%\FileSystem\temp_files.txt"
-dir /s /a "%TEMP%" >> "%OUTPUT_DIR%\FileSystem\temp_files.txt" 2>&1
+for /d %%U in ("%SystemDrive%\Users\*") do dir /s /a "%%~U\AppData\Local\Temp" >> "%OUTPUT_DIR%\FileSystem\temp_files.txt" 2>nul
 dir /s /a "C:\Windows\Temp" >> "%OUTPUT_DIR%\FileSystem\temp_files.txt" 2>&1
 
 echo --- Prefetch Files --- > "%OUTPUT_DIR%\FileSystem\prefetch.txt"
 dir "C:\Windows\Prefetch" >> "%OUTPUT_DIR%\FileSystem\prefetch.txt" 2>&1
 
 echo --- Recent Files --- > "%OUTPUT_DIR%\FileSystem\recent_items.txt"
-dir "%APPDATA%\Microsoft\Windows\Recent" >> "%OUTPUT_DIR%\FileSystem\recent_items.txt" 2>&1
+for /d %%U in ("%SystemDrive%\Users\*") do dir /a "%%~U\AppData\Roaming\Microsoft\Windows\Recent" >> "%OUTPUT_DIR%\FileSystem\recent_items.txt" 2>nul
 
 :: ============================================
 :: SECURITY INFORMATION
@@ -500,6 +508,11 @@ $RunKeys = @(
     "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce",
     "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Run"
 )
+# HKCU is the account running this script. HKEY_USERS covers every user who is signed in now.
+$RunKeys += Get-ChildItem "Registry::HKEY_USERS" | ForEach-Object {
+    "Registry::$($_.Name)\SOFTWARE\Microsoft\Windows\CurrentVersion\Run"
+    "Registry::$($_.Name)\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce"
+}
 
 $RunKeyData = foreach ($Key in $RunKeys) {
     if (Test-Path $Key) {
@@ -517,8 +530,8 @@ $RunKeyData = foreach ($Key in $RunKeys) {
 }
 $RunKeyData | Export-Csv "$OutputDir\Persistence\registry_run_keys.csv" -NoTypeInformation
 
-# Startup folders
-Get-ChildItem "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup" -ErrorAction SilentlyContinue | Out-File "$OutputDir\Persistence\startup_folder_user.txt"
+# Startup folders ("C:\Users\*" covers every profile, not only the account running this script)
+Get-ChildItem "C:\Users\*\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup" -ErrorAction SilentlyContinue | Out-File "$OutputDir\Persistence\startup_folder_user.txt"
 Get-ChildItem "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\Startup" -ErrorAction SilentlyContinue | Out-File "$OutputDir\Persistence\startup_folder_all.txt"
 
 # Drivers
@@ -545,14 +558,14 @@ Get-ChildItem -Path C:\ -Recurse -ErrorAction SilentlyContinue |
     Export-Csv "$OutputDir\FileSystem\recently_modified.csv" -NoTypeInformation
 
 # Temp directories
-Get-ChildItem $env:TEMP -Recurse -ErrorAction SilentlyContinue | Select-Object FullName,LastWriteTime,Length | Export-Csv "$OutputDir\FileSystem\temp_user.csv" -NoTypeInformation
+Get-ChildItem "C:\Users\*\AppData\Local\Temp" -Recurse -ErrorAction SilentlyContinue | Select-Object FullName,LastWriteTime,Length | Export-Csv "$OutputDir\FileSystem\temp_user.csv" -NoTypeInformation
 Get-ChildItem "C:\Windows\Temp" -Recurse -ErrorAction SilentlyContinue | Select-Object FullName,LastWriteTime,Length | Export-Csv "$OutputDir\FileSystem\temp_system.csv" -NoTypeInformation
 
 # Prefetch
 Get-ChildItem "C:\Windows\Prefetch" -ErrorAction SilentlyContinue | Select-Object Name,LastWriteTime,CreationTime | Export-Csv "$OutputDir\FileSystem\prefetch.csv" -NoTypeInformation
 
 # Downloads folders
-Get-ChildItem "$env:USERPROFILE\Downloads" -Recurse -ErrorAction SilentlyContinue | Select-Object FullName,LastWriteTime,Length | Export-Csv "$OutputDir\FileSystem\downloads.csv" -NoTypeInformation
+Get-ChildItem "C:\Users\*\Downloads" -Recurse -ErrorAction SilentlyContinue | Select-Object FullName,LastWriteTime,Length | Export-Csv "$OutputDir\FileSystem\downloads.csv" -NoTypeInformation
 
 # ============================================
 # SECURITY
@@ -574,6 +587,11 @@ Get-WmiObject -Namespace root\SecurityCenter2 -Class AntiVirusProduct -ErrorActi
 # EVENT LOGS (Recent)
 # ============================================
 Write-Host "[*] Collecting Recent Event Logs..." -ForegroundColor Yellow
+
+# Original .evtx files: keep these as the evidence copy; the CSV files below are for quick reading
+foreach ($Log in "Security", "System", "Application", "Microsoft-Windows-PowerShell/Operational", "Microsoft-Windows-Sysmon/Operational") {
+    wevtutil epl $Log (Join-Path $OutputDir "EventLogs\$($Log -replace '/', '_').evtx") 2>$null
+}
 
 # Security events (last 24 hours)
 $StartTime = (Get-Date).AddHours(-24)
@@ -609,16 +627,20 @@ Write-Host "[*] Output saved to: $OutputDir" -ForegroundColor Green
 
 Stop-Transcript
 
-# Generate hash of collected files
-Get-ChildItem -Path $OutputDir -Recurse -File | ForEach-Object {
+# Generate hash of collected files (finish the list before writing it, so the CSV does not hash itself)
+$Hashes = Get-ChildItem -Path $OutputDir -Recurse -File | ForEach-Object {
     [PSCustomObject]@{
         File = $_.FullName.Replace($OutputDir, "")
         SHA256 = (Get-FileHash $_.FullName -Algorithm SHA256).Hash
     }
-} | Export-Csv "$OutputDir\collection_hashes.csv" -NoTypeInformation
+}
+$Hashes | Export-Csv "$OutputDir\collection_hashes.csv" -NoTypeInformation
 ```
 
 ### Method 3: KAPE Live Collection
+
+> [!WARNING]
+> **Check the license before you use KAPE on a customer's computer.** The [KAPE FAQ](https://ericzimmerman.github.io/KapeDocs/#!Pages\50-Frequently-asked-questions.md#can-i-use-kape-in-client-engagements) says that, as of January 1, 2026, it is no longer available for commercial use, meaning on a third-party network or in a paid engagement. See the license note in the [Autopsy & KAPE guide](../Disks/autopsy_kape.md). For paid work, use Methods 1 and 2 above or [Velociraptor](../velociraptor-artifact-triage.md).
 
 ```powershell
 # Run KAPE for comprehensive live collection
@@ -656,7 +678,8 @@ echo "[*] Hostname: $HOSTNAME"
 # Create directories
 mkdir -p "$OUTPUT_DIR"/{system,network,processes,users,persistence,filesystem,logs,memory}
 
-# Start logging
+# Start logging (3 and 4 keep the original output so the log can be closed before hashing)
+exec 3>&1 4>&2
 exec > >(tee -a "$OUTPUT_DIR/collection.log") 2>&1
 echo "[$(date)] Collection started on $HOSTNAME"
 
@@ -831,7 +854,7 @@ cat /etc/fstab > "$OUTPUT_DIR/filesystem/fstab.txt"
 cat /proc/mounts > "$OUTPUT_DIR/filesystem/proc_mounts.txt"
 
 # Recently modified files
-find / -type f -mtime -1 2>/dev/null | head -1000 > "$OUTPUT_DIR/filesystem/modified_24h.txt"
+find / \( -path /proc -o -path /sys -o -path /run \) -prune -o -type f -mtime -1 -print 2>/dev/null | head -1000 > "$OUTPUT_DIR/filesystem/modified_24h.txt"
 
 # SUID/SGID binaries
 find / -perm -4000 -type f 2>/dev/null > "$OUTPUT_DIR/filesystem/suid_files.txt"
@@ -891,13 +914,17 @@ fi
 # ============================================
 echo "[$(date)] Collection completed"
 
+# Close the log so it stops changing, then hash
+exec 1>&3 2>&4
+sleep 1
+
+# Generate hashes first, so the list travels inside the archive (it leaves itself out)
+echo -e "${YELLOW}[*] Generating hashes...${NC}"
+find "$OUTPUT_DIR" -type f ! -name collection_hashes.txt -exec sha256sum {} \; > "$OUTPUT_DIR/collection_hashes.txt"
+
 # Create archive
 echo -e "${YELLOW}[*] Creating archive...${NC}"
-tar -czf "$OUTPUT_DIR.tar.gz" -C "$(dirname $OUTPUT_DIR)" "$(basename $OUTPUT_DIR)"
-
-# Generate hashes
-echo -e "${YELLOW}[*] Generating hashes...${NC}"
-find "$OUTPUT_DIR" -type f -exec sha256sum {} \; > "$OUTPUT_DIR/collection_hashes.txt"
+tar -czf "$OUTPUT_DIR.tar.gz" -C "$(dirname "$OUTPUT_DIR")" "$(basename "$OUTPUT_DIR")"
 sha256sum "$OUTPUT_DIR.tar.gz" > "$OUTPUT_DIR.tar.gz.sha256"
 
 echo -e "${GREEN}[*] Live Response Collection Complete!${NC}"
@@ -1112,7 +1139,7 @@ Collection Hash (SHA256): _________________
 
 | Tool | Platform | Purpose |
 |------|----------|---------|
-| KAPE | Windows | Artifact collection |
+| KAPE | Windows | Artifact collection (not available for paid engagements since January 1, 2026) |
 | WinPMEM | Windows | Memory acquisition |
 | DumpIt | Windows | Memory acquisition |
 | Autoruns | Windows | Persistence analysis |
@@ -1142,7 +1169,7 @@ Collection Hash (SHA256): _________________
 <a id="related-files"></a>
 ## 📎 See Also
 
-- [../../../README.md](../../../README.md) - IncidentResponse section index
+- [../../README.md](../../README.md) - IncidentResponse section index
 - [../Disks/autopsy_kape.md](../Disks/autopsy_kape.md) - Disk forensics after live data collected
 - [../Memory/volatility_cheatsheet.md](../Memory/volatility_cheatsheet.md) - Analyzing the memory dump captured here
 - [../../network_intrusion.md](../../network_intrusion.md) - Network evidence collection procedures

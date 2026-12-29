@@ -173,11 +173,13 @@ editcap -F pcapng capture-01.cap capture-01.pcapng
 # Convert pcapng to Hashcat unified format (mode 22000)
 hcxpcapngtool -o output.hc22000 capture-01.pcapng
 
-# Merge multiple capture files
-mergecap -w merged.cap capture-*.cap
+# Several captures: pass them all to the converter instead of merging them
+hcxpcapngtool -o output.hc22000 capture-*.cap
 
-# Clean/filter capture file
-wpaclean cleaned.cap capture-01.cap
+# For viewing in Wireshark only. hcxtools warns that merged or "cleaned" captures can lose valid handshakes,
+# so never convert or crack from these copies, and keep the original files.
+mergecap -w merged-view-only.cap capture-*.cap
+wpaclean cleaned-view-only.cap capture-01.cap
 ```
 
 **Cracking with Hashcat (mode 22000)**
@@ -187,7 +189,7 @@ wpaclean cleaned.cap capture-01.cap
 hashcat -m 22000 output.hc22000 wordlist.txt
 
 # With rules
-hashcat -m 22000 output.hc22000 wordlist.txt -r rules/best64.rule
+hashcat -m 22000 output.hc22000 wordlist.txt -r rules/best66.rule   # hashcat 7 and newer; on 6.x the file is best64.rule
 ```
 
 **Cracking with John the Ripper**

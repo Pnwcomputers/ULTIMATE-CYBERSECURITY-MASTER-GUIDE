@@ -139,7 +139,7 @@ spiderfoot -s example.test -u passive       # Without -m/-t/-u, sf.py enables AL
 monolith https://example.test -o evidence_$(date +%Y%m%d_%H%M%S).html
 
 # Capture a full-page screenshot
-cutycapt --url=https://example.test --out=screenshot.png
+cutycapt --url=https://example.test --out=screenshot_$(date +%Y%m%d_%H%M%S).png
 
 # Force a target page to be archived in the Wayback Machine
 waybackpy --url "https://example.test" --save

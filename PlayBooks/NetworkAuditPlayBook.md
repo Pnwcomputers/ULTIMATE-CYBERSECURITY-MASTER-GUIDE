@@ -145,15 +145,19 @@ For a focused GPS-tagged **AP inventory** before any separately authorized activ
 
 - Enable monitor mode on wireless interface:
   ```bash
-  # airmon-ng start wlan0
+  sudo airmon-ng start wlan0
   ```
-- Begin packet capture on all channels:
+- Begin packet capture on all channels. Without `--band`, `airodump-ng` hops 2.4 GHz only; without `-w`, it saves nothing:
   ```bash
-  # airodump-ng wlan0mon
+  sudo airodump-ng --band abg -w site_scan_001 wlan0mon
   ```
 - Alternate tool: Launch Kismet for comprehensive logging
 - Capture duration: Minimum 4 hours for thorough analysis
 - Save all .cap files with timestamps
+- When finished, return the adapter to normal use:
+  ```bash
+  sudo airmon-ng stop wlan0mon
+  ```
 
 **STEP 3: Client Device Enumeration**
 
@@ -208,7 +212,7 @@ Using ESP32 Marauder or Kali:
 Using Reaver/Bully on Kali:
 - Scan for WPS-enabled access points:
   ```bash
-  # wash -i wlan0mon
+  sudo wash -i wlan0mon
   ```
 - Assess WPS only on an isolated access point that the engagement owner
   explicitly designated for this test. Do not use this workflow against production
@@ -250,12 +254,12 @@ for that protocol; do not infer WPA3 password recoverability from a WPA2 capture
 
 - Verify handshake validity:
   ```bash
-  # aircrack-ng captured.cap   # lists each BSSID with its captured handshake count
+  aircrack-ng captured.cap   # lists each BSSID with its captured handshake count
   # (-J/-j only export legacy HCCAP/HCCAPX files; current hashcat uses hcxpcapngtool -> mode 22000)
   ```
 - Attempt dictionary attack (with pre-approved wordlist):
   ```bash
-  # aircrack-ng -w wordlist.txt captured.cap
+  aircrack-ng -w wordlist.txt captured.cap
   ```
 - For reporting: Document time to crack (if successful)
 - Note: Never include actual passwords in reports
@@ -291,8 +295,8 @@ for that protocol; do not infer WPA3 password recoverability from a WPA2 capture
 
 - Perform network sweep:
   ```bash
-  # nmap -sn 192.168.1.0/24
-  # netdiscover -r 192.168.1.0/24
+  nmap -sn 192.168.1.0/24
+  sudo netdiscover -r 192.168.1.0/24
   ```
 - Document all active hosts with IP and MAC addresses
 - Identify network segmentation
@@ -302,11 +306,11 @@ for that protocol; do not infer WPA3 password recoverability from a WPA2 capture
 
 - Comprehensive port scan of discovered hosts:
   ```bash
-  # nmap -sS -sV -O -p- --script=default [target]
+  sudo nmap -sS -sV -O -p- --script=default [target]
   ```
 - Quick scan for common ports:
   ```bash
-  # nmap -T4 -F [target]
+  nmap -T4 -F [target]
   ```
 - Identify:
   - Operating systems
@@ -318,17 +322,17 @@ for that protocol; do not infer WPA3 password recoverability from a WPA2 capture
 
 - SMB enumeration:
   ```bash
-  # enum4linux -a [target]
-  # smbclient -L //[target]
+  enum4linux -a [target]
+  smbclient -L //[target]
   ```
 - SNMP enumeration:
   ```bash
-  # snmp-check [target]
+  snmp-check [target]
   ```
 - DNS enumeration:
   ```bash
-  # dnsenum [domain]
-  # fierce --domain [domain]
+  dnsenum [domain]
+  fierce --domain [domain]
   ```
 
 **STEP 4: Network Protocol Analysis**
@@ -357,7 +361,7 @@ NSE vulnerability checks can probe services and may create load or trigger fragi
 
 - Run Nmap vulnerability scripts:
   ```bash
-  # nmap --script vuln [target]
+  nmap --script vuln [target]
   ```
 - Check for common vulnerabilities:
   - MS17-010 (EternalBlue)
@@ -382,7 +386,7 @@ NSE vulnerability checks can probe services and may create load or trigger fragi
 Using Responder only on an isolated, explicitly approved test segment:
 - Responder can answer/poison name-resolution requests and capture challenge-response material; it is not a passive listener. Confirm the interface and VLAN are the dedicated test environment before starting it. Use a passive capture for observation-only work.
   ```bash
-  # responder -I eth0 -v
+  sudo responder -I eth0 -v
   # Responder 3.2.x has no -r option and -d now enables DHCP poisoning; add -w only if rogue WPAD is in scope
   ```
 - Use dedicated test accounts and synthetic credentials only; do not capture or crack employee credentials.
@@ -444,17 +448,17 @@ After gaining initial access (authorized):
 
 - DNS enumeration:
   ```bash
-  # dnsenum [domain]
-  # dnsrecon -d [domain]
+  dnsenum [domain]
+  dnsrecon -d [domain]
   ```
 - Subdomain discovery:
   ```bash
-  # sublist3r -d [domain]
-  # amass enum -d [domain]
+  sublist3r -d [domain]
+  amass enum -d [domain]
   ```
 - Email harvesting:
   ```bash
-  # theHarvester -d [domain] -b all
+  theHarvester -d [domain] -b all
   ```
 - Shodan/Censys queries for exposed services
 
@@ -463,7 +467,7 @@ After gaining initial access (authorized):
 - Identify public IP ranges
 - Perform port scanning on external IPs:
   ```bash
-  # nmap -sS -sV -Pn -p- [external_IP]
+  sudo nmap -sS -sV -Pn -p- [external_IP]
   ```
 - Document:
   - Exposed services
@@ -484,8 +488,8 @@ After gaining initial access (authorized):
 - Directory/file brute forcing
 - SSL/TLS configuration testing:
   ```bash
-  # sslscan [target]
-  # testssl.sh [target]
+  sslscan [target]
+  testssl.sh [target]
   ```
 - Check for:
   - Outdated software versions
@@ -667,7 +671,7 @@ Follow-up Required:
 - All terminal output saved to log files
 - Use script/screen logging:
   ```bash
-  # script testing_session_$(date +%Y%m%d_%H%M%S).log
+  script testing_session_$(date +%Y%m%d_%H%M%S).log
   ```
 - Save tool-specific logs (Metasploit logs, Nmap XML output, etc.)
 
@@ -859,9 +863,9 @@ Before delivery, review redactions, attachments, timestamps, scope and finding o
 ### 8.1 Pwnagotchi
 
 **Purpose:** Automated WPA handshake capture using AI  
-**Use Cases:** Passive wireless reconnaissance, long-term monitoring  
+**Use Cases:** Authorized active handshake testing and long-term monitoring. AUTO mode sends association and deauthentication frames by default, so it is not passive (see [2.1](#21-passive-reconnaissance-phase))  
 **Key Commands:** Configure via web UI, AUTO/MANU modes  
-**Documentation:** All captured handshakes saved to `/root/handshakes/`  
+**Documentation:** All captured handshakes saved to `/etc/pwnagotchi/handshakes/` on current jayofelony images (`/root/handshakes/` on the older original images)  
 **Evidence:** Session logs, captured .pcap files with handshakes
 
 ### 8.2 Bjorn (IF Applicable)

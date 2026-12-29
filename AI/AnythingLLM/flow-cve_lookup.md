@@ -445,7 +445,8 @@ Exploitability: HIGH - EternalBlue, WannaCry, NotPetya
 Compensating Controls (since patching not possible):
 1. Disable SMBv1 protocol completely
 2. Segment network - isolate legacy servers
-3. Implement strict firewall rules (block ports 139, 445)
+3. Implement strict firewall rules (limit ports 139 and 445 to the hosts that need them;
+   do not block 445 outright on domain controllers, because clients read Group Policy over SMB)
 4. Deploy IDS signatures for EternalBlue
 5. Enhanced logging and monitoring
 6. Consider application containerization for legacy app

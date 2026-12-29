@@ -755,6 +755,21 @@ ollama run dolphin-security
 
 Configure Ollama behavior with environment variables. A shell `export` only affects an `ollama serve` started from that shell; for the Linux systemd service, add each variable as an `Environment=` line with `sudo systemctl edit ollama.service` (see the drop-in example above), then reload and restart.
 
+**If Ollama runs as a service (the normal Linux install):**
+
+```bash
+sudo systemctl edit ollama.service
+# In the editor, add the lines you need under [Service], for example:
+#   [Service]
+#   Environment="OLLAMA_MODELS=/path/to/models"
+#   Environment="OLLAMA_NUM_PARALLEL=2"
+sudo systemctl daemon-reload
+sudo systemctl restart ollama
+systemctl show ollama --property=Environment   # confirm the values arrived
+```
+
+**If you start `ollama serve` yourself, in the same shell:**
+
 ```bash
 # Set model storage location
 export OLLAMA_MODELS=/path/to/models
@@ -768,8 +783,8 @@ export OLLAMA_MAX_LOADED_MODELS=2
 # Enable debug logging
 export OLLAMA_DEBUG=1
 
-# Restart Ollama to apply
-sudo systemctl restart ollama
+# Start the server from this shell to apply
+ollama serve
 ```
 
 ### API Integration

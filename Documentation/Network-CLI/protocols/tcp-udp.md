@@ -101,7 +101,7 @@ A UDP checksum of zero means "not computed" in IPv4. In IPv6 the checksum is man
 | `tcp.analysis.ack_rtt > 0.2` | Segments acknowledged more than 200 ms after they were seen |
 | `tcp.stream == 0` | One conversation, by Wireshark stream index |
 | `udp.port == 53` | UDP to or from a port |
-| `udp.length > 1472` | UDP datagrams that will not fit a 1500-byte IPv4 packet |
+| `udp.length > 1480` | UDP datagrams that will not fit a 1500-byte IPv4 packet |
 
 Analysis fields are Wireshark's inference from what the capture point saw. Offloading on the capturing host can make outgoing segments look oversized and checksums look wrong; capture on a TAP or SPAN port when that matters.
 

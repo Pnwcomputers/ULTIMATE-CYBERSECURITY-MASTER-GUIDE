@@ -59,7 +59,7 @@ Record the time of first detection; legal clocks often start at discovery.
 
 | Do | Don't |
 |---|---|
-| **Isolate** affected machines from the network (unplug Ethernet, disable Wi-Fi, or use EDR network isolation) | Don't power off by reflex: memory can hold encryption keys and attacker tools. Isolate first; let responders decide |
+| **Isolate** affected machines from the network (unplug Ethernet, disable Wi-Fi, or use EDR network isolation) | Don't power off by reflex: memory can hold encryption keys and attacker tools. Isolate first; let responders decide. If you cannot disconnect a machine at all, CISA's guide says to power it down to stop the spread, knowing that loses the memory evidence |
 | Disconnect or protect backups immediately | Don't connect backup drives to infected systems |
 | Disable compromised accounts; reset privileged passwords from a clean device | Don't use the possibly compromised domain admin account to "fix" things |
 | Block known malicious IPs and domains at the firewall | Don't wipe and rebuild before evidence is preserved |

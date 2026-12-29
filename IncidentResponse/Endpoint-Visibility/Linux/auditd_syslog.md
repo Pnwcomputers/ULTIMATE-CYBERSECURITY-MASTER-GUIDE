@@ -942,7 +942,7 @@ sudo journalctl --vacuum-time=7d
 <a id="related-files"></a>
 ## 📎 See Also
 
-- [../../../README.md](../../../README.md) - IncidentResponse section index
+- [../../README.md](../../README.md) - IncidentResponse section index
 - [osquery.md](osquery.md) - Complementary Linux endpoint visibility via SQL-based queries
 - [../Windows/sysmon.md](../Windows/sysmon.md) - Windows equivalent: Sysmon for event logging
 - [../../SIEM/wazuh.md](../../SIEM/wazuh.md) - Wazuh SIEM that ingests auditd logs

@@ -472,7 +472,7 @@ wlan1 or that monitor mode will create wlan1mon.
 ```bash
 # Inspect actual wireless interfaces before making changes.
 iw dev
-lsusb -nn
+lsusb
 
 # Set this to the verified interface reported by iw dev.
 WIFI_IFACE='REPLACE_WITH_VERIFIED_INTERFACE'
@@ -678,9 +678,18 @@ And in `/boot/firmware/cmdline.txt`:
 ### "Failed to start session" At LightDM Login
 If you hit this on a system that didn't run the pre-flight hardening:
 
+> [!WARNING]
+> **Try the login screen's session menu first.** Plain `labwc` is a window manager without the panels and desktop, so this switch can leave a blank screen with only a cursor. Use it only if the `rpd-labwc` session file is really missing, and keep the backup so you can undo it. See [CM5 display recovery](./CM5-DISPLAY-RECOVERY.md#2-separate-session-failure-from-rotation) for the safer order.
+
 ```bash
-# Check what LightDM is configured to launch
+# Check what LightDM is configured to launch, and which sessions are installed
 grep -i "session" /etc/lightdm/lightdm.conf
+ls /usr/share/wayland-sessions/ /usr/share/xsessions/
+# If rpd-labwc.desktop is listed, stop here: the session exists and the fault is elsewhere.
+
+# Back up first
+sudo cp -a /etc/lightdm/lightdm.conf /etc/lightdm/lightdm.conf.bak
+sudo cp -a /var/lib/AccountsService/users /var/lib/AccountsService/users.bak
 
 # Switch user-session and autologin-session to labwc
 sudo sed -i \
@@ -690,15 +699,18 @@ sudo sed -i \
   /etc/lightdm/lightdm.conf
 
 # Fix AccountsService entries
-for f in /var/lib/AccountsService/users/*; do
-  [ -f "$f" ] && sudo sed -i 's/rpd-labwc/labwc/g' "$f"
-done
+sudo find /var/lib/AccountsService/users -type f -exec sed -i 's/rpd-labwc/labwc/g' {} +
 
 # Make sure the fallback packages are installed
 # Preserve working desktop sessions; install only proven missing dependencies.
 
 # Restart LightDM
 sudo systemctl restart lightdm
+
+# To undo (from a text console, Ctrl+Alt+F2, or SSH):
+# sudo cp -a /etc/lightdm/lightdm.conf.bak /etc/lightdm/lightdm.conf
+# sudo cp -a /var/lib/AccountsService/users.bak/. /var/lib/AccountsService/users/
+# sudo systemctl restart lightdm
 ```
 
 ### AIO Board Package Fails With `/tmp` Script Errors

@@ -90,15 +90,15 @@ Menu: GPS -> GPS POI -> Mark POI
 <a id="post-capture-workflow-requires-linuxkali"></a>
 ## 🌐 Post-Capture Workflow (Requires Linux/Kali)
 
-After capturing the `.pcapng` file on the Marauder's SD card, transfer it to a Linux machine to process it for cracking.
+After capturing the `.pcap` file on the Marauder's SD card, transfer it to a Linux machine to process it for cracking.
 
-**1. Convert Marauder PCAPNG to Hashcat Format**
+**1. Convert Marauder PCAP to Hashcat Format**
 ```bash
 # hcxpcapngtool replaced hcxpcaptool, which was removed from hcxtools in Sept 2020 (before v6.1.2)
 # Hashcat 22000 is the WPA-PBKDF2-PMKID+EAPOL format for compatible captures,
 # NOT a general password recovery method for WPA3-SAE.
 # -o: output file, -E: create ESSID list for targeted cracking
-hcxpcapngtool -o marauder_hash.hc22000 -E essid_list.txt /path/to/marauder/capture.pcapng
+hcxpcapngtool -o marauder_hash.hc22000 -E essid_list.txt /path/to/marauder/capture.pcap
 ```
 
 **2. WPA/WPA2/WPA3 Cracking with Hashcat**
@@ -119,13 +119,14 @@ hashcat --session=last_run --restore
 # Show info on the captured file: hcxpcapngtool prints a summary (frame/EAPOL/PMKID counts)
 # for every input; --csv writes per-AP details. (The old wlanhcxinfo was removed in 2020;
 # --info=stdout is an hcxhashtool option for an existing .hc22000 file, not for pcaps.)
-hcxpcapngtool --csv=aps.csv /path/to/marauder/capture.pcapng
+hcxpcapngtool --csv=aps.csv /path/to/marauder/capture.pcap
 hcxhashtool -i marauder_hash.hc22000 --info=stdout
 ```
 
-### Merge Multiple Capture Files Before Conversion
+### Convert Multiple Capture Files Together
 ```bash
-mergecap -w merged.pcapng capture-*.pcapng
+# Pass every file to the converter; hcxtools warns that merging captures first destroys hash values
+hcxpcapngtool -o all_hashes.hc22000 capture-*.pcap
 ```
 
 *****

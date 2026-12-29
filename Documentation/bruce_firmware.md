@@ -150,7 +150,7 @@ The headline implication for your kit: **the Cardputer (especially the Adv revis
 
 For the Cardputer running Bruce, beyond the items already needed for Evil-M5:
 
-- **CC1101 module (for sub-GHz).** The M5Stack RF433 T/R unit plugs into the Grove port and gives 433 MHz transmit/receive. For the full 300-348 / 387-464 / 779-928 MHz range, an external CC1101 board wired to the Grove pins. Bruce supports configurable TX/RX pins in the Config menu.
+- **CC1101 module (for sub-GHz).** The M5Stack RF433 T/R unit plugs into the Grove port and gives 433 MHz transmit/receive. For the full 300-348 / 387-464 / 779-928 MHz range, an external CC1101 board, which is an SPI device: the two Grove signal pins carry only GDO0 and CSN, and SCK, MOSI, MISO, 3.3 V and ground come from the microSD bus (through a microSD breakout board). On the Cardputer-Adv, the [M5Stack Cap CC1101](https://docs.m5stack.com/en/arduino/projects/cap/cap_cc1101) plugs in without wiring. Check the [Bruce wiki](https://wiki.bruce.computer/) for your board. Bruce supports configurable TX/RX pins in the Config menu.
 - **PN532 module (for 13.56 MHz NFC).** M5Stack sells a PN532 unit; the firmware also supports PN532Killer variants. Required for any NFC/RFID read, write, or clone operation.
 - **NRF24L01+ module (for 2.4 GHz NRF24 features).** Off-the-shelf NRF24 modules wire to the Grove port. Used for the NRF24 jammer and 2.4 GHz spectrum visualizer. Power-sensitive - many cheap NRF24 modules need a decoupling cap or a dedicated regulator to behave.
 - **Faraday bag / shielded enclosure.** More important for Bruce than for Evil-M5 because sub-GHz signals propagate much farther than 2.4 GHz. A properly attenuated bench setup is strongly preferred over "I'll just do this in my office."
@@ -402,7 +402,7 @@ If your engagement is primarily a Wi-Fi assessment, Evil-M5 is the more develope
 This is the marquee Bruce capability that Evil-M5 lacks. With a CC1101 attached (either via a Grove module on Cardputer or natively on the T-Embed CC1101), Bruce can scan, capture, replay, and transmit on roughly **300-348 MHz**, **387-464 MHz**, and **779-928 MHz** - encompassing most common garage-door, gate, alarm, weather-station, and ISM-band remote control frequencies. Frequency limits depend on the CC1101 variant.
 
 **Procedure (capture and replay):**
-1. Plug the CC1101 module into the configured Grove pins. Set TX pin, RX pin, and module type under **RF → Config**.
+1. Wire the CC1101 module as described in [3.2](#32-required-and-optional-accessories) (Grove for GDO0 and CSN, microSD bus for SPI and power), or plug an RF433 unit into Grove. Set TX pin, RX pin, and module type under **RF → Config**.
 2. Set the frequency. For US 433 MHz remotes (garage doors, alarm sensors, weather stations), 433.92 MHz is the typical center. For 915 MHz remotes (some North American door locks, sensors), 915.00 MHz.
 3. **RF → Scan/Copy.** The device listens on the configured frequency and shows incoming signals as raw modulation traces. Activate your target remote in the device's vicinity; Bruce captures the burst.
 4. Save the capture to SD card or LittleFS if you want to keep it.
@@ -413,7 +413,7 @@ This is the marquee Bruce capability that Evil-M5 lacks. With a CC1101 attached 
 2. **RF → Jammer Full** transmits a continuous square wave at the configured frequency, blocking reception within the radio's effective range.
 3. **RF → Jammer Intermittent** transmits a PWM-modulated jam that defeats some receivers that filter out continuous-carrier interference.
 
-**Legal status.** Do not use jammer functions over the air. Whether a particular transmission violates FCC rules depends on applicable authorization, equipment compliance, interference, and the facts; physical shielding is not itself a legal safe harbor. Replaying a capture is a new transmission, so verify the applicable FCC rule or service authorization and target-system permission. Signal ownership alone is not the § 301 test. Receive-only spectrum observation does not transmit, but interception, use, or disclosure of captured communications may be restricted by [18 U.S.C. § 2511](https://uscode.house.gov/us/usc/t18/s2511/).
+**Legal status.** Do not use jammer functions over the air. In the U.S. the [FCC says](https://www.fcc.gov/general/jammer-enforcement) that using a jammer violates federal law, with no exemption for a business, classroom, home or vehicle; only authorized federal law enforcement can be allowed to use one. A client's written permission or rules of engagement cannot authorize it, and physical shielding is not itself a legal safe harbor. Replaying a capture is a new transmission, so verify the applicable FCC rule or service authorization and target-system permission. Signal ownership alone is not the § 301 test. Receive-only spectrum observation does not transmit, but interception, use, or disclosure of captured communications may be restricted by [18 U.S.C. § 2511](https://uscode.house.gov/us/usc/t18/s2511/).
 
 **Defenses.** Rolling-code receivers (KeeLoq, modern Z-Wave / Zigbee security, AES-encrypted protocols) defeat naive replay - the captured code is invalidated by the first replay attempt. Targets that are vulnerable to Bruce's basic replay are *fixed-code OOK/ASK remotes*, which include many cheap garage doors, gate remotes, and toy-grade door locks. The mitigation is: replace fixed-code hardware with rolling-code or encrypted alternatives. Customers running fixed-code access controls deserve to be told this in plain language during an engagement debrief.
 
@@ -464,7 +464,7 @@ With an NRF24L01+ module attached, Bruce offers:
 - **2.4 GHz Spectrum.** Receive-only spectrum visualization; useful for confirming a target's channel use.
 - Mousejack is listed as planned but not yet implemented as of release 1.15.
 
-**Legal status of the jammer:** Do not transmit with jammer functions. Applicable FCC rules and § 333 turn on authorization, equipment compliance, interference, and the circumstances; §§ 301, 302a, and 333 are not interchangeable blanket prohibitions. Receive-only spectrum visualization does not itself transmit, but captured communications may still be subject to interception, use, or disclosure restrictions. See [18 U.S.C. § 2511](https://uscode.house.gov/us/usc/t18/s2511/).
+**Legal status of the jammer:** Do not transmit with jammer functions. The [FCC says](https://www.fcc.gov/general/jammer-enforcement) that using a jammer violates federal law with no exemption for business, classroom, home or vehicle use, and client permission does not change that. §§ 301, 302a, and 333 cover different acts. Receive-only spectrum visualization does not itself transmit, but captured communications may still be subject to interception, use, or disclosure restrictions. See [18 U.S.C. § 2511](https://uscode.house.gov/us/usc/t18/s2511/).
 
 ### 8.8 BadUSB (and Bad BLE Recap)
 
@@ -816,7 +816,7 @@ In addition to the items from the Evil-M5 chapter's checklist:
 
 - [ ] Written ROE explicitly enumerates every radio band you intend to operate on (e.g., "2.4 GHz Wi-Fi", "433 MHz CC1101", "13.56 MHz NFC", "125 kHz LF RFID", "IR", *not* "wireless attacks generally").
 - [ ] ROE explicitly addresses whether any *transmit* operations are authorized (vs receive-only).
-- [ ] Jammer features (RF Jammer Full, RF Jammer Intermittent, NRF24 Jammer) are **disabled in your operator workflow** unless the ROE explicitly authorizes jamming *and* you can verify isolation from third-party transmissions. In nearly all cases the right answer is: don't.
+- [ ] Jammer features (RF Jammer Full, RF Jammer Intermittent, NRF24 Jammer) are **never used**. An ROE cannot authorize jamming: under U.S. law only authorized federal law enforcement may be permitted to use a jammer (see [8.3](#83-sub-ghz-rf-cc1101)).
 - [ ] FM broadcast features are likewise off-limits without specific authorization and shielding.
 - [ ] Sub-GHz operations are conducted in a verified-isolated location (SDR-confirmed no third-party signals on the target frequency within range).
 - [ ] NFC and 125 kHz cloning operations involve only tags you own or that the client has provided for testing.

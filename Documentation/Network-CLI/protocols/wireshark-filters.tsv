@@ -135,7 +135,7 @@ TCP & UDP	Handshakes advertising a small MSS, usually clamped for a tunnel	tcp.o
 TCP & UDP	Segments acknowledged more than 200 ms after they were seen	tcp.analysis.ack_rtt > 0.2	protocols/tcp-udp.md
 TCP & UDP	One conversation, by Wireshark stream index	tcp.stream == 0	protocols/tcp-udp.md
 TCP & UDP	UDP to or from a port	udp.port == 53	protocols/tcp-udp.md
-TCP & UDP	UDP datagrams that will not fit a 1500-byte IPv4 packet	udp.length > 1472	protocols/tcp-udp.md
+TCP & UDP	UDP datagrams that will not fit a 1500-byte IPv4 packet	udp.length > 1480	protocols/tcp-udp.md
 Tunnels — GRE, VXLAN & WireGuard	All GRE	gre	protocols/tunnels.md
 Tunnels — GRE, VXLAN & WireGuard	GRE by IP protocol number	ip.proto == 47	protocols/tunnels.md
 Tunnels — GRE, VXLAN & WireGuard	GRE carrying IPv4	gre.proto == 0x0800	protocols/tunnels.md

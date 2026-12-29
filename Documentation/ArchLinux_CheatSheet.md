@@ -164,6 +164,9 @@ sudo arp-scan -l
 
 This covers installing the `rtl88xxau` or `rtl8812au` driver, often needed for high-power Wi-Fi adapters.
 
+> [!NOTE]
+> **Kernel 6.13 and newer already include drivers for RTL8812AU and RTL8821AU (`rtw88`).** Plug the adapter in and try it first. The aircrack-ng `rtl8812au` project is marked deprecated in favor of the in-kernel driver, so use the options below only if the built-in driver does not work for you.
+
 **Option 1: AUR (DKMS — Recommended)**
 ```bash
 # Install build dependencies

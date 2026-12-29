@@ -41,7 +41,7 @@ Scope: AOS-CX 10.x, not AOS-Switch/ProCurve or wireless AOS-8. Documentation-bas
 
 Use privileged manager mode to inspect and configure terminal for configuration. Changes generally apply to running configuration; copy running-config startup-config persists all running changes. Check Central ownership before editing locally. Port numbering and supported routing features vary.
 
-AOS-CX checkpoints support restoration of known configurations. In an isolated lab create a named checkpoint using the model-specific reference, verify it exists with show checkpoint, change an unused port description, verify, and restore the original description. checkpoint rollback NAME is a state-changing recovery operation; it can undo other changes and disrupt management. Review configuration differences and test recovery before use.
+AOS-CX checkpoints support restoration of known configurations. In an isolated lab create a named checkpoint using the model-specific reference, verify it exists with show checkpoint, change an unused port description, verify, and restore the original description. For remote work, run `checkpoint auto 10` first: the switch goes back to the saved state after 10 minutes unless you enter `checkpoint auto confirm` ([checkpoint auto](https://arubanetworking.hpe.com/techdocs/AOS-CX/10.18.xxxx/HTML/CLI_6300-6400/checkpoint-commands/checkpoint-auto.html), 1 to 60 minutes). checkpoint rollback NAME is a state-changing recovery operation; it can undo other changes and disrupt management. Review configuration differences and test recovery before use.
 
 <a id="references"></a>
 ## 📚 References

@@ -107,9 +107,7 @@ holehe target@example.invalid --only-used
 
 #### Step 2: Breach Database Search
 
-```bash
 Use an authorized breach-notification service that returns breach names and exposed data categories without collecting or exporting passwords. Record only the minimum redacted findings needed for the case.
-```
 
 **What to look for:**
 - Previous breaches containing the email

@@ -23,7 +23,7 @@ Scope: Linux hosts with iproute2 and optional nftables, systemd-resolved, Networ
 | `ip -br link` | Link summary |
 | `ip -br addr` | Address summary |
 | `ip -s link` | Interface counters |
-| `ip route show table all` | IPv4 routes across tables |
+| `ip route show table all` | IPv4 and IPv6 routes across tables (add `-4` for IPv4 only) |
 | `ip -6 route show table all` | IPv6 routes |
 | `ip rule show` | IPv4 routing policy |
 | `ip neigh show` | Neighbor cache |
