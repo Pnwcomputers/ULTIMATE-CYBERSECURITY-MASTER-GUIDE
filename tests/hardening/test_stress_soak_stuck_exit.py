@@ -80,8 +80,8 @@ class StuckExitTests(unittest.TestCase):
                          ("PASS", "PASS", "PASS"))
         self.assertIn("failed: 0", text)        # the log was still collected
 
-    def test_clean_exit_after_thermal_cutoff_is_not_a_full_run(self):
-        # stress-ng exits 0 when the cutoff stops it, as on the bench on 2026-12-29.
+    def run_cutoff_soak(self, **kwargs):
+        """Like run_soak, but the CPU is at its limit, so the cutoff stops stress-ng, which exits 0."""
         clean_stop = "trap 'exit 0' TERM\n: > \"${0%/*}/ready\"\nsleep 20 &\nwait\n"
         real_popen = soak.subprocess.Popen
 
@@ -94,11 +94,20 @@ class StuckExitTests(unittest.TestCase):
             return proc
 
         with mock.patch.object(soak.subprocess, "Popen", popen):
-            checks, verdict, text = self.run_soak(stress_tail=clean_stop, cpu_temp=100.0)
+            return self.run_soak(stress_tail=clean_stop, cpu_temp=100.0, **kwargs)
+
+    def test_clean_exit_after_thermal_cutoff_is_not_a_full_run(self):
+        checks, verdict, text = self.run_cutoff_soak()      # as on the bench on 2026-12-29
         self.assertEqual((checks["stress-ng Stability"], checks["CPU Temperature"], verdict),
                          ("INFO", "FAIL", "FAIL"))
         self.assertIn("Stopped early by the thermal cutoff (exit 0); not judged", text)
         self.assertNotIn("Completed full duration", text.split("stress-ng Stability")[1].split("\n")[0])
+
+    def test_error_logged_before_thermal_cutoff_fails(self):
+        for line in ("stress-ng: fail:  [2] vm: detected 1 bit error", "stress-ng: info:  [1] failed: 1: vm (1)"):
+            checks, _, text = self.run_cutoff_soak(stress_log=line)
+            self.assertEqual(checks["stress-ng Stability"], "FAIL")
+            self.assertIn("Reported a failure before the thermal cutoff stopped it (exit 0)", text)
 
     @unittest.skipUnless(soak._fs_type("/dev/shm") == "tmpfs", "needs a RAM-backed /dev/shm")
     def test_log_is_kept_off_the_tested_drive_and_removed(self):

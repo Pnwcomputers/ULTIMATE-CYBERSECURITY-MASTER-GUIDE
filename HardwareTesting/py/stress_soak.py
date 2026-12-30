@@ -1130,6 +1130,8 @@ def write_report(
         # stress-ng also exits 0 when the cutoff stops it, so exit 0 alone does not mean a full run.
         if ok and not cutoff and not stress_result.get(f"{key}_stuck"):
             checks.append((label, True, "Completed full duration (exit 0)"))
+        elif cutoff and stress_result.get(f"{key}_failed"):
+            checks.append((label, False, f"Reported a failure before the thermal cutoff stopped it (exit {rc})"))
         elif cutoff:
             checks.append((label, None, f"Stopped early by the thermal cutoff (exit {rc}); not judged"))
         elif stress_result.get(f"{key}_stuck") and not stress_result.get(f"{key}_failed"):
