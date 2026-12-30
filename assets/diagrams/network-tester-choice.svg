@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 400" width="1100" height="400" role="img" aria-labelledby="title desc">
+<title id="title">Which network tester to use, in order</title>
+<desc id="desc">Five questions from left to right: power on the jack, cable condition, switch port and VLAN, network response, and device power under load, each with the testers that answer it.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#376383"/></marker></defs>
+<rect width="1100" height="400" rx="15" fill="#f6f9fc"/>
+<text x="30" y="46" fill="#13283c" font-family="system-ui, sans-serif" font-size="27" font-weight="700" text-anchor="start">Dead or slow jack: which tester, in order</text>
+<text x="30" y="74" fill="#315370" font-family="system-ui, sans-serif" font-size="16" font-weight="normal" text-anchor="start">Start with power. Several testers have only one jack that is meant for PoE.</text>
+<rect x="30" y="96" width="190" height="246" rx="12" fill="#edf5ff" stroke="#9cb7d0" stroke-width="1.4"/>
+<circle cx="57" cy="125" r="16" fill="#19716a"/>
+<text x="57" y="131" fill="#ffffff" font-family="system-ui, sans-serif" font-size="17" font-weight="700" text-anchor="middle">1</text>
+<text x="44" y="170" fill="#13283c" font-family="system-ui, sans-serif" font-size="17.5" font-weight="700" text-anchor="start">Is there power?</text>
+<text x="44" y="193" fill="#315370" font-family="system-ui, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start">Before anything else</text>
+<path d="M44 206 L206 206" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="44" y="233" fill="#176760" font-family="system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="start">PoE Detector</text>
+<text x="44" y="257" fill="#176760" font-family="system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="start">Pockethernet</text>
+<text x="44" y="281" fill="#176760" font-family="system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="start">LPM-10C (POE)</text>
+<text x="44" y="305" fill="#176760" font-family="system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="start">Klein Pro 3 PoE,</text>
+<text x="58" y="329" fill="#176760" font-family="system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="start">Pro Max</text>
+<path d="M222 125 L240 125" fill="none" stroke="#376383" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="242" y="96" width="190" height="246" rx="12" fill="#edf5ff" stroke="#9cb7d0" stroke-width="1.4"/>
+<circle cx="269" cy="125" r="16" fill="#19716a"/>
+<text x="269" y="131" fill="#ffffff" font-family="system-ui, sans-serif" font-size="17" font-weight="700" text-anchor="middle">2</text>
+<text x="256" y="170" fill="#13283c" font-family="system-ui, sans-serif" font-size="17.5" font-weight="700" text-anchor="start">Is the cable good?</text>
+<text x="256" y="193" fill="#315370" font-family="system-ui, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start">Use that maker’s remote</text>
+<path d="M256 206 L418 206" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="256" y="233" fill="#176760" font-family="system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="start">Klein Scout</text>
+<text x="256" y="257" fill="#176760" font-family="system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="start">Pockethernet</text>
+<text x="256" y="281" fill="#176760" font-family="system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="start">LPM-10C</text>
+<path d="M434 125 L452 125" fill="none" stroke="#376383" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="454" y="96" width="190" height="246" rx="12" fill="#edf5ff" stroke="#9cb7d0" stroke-width="1.4"/>
+<circle cx="481" cy="125" r="16" fill="#19716a"/>
+<text x="481" y="131" fill="#ffffff" font-family="system-ui, sans-serif" font-size="17" font-weight="700" text-anchor="middle">3</text>
+<text x="468" y="170" fill="#13283c" font-family="system-ui, sans-serif" font-size="17.5" font-weight="700" text-anchor="start">Port &amp; VLAN?</text>
+<text x="468" y="193" fill="#315370" font-family="system-ui, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start">Reads LLDP / CDP</text>
+<path d="M468 206 L630 206" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="468" y="233" fill="#176760" font-family="system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="start">netool.io</text>
+<text x="468" y="257" fill="#176760" font-family="system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="start">Pockethernet</text>
+<path d="M646 125 L664 125" fill="none" stroke="#376383" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="666" y="96" width="190" height="246" rx="12" fill="#edf5ff" stroke="#9cb7d0" stroke-width="1.4"/>
+<circle cx="693" cy="125" r="16" fill="#19716a"/>
+<text x="693" y="131" fill="#ffffff" font-family="system-ui, sans-serif" font-size="17" font-weight="700" text-anchor="middle">4</text>
+<text x="680" y="170" fill="#13283c" font-family="system-ui, sans-serif" font-size="17.5" font-weight="700" text-anchor="start">Does it answer?</text>
+<text x="680" y="193" fill="#315370" font-family="system-ui, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start">DHCP, gateway, ping</text>
+<path d="M680 206 L842 206" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="680" y="233" fill="#176760" font-family="system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="start">netool.io</text>
+<text x="680" y="257" fill="#176760" font-family="system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="start">Pockethernet</text>
+<text x="680" y="281" fill="#176760" font-family="system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="start">LPM-10C (PING)</text>
+<path d="M858 125 L876 125" fill="none" stroke="#376383" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="878" y="96" width="190" height="246" rx="12" fill="#edf5ff" stroke="#9cb7d0" stroke-width="1.4"/>
+<circle cx="905" cy="125" r="16" fill="#19716a"/>
+<text x="905" y="131" fill="#ffffff" font-family="system-ui, sans-serif" font-size="17" font-weight="700" text-anchor="middle">5</text>
+<text x="892" y="170" fill="#13283c" font-family="system-ui, sans-serif" font-size="17.5" font-weight="700" text-anchor="start">Does it run?</text>
+<text x="892" y="193" fill="#315370" font-family="system-ui, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start">Watts under real load</text>
+<path d="M892 206 L1054 206" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="892" y="233" fill="#176760" font-family="system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="start">PoE Texas Gen2.5</text>
+<text x="906" y="257" fill="#176760" font-family="system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="start">in line with</text>
+<text x="906" y="281" fill="#176760" font-family="system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="start">the device</text>
+<text x="550.0" y="376" fill="#13283c" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">None of these testers certifies a cable to a category standard.</text>
+</svg>
