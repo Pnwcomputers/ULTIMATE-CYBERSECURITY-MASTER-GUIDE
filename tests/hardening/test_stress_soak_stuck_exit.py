@@ -6,6 +6,8 @@ import io
 import os
 import sys
 import tempfile
+import threading
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -22,10 +24,10 @@ STUCK_THEN_CLEAN = "trap 'exit 0' TERM\nsleep 20 &\nwait\n"
 
 
 class StuckExitTests(unittest.TestCase):
-    def run_soak(self, stress_log=CUT_OFF, stress_tail="", fio=""):
+    def run_soak(self, stress_log=CUT_OFF, stress_tail="", fio="", cpu_temp=40.0):
         """Run the real combined phase with fake tools; return ({check: status}, verdict, report text)."""
         poller, watcher = mock.Mock(), mock.Mock()
-        poller.peak_cpu_temp.return_value = 40.0
+        poller.peak_cpu_temp.return_value = cpu_temp
         poller.has_fresh_temperature.return_value = True
         poller.summary.return_value = {}
         poller.fan_summary.return_value = []
@@ -77,6 +79,26 @@ class StuckExitTests(unittest.TestCase):
         self.assertEqual((checks["stress-ng Stability"], checks["fio Storage Workload"], verdict),
                          ("PASS", "PASS", "PASS"))
         self.assertIn("failed: 0", text)        # the log was still collected
+
+    def test_clean_exit_after_thermal_cutoff_is_not_a_full_run(self):
+        # stress-ng exits 0 when the cutoff stops it, as on the bench on 2026-12-29.
+        clean_stop = "trap 'exit 0' TERM\n: > \"${0%/*}/ready\"\nsleep 20 &\nwait\n"
+        real_popen = soak.subprocess.Popen
+
+        def popen(cmd, *args, **kwargs):
+            proc = real_popen(cmd, *args, **kwargs)
+            if "stress-ng" in str(cmd):         # let the fake set its trap before the cutoff stops it
+                ready, end = Path(soak.FIO_DIR, "ready"), time.monotonic() + 5
+                while not ready.exists() and time.monotonic() < end:
+                    threading.Event().wait(0.01)
+            return proc
+
+        with mock.patch.object(soak.subprocess, "Popen", popen):
+            checks, verdict, text = self.run_soak(stress_tail=clean_stop, cpu_temp=100.0)
+        self.assertEqual((checks["stress-ng Stability"], checks["CPU Temperature"], verdict),
+                         ("INFO", "FAIL", "FAIL"))
+        self.assertIn("Stopped early by the thermal cutoff (exit 0); not judged", text)
+        self.assertNotIn("Completed full duration", text.split("stress-ng Stability")[1].split("\n")[0])
 
     @unittest.skipUnless(soak._fs_type("/dev/shm") == "tmpfs", "needs a RAM-backed /dev/shm")
     def test_log_is_kept_off_the_tested_drive_and_removed(self):
