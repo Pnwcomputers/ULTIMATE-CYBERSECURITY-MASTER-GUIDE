@@ -959,6 +959,8 @@ def run_combined_stress(stress_s: int, poller: SensorPoller,
         l.strip() for l in fio_out.splitlines()
         if "IOPS=" in l or "bw=" in l or "err=" in l
     )
+    # A stopped fio exits 128 with or without a drive error; only its log tells them apart ("err= 0" is clean).
+    result["fio_failed"] = bool(re.search(r"\bio_u error\b|\berr=\s*[1-9]", fio_out))
 
     try:
         with open(stress_ng_log, "r", encoding="utf-8", errors="replace") as stream:
