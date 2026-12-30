@@ -18,6 +18,13 @@ import stress_soak as soak  # noqa: E402
 
 # Finds the --log-file argument, records it, then writes the given text to the log.
 LOG = 'while [ "$1" != --log-file ]; do shift; done\necho "$2" > "%s/log-path"\ncat > "$2" <<\'X\'\n%s\nX\n'
+FIO_LOG = 'for a; do case "$a" in --output=*) cat > "${a#--output=}" <<\'X\'\n%s\nX\n;; esac; done\n'
+FIO_CLEAN = "soak: (groupid=0, jobs=2): err= 0: pid=1: Tue Dec 29 18:33:07 2026"
+FIO_ERRORS = (      # fio 3.43's own wording
+    "fio: io_u error on file /x: Input/output error: write offset=0, buflen=4096",
+    "soak: (groupid=0, jobs=2): err= 5 (file:io_u.c:2057, func=io_u error, error=Input/output error): pid=1:",
+    "soak: (groupid=0, jobs=2): err=28 (file:io_u.c:2057, func=io_u error, error=No space left on device): pid=1:",
+)
 CUT_OFF = "stress-ng: info:  [1] skipped: 0"          # where the real log stopped on 2026-12-23
 STUCK = "exec sleep 20\n"
 STUCK_THEN_CLEAN = "trap 'exit 0' TERM\nsleep 20 &\nwait\n"
@@ -80,27 +87,29 @@ class StuckExitTests(unittest.TestCase):
                          ("PASS", "PASS", "PASS"))
         self.assertIn("failed: 0", text)        # the log was still collected
 
-    def run_cutoff_soak(self, **kwargs):
-        """Like run_soak, but the CPU is at its limit, so the cutoff stops stress-ng, which exits 0."""
-        clean_stop = "trap 'exit 0' TERM\n: > \"${0%/*}/ready\"\nsleep 20 &\nwait\n"
+    def run_cutoff_soak(self, fio_log=FIO_CLEAN, **kwargs):
+        """Like run_soak, but the CPU is at its limit, so the cutoff stops stress-ng (exit 0) and fio (exit 128)."""
+        stop = "trap 'exit %d' TERM\n: > \"$0-ready\"\nsleep 20 &\nwait\n"
         real_popen = soak.subprocess.Popen
 
         def popen(cmd, *args, **kwargs):
             proc = real_popen(cmd, *args, **kwargs)
-            if "stress-ng" in str(cmd):         # let the fake set its trap before the cutoff stops it
-                ready, end = Path(soak.FIO_DIR, "ready"), time.monotonic() + 5
+            if cmd[0] in ("stress-ng", "fio"):      # let the fake set its trap before the cutoff stops it
+                ready, end = Path(soak.FIO_DIR, f"{cmd[0]}-ready"), time.monotonic() + 5
                 while not ready.exists() and time.monotonic() < end:
                     threading.Event().wait(0.01)
             return proc
 
         with mock.patch.object(soak.subprocess, "Popen", popen):
-            return self.run_soak(stress_tail=clean_stop, cpu_temp=100.0, **kwargs)
+            return self.run_soak(stress_tail=stop % 0, fio=FIO_LOG % fio_log + stop % 128, cpu_temp=100.0, **kwargs)
 
     def test_clean_exit_after_thermal_cutoff_is_not_a_full_run(self):
         checks, verdict, text = self.run_cutoff_soak()      # as on the bench on 2026-12-29
         self.assertEqual((checks["stress-ng Stability"], checks["CPU Temperature"], verdict),
                          ("INFO", "FAIL", "FAIL"))
         self.assertIn("Stopped early by the thermal cutoff (exit 0); not judged", text)
+        self.assertEqual(checks["fio Storage Workload"], "INFO")
+        self.assertIn("Stopped early by the thermal cutoff (exit 128); not judged", text)
         self.assertNotIn("Completed full duration", text.split("stress-ng Stability")[1].split("\n")[0])
 
     def test_error_logged_before_thermal_cutoff_fails(self):
@@ -108,6 +117,16 @@ class StuckExitTests(unittest.TestCase):
             checks, _, text = self.run_cutoff_soak(stress_log=line)
             self.assertEqual(checks["stress-ng Stability"], "FAIL")
             self.assertIn("Reported a failure before the thermal cutoff stopped it (exit 0)", text)
+
+    def test_drive_error_logged_before_thermal_cutoff_fails(self):
+        for line in FIO_ERRORS:
+            checks, _, text = self.run_cutoff_soak(fio_log=line)
+            self.assertEqual((checks["fio Storage Workload"], checks["stress-ng Stability"]), ("FAIL", "INFO"))
+            self.assertIn("Reported a failure before the thermal cutoff stopped it (exit 128)", text)
+
+    def test_drive_error_fails_even_when_stuck(self):
+        checks, verdict, _ = self.run_soak(fio=FIO_LOG % FIO_ERRORS[0] + STUCK)
+        self.assertEqual((checks["fio Storage Workload"], verdict), ("FAIL", "FAIL"))
 
     @unittest.skipUnless(soak._fs_type("/dev/shm") == "tmpfs", "needs a RAM-backed /dev/shm")
     def test_log_is_kept_off_the_tested_drive_and_removed(self):
