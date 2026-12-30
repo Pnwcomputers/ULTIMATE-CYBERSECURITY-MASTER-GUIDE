@@ -284,6 +284,36 @@ IncidentResponse/Recovery/identity-and-dns-recovery.md:
 Mobile/mobile_pentest_sop.md:
   level: intermediate
 
+Networking/Network-Testers/accessories.md:
+  level: beginner
+  evidence: source
+  evidence_quote: "no accessory was tested"
+
+Networking/Network-Testers/fnirsi-lpm-10c.md:
+  level: beginner
+  evidence: source
+  evidence_quote: "no LPM-10C was operated"
+
+Networking/Network-Testers/klein-scout.md:
+  level: beginner
+  evidence: source
+  evidence_quote: "no tester was operated"
+
+Networking/Network-Testers/netool-io.md:
+  level: beginner
+  evidence: source
+  evidence_quote: "no netool.io unit was operated"
+
+Networking/Network-Testers/pockethernet.md:
+  level: beginner
+  evidence: source
+  evidence_quote: "no Pockethernet was operated"
+
+Networking/Network-Testers/poe-texas.md:
+  level: beginner
+  evidence: source
+  evidence_quote: "no tester was operated"
+
 PlayBooks/assessment-findings-lifecycle.md:
   roles: [pentester]
 

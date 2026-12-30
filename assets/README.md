@@ -72,6 +72,7 @@ _Visual placements updated 2026-11-25. Figures show conceptual examples unless t
 | Diagram | Embedded Guide |
 |---|---|
 | [Networking reference map](./diagrams/networking-reference-map.svg) | [Networking hub](../Networking/README.md) |
+| [Which network tester to use](./diagrams/network-tester-choice.svg) | [Network Testers](../Networking/Network-Testers/README.md) |
 | [Small network topology examples](./diagrams/network-architecture-small.svg) | [Small network profiles](../Documentation/Network-Architecture/small.md) |
 | [Medium network topology examples](./diagrams/network-architecture-medium.svg) | [Medium network profiles](../Documentation/Network-Architecture/medium.md) |
 | [Large network topology examples](./diagrams/network-architecture-large.svg) | [Large network profiles](../Documentation/Network-Architecture/large.md) |

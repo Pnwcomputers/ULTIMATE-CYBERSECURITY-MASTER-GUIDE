@@ -79,6 +79,12 @@ Checked against authoritative references, not executed.
 | [Nmap: Network Discovery, Service Inventory & Defensive Validation](../Documentation/nmap-guide.md) | "Examples are illustrative; no live scan was executed for this guide" |
 | [Deliberately Vulnerable Systems & Practice Ranges — Turnkey, DIY & Logging](../Documentation/vulnerable-lab-targets.md) | "No range was deployed, exploited or log-validated here" |
 | [Identity & DNS Recovery](../IncidentResponse/Recovery/identity-and-dns-recovery.md) | "summarized from Microsoft Learn pages dated as shown; not exercised against a real forest or tenant" |
+| [Network Tester Accessories & Spares](../Networking/Network-Testers/accessories.md) | "no accessory was tested" |
+| [FNIRSI LPM-10C: Trace, Wiremap, Length, PoE & Ping](../Networking/Network-Testers/fnirsi-lpm-10c.md) | "no LPM-10C was operated" |
+| [Klein Scout Testers: Wiremap, Tone, Length & Drop Mapping](../Networking/Network-Testers/klein-scout.md) | "no tester was operated" |
+| [netool.io Lite & Pro2: Find The Switch Port, VLAN & DHCP Fault](../Networking/Network-Testers/netool-io.md) | "no netool.io unit was operated" |
+| [Pockethernet 1 & 2: Cable & Network Tests From A Phone](../Networking/Network-Testers/pockethernet.md) | "no Pockethernet was operated" |
+| [PoE Texas Testers: Measure What A PoE Device Really Draws](../Networking/Network-Testers/poe-texas.md) | "no tester was operated" |
 | [HackRF RF Audit: Engagement Run Sheet](../PlayBooks/HackRFAuditPlayBook.md) | "No HackRF hardware was available to execute them during authoring" |
 | [HackRF RF Spectrum & Wireless Security Audit Playbook](../SDR/hackrf.md) | "Command syntax was checked against upstream documentation/source; no HackRF hardware was available to execute these procedures during authoring" |
 

@@ -110,6 +110,7 @@ Choose the right cable, connector and length for a job, install and label it pro
 
 - [Circuit design wiring and connectors](../HardwareHacking/CircuitDesign/README.md#wiring-network-connectors--data-cables)
 - [NanoVNA: cables, filters and other uses](../SDR/nanovna/06-cables-filters-other-uses.md)
+- [Network Testers: Field Guides](../Networking/Network-Testers/README.md) for wiremap, length, tone and PoE testing
 - [Homelab](../Homelab/README.md) for rack and network builds
 - [Glossary](../GLOSSARY.md)
 - **Nearby pages:** [Cable Selection & Signal Integrity](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md) · [NanoVNA Bench Guide](../SDR/nanovna/README.md)

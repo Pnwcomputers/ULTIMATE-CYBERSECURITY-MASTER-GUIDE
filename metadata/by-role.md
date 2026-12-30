@@ -144,6 +144,12 @@ Device command references, architecture, cabling and troubleshooting.
 | [TP-Link Omada CLI](../Documentation/Network-CLI/tp-link-omada.md) | Verified: Source |
 | [VyOS — Routing & Firewall CLI](../Documentation/Network-CLI/vyos.md) | Verified: Source |
 | [Windows Networking — PowerShell & CMD](../Documentation/Network-CLI/windows-networking.md) | Verified: Source |
+| [Network Tester Accessories & Spares](../Networking/Network-Testers/accessories.md) | Beginner · Verified: Source |
+| [FNIRSI LPM-10C: Trace, Wiremap, Length, PoE & Ping](../Networking/Network-Testers/fnirsi-lpm-10c.md) | Beginner · Verified: Source |
+| [Klein Scout Testers: Wiremap, Tone, Length & Drop Mapping](../Networking/Network-Testers/klein-scout.md) | Beginner · Verified: Source |
+| [netool.io Lite & Pro2: Find The Switch Port, VLAN & DHCP Fault](../Networking/Network-Testers/netool-io.md) | Beginner · Verified: Source |
+| [Pockethernet 1 & 2: Cable & Network Tests From A Phone](../Networking/Network-Testers/pockethernet.md) | Beginner · Verified: Source |
+| [PoE Texas Testers: Measure What A PoE Device Really Draws](../Networking/Network-Testers/poe-texas.md) | Beginner · Verified: Source |
 | [Wireless & Network Security Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md) | Intermediate |
 
 ## IT Operations & Homelab

@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**730 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**737 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -29,7 +29,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Homelab | 6 | [Open section](#homelab) |
 | IncidentResponse | 64 | [Open section](#incidentresponse) |
 | Mobile | 8 | [Open section](#mobile) |
-| Networking | 1 | [Open section](#networking) |
+| Networking | 8 | [Open section](#networking) |
 | OPSEC | 11 | [Open section](#opsec) |
 | OSINT | 21 | [Open section](#osint) |
 | PDF | 1 | [Open section](#pdf) |
@@ -661,6 +661,13 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 
 | Document | Repository Path |
 | --- | --- |
+| [README — Networking/Network-Testers](./Networking/Network-Testers/README.md) | `Networking/Network-Testers/README.md` |
+| [Network-Testers/accessories.md](./Networking/Network-Testers/accessories.md) | `Networking/Network-Testers/accessories.md` |
+| [Network-Testers/fnirsi-lpm-10c.md](./Networking/Network-Testers/fnirsi-lpm-10c.md) | `Networking/Network-Testers/fnirsi-lpm-10c.md` |
+| [Network-Testers/klein-scout.md](./Networking/Network-Testers/klein-scout.md) | `Networking/Network-Testers/klein-scout.md` |
+| [Network-Testers/netool-io.md](./Networking/Network-Testers/netool-io.md) | `Networking/Network-Testers/netool-io.md` |
+| [Network-Testers/pockethernet.md](./Networking/Network-Testers/pockethernet.md) | `Networking/Network-Testers/pockethernet.md` |
+| [Network-Testers/poe-texas.md](./Networking/Network-Testers/poe-texas.md) | `Networking/Network-Testers/poe-texas.md` |
 | [README — Networking](./Networking/README.md) | `Networking/README.md` |
 
 ## OPSEC

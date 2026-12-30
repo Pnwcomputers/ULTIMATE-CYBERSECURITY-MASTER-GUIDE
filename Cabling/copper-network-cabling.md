@@ -144,6 +144,8 @@ Per-class device power under 802.3bt: Class 1 3.84 W, Class 2 6.49 W, Class 3 13
 
 A link light only proves the link negotiated at some speed at this moment.
 
+For step-by-step use of common handheld testers, see [Network Testers: Field Guides](../Networking/Network-Testers/README.md).
+
 <a id="residential-commercial--server-room-choices"></a>
 ## ☁️ Residential, Commercial & Server-Room Choices
 
