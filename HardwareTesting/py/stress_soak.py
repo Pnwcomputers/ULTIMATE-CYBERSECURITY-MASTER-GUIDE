@@ -1127,7 +1127,8 @@ def write_report(
     for label, key in (("stress-ng Stability", "stress_ng"), ("fio Storage Workload", "fio")):
         ok = stress_result.get(f"{key}_ok") is True
         rc = stress_result.get(f"{key}_returncode")
-        if ok and not stress_result.get(f"{key}_stuck"):
+        # stress-ng also exits 0 when the cutoff stops it, so exit 0 alone does not mean a full run.
+        if ok and not cutoff and not stress_result.get(f"{key}_stuck"):
             checks.append((label, True, "Completed full duration (exit 0)"))
         elif cutoff:
             checks.append((label, None, f"Stopped early by the thermal cutoff (exit {rc}); not judged"))
