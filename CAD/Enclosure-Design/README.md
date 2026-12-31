@@ -56,8 +56,8 @@ A case that prints without supports, survives being dropped in a bag, opens when
 
 | Guide | What It Answers |
 |---|---|
-| **[01 · Strength & Reinforcement](./01-strength-and-reinforcement.md)** | Walls or infill? Where do ribs, gussets and fillets go, and how thick? Which way do layers break? |
-| **[02 · Fit & Function](./02-fit-and-function.md)** | How much room do boards, plugs, lids and screws need? How should it open? |
+| **[01 · Strength & Reinforcement](./01-strength-and-reinforcement.md)** | Walls or infill? Where do ribs, gussets and fillets go, and how thick? Which way do layers break? How do I test a printed case? |
+| **[02 · Fit & Function](./02-fit-and-function.md)** | How much room do boards, plugs, lids, screws, cables and antennas need? How should it open? |
 | **[03 · Simple Design, Easy Printing](./03-simple-design-easy-printing.md)** | How do I cut parts and avoid supports? What changes between a Bambu X1 Carbon and a Creality CR-6 SE? |
 | **[04 · Edges, Feel & Handling](./04-edges-feel-and-handling.md)** | How round is round enough? What size is comfortable to hold? |
 | **[05 · Looks: Proportion, Seams & Finish](./05-looks-proportion-and-finish.md)** | Why does it look like a box, and what fixes that? |
