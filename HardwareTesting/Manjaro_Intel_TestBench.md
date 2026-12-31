@@ -245,6 +245,8 @@ memtest_vulkan
 
 Stop the test with `Ctrl+C` after confirming it starts and detects the correct GPU.
 
+> This manual build is unpatched. With Resizable BAR on, it tests only about 4 GB of a larger NVIDIA card. [`install_testbench_tools.sh`](./install_testbench_tools.sh) applies [the fix](./patches/memtest_vulkan-full-vram.patch).
+
 ### 7.2 `gpu-burn` - NVIDIA CUDA Stress Test
 
 `gpu-burn` is NVIDIA/CUDA-specific. It is only needed for NVIDIA diagnostic runs that use the `--gpu-burn` option.

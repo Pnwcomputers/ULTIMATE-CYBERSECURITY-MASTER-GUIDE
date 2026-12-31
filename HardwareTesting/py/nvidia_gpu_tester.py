@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-PNWC NVIDIA GPU Diagnostic & Benchmark Tool v2.4.1
+PNWC NVIDIA GPU Diagnostic & Benchmark Tool v2.5.0
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 What this script DOES:
   • Polls nvidia-smi every second during the full GPU test window
@@ -18,6 +18,22 @@ What this script DOES:
     PCIe AER, and related GPU fault events
   • Detects likely software rendering / wrong renderer paths
   • Writes a timestamped Markdown report and telemetry CSV
+
+Changes in v2.5.0:
+  • VRAM Coverage check: REVIEW when memtest_vulkan reached only part of the
+    card. With Resizable BAR on, the upstream build stops near 4 GB; the
+    build from install_testbench_tools.sh is patched to use all free VRAM.
+  • vkmark uses a present mode the driver supports (it never ran under the
+    NVIDIA X11 driver before), and glmark2 renders off-screen at 3840x2160 so
+    the card, not the desktop, is the limit. glmark2 scores are therefore not
+    comparable with v2.4.1 and older reports.
+  • New checks: sustained power against the card's limit, a power swing test
+    (repeated gpu-burn bursts), HW power brake, and a bit-exact NVENC/NVDEC
+    check with ffmpeg.
+  • A requested test that did not run or gave no result is REVIEW, not hidden
+    behind an overall PASS. The report lists temp/power/clock per test.
+  • The PCIe link is judged from its speed under load, and the idle reading
+    waits for the card to settle.
 
 Changes in v2.4.1:
   • VRAM (memtest_vulkan) and CUDA (gpu-burn) results are named checks in the
@@ -81,6 +97,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 from typing import Optional
@@ -93,6 +110,14 @@ VKMARK_TIMEOUT          = 600
 GLMARK2_TIMEOUT         = 600
 GPUBURN_DURATION        = 300
 GPUTEST_DURATION        = 60
+SWING_CYCLES            = 6         # power swing test: gpu-burn bursts
+SWING_BURST_S           = 10
+SWING_REST_S            = 5
+VRAM_COVERAGE_MIN       = 0.80      # of total VRAM in use during memtest_vulkan
+VRAM_UNTESTED_OK_MIB    = 1200      # small cards: this much left over is normal
+SUSTAINED_POWER_MIN     = 0.85      # of the power limit, median during gpu-burn
+IDLE_SETTLE_S           = 20
+VKMARK_PRESENT_MODES    = ("immediate", "mailbox", "fifo")
 TEMP_WARN_C             = 83
 TEMP_FAIL_C             = 90
 THERMAL_SLOWDOWN_FAIL   = True
@@ -279,9 +304,9 @@ def trim_block(text: str, max_chars: int = 4000) -> str:
 def print_banner(report_file_path="Not Generated Yet"):
     """Render the PNWC toolkit ASCII banner to the terminal window."""
     if platform.system() == "Windows":
-        os.system("title PNWC NVIDIA GPU Diagnostic v2.4.1")
+        os.system("title PNWC NVIDIA GPU Diagnostic v2.5.0")
     else:
-        print("\033]0;PNWC NVIDIA GPU Diagnostic v2.4.1\a", end="")
+        print("\033]0;PNWC NVIDIA GPU Diagnostic v2.5.0\a", end="")
 
     os.system('cls' if os.name == 'nt' else 'clear')
 
@@ -295,12 +320,12 @@ def print_banner(report_file_path="Not Generated Yet"):
     print("  ##       ##  ##   ##    ##   ######")
     print("")
     print("  Pacific Northwest Computers")
-    print("  NVIDIA GPU Testing & Benchmark Script v2.4.1")
+    print("  NVIDIA GPU Testing & Benchmark Script v2.5.0")
     print("")
     print("=" * 70)
     print("   PNWC Diagnostic Tool - NVIDIA GPU Hardware & Load Benchmarking")
     print("   Pacific Northwest Computers  |  pnwcomputers@pm.me")
-    print("   v2.4.1 -- Robust Classification Variant")
+    print("   v2.5.0 -- Robust Classification Variant")
     print("=" * 70)
     print("")
     print(f"  Started  : {formatted_time}")
@@ -555,6 +580,8 @@ class NvidiaMonitor:
         self._thread = None
         self._lock = threading.Lock()
         self._samples = 0
+        self.phase = ""               # name of the running test, set by the suite
+        self.phases: dict = {}
 
         # True only if the driver actually exposed a throttle/event-reason field.
         self.throttle_measured = any(f in fields for f in THROTTLE_FIELD_NAMES)
@@ -640,6 +667,15 @@ class NvidiaMonitor:
                 if val is not None:
                     series.append(val)
 
+            if self.phase:
+                ph = self.phases.setdefault(self.phase, {})
+                for name, key in (("temp", "temperature.gpu"), ("power", "power.draw"),
+                                  ("gclk", "clocks.current.graphics"), ("util", "utilization.gpu"),
+                                  ("vram", "memory.used")):
+                    val = safe_float(d.get(key, ""))
+                    if val is not None:
+                        ph.setdefault(name, []).append(val)
+
             if d.get("pcie.link.gen.current"):
                 self.pcie_gen_seen.append(d.get("pcie.link.gen.current", ""))
             if d.get("pcie.link.width.current"):
@@ -687,9 +723,29 @@ class NvidiaMonitor:
             return ""
         return max(set(series), key=series.count)
 
-    def summary(self) -> dict:
+    @staticmethod
+    def _median(series):
+        s = sorted(series)
+        return s[len(s) // 2] if s else 0.0
+
+    def phase_summary(self) -> dict:
+        """Per-test stats. loaded_power is the median draw while the GPU was at least 90% busy."""
+        out = {}
         with self._lock:
+            for name, ph in self.phases.items():
+                util, power = ph.get("util", []), ph.get("power", [])
+                busy = [p for p, u in zip(power, util) if u >= 90] if len(util) == len(power) else []
+                out[name] = {k: self._stats(ph.get(k, [])) for k in ("temp", "power", "gclk", "util", "vram")}
+                out[name].update(samples=len(power), loaded_samples=len(busy), loaded_power=self._median(busy))
+        return out
+
+    def summary(self) -> dict:
+        phases = self.phase_summary()
+        with self._lock:
+            gens = [int(g) for g in self.pcie_gen_seen if g.isdigit()]
             return {
+                "phases": phases,
+                "pcie_gen_peak": str(max(gens)) if gens else "",
                 "samples": self._samples,
                 "temp": self._stats(self.temps),
                 "power": self._stats(self.powers),
@@ -908,7 +964,7 @@ class NvidiaGPUTester:
         return supported
 
     def gather_static(self) -> bool:
-        print("\n[1/6] NVIDIA GPU hardware, driver, and API identification...")
+        print("\n[1/8] NVIDIA GPU hardware, driver, and API identification...")
         if not self._which("nvidia-smi"):
             self.data["errors"].append("nvidia-smi NOT FOUND. Install with: sudo pacman -S nvidia-utils")
             self.data["inxi_gpu"] = self.runner.run_cmd(["inxi", "-G", "-c0"], timeout=30, allow_fail=True)
@@ -923,7 +979,14 @@ class NvidiaGPUTester:
         self.data["supported_smi_fields"] = monitor_fields
 
         self.data["static_info"] = self._query_named(static_fields)
-        self.data["idle_snap"] = self._query_named(idle_fields)
+        # The queries above wake the card; wait for it to drop out of its 3D clocks.
+        deadline = time.monotonic() + IDLE_SETTLE_S
+        while True:
+            self.data["idle_snap"] = self._query_named(idle_fields)
+            m = re.match(r"P(\d+)", self.data["idle_snap"].get("pstate", ""))
+            if not m or int(m.group(1)) >= 5 or time.monotonic() >= deadline:
+                break
+            time.sleep(2)
 
         ecc_fields = self._probe_smi_fields(ECC_FIELDS_DESIRED)
         ecc = self._query_named(ecc_fields) if ecc_fields else {}
@@ -963,7 +1026,7 @@ class NvidiaGPUTester:
         return True
 
     def run_memtest_vulkan(self, duration: int):
-        print("\n[2/6] Vulkan VRAM stability test (memtest_vulkan)...")
+        print("\n[2/8] Vulkan VRAM stability test (memtest_vulkan)...")
         if not self._which("memtest_vulkan"):
             self.data["tests"]["memtest_vulkan"] = "SKIPPED - memtest_vulkan not installed."
             self.data["warnings"].append("memtest_vulkan not installed; VRAM-specific Vulkan memory test skipped.")
@@ -983,6 +1046,8 @@ class NvidiaGPUTester:
                 "memtest_vulkan reported actual error/device-loss/failure text; this is not treated as a simple utility edge case."
             )
             status = "FAILED - memtest_vulkan reported true error/device-loss/failure text."
+        elif not any(re.search(r"NO ERRORS\s+written", l) for l in lines):
+            status = f"NOT VERIFIED - memtest_vulkan never reported a completed test pass (rc={rc}); review output."
         elif timed_out:
             status = f"NO DATA ERRORS PARSED during {duration}s timed run; controlled stop/timeout is expected for this test style."
         elif classification == "PASS":
@@ -996,7 +1061,7 @@ class NvidiaGPUTester:
         self.data["tests"]["memtest_vulkan"] = status + "\n" + trim_block(text, 2500)
 
     def run_vkmark(self, display, timeout: int):
-        print("\n[3/6] Vulkan rendering/load test (vkmark)...")
+        print("\n[3/8] Vulkan rendering/load test (vkmark)...")
         if display is None:
             self.data["tests"]["vkmark"] = "SKIPPED - no display session detected."
             self.data["warnings"].append("No display session; vkmark skipped.")
@@ -1006,24 +1071,21 @@ class NvidiaGPUTester:
             self.data["warnings"].append("vkmark not installed; Vulkan rendering/load benchmark skipped.")
             return
         env = self._nvidia_vulkan_env()
-        lines, timed_out, rc = self.runner.run_streaming(["vkmark"], timeout=timeout, label="vkmark", env=env, allow_fail=True)
-        text = "\n".join(lines)
-
-        retry_note = ""
-        if self._has_utility_edge(text):
-            note = "vkmark hit a Vulkan window-system/present-mode compatibility edge; not counted as card failure by itself."
+        winsys = "xcb" if display == "x11" else "wayland"
+        parts = []
+        for mode in VKMARK_PRESENT_MODES:
+            cmd = ["vkmark", "--winsys", winsys, "-p", mode, "-s", "1920x1080"]
+            lines, timed_out, rc = self.runner.run_streaming(cmd, timeout=timeout, label="vkmark", env=env, allow_fail=True)
+            parts.append(f"Command: {' '.join(cmd)}\n" + "\n".join(lines))
+            if not self._has_utility_edge("\n".join(lines)):
+                break
+        else:
+            note = "vkmark found no present mode this display supports; the Vulkan rendering test did not run."
             if note not in self.data["tool_edge_notes"]:
                 self.data["tool_edge_notes"].append(note)
-            winsys = "xcb" if display == "x11" else "wayland"
-            retry_cmd = ["vkmark", "--winsys", winsys]
-            retry_lines, retry_timeout, retry_rc = self.runner.run_streaming(
-                retry_cmd, timeout=timeout, label=f"vkmark --winsys {winsys}", env=env, allow_fail=True
-            )
-            retry_text = "\n".join(retry_lines)
-            text += "\n\n--- Retry with explicit window system ---\n" + retry_text
-            timed_out = timed_out or retry_timeout
-            rc = retry_rc
-            retry_note = f"\nUtility-edge mitigation: retried with {' '.join(retry_cmd)}."
+        text = "\n\n".join(parts)
+        self.data["vkmark_ok"] = any("vkmark Score" in l for l in lines) or (
+            timed_out and any("FPS:" in l for l in lines))
 
         score = next((l for l in reversed(text.splitlines()) if "score" in l.lower()), "No score parsed.")
         high_conf = any(re.search(r"(segmentation fault|device lost|VK_ERROR_DEVICE_LOST)", l, re.I) for l in text.splitlines())
@@ -1033,10 +1095,10 @@ class NvidiaGPUTester:
             self.data["hardware_suspect_notes"].append("vkmark produced crash/device-loss text; treat as suspect if reproducible.")
         elif generic_error and not self._has_utility_edge(text):
             self.data["warnings"].append("vkmark returned generic error text; review output, but not automatically treated as card failure.")
-        self.data["tests"]["vkmark"] = f"Result: {score}\nTimed out: {timed_out}{retry_note}\n" + trim_block(text, 3000)
+        self.data["tests"]["vkmark"] = f"Result: {score}\nTimed out: {timed_out}\n" + trim_block(text, 3000)
 
     def run_glmark2(self, display, timeout: int, run_forever: bool):
-        print("\n[4/6] OpenGL rendering/load test (glmark2)...")
+        print("\n[4/8] OpenGL rendering/load test (glmark2)...")
         if display is None:
             self.data["tests"]["glmark2"] = "SKIPPED - no display detected ($DISPLAY / $WAYLAND_DISPLAY unset)."
             self.data["warnings"].append("Headless session; glmark2 skipped.")
@@ -1046,7 +1108,8 @@ class NvidiaGPUTester:
             self.data["tests"]["glmark2"] = "SKIPPED - no compatible glmark2 binary found."
             self.data["warnings"].append("glmark2 not installed.")
             return
-        cmd = [binary, "-s", "1920x1080"]
+        # Off-screen 4K: on-screen 1080p is limited by the desktop and leaves the card mostly idle.
+        cmd = [binary, "--off-screen", "-s", "3840x2160"]
         if run_forever:
             cmd.append("--run-forever")
         print(f"    Binary  : {binary}  |  Display : {display.upper()}")
@@ -1061,6 +1124,7 @@ class NvidiaGPUTester:
             if "glmark2 Score" in s:
                 final = s
         self.data["scene_scores"] = scenes
+        self.data["glmark2_ok"] = bool(final or (scenes and timed_out))
         if final:
             result = final
         elif scenes and timed_out:
@@ -1093,7 +1157,7 @@ class NvidiaGPUTester:
         return next((d for d in self._gpu_burn_kernel_candidates() if (d / "compare.fatbin").is_file()), None)
 
     def run_gpu_burn(self, duration: int):
-        print("\n[5/6] NVIDIA CUDA compute stress (gpu-burn)...")
+        print("\n[5/8] NVIDIA CUDA compute stress (gpu-burn)...")
         if not self._which("gpu-burn"):
             self.data["tests"]["gpu_burn"] = "SKIPPED - gpu-burn not installed."
             self.data["warnings"].append("gpu-burn not installed; CUDA compute stress skipped.")
@@ -1126,8 +1190,73 @@ class NvidiaGPUTester:
         fault_block = ("\n\nNotable lines:\n" + "\n".join(fault_lines)) if fault_lines else ""
         self.data["tests"]["gpu_burn"] = f"Result: {status}\nTimed out: {timed_out}; rc={rc}{fault_block}\n" + trim_block(text, 2500)
 
+    def run_power_swing(self):
+        """Repeated idle-to-full-load steps: finds weak power delivery that a steady load hides."""
+        print(f"\n[6/8] Power swing test ({SWING_CYCLES} gpu-burn bursts)...")
+        kernel_dir = self._gpu_burn_kernel_dir()
+        if not self._which("gpu-burn") or kernel_dir is None:
+            self.data["tests"]["power_swing"] = "SKIPPED - gpu-burn or its compare.fatbin not found."
+            return
+        good, bad = 0, []
+        for i in range(SWING_CYCLES):
+            lines, timed_out, rc = self.runner.run_streaming(
+                ["gpu-burn", str(SWING_BURST_S)], timeout=SWING_BURST_S + 60, cwd=str(kernel_dir),
+                label=f"power swing burst {i + 1}", allow_fail=True)
+            fault, detail = self._classify_gpu_burn_lines(lines)
+            if fault:
+                bad.append(f"burst {i + 1}: " + "; ".join(detail[:3]))
+            elif rc == 0 and not timed_out:
+                good += 1
+            time.sleep(SWING_REST_S)
+        self.data["power_swing"] = {"good": good, "faults": bad}
+        if bad:
+            self.data["errors"].append("Power swing test: gpu-burn reported errors - " + bad[0][:200])
+        self.data["tests"]["power_swing"] = (
+            f"{good} of {SWING_CYCLES} bursts completed with no errors ({SWING_BURST_S}s load, {SWING_REST_S}s rest)."
+            + ("\n" + "\n".join(bad) if bad else ""))
+
+    def run_video_engines(self):
+        """Encode on NVENC, then decode on NVDEC and on the CPU: the frames must match exactly."""
+        print("\n[7/8] Video encoder/decoder check (NVENC/NVDEC)...")
+        if not self._which("ffmpeg"):
+            self.data["tests"]["video_engines"] = "SKIPPED - ffmpeg not installed."
+            return
+        with tempfile.TemporaryDirectory(prefix="pnwc-nvenc-") as tmp:
+            clip = os.path.join(tmp, "t.mkv")
+            base = ["ffmpeg", "-nostdin", "-v", "error"]
+            jobs = [
+                ("encode", [*base, "-f", "lavfi", "-i", "testsrc2=size=1920x1080:rate=60", "-frames:v", "600",
+                            "-pix_fmt", "yuv420p", "-c:v", "h264_nvenc", "-gpu", str(self.gpu_index), "-y", clip]),
+                ("NVDEC", [*base, "-hwaccel", "cuda", "-hwaccel_device", str(self.gpu_index),
+                           "-hwaccel_output_format", "cuda", "-i", clip,
+                           "-vf", "hwdownload,format=nv12,format=yuv420p", "-f", "md5", "-"]),
+                ("CPU decode", [*base, "-i", clip, "-pix_fmt", "yuv420p", "-f", "md5", "-"]),
+            ]
+            sums = {}
+            for name, cmd in jobs:
+                print(f"    -> {printable_cmd(cmd)}")
+                try:
+                    p = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=120)
+                    rc, out, err = p.returncode, p.stdout, p.stderr
+                except (OSError, subprocess.TimeoutExpired) as exc:
+                    rc, out, err = 1, "", str(exc)
+                if rc != 0:
+                    tail = err.strip()[-400:]
+                    if name == "encode" and re.search(r"No capable devices|Unknown encoder|not support", err, re.I):
+                        self.data["tests"]["video_engines"] = f"SKIPPED - no usable NVENC on this card/ffmpeg.\n{tail}"
+                        return
+                    self.data["video_engines"] = ("REVIEW", f"{name} step failed (rc={rc}) - see the report")
+                    self.data["tests"]["video_engines"] = f"{name} step failed (rc={rc}).\n{tail}"
+                    return
+                m = re.search(r"MD5=(\w+)", out)
+                sums[name] = m.group(1) if m else ""
+        same = bool(sums["NVDEC"]) and sums["NVDEC"] == sums["CPU decode"]
+        self.data["video_engines"] = (("PASS", "600 frames encoded; hardware and CPU decode match exactly") if same
+                                      else ("FAIL", "hardware-decoded frames differ from the CPU-decoded frames"))
+        self.data["tests"]["video_engines"] = "\n".join(f"{k}: {v}" for k, v in sums.items() if k != "encode")
+
     def run_furmark(self, monitor_csv_base: str):
-        print("\n[6/6] Optional legacy FurMark thermal torture (GpuTest)...")
+        print("\n[8/8] Optional legacy FurMark thermal torture (GpuTest)...")
         gputest_dir = "/opt/gputest"
         gputest_bin = os.path.join(gputest_dir, "GpuTest")
         if not os.path.exists(gputest_bin):
@@ -1163,19 +1292,30 @@ class NvidiaGPUTester:
         watcher.start()
         try:
             if not args.skip_memtest:
+                monitor.phase = "memtest_vulkan"
                 self.run_memtest_vulkan(args.memtest_duration)
             else:
                 self.data["tests"]["memtest_vulkan"] = "SKIPPED by operator flag."
             if not args.skip_vkmark:
+                monitor.phase = "vkmark"
                 self.run_vkmark(display, args.vkmark_timeout)
             else:
                 self.data["tests"]["vkmark"] = "SKIPPED by operator flag."
             if not args.skip_glmark2:
+                monitor.phase = "glmark2"
                 self.run_glmark2(display, args.glmark2_timeout, args.glmark2_run_forever)
             else:
                 self.data["tests"]["glmark2"] = "SKIPPED by operator flag."
             if args.gpu_burn:
+                monitor.phase = "gpu_burn"
                 self.run_gpu_burn(args.gpu_burn_duration)
+                if not args.skip_power_swing:
+                    monitor.phase = "power_swing"
+                    time.sleep(SWING_REST_S)
+                    self.run_power_swing()
+            if not args.skip_video:
+                monitor.phase = "video_engines"
+                self.run_video_engines()
         finally:
             watcher.stop()
             monitor.stop()
@@ -1183,6 +1323,57 @@ class NvidiaGPUTester:
         self.data["kernel_events"] = watcher.snapshot()
         self.data["kernel_monitored"] = watcher.accessible
         self.data["alloc_noise_expected"], self.data["alloc_noise_unexpected"] = watcher.alloc_noise_counts()
+
+    def _coverage_checks(self) -> list:
+        """Checks that each requested test really ran and really loaded the card."""
+        checks = []
+        tests, si = self.data["tests"], self.data["static_info"]
+        phases = (self.data["load_summary"] or {}).get("phases", {})
+
+        if "memtest_vulkan" in phases and not tests.get("memtest_vulkan", "").startswith("SKIPPED"):
+            total = safe_float(si.get("memory.total", "")) or 0
+            peak = phases["memtest_vulkan"]["vram"][2]
+            if total and peak:
+                ok = peak / total >= VRAM_COVERAGE_MIN or total - peak <= VRAM_UNTESTED_OK_MIB
+                checks.append(("VRAM Coverage", "PASS" if ok else "REVIEW",
+                               f"about {peak:.0f} of {total:.0f} MiB in use during the VRAM test ({peak / total:.0%})"
+                               + ("" if ok else " - the rest was NOT tested. Re-run install_testbench_tools.sh to get "
+                                                "the patched memtest_vulkan, and close other GPU programs")))
+            else:
+                checks.append(("VRAM Coverage", "REVIEW", "VRAM use was not reported - coverage NOT measured"))
+
+        for key, name in (("vkmark", "Vulkan Rendering (vkmark)"), ("glmark2", "OpenGL Rendering (glmark2)")):
+            if key in tests and not tests[key].startswith("SKIPPED"):
+                ok = self.data.get(f"{key}_ok", False)
+                checks.append((name, "PASS" if ok else "REVIEW",
+                               "completed" if ok else "gave no result - this test did NOT run properly"))
+
+        if "gpu_burn" in phases and not tests.get("gpu_burn", "").startswith("SKIPPED"):
+            limit = safe_float(si.get("power.limit", "")) or 0
+            ph = phases["gpu_burn"]
+            if limit and ph["loaded_samples"] >= 10:
+                share = ph["loaded_power"] / limit
+                ok = share >= SUSTAINED_POWER_MIN
+                checks.append(("Sustained Power (gpu-burn)", "PASS" if ok else "REVIEW",
+                               f"{ph['loaded_power']:.0f} W typical of a {limit:.0f} W limit ({share:.0%})"
+                               + ("" if ok else " - the card did not reach its power limit; check power cables, "
+                                                "temperature and clocks")))
+            else:
+                checks.append(("Sustained Power (gpu-burn)", "REVIEW", "too few loaded power readings - NOT measured"))
+
+        swing = self.data.get("power_swing")
+        if swing:
+            status = "FAIL" if swing["faults"] else "PASS" if swing["good"] == SWING_CYCLES else "REVIEW"
+            checks.append(("Power Swing", status, f"{swing['good']} of {SWING_CYCLES} load bursts completed cleanly"))
+        if self.data.get("video_engines"):
+            checks.append(("Video Engines (NVENC/NVDEC)", *self.data["video_engines"]))
+
+        # ffmpeg/NVENC is optional and FurMark is opt-in; every other missing test is a gap in the result.
+        missing = [k for k, v in tests.items() if k not in ("video_engines", "furmark")
+                   and str(v).startswith("SKIPPED") and "by operator flag" not in str(v)]
+        if missing:
+            checks.append(("Tests Not Run", "REVIEW", ", ".join(missing) + " - see the report for the reason"))
+        return checks
 
     def build_report(self, client: str = "") -> str:
         print("\n[REPORT] Compiling PNWC NVIDIA diagnostic report...")
@@ -1196,7 +1387,8 @@ class NvidiaGPUTester:
         # Each check is (name, status, detail) with status in PASS/FAIL/REVIEW.
         checks = []
         if si:
-            cur_gen = si.get("pcie.link.gen.current", "?")
+            # The link drops to a low speed at idle, so prefer the best speed seen under load.
+            cur_gen = (ls or {}).get("pcie_gen_peak") or si.get("pcie.link.gen.current", "?")
             max_gen = si.get("pcie.link.gen.max", "?")
             cur_w = si.get("pcie.link.width.current", "?")
             max_w = si.get("pcie.link.width.max", "?")
@@ -1221,6 +1413,10 @@ class NvidiaGPUTester:
                 hw_th = ls.get("hw_thermal", 0)
                 checks.append(("Thermal Throttling", "PASS" if not (THERMAL_SLOWDOWN_FAIL and hw_th > 0) else "FAIL",
                                f"{hw_th} HW thermal slowdown sample(s)"))
+                brake = ls.get("power_brake", 0)
+                checks.append(("Power Brake", "REVIEW" if brake else "PASS",
+                               f"{brake} sample(s) with the external power brake active"
+                               + (" - check the PSU and the card's power cables" if brake else "")))
         # Name the VRAM and CUDA results so a failure shows up as its own finding,
         # not only as an unnamed entry in the error list.
         mt = (self.data["tests"].get("memtest_vulkan") or "").split("\n", 1)[0]
@@ -1228,7 +1424,7 @@ class NvidiaGPUTester:
             if mt.startswith("FAILED"):
                 checks.append(("VRAM Test (memtest_vulkan)", "FAIL",
                                "memtest_vulkan reported memory errors or device loss - see the report"))
-            elif mt.startswith("COMPLETED with rc="):
+            elif mt.startswith(("COMPLETED with rc=", "NOT VERIFIED")):
                 checks.append(("VRAM Test (memtest_vulkan)", "REVIEW", mt))
             else:
                 checks.append(("VRAM Test (memtest_vulkan)", "PASS", "no VRAM errors reported"))
@@ -1239,6 +1435,7 @@ class NvidiaGPUTester:
             checks.append(("CUDA Stress (gpu-burn)", "FAIL" if faulty else "PASS",
                            "gpu-burn reported FAULTY results or compute errors" if faulty
                            else "no compute errors reported"))
+        checks.extend(self._coverage_checks())
         if not self.data.get("kernel_monitored", True):
             checks.append(("Kernel GPU Faults", "REVIEW", "kernel journal not accessible - NOT monitored (run as root / add to systemd-journal)"))
         elif self.data["kernel_events"]:
@@ -1309,6 +1506,13 @@ class NvidiaGPUTester:
         else:
             load_table = "_No load monitoring data collected._\n"
             throttle_note = "n/a"
+
+        phase_rows = "".join(
+            f"| {name} | {p['temp'][2]:.0f} | {p['power'][1]:.0f} / {p['power'][2]:.0f} | {p['gclk'][1]:.0f} "
+            f"| {p['util'][1]:.0f} | {p['vram'][2]:.0f} |\n"
+            for name, p in (ls or {}).get("phases", {}).items() if p["samples"])
+        phase_table = ("| Test | Peak temp (C) | Power avg/peak (W) | Avg core clock (MHz) | Avg util (%) | Peak VRAM (MiB) |\n"
+                       "| :--- | ---: | ---: | ---: | ---: | ---: |\n" + phase_rows) if phase_rows else ""
 
         scenes_block = "\n".join(self.data["scene_scores"]) if self.data["scene_scores"] else "No per-scene data."
         test_blocks = []
@@ -1400,6 +1604,7 @@ glxinfo -B:
 *nvidia-smi polled every {SMI_POLL_S}s during workload test window*
 
 {load_table}
+{phase_table}
 **Throttle reasons observed under load:** {throttle_note}
 
 ---
@@ -1428,7 +1633,7 @@ glxinfo -B:
 {diag}
 ---
 *Per-second monitoring log: {self.data['csv_path']}*  
-*Generated by PNWC nvidia_gpu_tester.py v2.4.1*
+*Generated by PNWC nvidia_gpu_tester.py v2.5.0*
 """
         fname = os.path.join(REPORT_DIR, f"NVIDIA_GPU_Report_{ts_file}.md")
         with open(fname, "w") as fh:
@@ -1449,7 +1654,7 @@ glxinfo -B:
         si = self.data.get("static_info") or {}
         ls = self.data.get("load_summary") or {}
         write_result_json(
-            path, "nvidia_gpu_tester.py v2.4.1", verdict, checks, client=client,
+            path, "nvidia_gpu_tester.py v2.5.0", verdict, checks, client=client,
             metrics={"gpu": si.get("name"), "driver": si.get("driver_version"),
                      "vbios": si.get("vbios_version"), "load_summary": ls,
                      "kernel_events": len(self.data.get("kernel_events", [])),
@@ -1461,7 +1666,7 @@ glxinfo -B:
 
 
 def main():
-    ap = argparse.ArgumentParser(description="PNWC NVIDIA GPU Tester v2.4.1")
+    ap = argparse.ArgumentParser(description="PNWC NVIDIA GPU Tester v2.5.0")
     ap.add_argument("--client", default="", help="Client name for the report")
     ap.add_argument("--gpu-index", type=int, default=0, help="nvidia-smi GPU index to test")
     ap.add_argument("--skip-memtest", action="store_true", help="Skip memtest_vulkan")
@@ -1473,6 +1678,8 @@ def main():
     ap.add_argument("--glmark2-run-forever", action="store_true", help="Run glmark2 in timed torture mode")
     ap.add_argument("--gpu-burn", action="store_true", help="Run gpu-burn CUDA stress if installed")
     ap.add_argument("--gpu-burn-duration", type=int, default=GPUBURN_DURATION, help="gpu-burn duration seconds")
+    ap.add_argument("--skip-power-swing", action="store_true", help="With --gpu-burn: skip the repeated load bursts")
+    ap.add_argument("--skip-video", action="store_true", help="Skip the NVENC/NVDEC check")
     ap.add_argument("--furmark", action="store_true", help="Also run legacy FurMark/GpuTest torture")
     ap.add_argument("--non-interactive", action="store_true", help="Never prompt (for bench_run.py and unattended runs)")
     ap.add_argument("--json-out", default="", help="Path for the machine-readable result file")

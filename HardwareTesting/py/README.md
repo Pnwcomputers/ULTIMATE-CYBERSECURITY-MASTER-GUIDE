@@ -353,6 +353,8 @@ memtest_vulkan
 
 A VRAM fault is worth confirming twice: once cold and once after 10-15 minutes of load, because some faults appear only when the memory is hot. On a desktop session, the kernel log fills with `NV_ERR_NO_MEMORY` messages while `memtest_vulkan` deliberately fills VRAM; those are expected and the script ignores them.
 
+With Resizable BAR on, an unpatched `memtest_vulkan` tests only about 4 GB of a larger NVIDIA card. `install_testbench_tools.sh` applies [a small patch](../patches/memtest_vulkan-full-vram.patch) that lets it use all free VRAM. The `VRAM Coverage` line in the report shows how much was in use.
+
 <a id="bench_runpy-v12---staged-runner"></a>
 ## ▶️ `bench_run.py` (V1.2) - Staged Runner
 
@@ -385,8 +387,8 @@ sudo python3 bench_run.py --resume bench_sessions/20260101_120000_client-name
 | Profile | CPU | RAM | NVIDIA GPU | Soak |
 | :--- | :--- | :--- | :--- | :--- |
 | `quick` | quick stages | 2G x 1 pass | 2 min VRAM test, short vkmark/glmark2 | none |
-| `standard` | standard stages | most free RAM x 1 pass + 5 min verified VM load | full defaults + 5 min `gpu-burn` | quick (15 min) |
-| `burnin` | extended stages + 15 min `mprime` | most free RAM x 2 passes + 15 min VM load | 15 min VRAM test, 15 min glmark2 loop, 15 min `gpu-burn` | standard (4 h) |
+| `standard` | standard stages | most free RAM x 1 pass + 5 min verified VM load | full defaults + 5 min `gpu-burn` + power swing | quick (15 min) |
+| `burnin` | extended stages + 15 min `mprime` | most free RAM x 2 passes + 15 min VM load | 15 min VRAM test, 15 min glmark2 loop, 15 min `gpu-burn` + power swing | standard (4 h) |
 
 - A FAIL in `cpu`, `ram` or `gpu` stops the run so a faulty part is not pushed into longer combined-load stages. `--keep-going` runs everything regardless.
 - Run it with `sudo` from a desktop terminal. The GPU stage is handed back to the desktop user so `vkmark`/`glmark2` can reach the display.
@@ -547,7 +549,7 @@ python3 standalone_gpu_tester.py --no-memtest --no-vkmark --client "Client Name"
 Dedicated, vendor-specific diagnostic paths for deep GPU telemetry.
 
 - **AMD** - `amd_gpu_tester.py` (**v1.0.0**): reads the `amdgpu` kernel driver's sysfs/hwmon interface directly (edge/junction/memory temps, power, clocks, fan, VRAM, PCIe link), with optional `rocm-smi`/`amdgpu_top` for richer product/VBIOS context. The script calls `rocm-smi`, not `amd-smi`; ROCm SMI is deprecated by AMD in favor of AMD SMI and as of ROCm 10.0 is no longer included in TheRock builds (it can still be built from source), but Arch/Manjaro still ship it as `rocm-smi-lib` (the `amdsmi` package installed above provides `amd-smi` only).
-- **NVIDIA** - `nvidia_gpu_tester.py` (**v2.4.1**): dynamic `nvidia-smi` field probing for per-second telemetry, with the `clocks_throttle_reasons.*` → `clocks_event_reasons.*` throttle-field rename (already present in R535-branch drivers) handled, hardened `gpu-burn` result parsing (`gpu-burn` is run from a directory containing its `compare.fatbin` kernel, e.g. `/usr/local/share/gpu-burn` as installed by `install_testbench_tools.sh`), a kernel-journal access probe, and hybrid/Optimus OpenGL routing.
+- **NVIDIA** - `nvidia_gpu_tester.py` (**v2.5.0**): dynamic `nvidia-smi` field probing for per-second telemetry, with the `clocks_throttle_reasons.*` → `clocks_event_reasons.*` throttle-field rename (already present in R535-branch drivers) handled, hardened `gpu-burn` result parsing (`gpu-burn` is run from a directory containing its `compare.fatbin` kernel, e.g. `/usr/local/share/gpu-burn` as installed by `install_testbench_tools.sh`), a kernel-journal access probe, and hybrid/Optimus OpenGL routing.
 
 Run from a desktop session as your normal user (see the sudo note near the top):
 
@@ -571,6 +573,9 @@ python3 amd_gpu_tester.py --list-gpus
 - Collects continuous vendor telemetry - `amdgpu` sysfs/hwmon (plus optional `rocm-smi`/`amdgpu_top`) on AMD, or dynamic `nvidia-smi` field probing on NVIDIA - once per second during all tests.
 - Scans kernel logs specifically for GPU/PCIe faults (Xid/NVRM, amdgpu resets/ring timeouts/VM faults, PCIe AER).
 - Tri-state verdicts (**PASS / FAIL / REVIEW**) so an unmeasured check is never silently reported as a pass.
+- NVIDIA v2.5.0 also marks these REVIEW: a requested test that did not run or gave no result, a VRAM test that reached only part of the card, and a card that stayed well below its power limit during `gpu-burn`.
+- NVIDIA v2.5.0 adds a power swing test (six 10-second `gpu-burn` bursts; runs with `--gpu-burn`, skip with `--skip-power-swing`) and an NVENC/NVDEC check that compares hardware and CPU decoding frame by frame (needs `ffmpeg`; skip with `--skip-video`).
+- NVIDIA v2.5.0 runs `glmark2` off-screen at 3840x2160. Its scores are not comparable with reports from v2.4.1 and older.
 - Optional aggressive stress modes (`--glmark2-run-forever --glmark2-timeout 900`), optional CUDA/compute stress (`--gpu-burn` on NVIDIA, `--compute-stress` on AMD), and optional legacy torture mode (`--furmark`).
 
 <a id="standalone_ram_testerpy-v30"></a>

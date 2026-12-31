@@ -385,7 +385,7 @@ def build_cmd(key: str, json_path: str, quiet: bool = False) -> tuple[list[str],
         return [py, os.path.join(HERE, "gpu_fan_test.py"), "--duration", str(S["burn_s"]), *tail], True
     if key == "vram":
         if nvidia:
-            cmd = [py, os.path.join(HERE, "nvidia_gpu_tester.py"), "--skip-vkmark", "--skip-glmark2",
+            cmd = [py, os.path.join(HERE, "nvidia_gpu_tester.py"), "--skip-vkmark", "--skip-glmark2", "--skip-video",
                    "--memtest-duration", str(S["vram_s"]), *tail]
             return br.as_desktop_user(cmd, USER), True
         cmd = [py, os.path.join(HERE, "standalone_gpu_tester.py"), "--no-vkmark", "--no-glmark2",
@@ -396,7 +396,7 @@ def build_cmd(key: str, json_path: str, quiet: bool = False) -> tuple[list[str],
             if not quiet:
                 print("[!] The CUDA stress test needs an NVIDIA GPU and gpu-burn installed.")
             return None
-        cmd = [py, os.path.join(HERE, "nvidia_gpu_tester.py"), "--skip-memtest", "--skip-vkmark", "--skip-glmark2",
+        cmd = [py, os.path.join(HERE, "nvidia_gpu_tester.py"), "--skip-memtest", "--skip-vkmark", "--skip-glmark2", "--skip-video",
                "--gpu-burn", "--gpu-burn-duration", str(S["burn_s"]), *tail]
         return br.as_desktop_user(cmd, USER), True
     return None
