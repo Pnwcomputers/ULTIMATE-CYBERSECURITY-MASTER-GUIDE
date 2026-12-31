@@ -16,7 +16,7 @@ Usable without prior background in the topic.
 | [Klein Scout Testers: Wiremap, Tone, Length & Drop Mapping](../Networking/Network-Testers/klein-scout.md) | Network Engineering |
 | [netool.io Lite & Pro2: Find The Switch Port, VLAN & DHCP Fault](../Networking/Network-Testers/netool-io.md) | Network Engineering |
 | [Pockethernet 1 & 2: Cable & Network Tests From A Phone](../Networking/Network-Testers/pockethernet.md) | Network Engineering |
-| [PoE Texas Testers: Measure What A PoE Device Really Draws](../Networking/Network-Testers/poe-texas.md) | Network Engineering |
+| [PoE Texas & RTN PoE-T100 Testers: Measure What A PoE Device Really Draws](../Networking/Network-Testers/poe-texas.md) | Network Engineering |
 | [Incident Response Playbook](../PlayBooks/BlueTeam_IncResp_Simple.md) | Blue Team & Incident Response |
 | [Purple Team Playbook (Simple)](../PlayBooks/PurpleTeam_Simple.md) | Purple Team |
 | [SOP: Phishing Email Analysis](../PlayBooks/sop_phishing_analysis.md) | Blue Team & Incident Response |

@@ -1,4 +1,4 @@
-# ⚡ PoE Texas Testers: Measure What A PoE Device Really Draws
+# ⚡ PoE Texas & RTN PoE-T100 Testers: Measure What A PoE Device Really Draws
 
 <!-- networking-navigation -->
 [Networking Hub](../README.md) · [Parent Section](./README.md)
@@ -6,7 +6,7 @@
 
 **⚡ Jump to:** [Troubleshooting](#-troubleshooting)
 
-**Evidence status:** checked against PoE Texas manuals and product pages on December 29, 2026; no tester was operated. PoE class figures come from the Ethernet Alliance, not the IEEE standard itself.
+**Evidence status:** checked against PoE Texas, PoE-World and RTN Systems manuals and product pages on December 29 and 30, 2026; no tester was operated. PoE class figures come from the Ethernet Alliance, not the IEEE standard itself.
 
 ## 🎯 Purpose
 
@@ -24,6 +24,7 @@ Identify the PoE on a cable, and read the volts, amps and watts a camera, phone 
 |---|---|---|
 | **[POE-TESTER-GEN2.5](https://shop.poetexas.com/products/poe-tester-gen2-5)** | Sits in line and shows volts, amps and watts | One scrolling LCD, one RJ45 input |
 | **[POE-DETECTOR](https://shop.poetexas.com/products/poe-detector)** | Shows the PoE type with LEDs. No current reading, no data | Small, one RJ45 jack, no screen |
+| **[RTN PoE-T100](https://rtnsystems.com/products/pt100-poe-and-dc-inline-tester)** | Sits in line. Shows volts, amps, watts, the powered pairs and polarity | One switch with **PD** and **Inline** positions |
 | Gen2 | Earlier inline meter with the same published ranges | Looks like the Gen2.5; check the label |
 | Gen1 (WS-PoE-Tester) | Original meter with a 0 to 0.5 A range per mode | [Two displays, two RJ45 inputs](https://www.gowifi.co.nz/specs/POE-Tester.pdf) |
 
@@ -43,6 +44,23 @@ Source: [Gen2.5 manual](https://www.poetexas.com/poe-technical-poe-tester-gen-2/
 
 > [!NOTE]
 > The advertised 280 W matches the DC barrel jack (56 V at 5 A). It is not a PoE rating. At 1.5 A the RJ45 side tops out near 85 W, so a fully loaded 90 W port can go past the display range.
+
+## ⚠️ Before You Plug In
+
+- **Source to the input, device to the output.** The PoE-T100 manual warns that connecting a power source, such as a switch or injector, to its output can damage it.
+- **Keep laptops and other non-PoE devices off the output.** The PoE-T100 and PoE-World manuals both warn that PoE can reach them.
+- **Test PoE or DC, never both at once.** On the PoE Texas design, PoE voltage also appears on both DC barrel jacks.
+- **Check the plug before a DC test.** The PoE Texas design needs center positive, and reversed power damages it.
+- **Stay inside the ranges.** The PoE-World manual says that tester has no fuse.
+
+Sources: [PoE-T100 manual](https://cdn.shopify.com/s/files/1/0720/3763/0265/files/PoE-T100_PoE_DC_Inline_ethernet_tester_manual.pdf?v=1739595933), [PoE-World tester manual](https://poe-world.com/pdf/PoE-Tester2.pdf).
+
+> [!NOTE]
+> The barrel jack, polarity and fuse warnings come from PoE-World's manual for what looks like the earlier version of the PoE Texas meter. PoE Texas's Gen2.5 page does not print them, so assume they still apply.
+
+![Two ways to connect an inline PoE tester. To check a port, connect the switch or injector to the input, leave the output empty and set the tester to act as a device. To measure a running device, connect the switch or injector to the input and the camera, phone or access point to the output, and set the tester to pass through.](../../assets/diagrams/inline-poe-tester-connections.svg)
+
+*Check the port with the output empty, then put the device in line.*
 
 <a id="check-an-unknown-cable-first"></a>
 ## 🔎 Check An Unknown Cable First
@@ -95,6 +113,27 @@ This proves the port turns on. It does not prove the port can carry a heavy load
 > [!WARNING]
 > Do not leave Simulate ON with a laptop or other non-PoE device on **Power Out**. The [Gen1 leaflet](https://studyres.com/doc/16865532/ws-poe-tester-insert..---wifi) says that mode lets a non-PoE device receive power. PoE Texas does not repeat the warning for the Gen2.5, so assume it applies.
 
+<a id="rtn-poe-t100"></a>
+## 🔁 RTN PoE-T100
+
+One switch chooses the job: **PD** makes the tester act as a device, and **Inline** passes power through to a real one.
+
+| Item | Value |
+|---|---|
+| Input | 12 to 57 V |
+| PoE current | 1 A on two pairs, 2 A on four pairs |
+| DC current | 1 A. The manual's warnings section says 1.5 A, so use the lower figure |
+| Standard shown | In **PD** mode only |
+| Polarity | Shown for the powered pairs |
+
+**Check a port:** set **PD**, connect the port to the input and leave the output empty. Read the standard, pairs and voltage. A blank standard means passive PoE.
+
+**Measure a device:** set **Inline**, connect the port to the input and the device to the output. Watch volts, amps and watts through the boot and under load.
+
+**Check a DC supply:** unplug every Ethernet cable first, then use the DC input. The PD and Inline switch does not matter for DC, and the screen shows which part of the plug is positive.
+
+Source: [PoE-T100 manual](https://cdn.shopify.com/s/files/1/0720/3763/0265/files/PoE-T100_PoE_DC_Inline_ethernet_tester_manual.pdf?v=1739595933).
+
 ## 🔌 Which Pins Carry Power
 
 | Mode | Pins | Typical Source |
@@ -115,19 +154,23 @@ Plug the supply into the DC side of **Power In** for voltage. To read current, r
 |---|---|
 | Screen blank on a known PoE port | Set **Simulate** ON, or connect a device |
 | Voltage shows but no amps | Nothing is drawing power on **Power Out** |
-| Known-good injector does not read | Reversed Mode B. Use reversing cables |
+| Known-good injector does not read | Reversed Mode B. Confirm with the detector or PoE-T100, then use reversing cables |
+| PoE-T100 shows no standard | Normal in **Inline** mode and with passive PoE. Use **PD** mode |
 | Link drops from 2.5G to 1G | The tester passes 10/100/1000 only. Remove it after testing |
 
 ## ⚠️ Limitations
 
 - It shows what the device draws now, not the switch's total or remaining budget, or the class assigned.
-- PoE Texas publishes no accuracy, fuse or maximum input voltage figure for the Gen2.5.
+- PoE Texas publishes no accuracy, fuse or maximum input voltage figure for the Gen2.5. The PoE-T100 manual lists no accuracy figure.
 - It is not a load tester. Use the real device as the load.
 
 ## 📚 References
 
 - [Gen2.5 manual](https://www.poetexas.com/poe-technical-poe-tester-gen-2/)
 - [PoE Detector manual](https://www.poetexas.com/poe-detector/)
+- [RTN PoE-T100 manual](https://cdn.shopify.com/s/files/1/0720/3763/0265/files/PoE-T100_PoE_DC_Inline_ethernet_tester_manual.pdf?v=1739595933)
+- [PoE-World tester manual](https://poe-world.com/pdf/PoE-Tester2.pdf)
+- [Hands-on comparison of PoE testers](https://wlanprofessionals.com/comparing-poe-testers-2025/), which includes both meters
 - [PoE Texas guide to portable testing](https://www.poetexas.com/a-guide-to-portable-poe-testing/)
 - [Ethernet Alliance 802.3bt overview](https://ethernetalliance.org/wp-content/uploads/2019/12/WP_EA_Overview8023bt_V2p1_FINAL.pdf)
 

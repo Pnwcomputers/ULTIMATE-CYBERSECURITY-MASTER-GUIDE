@@ -25,11 +25,11 @@
 
 ## 🎯 Purpose
 
-Help a technician choose between five common testers and run each one correctly on site.
+Help a technician choose between common handheld testers and run each one correctly on site.
 
 ## ⚙️ Function
 
-Compares the netool.io, Pockethernet, FNIRSI LPM-10C, PoE Texas and Klein Scout testers in one table, then links to a step-by-step guide for each and one for the accessories.
+Compares the netool.io, Pockethernet, FNIRSI LPM-10C, PoE Texas and Klein Scout testers in one table, covers the RTN PoE-T100, then links to a step-by-step guide for each and one for the accessories.
 
 ## 🏆 Goal
 
@@ -57,7 +57,7 @@ Reach the right test in the fewest steps, and avoid the wrong readings that come
 | [netool.io Lite & Pro2](./netool-io.md) | Switch name, port, VLAN, DHCP and reachability from a phone |
 | [Pockethernet 1 & 2](./pockethernet.md) | Cable tests and network tests in one app-driven tool |
 | [FNIRSI LPM-10C](./fnirsi-lpm-10c.md) | Tracing cables, wiremap, length, PoE check and ping without a phone |
-| [PoE Texas Testers](./poe-texas.md) | Volts, amps and watts a real PoE device is drawing |
+| [PoE Texas & RTN PoE-T100](./poe-texas.md) | Volts, amps and watts a real PoE device is drawing |
 | [Klein Scout Family](./klein-scout.md) | Wiremap, tone, length, coax and mapping many drops at once |
 | [Accessories & Spares](./accessories.md) | Which remote, probe, lead or adapter fits which tester |
 
@@ -82,6 +82,8 @@ Reach the right test in the fewest steps, and avoid the wrong readings that come
 | Coax | No | No | No | No | Pro 3 and Pro Max |
 | Works without a phone | No | Quick test only | Yes | Yes | Yes |
 | Certifies a cable | No | No | No | No | No |
+
+The [RTN PoE-T100](./poe-texas.md#rtn-poe-t100) answers the same questions as the PoE Texas Gen2.5, and also shows the polarity of the powered pairs. The Klein **VDV501-851** starter kit has [no PoE test](./klein-scout.md#-what-the--851-starter-kit-can-do).
 
 Each cell is sourced in that tester's guide.
 

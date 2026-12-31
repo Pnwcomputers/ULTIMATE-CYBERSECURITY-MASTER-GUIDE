@@ -73,6 +73,9 @@ _Visual placements updated 2026-11-25. Figures show conceptual examples unless t
 |---|---|
 | [Networking reference map](./diagrams/networking-reference-map.svg) | [Networking hub](../Networking/README.md) |
 | [Which network tester to use](./diagrams/network-tester-choice.svg) | [Network Testers](../Networking/Network-Testers/README.md) |
+| [Pockethernet Quick Test lights](./diagrams/pockethernet-quick-test-lights.svg) | [Pockethernet 1 & 2](../Networking/Network-Testers/pockethernet.md) |
+| [Klein LanMap room labeling](./diagrams/klein-lanmap-room-labeling.svg) | [Klein Scout Testers](../Networking/Network-Testers/klein-scout.md) |
+| [Inline PoE tester connections](./diagrams/inline-poe-tester-connections.svg) | [PoE Texas & RTN PoE-T100](../Networking/Network-Testers/poe-texas.md) |
 | [Small network topology examples](./diagrams/network-architecture-small.svg) | [Small network profiles](../Documentation/Network-Architecture/small.md) |
 | [Medium network topology examples](./diagrams/network-architecture-medium.svg) | [Medium network profiles](../Documentation/Network-Architecture/medium.md) |
 | [Large network topology examples](./diagrams/network-architecture-large.svg) | [Large network profiles](../Documentation/Network-Architecture/large.md) |

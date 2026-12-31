@@ -149,7 +149,7 @@ Device command references, architecture, cabling and troubleshooting.
 | [Klein Scout Testers: Wiremap, Tone, Length & Drop Mapping](../Networking/Network-Testers/klein-scout.md) | Beginner · Verified: Source |
 | [netool.io Lite & Pro2: Find The Switch Port, VLAN & DHCP Fault](../Networking/Network-Testers/netool-io.md) | Beginner · Verified: Source |
 | [Pockethernet 1 & 2: Cable & Network Tests From A Phone](../Networking/Network-Testers/pockethernet.md) | Beginner · Verified: Source |
-| [PoE Texas Testers: Measure What A PoE Device Really Draws](../Networking/Network-Testers/poe-texas.md) | Beginner · Verified: Source |
+| [PoE Texas & RTN PoE-T100 Testers: Measure What A PoE Device Really Draws](../Networking/Network-Testers/poe-texas.md) | Beginner · Verified: Source |
 | [Wireless & Network Security Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md) | Intermediate |
 
 ## IT Operations & Homelab

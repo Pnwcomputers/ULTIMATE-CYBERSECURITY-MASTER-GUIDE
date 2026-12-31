@@ -494,7 +494,7 @@
     {"path": "Networking/Network-Testers/klein-scout.md", "title": "Klein Scout Testers: Wiremap, Tone, Length & Drop Mapping", "last_reviewed": null, "roles": ["network"], "level": "beginner", "evidence": "source", "evidence_quote": "no tester was operated"},
     {"path": "Networking/Network-Testers/netool-io.md", "title": "netool.io Lite & Pro2: Find The Switch Port, VLAN & DHCP Fault", "last_reviewed": null, "roles": ["network"], "level": "beginner", "evidence": "source", "evidence_quote": "no netool.io unit was operated"},
     {"path": "Networking/Network-Testers/pockethernet.md", "title": "Pockethernet 1 & 2: Cable & Network Tests From A Phone", "last_reviewed": null, "roles": ["network"], "level": "beginner", "evidence": "source", "evidence_quote": "no Pockethernet was operated"},
-    {"path": "Networking/Network-Testers/poe-texas.md", "title": "PoE Texas Testers: Measure What A PoE Device Really Draws", "last_reviewed": null, "roles": ["network"], "level": "beginner", "evidence": "source", "evidence_quote": "no tester was operated"},
+    {"path": "Networking/Network-Testers/poe-texas.md", "title": "PoE Texas & RTN PoE-T100 Testers: Measure What A PoE Device Really Draws", "last_reviewed": null, "roles": ["network"], "level": "beginner", "evidence": "source", "evidence_quote": "no tester was operated"},
     {"path": "Networking/README.md", "title": "Networking & Network Engineering", "last_reviewed": "2026-12-16", "roles": ["network"]},
     {"path": "OPSEC/OPSEC_guide.md", "title": "Cybersecurity OPSEC Guide", "last_reviewed": "2026-11-17", "roles": ["privacy"]},
     {"path": "OPSEC/README.md", "title": "OPSEC (Operational Security)", "last_reviewed": null, "roles": ["privacy"]},

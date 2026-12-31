@@ -125,6 +125,10 @@ Make sure no phone is connected, plug in, and press the button once.
 | Link | Green | Link up |
 | Network | Green | DHCP address received |
 
+![Quick Test lights on both versions. On Pockethernet 2 the lights are Network, Link, Cable/PoE and Power, and a green Cable/PoE light means the wiremap adapter was found. On Pockethernet 1 there is one light for each pair, green means the pair ends in an Ethernet port, and red means more than 10 volts.](../../assets/diagrams/pockethernet-quick-test-lights.svg)
+
+*Check which version you are holding before you read the lights.*
+
 > [!WARNING]
 > Green means something different on v1. There, a green pair LED means the pair ends in an Ethernet port, and red means more than 10 V on the pair ([v1 manual](https://pockethernet.com/manual-pockethernet-1/#wirepairled)).
 

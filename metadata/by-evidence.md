@@ -84,7 +84,7 @@ Checked against authoritative references, not executed.
 | [Klein Scout Testers: Wiremap, Tone, Length & Drop Mapping](../Networking/Network-Testers/klein-scout.md) | "no tester was operated" |
 | [netool.io Lite & Pro2: Find The Switch Port, VLAN & DHCP Fault](../Networking/Network-Testers/netool-io.md) | "no netool.io unit was operated" |
 | [Pockethernet 1 & 2: Cable & Network Tests From A Phone](../Networking/Network-Testers/pockethernet.md) | "no Pockethernet was operated" |
-| [PoE Texas Testers: Measure What A PoE Device Really Draws](../Networking/Network-Testers/poe-texas.md) | "no tester was operated" |
+| [PoE Texas & RTN PoE-T100 Testers: Measure What A PoE Device Really Draws](../Networking/Network-Testers/poe-texas.md) | "no tester was operated" |
 | [HackRF RF Audit: Engagement Run Sheet](../PlayBooks/HackRFAuditPlayBook.md) | "No HackRF hardware was available to execute them during authoring" |
 | [HackRF RF Spectrum & Wireless Security Audit Playbook](../SDR/hackrf.md) | "Command syntax was checked against upstream documentation/source; no HackRF hardware was available to execute these procedures during authoring" |
 
