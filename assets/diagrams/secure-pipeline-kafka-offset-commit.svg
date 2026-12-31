@@ -11,11 +11,11 @@
     <rect x="312" y="72" width="250" height="129" rx="12" fill="#172a40" stroke="#38bdf8" stroke-width="2"/>
     <text x="328" y="109" fill="#fff" font-size="18" font-weight="bold">Wait for durable output</text>
     <text x="328" y="138" fill="#d7e6f4" font-size="15">Persist the event at the sink</text>
-    <text x="328" y="160" fill="#d7e6f4" font-size="15">Keep the event ID for deduplication</text>
+    <text x="328" y="160" fill="#d7e6f4" font-size="15"><tspan x="328" y="160">Keep the event ID</tspan><tspan x="328" y="181">for deduplication</tspan></text>
     <rect x="598" y="72" width="250" height="129" rx="12" fill="#172a40" stroke="#38bdf8" stroke-width="2"/>
     <text x="614" y="109" fill="#fff" font-size="18" font-weight="bold">Commit the next offset</text>
     <text x="614" y="138" fill="#d7e6f4" font-size="15">Commit offset 43</text>
-    <text x="614" y="160" fill="#d7e6f4" font-size="15">Advance only through completed work</text>
+    <text x="614" y="160" fill="#d7e6f4" font-size="15"><tspan x="614" y="160">Advance only through</tspan><tspan x="614" y="181">completed work</tspan></text>
     <path d="M283 137h22m-7-6 7 6-7 6m264-6h22m-7-6 7 6-7 6" fill="none" stroke="#38bdf8" stroke-width="2"/>
     <text x="26" y="232" fill="#fff" font-size="16">Crash after persistence and before offset commit: record 42 can be replayed.</text>
   </g>

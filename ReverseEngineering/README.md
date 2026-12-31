@@ -107,7 +107,7 @@ the anchors below, or scroll the file's own table of contents.
 
 ### Reading Order
 
-```
+```text
 New to SRE?
   -> Part I (what a listing is, then install)
   -> Part II through Chapter 9 (stop when you can name a function from a string xref)

@@ -7,14 +7,21 @@
 <text x="725" y="78" text-anchor="middle" class="sub">Channel access, data handling, model choice, tools, and human review are separate controls.</text>
 <rect x="28" y="145" width="210" height="265" rx="16" class="input"/><text x="48" y="177" class="step">1 · CLASSIFY</text><text x="48" y="215" class="head">Request and data</text><text x="48" y="250" class="body"><tspan x="48">Is it personal, client,</tspan><tspan x="48" dy="21">security or public data?</tspan><tspan x="48" dy="31">Minimize secrets, PII</tspan><tspan x="48" dy="21">and raw evidence.</tspan></text>
 <path d="M238 278H266" class="arrow"/>
-<rect x="274" y="145" width="210" height="265" rx="16" class="gate"/><text x="294" y="177" class="step">2 · AUTHORITY</text><text x="294" y="215" class="head">Check access and scope</text><text x="294" y="250" class="body"><tspan x="294">Trusted sender/channel;</tspan><tspan x="294" dy="21">authorized system or task.</tspan><tspan x="294" dy="31">Untrusted text may contain</tspan><tspan x="294" dy="21">prompt injection.</tspan></text>
+<rect x="274" y="145" width="210" height="265" rx="16" class="gate"/><text x="294" y="177" class="step">2 · AUTHORITY</text><text x="294" y="215" class="head"><tspan x="294" y="203">Check access</tspan><tspan x="294" y="225">and scope</tspan></text><text x="294" y="250" class="body"><tspan x="294">Trusted sender/channel;</tspan><tspan x="294" dy="21">authorized system or task.</tspan><tspan x="294" dy="31">Untrusted text may contain</tspan><tspan x="294" dy="21">prompt injection.</tspan></text>
 <path d="M484 278H512" class="arrow"/>
 <rect x="520" y="145" width="210" height="265" rx="16" class="tools"/><text x="540" y="177" class="step">3 · CONFIGURE</text><text x="540" y="215" class="head">Model and tools</text><text x="540" y="250" class="body"><tspan x="540">Use the configured model</tspan><tspan x="540" dy="21">for the data policy.</tspan><tspan x="540" dy="31">Grant minimum tools;</tspan><tspan x="540" dy="21">keep writes restricted.</tspan></text>
 <path d="M730 278H758" class="arrow"/>
-<rect x="766" y="145" width="210" height="265" rx="16" class="draft"/><text x="786" y="177" class="step">4 · DRAFT</text><text x="786" y="215" class="head">Ask for a bounded result</text><text x="786" y="250" class="body"><tspan x="786">Request sources, gaps and</tspan><tspan x="786" dy="21">confidence limits.</tspan><tspan x="786" dy="31">No unsupported claims</tspan><tspan x="786" dy="21">or hidden actions.</tspan></text>
+<rect x="766" y="145" width="210" height="265" rx="16" class="draft"/><text x="786" y="177" class="step">4 · DRAFT</text><text x="786" y="215" class="head"><tspan x="786" y="203">Ask for a</tspan><tspan x="786" y="225">bounded result</tspan></text><text x="786" y="250" class="body"><tspan x="786">Request sources, gaps and</tspan><tspan x="786" dy="21">confidence limits.</tspan><tspan x="786" dy="31">No unsupported claims</tspan><tspan x="786" dy="21">or hidden actions.</tspan></text>
 <path d="M976 278H1004" class="arrow"/>
 <rect x="1012" y="145" width="210" height="265" rx="16" class="gate"/><text x="1032" y="177" class="step">5 · VERIFY</text><text x="1032" y="215" class="head">Review before use</text><text x="1032" y="250" class="body"><tspan x="1032">Check facts, commands,</tspan><tspan x="1032" dy="21">permissions and evidence.</tspan><tspan x="1032" dy="31">Test only in approved</tspan><tspan x="1032" dy="21">scope and environment.</tspan></text>
 <path d="M1222 278H1250" class="arrow"/>
-<rect x="1258" y="145" width="164" height="265" rx="16" class="human"/><text x="1278" y="177" class="step">6 · APPROVE</text><text x="1278" y="215" class="head">Human decides</text><text x="1278" y="250" class="body"><tspan x="1278">Approve external</tspan><tspan x="1278" dy="21">messages and changes.</tspan><tspan x="1278" dy="31">Inspect tool receipts</tspan><tspan x="1278" dy="21">and final outcome.</tspan></text>
+<rect x="1258" y="145" width="164" height="265" rx="16" class="human"/><text x="1278" y="177" class="step">6 · APPROVE</text><text x="1278" y="215" class="head">Human decides</text><text x="1278" y="250" class="body">
+<tspan x="1278">Approve external</tspan>
+<tspan x="1278" dy="21">messages and</tspan>
+<tspan x="1278" dy="21">changes.</tspan>
+<tspan x="1278" dy="31">Inspect tool</tspan>
+<tspan x="1278" dy="21">receipts and</tspan>
+<tspan x="1278" dy="21">final outcome.</tspan>
+</text>
 <rect x="28" y="465" width="1394" height="92" rx="15" fill="#16324d"/><text x="725" y="504" text-anchor="middle" class="foot">A local model does not make external tools, channels, logs, memory or backups local.</text><text x="725" y="533" text-anchor="middle" class="foot">Never let a prompt alone authorize a scan, credential test, client message or system change.</text>
 </svg>

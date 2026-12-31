@@ -686,7 +686,7 @@ sudo chown root:root /var/log/audit/audit.log
 
 Edit `/etc/logrotate.d/rsyslog`:
 
-```
+```text
 /var/log/syslog
 /var/log/auth.log
 /var/log/kern.log
@@ -758,7 +758,7 @@ sudo aureport -ts yesterday -te today
 
 Audit log entry example:
 
-```
+```text
 type=SYSCALL msg=audit(1641234567.123:456): arch=c000003e syscall=59 success=yes exit=0 a0=55f4e8a2c8c0 a1=55f4e8a2c900 a2=55f4e8a2d940 a3=7ffc12345678 items=2 ppid=1234 pid=5678 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=pts0 ses=1 comm="sudo" exe="/usr/bin/sudo" key="sudo_execution"
 ```
 

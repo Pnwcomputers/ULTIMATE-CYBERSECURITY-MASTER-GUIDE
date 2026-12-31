@@ -348,7 +348,7 @@ proxy_connect_timeout 60s;
 
 Enable **Use DNS Challenge** and enter your DuckDNS token from `https://www.duckdns.org`.
 
-### 7.2 Local DNS Override (Opnsense Unbound)
+### 7.2 Local DNS Override (OPNsense Unbound)
 
 To access the HTTPS domain locally without hairpin NAT issues, add a host override in OPNsense:
 
@@ -380,7 +380,7 @@ sudo docker ps | grep npmplus
 <a id="part-8-device-pairing"></a>
 ## 🔧 Part 8: Device Pairing
 
-### 8.1 Access The Web Ui
+### 8.1 Access The Web UI
 
 Open `https://openclaw.yourdomain.duckdns.org` in your browser.
 
@@ -446,13 +446,13 @@ Configuration keys and provider schemas vary by OpenClaw version and packaged ap
 
 Check the configured Ollama address from the OpenClaw container's network namespace and confirm that the Ollama service allows only the required network path. Container-local `localhost` refers to the container itself. Use currently supported provider settings for the installed version; do not assume an environment variable name from another release.
 
-### Websocket Disconnected (1006) Through Npmplus
+### WebSocket Disconnected (1006) Through NPMplus
 
 Common causes are the upstream WebSocket `Upgrade` not reaching the Gateway (for example, a missing `proxy_http_version 1.1` / `Upgrade` / `Connection` config) or by DNS hairpinning. Browser-facing HTTP/2 or HTTP/3 does not by itself break the HTTP/1.1 upstream upgrade (see Part 7.1).
 
 **Fix:** Ensure `proxy_http_version 1.1` and the `Upgrade`/`Connection` headers are in the NPMplus advanced config. If the error persists, temporarily disabling HTTP/2 and HTTP/3 in the TLS tab is a diagnostic step, not a required setting. Also ensure your Unbound DNS override is resolving the domain to your local TrueNAS IP - if the domain resolves to your WAN IP, traffic hairpins through NAT and the connection fails.
 
-### Certificate Request Fails With Internal Error In Npmplus
+### Certificate Request Fails With Internal Error In NPMplus
 
 Port 80 is not accessible from the internet for the HTTP-01 ACME challenge.
 

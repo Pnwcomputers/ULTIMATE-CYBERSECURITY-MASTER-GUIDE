@@ -216,7 +216,7 @@ T-Pot adds a **daily reboot** by default (`sudo crontab -e` to adjust) to clean 
 
 ## ⚠️ Security Notes
 
-```
+```text
 ═══════════════════════════════════════════════════════════════
                     ⚠️ CRITICAL WARNING ⚠️
 ═══════════════════════════════════════════════════════════════
@@ -261,7 +261,7 @@ T-Pot adds a **daily reboot** by default (`sudo crontab -e` to adjust) to clean 
 - [Honeypots/opencanary.md](./opencanary.md) - The lighter-weight starting point this guide's "go big" option builds on
 - [Honeypots/cowrie.md](./cowrie.md) - T-Pot bundles Cowrie as one of its 20+ honeypots; this is the standalone deployment
 - [Honeypots/dionaea.md](./dionaea.md) - T-Pot bundles Dionaea as well; this is the standalone deployment
-- [IncidentResponse/SIEM/README.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/SIEM/README.md) - For comparison against building your own SIEM instead of T-Pot's bundled Elastic Stack
+- [IncidentResponse/SIEM/README.md](../SIEM/README.md) - For comparison against building your own SIEM instead of T-Pot's bundled Elastic Stack
 
 ---
 

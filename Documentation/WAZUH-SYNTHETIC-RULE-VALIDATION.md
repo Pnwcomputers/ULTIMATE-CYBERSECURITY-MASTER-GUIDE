@@ -93,6 +93,7 @@ Keep all private infrastructure, real BSSIDs, customer identities, tokens and fo
 
 - [Lab Verification Matrix](LAB-VERIFICATION-MATRIX.md)
 - [Verification Protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)
+- [Wazuh Deployment Guide](../IncidentResponse/SIEM/wazuh.md): installing and running the manager under test
 
 ---
 

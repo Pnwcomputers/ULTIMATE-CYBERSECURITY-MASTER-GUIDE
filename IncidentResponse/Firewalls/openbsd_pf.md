@@ -811,7 +811,7 @@ Each step is small; the sequence takes you from "I can write a pass rule" to "I 
 
 ### 🔴 Firewall Change-Control & Authorization Guidelines
 
-```
+```text
 ═══════════════════════════════════════════════════════════════
                     ⚠️ CRITICAL WARNING ⚠️
 ═══════════════════════════════════════════════════════════════
@@ -902,7 +902,7 @@ Prefer these primary sources over any third-party blog (this one included), and 
 
 ## 📊 Repository Statistics
 
-```
+```text
 📁 Topics: Rulesets, NAT/DMZ, Bridges, Wireless/authpf, CARP/pfsync/relayd, spamd, Queueing, NetFlow
 🔍 Focus: Defensive network engineering, gateway/firewall design, traffic visibility
 💻 Core Platforms: OpenBSD (6.x/7.x), FreeBSD (ALTQ/Dummynet notes)

@@ -79,7 +79,7 @@ The Bash Bunny is a USB device with model- and firmware-specific behavior. Treat
    - Wait for completion (solid LED)
 
 3. **File System Structure**
-```
+```text
    /
    ├── payloads/
    │   ├── switch1/
@@ -303,7 +303,7 @@ _Reviewed November 11, 2026. GitHub stars are approximate observation-time popul
 <a id="best-practices"></a>
 ## ⭐ Best Practices
 
-### 1. Led Feedback
+### 1. LED Feedback
 Always use LED indicators to show payload status:
 ```bash
 LED SETUP     # Starting

@@ -26,7 +26,6 @@ Plan a repeatable research environment with explicit host, network, identity, an
 <a id="table-of-contents"></a>
 ## 📑 Table Of Contents
 
-- [Professional Virtualized Setup For Pentesting, Malware Research & Privacy](#-professional-virtualized-setup-for-pentesting-malware-research--privacy)
 - [Executive Overview](#️-executive-overview)
 - [Host OS Setup](#-host-os-setup)
   - [Choose A Host OS & Hypervisor](#choose-a-host-os--hypervisor)
@@ -40,8 +39,8 @@ Plan a repeatable research environment with explicit host, network, identity, an
 - [Appendix: VM Folder Structure](#️-appendix-vm-folder-structure)
 - [See Also](#-see-also)
 
-<a id="professional-virtualized-setup-for-pentesting-malware-research-and-privacy"></a>
-## 🧪 Professional Virtualized Setup For Pentesting, Malware Research & Privacy
+<a id="professional-virtualized-setup-for-pentesting-malware-research-and-privacy"></a><a id="-professional-virtualized-setup-for-pentesting-malware-research--privacy"></a>
+**Professional virtualized setup for pentesting, malware research and privacy**
 
 <a id="executive-overview"></a>
 ## 🖼️ Executive Overview
@@ -88,7 +87,7 @@ For multi-VM platforms, protect the management plane separately from guest and a
 
 ### Baseline Routing Model
 
-```
+```text
 Research VM → virtual NAT → host routing/firewall → optional VPN → destination
 ```
 
@@ -218,7 +217,7 @@ This mode is for **full home lab deployments**, learning, testing networks, SOC 
 
 #### VM Layout
 
-```
+```text
 /proxmox
  ├── offensive/
  ├── defensive/
@@ -281,7 +280,7 @@ These are **roles**, not security properties of bridge names. A Linux bridge beh
 <a id="appendix-vm-folder-structure"></a>
 ## ☁️ Appendix: VM Folder Structure
 
-```
+```text
 /VMs
  ├── offensive/
  │    ├── kali/

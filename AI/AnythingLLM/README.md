@@ -1,4 +1,4 @@
-# 🧠 AnythingLLM Agentflow Documentation
+# 🧠 AnythingLLM AgentFlow Documentation
 
 <!-- section-navigation -->
 [Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
@@ -99,28 +99,28 @@ The script creates no AppArmor policy and does not disable the AppImage sandbox.
 
 ### 🔍 OSINT & Reconnaissance Flows
 
-#### [Companyosint](flow-company_osint.md)
+#### [CompanyOSINT](flow-company_osint.md)
 **Purpose:** Gathers public information about target companies  
 **Outputs:** Organization-level observations with source, retrieval date and confidence; scope leads for human review  
 **Use Cases:** Pre-engagement intelligence, company profiling  
 
-#### [Domainrecon](flow-domain_recon.md)
+#### [DomainRecon](flow-domain_recon.md)
 **Purpose:** Collects domain and certificate data for approved domains  
 **Outputs:** Candidate assets and records that require ownership, scope, and source verification  
 **Use Cases:** Authorized asset inventory and attack-surface review  
 
-#### [Emailosint](flow-email_osint.md)
+#### [EmailOSINT](flow-email_osint.md)
 **Purpose:** Checks an account owner's email for exposure and public account-security signals using authorized sources  
 **Outputs:** Provider metadata and possible public-profile leads; verify matches and minimize personal data  
 **Use Cases:** Owner-directed exposure review and authorized assessments  
 **Requirements:** HaveIBeenPwned API key
 
-#### [Githubsecrets](flow-github_secrets.md)
+#### [GitHubSecrets](flow-github_secrets.md)
 **Purpose:** Reviews in-scope public repositories for accidentally committed secrets  
 **Outputs:** Candidate findings for private verification; do not reproduce secret values in model prompts or reports  
 **Use Cases:** Authorized repository-owner review and scoped assessment  
 
-#### [Breachchecker](flow-breacher_check.md)
+#### [BreachChecker](flow-breacher_check.md)
 **Purpose:** Checks domains/emails against known data breaches  
 **Outputs:** Breach history, exposed data types, risk analysis  
 **Use Cases:** Domain-wide breach assessment, credential exposure  
@@ -130,12 +130,12 @@ The script creates no AppArmor policy and does not disable the AppImage sandbox.
 
 ### 🎯 Scanning & Analysis Flows
 
-#### [Nmapanalyzer](flow-nmap_analyzer.md)
+#### [NmapAnalyzer](flow-nmap_analyzer.md)
 **Purpose:** Summarizes authorized Nmap output for analyst review  
 **Outputs:** Parsed observations and draft follow-up questions; service/version banners do not confirm a vulnerability  
 **Use Cases:** Review of explicitly scoped scan results  
 
-#### [Threatintelcheck](flow-threat_intel.md)
+#### [ThreatIntelCheck](flow-threat_intel.md)
 **Purpose:** Summarizes source-reported observations for an authorized IP or domain  
 **Outputs:** Time-bounded provider fields and analyst verification questions; no composite score or automatic action  
 **Use Cases:** Approved enrichment correlated with local evidence
@@ -149,7 +149,7 @@ The script creates no AppArmor policy and does not disable the AppImage sandbox.
 **Outputs:** Draft evidence-linked context and remediation questions; product applicability and fix status require vendor verification  
 **Use Cases:** CVE research and vulnerability triage  
 
-#### [Vulnreportgenerator](flow-vulnreport_gen.md)
+#### [VulnReportGenerator](flow-vulnreport_gen.md)
 **Purpose:** Drafts vulnerability report sections from supplied evidence  
 **Outputs:** Candidate summaries and remediation text that require evidence, confidentiality, and release review  
 **Use Cases:** Analyst-assisted reporting  

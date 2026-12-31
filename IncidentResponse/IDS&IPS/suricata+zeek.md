@@ -229,7 +229,7 @@ suricata -r capture.pcap -l /tmp/logs/ -c /etc/suricata/suricata.yaml
 suricata -T -c /etc/suricata/suricata.yaml
 ```
 
-For writing custom rules, tuning performance (CPU affinity, `af-packet` ring sizing), and a working set of example detection rules (C2 stagers, DNS tunneling, download cradles), see the full reference: **[Tradecraft/network-detection.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Tradecraft/network-detection.md)** — this guide intentionally doesn't duplicate that material.
+For writing custom rules, tuning performance (CPU affinity, `af-packet` ring sizing), and a working set of example detection rules (C2 stagers, DNS tunneling, download cradles), see the full reference: **[Tradecraft/network-detection.md](../../Tradecraft/network-detection.md)** — this guide intentionally doesn't duplicate that material.
 
 ## 🔍 Zeek As A Complementary NSM Layer
 
@@ -264,7 +264,7 @@ The Ubuntu 24.04 snippet chooses the **Zeek 8.0 LTS package family** rather than
 
 If you only have a single NIC on a VM/appliance and no mirror port available, running Zeek directly on a firewall VM that already sees all routed traffic (rather than trying to mirror to a separate box) avoids needing extra port-mirroring infrastructure.
 
-For the full log reference table, `zeek-cut` analysis one-liners, JA3/JA3S fingerprinting, and Zeek detection scripts, see **[Tradecraft/network-detection.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Tradecraft/network-detection.md)** — again, not duplicated here.
+For the full log reference table, `zeek-cut` analysis one-liners, JA3/JA3S fingerprinting, and Zeek detection scripts, see **[Tradecraft/network-detection.md](../../Tradecraft/network-detection.md)** — again, not duplicated here.
 
 ## ✅ Validation & Testing
 
@@ -293,11 +293,11 @@ The [Suricata CLI reference](https://docs.suricata.io/en/latest/command-line-opt
 | Testing from the sensor/firewall itself produces nothing | Often checksum offload: the network card fills in checksums after the capture point, so the sensor's own packets look corrupt and are skipped. The engine can see its own traffic; Suricata's quickstart tests that way | Turn offloading off on the capture interface (`ethtool -K eth0 rx off tx off`), or test from a separate client device on the network |
 | Firmware/package update hangs on a Suricata-hosting firewall VM | IDS/IPS (and similar deep-inspection packages) can be memory-hungry; a VM sized for basic routing runs out of headroom during package installs | Check actual free RAM (not just what's allocated) before assuming a network/mirror problem; temporarily stopping the IDS service during updates can free enough memory to complete them |
 | Legitimate traffic gets blocked right after enabling IPS mode | A rule or policy blocks a legitimate workflow, or promotion criteria were incomplete | Revert to alert-only, inspect the matching rule and affected flow, tune/disable narrowly, repeat representative validation, then use a reviewed change window and rollback plan |
-| High CPU or capture loss under load | Traffic exceeds available capture, CPU, memory, or storage capacity; capture-mode-specific tuning may also be needed | Check engine statistics and capture-loss indicators, then benchmark a representative load. Suricata is multi-threaded, but tuning depends on the OS, NIC/driver, and capture mode; see [Tradecraft/network-detection.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Tradecraft/network-detection.md) |
+| High CPU or capture loss under load | Traffic exceeds available capture, CPU, memory, or storage capacity; capture-mode-specific tuning may also be needed | Check engine statistics and capture-loss indicators, then benchmark a representative load. Suricata is multi-threaded, but tuning depends on the OS, NIC/driver, and capture mode; see [Tradecraft/network-detection.md](../../Tradecraft/network-detection.md) |
 
 ## ⚠️ Security Notes
 
-```
+```text
 ═══════════════════════════════════════════════════════════════
                     ⚠️ CRITICAL WARNING ⚠️
 ═══════════════════════════════════════════════════════════════
@@ -340,12 +340,12 @@ The [Suricata CLI reference](https://docs.suricata.io/en/latest/command-line-opt
 <a id="related-files"></a>
 ## 📎 See Also
 
-- [Tradecraft/network-detection.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Tradecraft/network-detection.md) - Rule writing, Zeek log analysis, C2/lateral-movement detection deep dive (the depth this guide intentionally doesn't duplicate)
-- [IncidentResponse/SIEM/wazuh.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/SIEM/wazuh.md) - Forward Suricata/Zeek alerts into a SIEM for correlation and dashboards
-- [IncidentResponse/log_agg.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/log_agg.md) - Centralized log collection, including firewall log forwarding
-- [Homelab/HomeLab_Setup.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Homelab/HomeLab_Setup.md) - VLAN segmentation and firewall placement context for a lab deployment
+- [Tradecraft/network-detection.md](../../Tradecraft/network-detection.md) - Rule writing, Zeek log analysis, C2/lateral-movement detection deep dive (the depth this guide intentionally doesn't duplicate)
+- [IncidentResponse/SIEM/wazuh.md](../SIEM/wazuh.md) - Forward Suricata/Zeek alerts into a SIEM for correlation and dashboards
+- [IncidentResponse/log_agg.md](../log_agg.md) - Centralized log collection, including firewall log forwarding
+- [Homelab/HomeLab_Setup.md](../../Homelab/HomeLab_Setup.md) - VLAN segmentation and firewall placement context for a lab deployment
 - [Homelab/raspberry-pi-network-monitoring-terminal.md](../../Homelab/raspberry-pi-network-monitoring-terminal.md) - Suricata 7 and Zeek 8.0 LTS together on a Raspberry Pi 4 mirror-port sensor, with measured resource use
-- [IncidentResponse/IDS/nzyme_wids.md](nzyme-wazuh-integration.md) - The wireless-domain counterpart to this wired/network IDS/IPS guide
+- [IncidentResponse/IDS&IPS/nzyme_wids.md](nzyme_wids.md) - The wireless-domain counterpart to this wired/network IDS/IPS guide
 - [Unified Network Visibility: Wazuh, Snort 3, nzyme, NetAlertX, Kismet & Wireshark](./unified-network-visibility-architecture.md)
 
 ---

@@ -719,7 +719,7 @@ go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
 
 ![Scope-based OSINT operational security decision flow](../assets/diagrams/osint-opsec-scope-decision.svg)
 
-```
+```text
 ✅ Choose routing and account use from approved scope, service rules, and threat model
 ✅ Use an isolated research environment where appropriate
 ✅ Use only accounts and contact details authorized for the investigation; do not impersonate or evade platform controls

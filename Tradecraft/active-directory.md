@@ -189,7 +189,7 @@ sequenceDiagram
     U->>K: Request service ticket for SPN (event 4769)
     K-->>U: Service ticket
     U->>S: Authenticate to service
-    Note over K,S: Correlate DC and endpoint logs; visibility depends on audit policy and protocol context
+    Note over K,S: Correlate DC and endpoint logs, visibility depends on audit policy and protocol context
 ```
 
 ### Kerberoasting

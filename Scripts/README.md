@@ -113,7 +113,7 @@ The [CFAA statute](https://uscode.house.gov/us/usc/119-134/t18/s1030/) defines m
 
 ### Programming Language Categories
 
-```
+```text
 Scripts/
 ├── Bash/           # Bash shell scripts
 ├── C/              # C programs and utilities
@@ -178,7 +178,7 @@ suspending the host.
 - Platform-specific implementations
 
 **Security Considerations:**
-```
+```text
 ⚠️ C programs have direct system access and can:
    • Access low-level system functions
    • Bypass security controls if misused
@@ -191,7 +191,7 @@ MUST be compiled and tested in isolated environments before use.
 
 ---
 
-### 3. Powershell Scripts
+### 3. PowerShell Scripts
 
 **Location**: `/Scripts/PowerShell/`
 
@@ -223,7 +223,7 @@ MUST be compiled and tested in isolated environments before use.
 | [Windows Privilege Escalation Checklist](../Checklists/Windows-Privilege-Escalation.md) | Windows privilege investigation |
 
 **Security Considerations:**
-```
+```text
 ⚠️ Several credential collection, password-guessing, and remote-shell entries below are retired and inert. Do not infer that a remaining script is safe from its presence in this index; verify source, scope, and side effects before use. Prefer owner-provided identity reports and synthetic lab data.
 ```
 
@@ -303,7 +303,7 @@ MUST be compiled and tested in isolated environments before use.
 This is a partial index, not a supported product catalog.
 
 **Security Considerations:**
-```
+```text
 ⚠️ Several high-risk Python examples have been replaced with inert retirement notices, including collectors, password testing and process injection. This list is not exhaustive. Do not run a script based only on its filename, table entry or historical description. Review its current source, dependencies and effects first.
 
 Potential operational risks include unintended access, exposure of personal or secret data, service disruption and system changes. Legal and policy consequences depend on authorization, conduct, applicable rules and facts.
@@ -335,7 +335,7 @@ The repository contains no SQL scripts currently. The former static WordPress ad
 
 ### ⚠️ Before Running Any Script
 
-```
+```text
 MANDATORY CHECKLIST:
 
 ☐ Do I OWN the target system?
@@ -354,7 +354,7 @@ If you answered NO to ANY question: DO NOT RUN THE SCRIPT
 
 ### For Security Professionals
 
-```
+```text
 Authorized Testing Workflow:
 
 1. Authorization Phase:
@@ -388,7 +388,7 @@ Authorized Testing Workflow:
 
 ### For Students & Learners
 
-```
+```text
 Safe Learning Environments ONLY:
 
 ✅ AUTHORIZED Learning:
@@ -575,7 +575,7 @@ We welcome contributions from security professionals, but all scripts must meet 
 
 ## 📊 Repository Statistics
 
-```
+```text
 📁 Script Directories: 6 language categories
 💻 Languages: Bash, C, Go (historical mixed-language archive), PowerShell, Python, YAML
 🔧 Index: Selected examples; repository tree is authoritative for file presence
@@ -589,7 +589,7 @@ We welcome contributions from security professionals, but all scripts must meet 
 
 ### Always Remember
 
-```
+```text
 1. CONFIRM AUTHORITY AND SCOPE
    ✓ Confirm permission from the system or account owner
    ✓ Confirm the approval covers the exact systems, accounts, and methods

@@ -381,7 +381,7 @@ sudo journalctl -u nzyme-tap -f
 ```
 
 Clean startup:
-```
+```text
 [nzyme_tap] Bootstrap complete.
 [wireless::dot11::capture_helpers] Device [wlan1] is now down.
 [wireless::dot11::capture_helpers] Enabling monitor mode on interface [wlan1] ...
@@ -421,7 +421,7 @@ Before forwarding alerts, configure **WiFi → Monitoring** for authorized netwo
 
 ## ⚠️ Security Note On Third-Party Fixes
 
-```
+```text
 ═══════════════════════════════════════════════════════════════
                     ⚠️ CRITICAL WARNING ⚠️
 ═══════════════════════════════════════════════════════════════
@@ -456,10 +456,11 @@ are the right venue for bugs without a known fix.
 <a id="related-files"></a>
 ## 📎 See Also
 
-- [network_intrusion.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/network_intrusion.md) - Wireless intrusion / rogue AP IR procedure once nzyme raises an alert
-- [log_agg.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/log_agg.md) - Feeding nzyme alerts into a broader SIEM pipeline
-- [Homelab/](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Homelab) - Homelab infrastructure this WIDS deployment lives in
+- [network_intrusion.md](../network_intrusion.md) - Wireless intrusion / rogue AP IR procedure once nzyme raises an alert
+- [log_agg.md](../log_agg.md) - Feeding nzyme alerts into a broader SIEM pipeline
+- [Homelab/](../../Homelab/) - Homelab infrastructure this WIDS deployment lives in
 - [Unified Network Visibility: Wazuh, Snort 3, nzyme, NetAlertX, Kismet & Wireshark](./unified-network-visibility-architecture.md)
+- [Wazuh Deployment Guide](../SIEM/wazuh.md): installing the manager that can receive nzyme alerts
 
 ---
 

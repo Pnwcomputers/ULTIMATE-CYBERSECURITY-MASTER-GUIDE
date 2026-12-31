@@ -156,6 +156,7 @@ Contributions from detection engineers and SOC analysts are welcome.
 
 - **Historical endpoint detection case:** [Operation Aurora](../../CaseStudies/operation-aurora-2009-2010.md) connects client software exposure with endpoint visibility and post-patch investigation.
 - **Collection and detection links:** [Velociraptor evidence-triage workflow](../Digital-Forensics/velociraptor-artifact-triage.md) and [Sigma/osquery/Elastic rule validation](../SIEM/detection-content-validation.md) complement Sysmon, auditd and osquery. Agent telemetry alone is not evidence of full detection coverage.
+- [Threat Hunting](../threat-hunting.md): putting endpoint telemetry to work in a hunt
 
 ---
 

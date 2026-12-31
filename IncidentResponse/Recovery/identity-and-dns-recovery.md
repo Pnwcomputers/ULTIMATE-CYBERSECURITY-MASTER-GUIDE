@@ -100,6 +100,7 @@ For AD-integrated DNS, DNS recovery is part of forest recovery (step 9 above): t
 - [README.md](README.md) - Recovery section index
 - [../../Cloud/Identity/README.md](../../Cloud/Identity/README.md) - Cloud identity section index
 - [../../Tradecraft/active-directory.md](../../Tradecraft/active-directory.md) - Active Directory attack paths and defensive checks
+- [Active Directory Checklist](../../Checklists/ActiveDirectory.md): step-by-step checks for a directory assessment
 
 ---
 

@@ -32,20 +32,20 @@
     <path d="M940 210H1000" stroke="#b8cbe0" stroke-width="3" marker-end="url(#arrow)"/>
     <rect x="1015" y="135" width="185" height="150" rx="16" fill="#17352e" stroke="#34d399" stroke-width="2"/>
     <text x="1037" y="171" font-size="20" font-weight="700" fill="#6ee7b7">Verify</text>
-    <text x="1037" y="207" font-size="16" fill="#f8fafc">New use rejected</text>
-    <text x="1037" y="234" font-size="16" fill="#f8fafc">Logs show outcome</text>
-    <text x="1037" y="261" font-size="16" fill="#f8fafc">No persistence remains</text>
+    <text x="1037" y="201" font-size="16" fill="#f8fafc">New use rejected</text>
+    <text x="1037" y="225" font-size="16" fill="#f8fafc">Logs show outcome</text>
+    <text x="1037" y="261" font-size="16" fill="#f8fafc"><tspan x="1037" y="249">No persistence</tspan><tspan x="1037" y="269">remains</tspan></text>
 
     <rect x="40" y="334" width="1160" height="216" rx="18" fill="#13263a" stroke="#405b73" stroke-width="2"/>
     <text x="66" y="375" font-size="21" font-weight="700" fill="#f8fafc">Response order</text>
     <circle cx="91" cy="421" r="20" fill="#60a5fa"/><text x="91" y="428" text-anchor="middle" font-size="18" font-weight="700" fill="#07111f">1</text>
-    <text x="125" y="416" font-size="17" font-weight="700" fill="#dceaf7">Preserve and classify</text><text x="125" y="441" font-size="15" fill="#b8cbe0">Record identifiers, issue time, source and evidence before destructive changes.</text>
+    <text x="125" y="416" font-size="17" font-weight="700" fill="#dceaf7">Preserve and classify</text><text x="125" y="441" font-size="15" fill="#b8cbe0"><tspan x="125" y="438">Record identifiers, issue time, source and evidence</tspan><tspan x="125" y="457">before destructive changes.</tspan></text>
     <circle cx="91" cy="493" r="20" fill="#60a5fa"/><text x="91" y="500" text-anchor="middle" font-size="18" font-weight="700" fill="#07111f">2</text>
-    <text x="125" y="488" font-size="17" font-weight="700" fill="#dceaf7">Stop issuance and reuse</text><text x="125" y="513" font-size="15" fill="#b8cbe0">Rotate keys, revoke sessions, disable access, and apply resource controls where required.</text>
+    <text x="125" y="488" font-size="17" font-weight="700" fill="#dceaf7">Stop issuance and reuse</text><text x="125" y="513" font-size="15" fill="#b8cbe0"><tspan x="125" y="510">Rotate keys, revoke sessions, disable access,</tspan><tspan x="125" y="529">and apply resource controls where required.</tspan></text>
     <circle cx="650" cy="421" r="20" fill="#60a5fa"/><text x="650" y="428" text-anchor="middle" font-size="18" font-weight="700" fill="#07111f">3</text>
-    <text x="684" y="416" font-size="17" font-weight="700" fill="#dceaf7">Hunt for persistence</text><text x="684" y="441" font-size="15" fill="#b8cbe0">Check grants, new keys, role assumptions, federation changes and created accounts.</text>
+    <text x="684" y="416" font-size="17" font-weight="700" fill="#dceaf7">Hunt for persistence</text><text x="684" y="441" font-size="15" fill="#b8cbe0"><tspan x="684" y="438">Check grants, new keys, role assumptions,</tspan><tspan x="684" y="457">federation changes and created accounts.</tspan></text>
     <circle cx="650" cy="493" r="20" fill="#60a5fa"/><text x="650" y="500" text-anchor="middle" font-size="18" font-weight="700" fill="#07111f">4</text>
-    <text x="684" y="488" font-size="17" font-weight="700" fill="#dceaf7">Prove containment</text><text x="684" y="513" font-size="15" fill="#b8cbe0">Test each credential class and resource; retain timestamps and provider responses.</text>
+    <text x="684" y="488" font-size="17" font-weight="700" fill="#dceaf7">Prove containment</text><text x="684" y="513" font-size="15" fill="#b8cbe0"><tspan x="684" y="510">Test each credential class and resource;</tspan><tspan x="684" y="529">retain timestamps and provider responses.</tspan></text>
 
     <rect x="40" y="580" width="1160" height="43" rx="10" fill="#4b3218" stroke="#f59e0b"/>
     <text x="60" y="607" font-size="16" fill="#fde68a">Revocation delay and residual validity are provider-, service-, and token-specific; use the documented limits below.</text>

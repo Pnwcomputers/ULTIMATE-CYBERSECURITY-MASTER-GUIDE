@@ -366,7 +366,7 @@ Files whose author stays unknown are candidates for replacement with a link to a
 
 ### For Penetration Testers
 
-```
+```text
 During Assessments:
    └─> Use PDFs as quick reference during testing
    └─> Follow methodologies from penetration testing guides
@@ -388,7 +388,7 @@ Documentation:
 
 ### For Security Researchers
 
-```
+```text
 Research Activities:
    └─> Use vulnerability guides for research direction
    └─> Reference known attack patterns
@@ -410,7 +410,7 @@ Knowledge Building:
 
 ### For Students & Learners
 
-```
+```text
 Certification Preparation:
    └─> Study OSCP cheat sheet
    └─> Review penetration testing methodologies
@@ -432,7 +432,7 @@ Career Development:
 
 ### For Blue Team / Defenders
 
-```
+```text
 Threat Understanding:
    └─> Study attacker techniques and tools
    └─> Understand attack methodologies
@@ -456,7 +456,7 @@ Security Hardening:
 
 ### 🔴 Critical: Authorized Use Only
 
-```
+```text
 ⚠️ IMPORTANT: EDUCATIONAL AND AUTHORIZED USE ONLY ⚠️
 
 These PDF reference materials contain security testing techniques for:
@@ -501,7 +501,7 @@ circumstances. Do not infer a legal conclusion from a tool label or checklist.
 
 **Before active testing:**
 
-```
+```text
 ☐ Confirm authority for the systems, accounts, data, and methods in scope
 ☐ Record approved targets, exclusions, time windows, and stop conditions
 ☐ Use test data and lab environments where practical
@@ -512,7 +512,7 @@ circumstances. Do not infer a legal conclusion from a tool label or checklist.
 
 #### Active Directory Attacks
 
-```
+```text
 ⚠️ WARNING: AD Attack Techniques
 
 LEGAL CONSIDERATIONS:
@@ -536,7 +536,7 @@ PROHIBITED:
 
 #### Web Application Attacks
 
-```
+```text
 ⚠️ WARNING: Web Attack Techniques
 
 LEGAL CONSIDERATIONS:
@@ -560,7 +560,7 @@ PROHIBITED:
 
 #### Wireless Security Testing
 
-```
+```text
 ⚠️ WARNING: WiFi Hacking Techniques
 
 LEGAL CONSIDERATIONS:
@@ -584,7 +584,7 @@ PROHIBITED:
 
 #### Linux Privilege Escalation
 
-```
+```text
 ⚠️ WARNING: Privilege Escalation Techniques
 
 LEGAL CONSIDERATIONS:
@@ -613,7 +613,7 @@ PROHIBITED:
 #### For Students & Learners
 
 **Authorized Learning Environments:**
-```
+```text
 ✅ Personal home lab (systems you own)
 ✅ Virtual machines and isolated networks
 ✅ School/university lab with explicit permission
@@ -623,7 +623,7 @@ PROHIBITED:
 ```
 
 **Prohibited Activities:**
-```
+```text
 🚫 Testing on school/work production systems
 🚫 "Practice" on any unauthorized network
 🚫 Testing neighbors' or public WiFi
@@ -633,7 +633,7 @@ PROHIBITED:
 ```
 
 **Safe Learning Practices:**
-```
+```text
 1. Build your own home lab
 2. Use virtual machines exclusively
 3. Set up isolated test networks
@@ -664,7 +664,7 @@ PROHIBITED:
 
 #### Professional Responsibilities
 
-```
+```text
 ✅ DO:
    • Obtain written authorization before every test
    • Verify authorization is current and valid
@@ -720,7 +720,7 @@ PROHIBITED:
 
 ### Warranty Disclaimer
 
-```
+```text
 ⚠️ DISCLAIMER OF WARRANTIES ⚠️
 
 These PDF reference materials are provided "AS IS" without warranty
@@ -862,7 +862,7 @@ We welcome high-quality PDF contributions from security professionals.
 
 ## 📊 Repository Statistics
 
-```
+```text
 📁 Listed PDFs: 18 reference documents
 📖 Categories: AD Security, Pentesting, Linux, Network, Web, Wireless, SSH, Docker
 🔄 Inventory reviewed: November 2026; document contents are not individually certified as current

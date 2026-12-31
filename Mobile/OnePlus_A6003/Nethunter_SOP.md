@@ -244,7 +244,7 @@ Power draw matters on a phone - use a powered OTG/Y-cable for high-power adapter
 <a id="appendix-b---minimized-evidence-folder-layout-suggested"></a>
 ## 🧾 Appendix B - Minimized Evidence Folder Layout (Suggested)
 
-```
+```text
 ~/engagements/<client>-<YYYYMMDD>/
 ├── scope-reference.txt   # access-controlled; avoid listing unnecessary identifiers
 ├── approved-evidence/

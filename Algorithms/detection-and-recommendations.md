@@ -167,7 +167,7 @@ The [offline lab guide](./labs.md) provides runnable examples for some of these 
 | [Suricata Documentation](https://docs.suricata.io/en/latest/) | Multi-pattern matching & parser pipeline |
 | [Python re Documentation](https://docs.python.org/3/library/re.html) | Regex execution specifics; untrusted patterns need review |
 | [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) | Governance, measurement and model risk |
-| [Wazuh](../IncidentResponse/SIEM/README.md) | Correlated event monitoring |
+| [Wazuh](../IncidentResponse/SIEM/wazuh.md) | Correlated event monitoring |
 | [AI Evaluation Guide](../AI/ai-evaluation-and-regression-testing.md) | Robust validation and regression tests |
 
 ---

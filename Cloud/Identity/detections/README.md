@@ -231,6 +231,7 @@ Evidence: [`evidence/ci-run-46223278498.json`](./evidence/ci-run-46223278498.jso
 - [Wazuh + Suricata canary lab](../../../IncidentResponse/DetectionEngineering/labs/wazuh-suricata/README.md): the engine-verified lab this layout follows
 - **Related reading:** [Cloud identity incident response](../identity-incident-response.md)
 - **Section index:** [Cloud Identity Security](../README.md)
+- [Splunk SIEM Deployment Guide](../../../IncidentResponse/SIEM/splunk.md): setting up a server to try the Splunk queries
 
 ---
 

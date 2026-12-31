@@ -316,7 +316,7 @@ Startup typically takes 1-2 minutes.
 
 Open your browser:
 
-```
+```text
 http://<SERVER-IP>:9000
 ```
 

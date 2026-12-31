@@ -151,9 +151,9 @@ If you've already worked through this repo's other guides, Security Onion's comp
 | You already know this from... | It shows up in Security Onion as... |
 |---|---|
 | [Suricata & Zeek](./suricata+zeek.md) | The NIDS/NSM engine layer — same engines, centrally managed rules and config |
-| [SIEM: ELK Stack](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/SIEM/elk_stack.md) | The Elasticsearch/Logstash/Kibana backend, pre-wired to ingest Suricata/Zeek output automatically |
+| [SIEM: ELK Stack](../SIEM/elk_stack.md) | The Elasticsearch/Logstash/Kibana backend, pre-wired to ingest Suricata/Zeek output automatically |
 | [Honeypots](../HoneyPot/readme.md) | The IDH (Intrusion Detection Honeypot) node type — a purpose-built, low-resource honeypot role in the grid |
-| [Endpoint Visibility: Sysmon](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/Endpoint-Visibility/Windows/sysmon.md) | Sysmon event logs can be collected through a configured Elastic Agent; Sysmon itself is not the transport agent |
+| [Endpoint Visibility: Sysmon](../Endpoint-Visibility/Windows/sysmon.md) | Sysmon event logs can be collected through a configured Elastic Agent; Sysmon itself is not the transport agent |
 
 This is the practical value proposition: if you understand Suricata, Zeek, and ELK from this repo's other guides already, you're not learning new detection concepts here — you're learning how Security Onion wires the pieces together and manages them centrally.
 
@@ -170,7 +170,7 @@ This is the practical value proposition: if you understand Suricata, Zeek, and E
 
 ## ⚠️ Security Notes
 
-```
+```text
 ═══════════════════════════════════════════════════════════════
                     ⚠️ CRITICAL WARNING ⚠️
 ═══════════════════════════════════════════════════════════════
@@ -220,8 +220,8 @@ This is the practical value proposition: if you understand Suricata, Zeek, and E
 - [IDS&IPS/suricata+zeek.md](./suricata%2Bzeek.md) - The standalone version of this platform's core detection engines
 - [Honeypots/tpot.md](../HoneyPot/tpot.md) - The honeypot-domain equivalent of this "everything pre-integrated" approach
 - [Honeypots/README.md](../HoneyPot/readme.md) - Including the IDH honeypot role this platform can run natively
-- [IncidentResponse/SIEM/elk_stack.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/SIEM/elk_stack.md) - The standalone version of the backend this platform bundles
-- [IncidentResponse/SIEM/wazuh.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/SIEM/wazuh.md) - Available as a host-visibility integration alongside this platform
+- [IncidentResponse/SIEM/elk_stack.md](../SIEM/elk_stack.md) - The standalone version of the backend this platform bundles
+- [IncidentResponse/SIEM/wazuh.md](../SIEM/wazuh.md) - Available as a host-visibility integration alongside this platform
 
 ---
 

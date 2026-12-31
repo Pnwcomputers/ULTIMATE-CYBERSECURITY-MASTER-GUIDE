@@ -4,7 +4,7 @@
 
 ## 🎯 Purpose
 
-Provide a repeatable procedure for surveying radio activity, investigating interference, analyzing owned wireless devices, and documenting RF security findings with HackRF. Follow the same engagement-oriented format as the [Wireless & Network Security Audit Playbook](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/PlayBooks/NetworkAuditPlayBook.md): preparation, testing, evidence, analysis, and reporting.
+Provide a repeatable procedure for surveying radio activity, investigating interference, analyzing owned wireless devices, and documenting RF security findings with HackRF. Follow the same engagement-oriented format as the [Wireless & Network Security Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md): preparation, testing, evidence, analysis, and reporting.
 
 ## ⚙️ Function
 
@@ -200,11 +200,11 @@ Sources: [HackRF tools](https://hackrf.readthedocs.io/en/latest/hackrf_tools.htm
 
 ### Repository Setup References
 
-Use [LinuxCheatSheet.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Documentation/LinuxCheatSheet.md) for the broader Debian/Ubuntu and WSL USB workflow, or [ArchLinux_CheatSheet.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Documentation/ArchLinux_CheatSheet.md) for Arch-family packaging. These are environment references; verify capture stability on the actual host before field use.
+Use [LinuxCheatSheet.md](../Documentation/LinuxCheatSheet.md) for the broader Debian/Ubuntu and WSL USB workflow, or [ArchLinux_CheatSheet.md](../Documentation/ArchLinux_CheatSheet.md) for Arch-family packaging. These are environment references; verify capture stability on the actual host before field use.
 
-The repository's [tool installer](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Scripts/pnwc_install_tools.sh) includes HackRF in its APT and Pacman wireless/hardware functions. It does **not** establish the complete rtl_433/SoapyHackRF stack used in Section 6.1, and its DNF branches do not list the same RF packages. Verify dependencies individually rather than assuming installer completion means this playbook is ready.
+The repository's [tool installer](../Scripts/pnwc_install_tools.sh) includes HackRF in its APT and Pacman wireless/hardware functions. It does **not** establish the complete rtl_433/SoapyHackRF stack used in Section 6.1, and its DNF branches do not list the same RF packages. Verify dependencies individually rather than assuming installer completion means this playbook is ready.
 
-For a portable Linux host, [uConsole CM4 setup](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/uConsole/CM4-SETUP.md) and [uConsole CM5 setup](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/uConsole/CM5-SETUP.md) discuss SDR-oriented OS options. Confirm current image compatibility, USB power, storage throughput, and the selected sample rate; these pages are not evidence that a particular HackRF capture configuration has been tested.
+For a portable Linux host, [uConsole CM4 setup](../uConsole/CM4-SETUP.md) and [uConsole CM5 setup](../uConsole/CM5-SETUP.md) discuss SDR-oriented OS options. Confirm current image compatibility, USB power, storage throughput, and the selected sample rate; these pages are not evidence that a particular HackRF capture configuration has been tested.
 
 ### 3.3 Create An Engagement Workspace
 
@@ -394,7 +394,7 @@ Do not load signed bytes as unsigned RTL-SDR IQ. Do not assume a `.wav`, `.c16`,
 
 If a tool accepts only complex float32, explicitly convert signed int8 to normalized floating point, preserving I/Q order and documenting the scale. In GNU Radio, an interleaved signed-byte source must be converted to complex samples before complex-domain filtering or FFT processing.
 
-**Repository companion:** [SDR fundamentals, Chapter 11](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SDR/sdr.md#chapter-11-digital-signal-processing-in-python) includes separate NumPy loaders for HackRF signed-byte IQ, RTL-SDR unsigned-byte IQ, and GNU Radio complex64. Keep those formats distinct when moving between tools. [Sub-GHz guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SDR/subghz.md) supplies capture and post-processing workflows; apply the sample-rate and gain corrections documented in Section 14 below.
+**Repository companion:** [SDR fundamentals, Chapter 11](./sdr.md#chapter-11-digital-signal-processing-in-python) includes separate NumPy loaders for HackRF signed-byte IQ, RTL-SDR unsigned-byte IQ, and GNU Radio complex64. Keep those formats distinct when moving between tools. [Sub-GHz guide](./subghz.md) supplies capture and post-processing workflows; apply the sample-rate and gain corrections documented in Section 14 below.
 
 ### 5.4 Analysis Checklist
 
@@ -462,7 +462,7 @@ Stop with Ctrl+C after the planned observation period. At 8 MS/s, decoder CPU lo
 
 **Findings to evaluate:** Stable identifying fields, sensitive plaintext telemetry, unexpected transmission intervals, or undocumented devices. An unencrypted outdoor temperature value is not automatically a high-severity issue.
 
-**Repository companion:** [Sub-GHz guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SDR/subghz.md) Sections 9–11 contain a device/protocol lookup matrix, protocol profiles, and a capture log. Use frequency/model entries to generate candidates, then verify the exact model, regional variant, and decoded behavior. Frequency alone is not protocol identification.
+**Repository companion:** [Sub-GHz guide](./subghz.md) Sections 9–11 contain a device/protocol lookup matrix, protocol profiles, and a capture log. Use frequency/model entries to generate candidates, then verify the exact model, regional variant, and decoded behavior. Frequency alone is not protocol identification.
 
 ### 6.2 Owned Remotes, Buttons & Simple Controllers
 
@@ -477,7 +477,7 @@ Stop with Ctrl+C after the planned observation period. At 8 MS/s, decoder CPU lo
 
 **Interpretation:** Identical captures may be normal retransmissions. Changing payloads may be counters, whitening, or state; they do not prove cryptographic security. Do not test live door, gate, alarm, vehicle, or safety controls through replay.
 
-**Cross-tool workflow:** Follow [Flipper Zero guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Documentation/flipper_zero_guide.md) or [Bruce firmware guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Documentation/bruce_firmware.md) for device-specific collection, then preserve their original records alongside HackRF IQ. A Flipper `.sub` file contains decoded fields or pulse timings; it is not interchangeable with signed complex HackRF samples. See the [official Sub-GHz file format](https://developer.flipper.net/flipperzero/doxygen/subghz_file_format.html). Re-record with HackRF when phase/amplitude information is needed. Bruce hardware features depend on the attached radio module and build.
+**Cross-tool workflow:** Follow [Flipper Zero guide](../Documentation/flipper_zero_guide.md) or [Bruce firmware guide](../Documentation/bruce_firmware.md) for device-specific collection, then preserve their original records alongside HackRF IQ. A Flipper `.sub` file contains decoded fields or pulse timings; it is not interchangeable with signed complex HackRF samples. See the [official Sub-GHz file format](https://developer.flipper.net/flipperzero/doxygen/subghz_file_format.html). Re-record with HackRF when phase/amplitude information is needed. Bruce hardware features depend on the attached radio module and build.
 
 ### 6.3 Wi-Fi Spectrum & Coexistence Audit
 
@@ -493,7 +493,7 @@ Stop with Ctrl+C after the planned observation period. At 8 MS/s, decoder CPU lo
 
 **Limits:** HackRF does not become `wlan0mon` and cannot be passed to Aircrack-ng as a normal Wi-Fi interface. Specialized SDR decoders exist, but full Wi-Fi assessment is not a native HackRF function. A 20 MS/s nominal capture is not a general solution for 40/80/160 MHz channels. Spectrum shape does not establish an SSID, WPA mode, or rogue AP identity.
 
-**Repository companions:** Use the [network audit playbook](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/PlayBooks/NetworkAuditPlayBook.md), [microcontroller wireless workflow](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Documentation/microcontroller_wifi_testing.md), and [Wireshark guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Documentation/wireshark.md) for network-side evidence. The [Nzyme WIDS guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/IDS%26IPS/nzyme_wids.md) supplies a separate Wi-Fi monitoring workflow: correlate its tap events with HackRF timestamps, but do not configure HackRF as a monitor-mode Wi-Fi tap. [Marauder guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Documentation/WiFiMarauder_Guide.md) describes companion hardware; validate band and firmware support for the exact board.
+**Repository companions:** Use the [network audit playbook](../PlayBooks/NetworkAuditPlayBook.md), [microcontroller wireless workflow](../Documentation/microcontroller_wifi_testing.md), and [Wireshark guide](../Documentation/wireshark.md) for network-side evidence. The [Nzyme WIDS guide](../IncidentResponse/IDS%26IPS/nzyme_wids.md) supplies a separate Wi-Fi monitoring workflow: correlate its tap events with HackRF timestamps, but do not configure HackRF as a monitor-mode Wi-Fi tap. [Marauder guide](../Documentation/WiFiMarauder_Guide.md) describes companion hardware; validate band and firmware support for the exact board.
 
 ### 6.4 Bluetooth & BLE
 
@@ -567,7 +567,7 @@ Do not infer that all wireless keyboards, headsets, or microphones use the same 
 
 HackRF is useful as a research observation tool here, not a universal badge reader or cloning device.
 
-**Repository companion:** [RFID/NFC bench guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SDR/rfid.md) covers dedicated reader choices, coupling checks, protocol profiles, and credential logging. Use it when the task is a card/reader audit rather than RF spectrum observation. Its reader-specific commands are not HackRF commands.
+**Repository companion:** [RFID/NFC bench guide](./rfid.md) covers dedicated reader choices, coupling checks, protocol profiles, and credential logging. Use it when the task is a card/reader audit rather than RF spectrum observation. Its reader-specific commands are not HackRF commands.
 
 ### 6.10 GNSS Receiver Interference Investigation
 
@@ -581,7 +581,7 @@ HackRF is useful as a research observation tool here, not a universal badge read
 
 GNSS signals can be below the apparent noise floor of a simple spectrum display. A clean-looking sweep does not prove reception should work; an anomaly does not establish spoofing. This field procedure includes no GNSS transmission or navigation-signal simulation.
 
-**Repository companion:** [Space Security Part IV](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SpaceSecurity/PartIV.md) provides GNSS threat and mitigation context. Keep navigation-signal simulations separate from this receive-only field workflow. See Section 14 for the incorrect duplex labels in other Space Security pages.
+**Repository companion:** [Space Security Part IV](../SpaceSecurity/PartIV.md) provides GNSS threat and mitigation context. Keep navigation-signal simulations separate from this receive-only field workflow. See Section 14 for the incorrect duplex labels in other Space Security pages.
 
 ### 6.11 Cellular, DECT & Other Managed Radio Systems
 
@@ -616,12 +616,12 @@ These are receive-analysis workflows, not authorization to transmit navigation, 
 4. Use a compatible protocol-specific receiver when hopping or packet framing prevents useful SDR decoding.
 5. Correlate decoded test inputs with the owned receiver's logs; report unverified classifications separately.
 
-The [Sub-GHz/2.4 GHz guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SDR/subghz.md) compares CC1101 and nRF24L01+ roles. Neither should be treated as a universal radio for the other's bands. A radio chipset match does not prove that a device is vulnerable to a named peripheral attack.
+The [Sub-GHz/2.4 GHz guide](./subghz.md) compares CC1101 and nRF24L01+ roles. Neither should be treated as a universal radio for the other's bands. A radio chipset match does not prove that a device is vulnerable to a named peripheral attack.
 
 <a id="section-7-interference-leakage--monitoring"></a>
 ## 🚨 Section 7: Interference, Leakage & Monitoring
 
-**Background references:** [SDR fundamentals, Chapters 4 and 17](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SDR/sdr.md) discusses RF front ends and monitoring. [advanced SDR guide, Chapters 12–13](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SDR/sdr_hacking.md) discusses unintentional emissions and EM side channels. Treat its research examples as starting points requiring validation, not evidence that an arbitrary display or cryptographic key can be recovered with HackRF.
+**Background references:** [SDR fundamentals, Chapters 4 and 17](./sdr.md) discusses RF front ends and monitoring. [advanced SDR guide, Chapters 12–13](./sdr_hacking.md) discusses unintentional emissions and EM side channels. Treat its research examples as starting points requiring validation, not evidence that an arbitrary display or cryptographic key can be recovered with HackRF.
 
 ### 7.1 Interference Investigation
 
@@ -701,7 +701,7 @@ Suggested monitoring output: **new activity**, **persistent increase**, **expect
 - Record repeatable correlations without claiming content reconstruction or key recovery.
 - Escalate only with adequate bandwidth, triggering, alignment, and measurement equipment.
 
-[Advanced SDR Chapters 12–13](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SDR/sdr_hacking.md) provides TEMPEST/EM context. [Hardware Hacking Chapter 5](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/Chapter5.md) discusses trace acquisition, filtering, and alignment. Its power-trace setup and sampling assumptions are not automatically transferable to free-running HackRF IQ. A visible workload-dependent peak is evidence of correlation, not proof of exploitable data leakage.
+[Advanced SDR Chapters 12–13](./sdr_hacking.md) provides TEMPEST/EM context. [Hardware Hacking Chapter 5](../HardwareHacking/Chapter5.md) discusses trace acquisition, filtering, and alignment. Its power-trace setup and sampling assumptions are not automatically transferable to free-running HackRF IQ. A visible workload-dependent peak is evidence of correlation, not proof of exploitable data leakage.
 
 <a id="section-8-controlled-bench-security-tests"></a>
 ## 🧪 Section 8: Controlled Bench Security Tests
@@ -839,7 +839,7 @@ Files / hashes / screenshot references:
 Next validation step:
 ```
 
-**Align with existing repository logs:** Reuse the device-model, FCC ID, modulation, pulse-width, and protocol-field records from the [Sub-GHz capture matrix](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SDR/subghz.md). Add the IQ datatype, input protection, gain-stage values, timing uncertainty, dropped-sample notes, and hashes required here. Link both logs with the same evidence ID instead of duplicating conflicting metadata.
+**Align with existing repository logs:** Reuse the device-model, FCC ID, modulation, pulse-width, and protocol-field records from the [Sub-GHz capture matrix](./subghz.md). Add the IQ datatype, input protection, gain-stage values, timing uncertainty, dropped-sample notes, and hashes required here. Link both logs with the same evidence ID instead of duplicating conflicting metadata.
 
 ### 10.2 Evidence Requirements By Activity
 
@@ -1005,7 +1005,7 @@ Retest result:
 
 ### Primary References
 
-- [Original PNWC Network Audit Playbook](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/PlayBooks/NetworkAuditPlayBook.md) — structural reference.
+- [Original PNWC Network Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md) — structural reference.
 - [HackRF One documentation](https://hackrf.readthedocs.io/en/latest/hackrf_one.html) — hardware limits and input protection.
 - [HackRF tools](https://hackrf.readthedocs.io/en/latest/hackrf_tools.html) — sweep syntax and CSV fields.
 - [Sampling rate and baseband filters](https://hackrf.readthedocs.io/en/latest/sampling_rate.html) — low-rate limitations and decimation.
@@ -1059,32 +1059,32 @@ Links below follow `main` for convenient navigation. The reviewed snapshot above
 
 | Repository document | How it supports this playbook |
 |---|---|
-| [SDR/README.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SDR/README.md) | Section index and tool routing; start here for the existing RF library. |
-| [SDR/sdr.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SDR/sdr.md) | Foundations: hardware, antennas, GNU Radio, IQ loaders, protocols, and monitoring. |
-| [SDR/subghz.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SDR/subghz.md) | Practical capture workflows, protocol matrix, and laboratory logging. |
-| [SDR/sdr_hacking.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SDR/sdr_hacking.md) | Advanced signal reversal, receiver testing, LoRa, TEMPEST, and EM research context. |
-| [SDR/rfid.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SDR/rfid.md) | Dedicated LF/HF RFID/NFC workflow; companion tools rather than direct HackRF capability. |
-| [Documentation/flipper_zero_guide.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Documentation/flipper_zero_guide.md) | Flipper module operation and field-to-bench integration. |
-| [Documentation/bruce_firmware.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Documentation/bruce_firmware.md) | Module-specific portable operations and independent SDR observation. |
-| [Documentation/microcontroller_wifi_testing.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Documentation/microcontroller_wifi_testing.md) | Coordinated Flipper/CC1101, Wi-Fi, and network-side evidence workflow. |
-| [Documentation/WiFiMarauder_Guide.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Documentation/WiFiMarauder_Guide.md) | Wi-Fi/Bluetooth companion hardware; exact capabilities depend on board/build. |
-| [Documentation/wireshark.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Documentation/wireshark.md) | Packet-level analysis and BLE capture-tool references. |
-| [IncidentResponse/IDS&IPS/nzyme_wids.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/IDS%26IPS/nzyme_wids.md) | Wi-Fi monitoring and alert correlation; separate monitor-mode radio required. |
-| [Documentation/LinuxCheatSheet.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Documentation/LinuxCheatSheet.md) | Debian/Ubuntu tooling and WSL USB setup context. |
-| [Documentation/ArchLinux_CheatSheet.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Documentation/ArchLinux_CheatSheet.md) | Arch-family tooling and RF package references. |
-| [Scripts/pnwc_install_tools.sh](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Scripts/pnwc_install_tools.sh) | Existing wireless/hardware install functions; dependency gaps noted below. |
-| [uConsole/README.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/uConsole/README.md) | Portable-host and OS overview. |
-| [uConsole/CM4-SETUP.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/uConsole/CM4-SETUP.md) | CM4 host setup and SDR-oriented image reference. |
-| [uConsole/CM5-SETUP.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/uConsole/CM5-SETUP.md) | CM5 host setup and SDR-oriented image reference. |
-| [SpaceSecurity/README.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SpaceSecurity/README.md) | Space-security index and RF tool overview; duplex correction below. |
-| [SpaceSecurity/PartI.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SpaceSecurity/PartI.md) | Foundational RF/space-security context; duplex correction below. |
-| [SpaceSecurity/PartII.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SpaceSecurity/PartII.md) | Ground-link and IQ capture context; low-rate example requires review. |
-| [SpaceSecurity/PartIV.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SpaceSecurity/PartIV.md) | GNSS threat/mitigation and terminal-security context. |
-| [SpaceSecurity/Appendices.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SpaceSecurity/Appendices.md) | Supplementary spectrum/tool reference. |
-| [HardwareHacking/README.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/README.md) | Hardware research and test-equipment routing. |
-| [HardwareHacking/Chapter5.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/Chapter5.md) | Trace acquisition, filtering, alignment, and analysis context. |
-| [PlayBooks/NetworkAuditPlayBook.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/PlayBooks/NetworkAuditPlayBook.md) | Engagement structure and complementary network assessment. |
-| [SPECIALIZED_TOPICS_GUIDE.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/SPECIALIZED_TOPICS_GUIDE.md) | Broader RF material; read with the specific corrections below. |
+| [SDR/README.md](./README.md) | Section index and tool routing; start here for the existing RF library. |
+| [SDR/sdr.md](./sdr.md) | Foundations: hardware, antennas, GNU Radio, IQ loaders, protocols, and monitoring. |
+| [SDR/subghz.md](./subghz.md) | Practical capture workflows, protocol matrix, and laboratory logging. |
+| [SDR/sdr_hacking.md](./sdr_hacking.md) | Advanced signal reversal, receiver testing, LoRa, TEMPEST, and EM research context. |
+| [SDR/rfid.md](./rfid.md) | Dedicated LF/HF RFID/NFC workflow; companion tools rather than direct HackRF capability. |
+| [Documentation/flipper_zero_guide.md](../Documentation/flipper_zero_guide.md) | Flipper module operation and field-to-bench integration. |
+| [Documentation/bruce_firmware.md](../Documentation/bruce_firmware.md) | Module-specific portable operations and independent SDR observation. |
+| [Documentation/microcontroller_wifi_testing.md](../Documentation/microcontroller_wifi_testing.md) | Coordinated Flipper/CC1101, Wi-Fi, and network-side evidence workflow. |
+| [Documentation/WiFiMarauder_Guide.md](../Documentation/WiFiMarauder_Guide.md) | Wi-Fi/Bluetooth companion hardware; exact capabilities depend on board/build. |
+| [Documentation/wireshark.md](../Documentation/wireshark.md) | Packet-level analysis and BLE capture-tool references. |
+| [IncidentResponse/IDS&IPS/nzyme_wids.md](../IncidentResponse/IDS%26IPS/nzyme_wids.md) | Wi-Fi monitoring and alert correlation; separate monitor-mode radio required. |
+| [Documentation/LinuxCheatSheet.md](../Documentation/LinuxCheatSheet.md) | Debian/Ubuntu tooling and WSL USB setup context. |
+| [Documentation/ArchLinux_CheatSheet.md](../Documentation/ArchLinux_CheatSheet.md) | Arch-family tooling and RF package references. |
+| [Scripts/pnwc_install_tools.sh](../Scripts/pnwc_install_tools.sh) | Existing wireless/hardware install functions; dependency gaps noted below. |
+| [uConsole/README.md](../uConsole/README.md) | Portable-host and OS overview. |
+| [uConsole/CM4-SETUP.md](../uConsole/CM4-SETUP.md) | CM4 host setup and SDR-oriented image reference. |
+| [uConsole/CM5-SETUP.md](../uConsole/CM5-SETUP.md) | CM5 host setup and SDR-oriented image reference. |
+| [SpaceSecurity/README.md](../SpaceSecurity/README.md) | Space-security index and RF tool overview; duplex correction below. |
+| [SpaceSecurity/PartI.md](../SpaceSecurity/PartI.md) | Foundational RF/space-security context; duplex correction below. |
+| [SpaceSecurity/PartII.md](../SpaceSecurity/PartII.md) | Ground-link and IQ capture context; low-rate example requires review. |
+| [SpaceSecurity/PartIV.md](../SpaceSecurity/PartIV.md) | GNSS threat/mitigation and terminal-security context. |
+| [SpaceSecurity/Appendices.md](../SpaceSecurity/Appendices.md) | Supplementary spectrum/tool reference. |
+| [HardwareHacking/README.md](../HardwareHacking/README.md) | Hardware research and test-equipment routing. |
+| [HardwareHacking/Chapter5.md](../HardwareHacking/Chapter5.md) | Trace acquisition, filtering, alignment, and analysis context. |
+| [PlayBooks/NetworkAuditPlayBook.md](../PlayBooks/NetworkAuditPlayBook.md) | Engagement structure and complementary network assessment. |
+| [SPECIALIZED_TOPICS_GUIDE.md](../SPECIALIZED_TOPICS_GUIDE.md) | Broader RF material; read with the specific corrections below. |
 
 ### 14.3 Corrections & Compatibility Notes
 

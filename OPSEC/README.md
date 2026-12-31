@@ -147,7 +147,7 @@ For journalists, newsroom security and confidential sources, use the dedicated [
 **Comparison scope:** The Whonix column below describes this repository's **Kicksecure host on an encrypted external USB drive with VirtualBox**. The Tails column describes **Tails booted directly from USB**. Whonix also supports other deployments; these are not universal claims about every Whonix platform.
 
 <a id="whonix--kicksecure-a-host-and-two-vms"></a>
-### Whonix + Kicksecure: A Host & Two VMS
+### Whonix + Kicksecure: A Host & Two VMs
 
 - **Kicksecure** is the physical computer's host operating system in this setup. It runs VirtualBox and manages physical networking and storage.
 - **Whonix-Gateway** runs Tor and provides the Workstation's network path.

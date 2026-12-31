@@ -359,7 +359,7 @@ This directory contains **operational security playbooks and procedures** for cy
 
 ### For Security Operations Centers (SOC)
 
-```
+```text
 Daily Operations:
    └─> Use blue team playbooks for incident handling
    └─> Follow incident response procedures systematically
@@ -385,7 +385,7 @@ Continuous Improvement:
 
 ### For Purple Team Operations
 
-```
+```text
 Planning Phase:
    └─> Select appropriate purple team playbook
    └─> Define objectives and success criteria
@@ -417,7 +417,7 @@ Improvement Phase:
 
 ### For Network Security Audits
 
-```
+```text
 Pre-Assessment:
    └─> Review network audit playbook
    └─> Obtain written authorization
@@ -440,9 +440,9 @@ Post-Assessment:
    └─> Archive assessment documentation
 ```
 
-### For Devsecops Teams
+### For DevSecOps Teams
 
-```
+```text
 Repository Security:
    └─> Implement GitHub security playbook procedures
    └─> Configure security controls per playbook
@@ -468,7 +468,7 @@ Incident Response:
 ### Playbook Customization
 
 **Adapting Playbooks to Your Environment:**
-```
+```text
 1. Environment Assessment:
    └─> Evaluate your specific security context
    └─> Identify relevant playbook sections
@@ -499,7 +499,7 @@ Incident Response:
 
 ### 🔴 Critical: Authorized Operations Only
 
-```
+```text
 ⚠️ IMPORTANT: AUTHORIZED USE ONLY ⚠️
 
 These security playbooks contain operational procedures for:
@@ -535,7 +535,7 @@ These security playbooks contain operational procedures for:
 
 #### Organizational Policy Compliance
 
-```
+```text
 ✅ REQUIRED:
    • Follow organizational security policies
    • Comply with IT acceptable use policies
@@ -562,7 +562,7 @@ These security playbooks contain operational procedures for:
 
 #### Blue Team & Incident Response
 
-```
+```text
 ⚠️ WARNING: Incident Response Operations
 
 AUTHORIZATION REQUIREMENTS:
@@ -589,7 +589,7 @@ CRITICAL REMINDERS:
 
 #### Purple Team Operations
 
-```
+```text
 ⚠️ WARNING: Purple Team Testing
 
 AUTHORIZATION REQUIREMENTS:
@@ -616,7 +616,7 @@ PROHIBITED:
 
 #### Network Security Audits
 
-```
+```text
 ⚠️ WARNING: Network Security Testing
 
 LEGAL REQUIREMENTS:
@@ -655,7 +655,7 @@ and facts. Do not infer a charge or sentence from this summary.
 
 #### Professional Responsibilities
 
-```
+```text
 ✅ DO:
    • Verify authorization before executing playbooks
    • Follow playbook procedures systematically
@@ -709,7 +709,7 @@ and facts. Do not infer a charge or sentence from this summary.
 
 #### Risk Mitigation Strategies
 
-```
+```text
 ✅ Mitigation Measures:
 
 Planning & Authorization:
@@ -738,7 +738,7 @@ Operational Practices:
 
 ### Warranty Disclaimer
 
-```
+```text
 ⚠️ DISCLAIMER OF WARRANTIES ⚠️
 
 These security playbooks are provided "AS IS" without warranty of any kind,
@@ -958,6 +958,7 @@ This folder includes playbooks, workflows, and templates. Use the table of conte
 - **Historical tabletop collection:** [History of Cybersecurity & Landmark Investigations](../CaseStudies/history-of-cybersecurity.md) provides synthetic incident-response scenarios, including [Solar Sunrise](../CaseStudies/solar-sunrise-1998.md).
 - **Training-to-field progression:** [Safe CTF and cybersecurity learning pathways](security-training-lab-pathways.md) maps exercises into scoped PNWC assessment and reporting workflows.
 - **Field system:** [PNWC Cyberdeck Public Reference](../Cyberdeck/README.md) covers architecture, an authorization-first assessment process and evidence-handling examples. The new [Portable Wireless Device Workflow](../Cyberdeck/docs/PORTABLE_WIRELESS_FIELD_DEVICES.md) covers Flipper, Pineapple, Bruce and Marauder as supervised field tools. The private portal is not part of this public companion.
+- [Threat Hunting](../IncidentResponse/threat-hunting.md): looking for activity that no alert has raised
 
 ---
 

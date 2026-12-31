@@ -110,14 +110,14 @@ Wrong VF = proportionally wrong distance. If you don't know it, measure it
 The transform is synthesized from the frequency sweep, so the sweep sets the
 limits. For a sweep of bandwidth **B** with uniform step **Δf**:
 
-```
+```text
 Nominal distance-resolution scale: Δd ≈ VF × c / (2B)
 Maximum unambiguous distance:      d ≈ VF × c / (2Δf)
 ```
 
 Example for RG-213 (VF 0.66) swept from 3 to 303 MHz in 3 MHz steps:
 
-```
+```text
 B  = 300 MHz  →  Δd = 0.66 × 3e8 / 6e8  = 0.33 m   separation
 Δf = 3 MHz    →  d  = 0.66 × 3e8 / 6e6  = 33 m     before wrap-around
 ```
@@ -137,7 +137,7 @@ the unambiguous range. [Keysight transform resolution and range](https://helpfil
 
 ### If Your Display Gives Time Rather Than Distance
 
-```
+```text
 one-way distance = VF × c × (round-trip time) / 2      c ≈ 299,792,458 m/s
 ```
 
@@ -194,7 +194,7 @@ If you know either the length or the VF, you can find the other.
    near end.
 5. Apply:
 
-```
+```text
 L (m) = (75 × VF) / f₁(MHz)
 
 or, solving for VF:
@@ -204,12 +204,12 @@ VF = (L(m) × f₁(MHz)) / 75
 
 **Example:** an unknown coax shows its first dip at 24.6 MHz, and you measure it
 physically at 2.00 m.
-```
+```text
 VF = (2.00 × 24.6) / 75 = 0.656  →  solid-PE dielectric, likely RG-58 or RG-213
 ```
 
 **Example:** a known LMR-400 (VF 0.85) shows its first dip at 8.9 MHz.
-```
+```text
 L = (75 × 0.85) / 8.9 = 7.16 m
 ```
 
@@ -262,7 +262,7 @@ This is S21 territory — you need both ports.
 
 ### Setup
 
-```
+```text
 1. Set the span to cover passband + stopbands
 2. Full 5-step calibration (OPEN, SHORT, LOAD, ISOLN, THRU)
 3. DISPLAY → TRACE 0 → CH1 → LOGMAG      (insertion loss / rejection)
@@ -457,7 +457,7 @@ For every antenna system you install or service, capture and archive:
 - A note of the exact calibration slot/span used and the cable/adapter set
 
 Name them consistently:
-```
+```text
 2026-09-18_sitename_2m-base_system-shackend.s1p
 2026-09-18_sitename_2m-base_feedline-tdr.png
 ```

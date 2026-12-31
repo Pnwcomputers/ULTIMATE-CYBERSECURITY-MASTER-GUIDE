@@ -82,13 +82,13 @@ about 73 Ω. A folded dipole is about 300 Ω.
 
 For a simple resonant element, frequency and length are inversely proportional:
 
-```
+```text
 f_new / f_old = L_old / L_new
 ```
 
 Rearranged for practical use:
 
-```
+```text
 Small-change approximation: percent length change ≈ −percent frequency change
 Exact inverse-scaling estimate: L_new = L_old × f_measured / f_target
 ```
@@ -156,7 +156,7 @@ Computed from the **practical** constants above (71.3 / 142.65). Start long.
 
 1. **Sweep. Record resonance.**
 2. **Compute the required percentage change.**
-   ```
+   ```text
    L_new = L_current × (f_measured / f_target)
    Length to remove = L_current − L_new   (only if positive)
    Recheck after a smaller, reversible adjustment.
@@ -179,14 +179,14 @@ Computed from the **practical** constants above (71.3 / 142.65). Start long.
 The total length determines resonance, but you must **keep both legs equal** or
 the feedpoint impedance and pattern become asymmetric.
 
-```
+```text
 Estimated new total length = current total × (f_measured / f_target)
 Estimated total reduction  = current total − estimated new total
 Reduction per dipole leg  = estimated total reduction / 2
 ```
 
 Example: 20 m dipole, 10.20 m total, resonant at 13.85 MHz, target 14.20 MHz.
-```
+```text
 Frequency shift = (14.20 − 13.85)/13.85 ≈ +2.53%
 Estimated new total = 10.20 × (13.85/14.20) ≈ 9.949 m
 Estimated reduction ≈ 25.1 cm, about 2.46% of length
@@ -247,7 +247,7 @@ This trips people up constantly, so work it through once.
 Suppose the NanoVNA reads **25 − j25 Ω** at 14.2 MHz. The obvious move is to
 cancel that −j25 with a series inductor:
 
-```
+```text
 ω = 2π × 14.2e6 = 8.922e7 rad/s
 L = 25 / 8.922e7 = 280 nH
 ```
@@ -265,7 +265,7 @@ both to reach the centre.
 
 Use the L-network formula on that 25 Ω:
 
-```
+```text
 Q        = √(50/25 − 1) = 1
 X_series = 1 × 25 = +25 Ω net; the load already has −j25,
            so the series L supplies +j50 Ω  → series L at the load side  = 560 nH
@@ -274,7 +274,7 @@ X_shunt  = 50 / 1  = 50 Ω    → shunt C at the input side  = 224 pF
 
 Verify by admittance, which is how the Smith chart actually moves:
 
-```
+```text
 1 / (25 + j25) = (25 − j25)/1250 = 0.0200 − j0.0200 S
 shunt C adds                     = +j0.0200 S
                           total  = 0.0200 + j0      S  =  50 Ω  ✓
@@ -292,7 +292,7 @@ Two reactive components. Handles both R transformation *and* residual reactance.
 **Topology rule:** the **shunt** element goes on the side with the **higher**
 resistance; the **series** element goes on the side with the **lower** resistance.
 
-```
+```text
 Q  = √( R_high / R_low − 1 )
 X_series = Q × R_low
 X_shunt  = R_high / Q
@@ -303,7 +303,7 @@ C = 1 / (2πf · X)
 
 #### Worked Example — Matching A 20 Ω Antenna To 50 Ω At 915 MHz
 
-```
+```text
 R_low = 20 Ω (antenna), R_high = 50 Ω (feedline)
 
 Q = √(50/20 − 1) = √1.5 = 1.225
@@ -315,7 +315,7 @@ X_shunt  = 50 / 1.225   = 40.8 Ω   → shunt element at the feedline side
 Choose a lowpass configuration (series L, shunt C) — generally preferred because
 it also attenuates harmonics:
 
-```
+```text
 L = 24.5 / (2π × 915e6) = 4.26 nH
 C = 1 / (2π × 915e6 × 40.8) = 4.26 pF
 ```
@@ -325,7 +325,7 @@ side.**
 
 #### Worked Example — Matching A 110 Ω Antenna To 50 Ω At 146 MHz
 
-```
+```text
 R_low = 50 (feedline), R_high = 110 (antenna)
 
 Q = √(110/50 − 1) = √1.2 = 1.095
@@ -355,18 +355,18 @@ what the Smith chart is for.**
 A quarter-wavelength of transmission line with a specific characteristic
 impedance transforms one resistance to another:
 
-```
+```text
 Z_transformer = √( Z_source × Z_load )
 ```
 
 **Example:** matching a 25 Ω antenna to 50 Ω:
-```
+```text
 Z = √(50 × 25) = 35.4 Ω
 ```
 Two 75 Ω coax lines in parallel = 37.5 Ω — close enough in practice.
 
 Length of the quarter-wave section:
-```
+```text
 L (m) = (75 × VF) / f(MHz)
 ```
 
@@ -549,7 +549,7 @@ making it look like 1.1:1, you're heating coax.
 <a id="59-the-tuning-loop-condensed"></a>
 ## ⚙️ 5.9 The Tuning Loop, Condensed
 
-```
+```text
 ┌─────────────────────────────────────────────┐
 │ 1. Calibrate on target span                 │
 │ 2. Sweep in the real installed environment  │

@@ -59,7 +59,7 @@ Serve as a field reference for copy-paste-ready Wireshark filters during live ne
 - [BLE & Bluetooth Capture](#-ble--bluetooth-capture)
 - [Zigbee Capture](#️-zigbee-capture)
 - [MikroTik RouterOS Sniffer](#-mikrotik-routeros-sniffer)
-- [OpenWRT & tcpdump Reference](#-openwrt--tcpdump-reference)
+- [OpenWrt & tcpdump Reference](#-openwrt--tcpdump-reference)
 - [Minimum Starter Filter Sets](#-minimum-starter-filter-sets)
 - [Security & Legal Disclaimer](#️-security--legal-disclaimer)
 - [Contributing](#-contributing)
@@ -480,7 +480,7 @@ RouterOS has a built-in packet sniffer with its own syntax, separate from Wiresh
 ### Firewall Logging Rules
 
 > [!CAUTION]
-> `add` puts a rule at the **bottom** of the list, below any drop rule, so a logging rule there may never match. Use `place-before=0` to put it first. Turn on [Safe Mode](https://help.mikrotik.com/docs/spaces/ROS/pages/328155/Configuration+Management) and save a backup before you change the `input` chain, because a wrong rule can lock you out.
+> `add` puts a rule at the **bottom** of the list, below any drop rule, so a logging rule there may never match. Use `place-before=0` to put it first. Turn on [Safe Mode](https://manual.mikrotik.com/docs/getting-started/configuration-management/#work-safely-with-safe-mode) and save a backup before you change the `input` chain, because a wrong rule can lock you out.
 
 ```routeros
 # Log HTTP/HTTPS (passthrough - does not block)
@@ -521,7 +521,7 @@ RouterOS has a built-in packet sniffer with its own syntax, separate from Wiresh
 /log print file=traffic-log
 ```
 
-## 📋 OpenWRT & tcpdump Reference
+## 📋 OpenWrt & tcpdump Reference
 
 ```bash
 # Basic capture to file
@@ -567,7 +567,7 @@ Ready-to-paste filters for common scenarios.
 
 ### 🔴 Critical: Authorized Use Only
 
-```
+```text
 ⚠️ IMPORTANT: AUTHORIZED USE ONLY ⚠️
 
 This documentation is provided for:
@@ -600,7 +600,7 @@ For assessments, use written authorization and a defined scope as professional s
 
 ### Risk Mitigation
 
-```
+```text
 ✅ Mitigation Strategies:
 
 Authorization:
@@ -669,7 +669,7 @@ Tips, caveats, hardware requirements
 
 - **Ubertooth One**: https://github.com/greatscottgadgets/ubertooth
 - **KillerBee (Zigbee)**: https://github.com/riverloopsec/killerbee
-- **MikroTik Sniffer Docs**: https://help.mikrotik.com/docs/display/ROS/Packet+Sniffer
+- **MikroTik Sniffer Docs**: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/
 
 ### Legal Resources
 
@@ -687,7 +687,7 @@ Tips, caveats, hardware requirements
 
 ## 📊 Document Info
 
-```
+```text
 📁 Document:     wireshark.md
 📖 Category:     Network Security / Packet Analysis
 🔄 Last Reviewed: November 2026
@@ -733,6 +733,7 @@ Tips, caveats, hardware requirements
 - [../Mobile/OnePlus_A6003/Nethunter_SOP.md](../Mobile/OnePlus_A6003/Nethunter_SOP.md) - NetHunter KeX section runs Wireshark GUI on the phone over VNC
 - [Network-CLI/protocols/README.md](Network-CLI/protocols/README.md) - Protocol library with packet diagrams and per-protocol display filters
 - [Network-CLI/printables/README.md](Network-CLI/printables/README.md) - Printable US Letter Wireshark display-filter sheet
+- [Threat Hunting](../IncidentResponse/threat-hunting.md): hunts that packet evidence can support
 
 ---
 

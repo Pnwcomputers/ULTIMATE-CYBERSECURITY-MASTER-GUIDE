@@ -18,7 +18,7 @@
 <text x="60" y="210" class="body">Awesome-Hacking</text>
 <text x="60" y="241" class="body">h4cker</text>
 <text x="60" y="272" class="body">Other curated lists</text>
-<text x="60" y="310" class="small">Find a topic, not an endorsement.</text>
+<text x="60" y="310" class="small"><tspan x="60" y="301">Find a topic,</tspan><tspan x="60" y="322">not an endorsement.</tspan></text>
 <path d="M 283 232 L 322 232" stroke="#376b86" stroke-width="3" marker-end="url(#arrow)"/>
 <rect x="335" y="130" width="235" height="205" rx="16" fill="#e5eff5" stroke="#91afc0" stroke-width="2"/>
 <text x="355" y="170" class="head">2 · Route</text>
@@ -39,7 +39,7 @@
 <text x="980" y="210" class="body">Authorized</text>
 <text x="980" y="239" class="body">and controlled</text>
 <text x="980" y="268" class="body">environment</text>
-<text x="980" y="310" class="small">Record limits and results.</text>
+<text x="980" y="310" class="small"><tspan x="980" y="301">Record limits</tspan><tspan x="980" y="322">and results.</tspan></text>
 <rect x="40" y="385" width="1120" height="105" rx="14" fill="#fce9e7" stroke="#d7a09a" stroke-width="2"/>
 <text x="64" y="426" font-size="21" font-weight="700" fill="#7d2e29">STOP if provenance, permissions, maintenance status, or license is unclear.</text>
 <text x="64" y="461" class="body">A root collection’s license or reputation does not automatically apply to downstream projects.</text>

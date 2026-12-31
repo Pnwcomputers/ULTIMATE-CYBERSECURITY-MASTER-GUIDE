@@ -63,16 +63,16 @@ flowchart TD
 
 1. Connect the phone to your PC via USB.
 2. Reboot to bootloader:
-   ```
+   ```bash
    adb reboot bootloader
    ```
    (or power off, then hold Volume Up + Power)
 3. Confirm the PC sees the device:
-   ```
+   ```bash
    fastboot devices
    ```
 4. Unlock:
-   ```
+   ```bash
    fastboot oem unlock
    ```
 5. Use the volume keys to select **Yes** on the on-screen warning, then the power button to confirm.
@@ -86,11 +86,11 @@ The OnePlus 6/6T platform needs an extra `dtbo.img` flashed before a custom reco
 1. Download `dtbo.img` from the official LineageOS device downloads page for `enchilada`: https://download.lineageos.org/devices/enchilada (grab it from the same listing as the recovery/build files).
 2. Boot to bootloader (Volume Up + Power while off).
 3. Flash it:
-   ```
+   ```bash
    fastboot flash dtbo dtbo.img
    ```
 4. Reboot to bootloader again:
-   ```
+   ```bash
    fastboot reboot bootloader
    ```
 
@@ -103,14 +103,14 @@ LineageOS's own install process uses its own recovery ("Lineage Recovery") rathe
    - The **recovery image**, named `boot.img` (this is Lineage Recovery, not your final boot image)
    - The **LineageOS 22.2 zip** for enchilada
 2. Flash the recovery:
-   ```
+   ```bash
    fastboot flash boot boot.img
    ```
 3. Boot into recovery from the bootloader menu (volume keys to navigate, power to select). Confirm you see the LineageOS logo - if you see stock recovery instead, you flashed/booted the wrong thing.
 4. In Lineage Recovery: **Factory Reset → Format data / factory reset**, and confirm. This removes encryption and wipes internal storage - expected and required at this stage.
 5. Back at the main recovery menu: **Apply update → Apply from ADB**.
 6. On the PC:
-   ```
+   ```bash
    adb sideload lineage-22.2-*-enchilada-signed.zip
    ```
    (replace with your actual downloaded filename)
@@ -129,11 +129,11 @@ TWRP's official [OnePlus 6 install guide](https://twrp.me/oneplus/oneplus6.html)
 
 1. Download the current TWRP image for `enchilada` from https://dl.twrp.me/enchilada/ (rename to `twrp.img` and place it next to your platform-tools, and also copy it to the phone's storage).
 2. Reboot to bootloader:
-   ```
+   ```bash
    adb reboot bootloader
    ```
 3. **Temporarily** boot the TWRP image (don't flash yet):
-   ```
+   ```bash
    fastboot boot twrp.img
    ```
 4. Once TWRP boots, go to **Advanced → Flash Current TWRP**. This installs the image you just booted permanently, overwriting Lineage Recovery.
@@ -152,11 +152,11 @@ Magisk's currently recommended method is patching the boot image directly (their
 3. Open Magisk → **Install** → **Select and Patch a File** → choose the `boot.img` you copied over.
 4. Let it patch. It'll drop a `magisk_patched_[random].img` in your Downloads folder.
 5. Pull it to your PC:
-   ```
+   ```bash
    adb pull /sdcard/Download/magisk_patched_[random].img
    ```
 6. Reboot to bootloader and flash it to the boot partition:
-   ```
+   ```bash
    fastboot flash boot magisk_patched_[random].img
    ```
 7. Reboot to system, open the Magisk app - it'll finish setting itself up (may prompt a further reboot to fix its environment).

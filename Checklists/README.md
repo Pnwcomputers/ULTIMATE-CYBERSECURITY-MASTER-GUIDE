@@ -305,7 +305,7 @@ This directory contains **comprehensive security checklists, assessment template
 
 ### 🔴 Critical: Authorized Use Only
 
-```
+```text
 ⚠️ LEGAL AND ETHICAL USE ONLY ⚠️
 
 These security checklists contain attack techniques and methodologies for:
@@ -351,7 +351,7 @@ Address commercial terms, liability, insurance, and indemnification through the 
 See [NIST SP 800-115](https://csrc.nist.gov/pubs/sp/800/115/final) and the NIST [Rules of Engagement definition](https://csrc.nist.gov/glossary/term/rules_of_engagement).
 #### Scope Boundaries
 
-```
+```text
 ✅ IN SCOPE (With Explicit Authorization):
    • Systems explicitly listed in engagement letter
    • Networks defined in written agreement
@@ -390,7 +390,7 @@ See [NIST SP 800-115](https://csrc.nist.gov/pubs/sp/800/115/final) and the NIST 
 <a id="computer-fraud-and-abuse-act-cfaa---united-states"></a>
 #### Computer Fraud & Abuse Act (Cfaa) - United States
 
-```
+```text
 The Computer Fraud and Abuse Act (18 U.S.C. § 1030) contains multiple offenses
 with different elements and penalties. Whether conduct is covered depends on the
 specific subsection and facts, including authorization, intent, and impact. Do not
@@ -419,7 +419,7 @@ the applicable law and consequences depend on the jurisdiction and conduct.
 
 #### Credential Dumping & Theft
 
-```
+```text
 ⚠️ WARNING: Credential Access Techniques
 
 LEGAL CONSIDERATIONS:
@@ -443,7 +443,7 @@ PROHIBITED WITHOUT AUTHORIZATION:
 
 #### Privilege Escalation
 
-```
+```text
 ⚠️ WARNING: Privilege Escalation Techniques
 
 LEGAL CONSIDERATIONS:
@@ -467,7 +467,7 @@ PROHIBITED:
 
 #### Detection & Application-Control Review
 
-```
+```text
 ⚠️ WARNING: Active control testing
 
 LEGAL CONSIDERATIONS:
@@ -507,7 +507,7 @@ PROHIBITED:
 
 #### Professional Responsibilities
 
-```
+```text
 ✅ DO:
    • Obtain written authorization before every test
    • Verify authorization is current and valid
@@ -581,7 +581,7 @@ PROHIBITED:
 
 #### Risk Mitigation Strategies
 
-```
+```text
 ✅ Mitigation Measures:
 
 Authorization & Documentation:
@@ -615,7 +615,7 @@ Professional Practices:
 
 #### If Something Goes Wrong
 
-```
+```text
 🚨 IMMEDIATE ACTIONS:
 
 1. STOP all testing immediately
@@ -631,7 +631,7 @@ Professional Practices:
 
 #### Critical Finding Or System Compromise
 
-```
+```text
 🔴 CRITICAL VULNERABILITY PROTOCOL:
 
 1. Document finding thoroughly with evidence
@@ -648,7 +648,7 @@ Professional Practices:
 
 ### Warranty Disclaimer
 
-```
+```text
 ⚠️ DISCLAIMER OF WARRANTIES ⚠️
 
 These security checklists are provided "AS IS" without warranty of any kind,
@@ -800,7 +800,7 @@ We welcome contributions from security professionals to improve and expand this 
 
 ## 📊 Repository Statistics
 
-```
+```text
 📁 Current Checklists: 17 comprehensive checklists
 📖 Categories: AD Security, Initial Access, PrivEsc, Lateral Movement, Evasion, Applications
 🔄 Last Updated: November 2026 (see each checklist for its own review date)

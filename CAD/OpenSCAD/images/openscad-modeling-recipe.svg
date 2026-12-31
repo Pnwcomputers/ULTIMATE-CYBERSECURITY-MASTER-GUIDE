@@ -21,7 +21,7 @@
     <g transform="translate(350 100)">
       <rect width="252" height="360" rx="16" fill="#182538" stroke="#3b536f" stroke-width="2"/>
       <circle cx="28" cy="30" r="18" fill="#2563eb"/><text x="28" y="37" text-anchor="middle" fill="white" font-size="18" font-weight="700">2</text>
-      <text x="58" y="37" fill="#eaf1fb" font-size="22" font-weight="700">Place with transforms</text>
+      <text x="58" y="37" fill="#eaf1fb" font-size="22" font-weight="700"><tspan x="58" y="30">Place with</tspan><tspan x="58" y="56">transforms</tspan></text>
       <path d="M78 182 129 153 180 182 129 212Z" fill="#93c5fd"/><path d="M78 182v54l51 31v-55Z" fill="#3b82f6"/><path d="M129 212v55l51-31v-54Z" fill="url(#cube)"/>
       <path d="M165 139c27-26 57-17 67 2" fill="none" stroke="#fbbf24" stroke-width="4" marker-end="url(#arrow)"/>
       <path d="M55 277h144" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrow)"/>
@@ -32,7 +32,7 @@
     <g transform="translate(664 100)">
       <rect width="252" height="360" rx="16" fill="#182538" stroke="#3b536f" stroke-width="2"/>
       <circle cx="28" cy="30" r="18" fill="#2563eb"/><text x="28" y="37" text-anchor="middle" fill="white" font-size="18" font-weight="700">3</text>
-      <text x="58" y="37" fill="#eaf1fb" font-size="22" font-weight="700">Combine with CSG</text>
+      <text x="58" y="37" fill="#eaf1fb" font-size="22" font-weight="700"><tspan x="58" y="30">Combine</tspan><tspan x="58" y="56">with CSG</tspan></text>
       <path d="M58 156h95v76H58z" fill="#60a5fa"/><ellipse cx="106" cy="153" rx="18" ry="9" fill="#fbbf24"/><path d="M88 153v39c0 10 36 10 36 0v-39" fill="#d97706"/><ellipse cx="106" cy="192" rx="18" ry="8" fill="#f59e0b"/>
       <path d="M170 182h34" stroke="#9fb5d0" stroke-width="3" marker-end="url(#arrow)"/>
       <path d="M208 153h25v79h-90v-25h65z" fill="#34d399"/>

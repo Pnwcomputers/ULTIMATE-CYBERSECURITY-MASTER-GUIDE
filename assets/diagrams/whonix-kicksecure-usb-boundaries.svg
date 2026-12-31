@@ -49,6 +49,6 @@
 <text x="330" y="646" text-anchor="middle" class="s">Host and VM changes are saved on encrypted USB storage.</text>
 <rect class="note" x="620" y="580" width="590" height="94"/>
 <text x="915" y="616" text-anchor="middle" class="h">Optional host live mode</text>
-<text x="915" y="646" text-anchor="middle" class="s">Temporary changes reset; persistent updates and Gateway state still need maintenance.</text>
+<text x="915" y="646" text-anchor="middle" class="s"><tspan x="915" y="640">Temporary changes reset; persistent updates</tspan><tspan x="915" y="661">and Gateway state still need maintenance.</tspan></text>
 <text x="640" y="705" text-anchor="middle" class="s">Conceptual VirtualBox baseline. Verify real adapters, disk paths, and live-mode behavior; no anonymity guarantee.</text>
 </svg>

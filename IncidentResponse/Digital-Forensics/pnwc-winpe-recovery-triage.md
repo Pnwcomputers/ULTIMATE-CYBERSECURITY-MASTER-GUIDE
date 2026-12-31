@@ -141,6 +141,7 @@ when recording those checks.
 | [Live Response](./LiveData/live_data_collection.md) | Volatile collection before reboot or shutdown. |
 | [Disk Forensics](./Disks/autopsy_kape.md) | Acquisition, artifact extraction and analysis. |
 | [Hardware Testing](../../HardwareTesting/README.md) | Separate full-OS hardware qualification workflows. |
+| [PNWC Recovery Console](../../HardwareTesting/recovery/README.md) | Linux bench console for getting files off a failing, formatted or deleted drive. |
 
 ---
 

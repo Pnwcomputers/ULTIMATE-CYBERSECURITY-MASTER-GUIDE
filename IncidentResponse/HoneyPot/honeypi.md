@@ -146,7 +146,7 @@ There's no shame in swapping tools mid-troubleshooting — the real build histor
 
 ## ⚠️ Security Notes
 
-```
+```text
 ═══════════════════════════════════════════════════════════════
                     ⚠️ CRITICAL WARNING ⚠️
 ═══════════════════════════════════════════════════════════════
@@ -188,7 +188,7 @@ There's no shame in swapping tools mid-troubleshooting — the real build histor
 - [Honeypots/README.md](readme.md) - Sub-section index and platform comparison
 - [Honeypots/opencanary.md](./opencanary.md) - The actively-maintained fallback if this project doesn't cooperate on a modern OS
 - [Honeypots/cowrie.md](./cowrie.md) - For deep SSH/Telnet session capture instead of simple connection logging
-- [IncidentResponse/network_intrusion.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/network_intrusion.md) - Investigation procedure once this honeypot's internal placement catches something
+- [IncidentResponse/network_intrusion.md](../network_intrusion.md) - Investigation procedure once this honeypot's internal placement catches something
 - [DIY Minimal HTTP Honeypot: Raspberry Pi, VM and Mini PC](./diy-sensor-lab.md)
 
 ---

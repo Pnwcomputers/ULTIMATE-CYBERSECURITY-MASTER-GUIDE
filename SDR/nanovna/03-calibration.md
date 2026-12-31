@@ -107,7 +107,7 @@ the reflected wave on its way back, so the mismatch looks smaller than it is.
 Worked example. Suppose the antenna itself is genuinely 3:1, on a feedline with
 3 dB of one-way loss:
 
-```
+```text
 Antenna SWR 3:1                    →  |Γ| at the antenna = 0.500
 Reflected wave crosses the cable twice → 6 dB round-trip attenuation
 Amplitude factor = 10^(−6/20)      =  0.501
@@ -169,7 +169,7 @@ the menu flow.
 
 ### Step 1 — Set The Sweep Range First
 
-```
+```text
 STIMULUS → START → [enter start frequency]
 STIMULUS → STOP  → [enter stop frequency]
 ```
@@ -194,7 +194,7 @@ calibration plane.
 
 ### Step 3 — Reset Any Old Calibration
 
-```
+```text
 CAL → RESET
 ```
 
@@ -202,7 +202,7 @@ The calibration indicator should disappear.
 
 ### Step 4 — Run The Standards
 
-```
+```text
 CAL → CALIBRATE
 ```
 
@@ -223,7 +223,7 @@ that calibration step silently.
 
 ### Step 5 — Save It
 
-```
+```text
 CAL → SAVE → [slot 0–4 on H, 0–6 on H4]
 ```
 
@@ -305,7 +305,7 @@ measuring an antenna at the top of a mast through a fixed feedline.
 **Electrical delay** mathematically rotates the phase to shift the reference
 plane down the line:
 
-```
+```text
 DISPLAY → SCALE → ELECTRICAL DELAY → [enter a value in ps or ns]
 ```
 
@@ -405,7 +405,7 @@ A transmission line that is an **electrical half-wavelength (or any multiple)**
 at the measurement frequency repeats the load impedance at its input, regardless
 of the line's characteristic impedance.
 
-```
+```text
 Electrical half-wave length (meters) = (150 × VF) / f(MHz)
 ```
 
@@ -452,7 +452,7 @@ every site visit.
 <a id="310-fast-calibration-routine-memorize-this"></a>
 ## ⚙️ 3.10 Fast Calibration Routine (Memorize This)
 
-```
+```text
 1. STIMULUS → set START / STOP
 2. Attach test cable + adapters
 3. CAL → RESET

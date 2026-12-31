@@ -113,7 +113,7 @@ Verify with the load. **Check for the `C` indicator.**
 
 For antenna work:
 
-```
+```text
 DISPLAY → TRACE → 0 → FORMAT → SWR       (CH0)
 DISPLAY → TRACE → 1 → FORMAT → SMITH     (CH0)
 DISPLAY → TRACE → 2 → FORMAT → LOGMAG    (CH0)
@@ -162,7 +162,7 @@ result.
 
 ### Step 6 — Find The Resonance
 
-```
+```text
 MARKER → SELECT MARKER → MARKER 1
 MARKER → SEARCH → MINIMUM
 ```
@@ -177,7 +177,7 @@ trimming, because you can watch the resonance move in real time.
 <a id="step-7--narrow-the-span-and-refine"></a>
 ### Step 7 — Narrow The Span & Refine
 
-```
+```text
 MARKER → OPERATIONS → →CENTER      (centers the sweep on the marker)
 STIMULUS → SPAN → [narrower value]
 ```
@@ -377,7 +377,7 @@ Target: 915 MHz, want ≤ 1.5:1, ISM band 902–928 MHz.
 - Cal: OPEN/SHORT/LOAD at the end of a 15 cm RG-316 jumper, span 850–1000 MHz
 
 **Initial sweep result:**
-```
+```text
 Marker 1 (minimum): 878.4 MHz, SWR 1.31:1, RL 17.6 dB
 Marker 2 @ 915 MHz: SWR 1.88:1, Z = 41.3 + j27.8 Ω
 ```
@@ -386,14 +386,14 @@ Marker 2 @ 915 MHz: SWR 1.88:1, Z = 41.3 + j27.8 Ω
 **inductive** (+j27.8) — confirms the element is electrically too long.
 
 **Correction:**
-```
+```text
 Required frequency shift = 915 / 878.4 = 1.0417  → +4.17%
 Required length change   = 1 − 878.4/915 ≈ −4.0%
 ```
 
 Whip is a quarter-wave at ~878 MHz. Theoretical quarter wave at 878.4 MHz with
 VF ≈ 0.95:
-```
+```text
 λ/4 = (71.3 / 878.4) m = 8.12 cm
 ```
 Trim 4.0% of 8.12 cm ≈ **3.3 mm**.
@@ -402,7 +402,7 @@ Trim 4.0% of 8.12 cm ≈ **3.3 mm**.
 metal; you cannot put it back.
 
 **After 2 mm:**
-```
+```text
 Marker 1: 900.1 MHz, SWR 1.22:1
 Marker 2 @ 915 MHz: SWR 1.25:1, Z = 44.8 + j9.1 Ω
 ```
@@ -410,7 +410,7 @@ Marker 2 @ 915 MHz: SWR 1.25:1, Z = 44.8 + j9.1 Ω
 Moving the right way. Trim another 1.5 mm.
 
 **After a further 1.5 mm:**
-```
+```text
 Marker 1: 916.8 MHz, SWR 1.14:1, RL 23.8 dB
 Marker 2 @ 915 MHz: SWR 1.08:1, Z = 48.2 − j3.4 Ω
 2:1 SWR bandwidth: 881 – 954 MHz  ✓ covers 902–928 comfortably
@@ -424,7 +424,7 @@ Done. Record the sweep as the baseline.
 Customer reports a base station that "stopped hearing anything."
 
 **Test 1 — full system from the shack, 130–175 MHz:**
-```
+```text
 Trace pinned at SWR > 10:1 across the entire sweep.
 Smith chart: trace parked at the far LEFT.
 ```
@@ -433,7 +433,7 @@ Far left = **short circuit**. Not an open, not a detuned antenna — a dead shor
 somewhere in the system.
 
 **Test 2 — TDR:**
-```
+```text
 DISPLAY → TRANSFORM → LOW PASS IMPULSE
 Set VELOCITY FACTOR to 0.66 (RG-213)
 ```
@@ -458,7 +458,7 @@ tower and start checking things" into "the fault is 4.1 metres from here."
 
 When you just need a thumbs up or down:
 
-```
+```text
 1. Recall the saved cal slot for that band
 2. Discharge the coax, connect
 3. Look at the SWR trace

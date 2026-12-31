@@ -277,7 +277,7 @@ systemctl --type=service --state=running | grep -Ei 'raspyjack|caddy' || true
 
 #### Related Existing Guides
 
-[Portable cyberdeck design](../../PlayBooks/assessment-service-integration-map.md) · [Bjorn Pi](../../Documentation/bjorn_pi.md) · [Marauder](../../Documentation/WiFiMarauder_Guide.md) · [Bruce](../../Documentation/bruce_firmware.md) · [Wireless surveying](../../Wardriving/README.md) · [Network architecture](../README.md)
+[Portable cyberdeck design](../../Cyberdeck/README.md) · [Bjorn Pi](../../Documentation/bjorn_pi.md) · [Marauder](../../Documentation/WiFiMarauder_Guide.md) · [Bruce](../../Documentation/bruce_firmware.md) · [Wireless surveying](../../Wardriving/README.md) · [Network architecture](../../Documentation/Network-Architecture/README.md)
 
 <a id="part-2-blue-team-playbook-defensive--authorized-assessment"></a>
 ## ⚠️ Part 2: Blue Team Playbook (Defensive / Authorized Assessment)

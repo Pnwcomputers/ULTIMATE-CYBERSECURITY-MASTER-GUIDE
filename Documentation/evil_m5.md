@@ -266,7 +266,7 @@ Procedure:
 
 1. Install the **Arduino IDE** (2.x recommended).
 2. Add the ESP32 board manager URL in **File → Preferences → Additional Boards Manager URLs**:
-   ```
+   ```text
    https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
    ```
 3. In **Tools → Board → Boards Manager**, install the **M5Stack** board package (`m5stack:esp32`). The project documentation specifically requires version **2.1.4 or earlier** of that package and warns that 3.x (including the `3.0.0-alpha3` revision) breaks the build on most non-M5 boards. Choose the **ESP32/M5Stack board package and library versions required by the exact upstream commit and selected board**. Older 2.x directions are historical guidance, not a universal compatibility guarantee.
@@ -311,7 +311,7 @@ The firmware is split between the on-flash binary and a data layout on the SD ca
    ```
    then copy `Evil-M5Project/SD-Card-File/*` into an `evil/` folder on the SD card.
 3. Resulting layout (per the project's installation wiki, the documented top-level subdirectories are):
-   ```
+   ```text
    /evil/
      ├── IMG/         # splash and UI images
      ├── sites/       # captive portal HTML templates

@@ -76,7 +76,7 @@ This table compares eight historical substitution **and encoding conventions**. 
 
 These grids intentionally merge **different** pairs: the Polybius example represents **I/J as 24**, while this tap-code convention represents **C/K as 13**. The table already maps K to 13, correctly matching C; J remains 25 in tap code. Punctuation, spaces and language conventions must be agreed separately.
 
-```
+```text
  Polybius (I/J)         Tap code (C/K)
     1 2 3 4 5              1 2 3 4 5
  1  A B C D E           1  A B C D E
@@ -95,7 +95,7 @@ Transposition ciphers keep every letter but **scramble the order**. Letter frequ
 
 Write the message in a zig-zag across *n* rails, then read each rail left to right. With 3 rails:
 
-```
+```text
 W . . . E . . . C . . . R . . .
 . E . R . D . S . O . E . E . .
 . . A . . . I . . . V . . . D .
@@ -107,7 +107,7 @@ W . . . E . . . C . . . R . . .
 
 Write the message in rows under a keyword, then read the columns in the alphabetical order of the keyword's letters. With keyword **ZEBRA** (column order A=1, B=2, E=3, R=4, Z=5):
 
-```
+```text
 Z E B R A
 ---------
 A T T A C
@@ -124,7 +124,7 @@ Combining substitution **and** transposition (as in the WWI German ADFGVX cipher
 
 Playfair (Charles Wheatstone, 1854, promoted by Lord Playfair) encrypts **pairs of letters** with a 5×5 keyed square (I/J combined). Because it works on digraphs, single-letter frequency analysis no longer applies directly. Key square for keyword **MONARCHY**:
 
-```
+```text
 M O N A R
 C H Y B D
 E F G I K

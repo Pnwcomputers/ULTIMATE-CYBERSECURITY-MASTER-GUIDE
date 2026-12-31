@@ -100,7 +100,7 @@ A healthy member shows Synchronization, Collecting and Distributing set on both 
 <a id="references"></a>
 ## 📚 References
 
-- [IEEE 802.1AB overview](https://1.ieee802.org/maintenance/802-1ab-2016/)
+- [IEEE 802.1AB overview](https://ieee802.org/1/pages/802.1ab.html)
 - [IEEE 802.1AX overview](https://1.ieee802.org/tsn/802-1ax-rev/)
 - [Wireshark LLDP display filter reference](https://www.wireshark.org/docs/dfref/l/lldp.html)
 - [Wireshark LACP display filter reference](https://www.wireshark.org/docs/dfref/l/lacp.html)
@@ -109,6 +109,7 @@ A healthy member shows Synchronization, Collecting and Distributing set on both 
 ## 📎 See Also
 
 - [Spanning Tree — STP, RSTP & MSTP](./stp.md)
+- [Network Testers: Field Guides](../../../Networking/Network-Testers/README.md): handheld testers for finding the switch port behind a jack
 
 ---
 

@@ -31,7 +31,7 @@ Frequency analysis, n-grams, Kasiski examination, and the Index of Coincidence w
 
 Monoalphabetic substitution preserves relative symbol-count structure under a one-to-one mapping, but observed frequencies may diverge sharply for short ciphertext, unusual vocabulary or a different language. A commonly used approximate English frequency ranking is `ETAOIN SHRDLU`:
 
-```
+```text
 E  12.70%  ███████████████████████████████████████████████████
 T   9.06%  ████████████████████████████████████
 A   8.17%  █████████████████████████████████
@@ -82,7 +82,7 @@ Common words (like `THE`) sometimes line up with the same part of the repeating 
 
 William F. Friedman's Index of Coincidence (published 1922) estimates the probability that two *distinct positions* sampled uniformly from the text contain the same letter. [Friedman's technical paper](https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/publications/folder_233/41761039080018.pdf).
 
-```
+```text
 IC = Σ nᵢ(nᵢ − 1) / (N(N − 1))
 ```
 

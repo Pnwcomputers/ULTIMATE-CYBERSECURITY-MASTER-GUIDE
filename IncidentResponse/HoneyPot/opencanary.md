@@ -33,7 +33,7 @@ Get a low-resource honeypot running and logging real attacker interaction — re
 - Standing up a low-interaction honeypot to catch and log automated attack traffic
 - A "which honeypot should I actually use" decision — this documents why the popular first picks (HoneyPi, Cowrie) aren't always the smooth path
 - Placing a honeypot on a Pi or small VM with limited resources
-- Deciding what to do with a spare device on your network (see [Homelab/HomeLab_Setup.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Homelab/HomeLab_Setup.md)'s honeypot-device option)
+- Deciding what to do with a spare device on your network (see [Homelab/HomeLab_Setup.md](../../Homelab/HomeLab_Setup.md)'s honeypot-device option)
 
 > 📝 **Note:** This guide is informational/educational, covering the general deployment path rather than one specific live network.
 
@@ -243,7 +243,7 @@ sudo ss -ltnup
 
 Binding low ports (22, 80, 21) requires starting as root; with `--uid`/`--gid`, OpenCanary drops to that low-privilege user/group after binding, as the upstream README recommends. If either flag is omitted, it prints this warning and keeps running as root:
 
-```
+```text
 WARNING: OpenCanary will not drop root user or group privileges after launching.
 Set both --uid=nobody and --gid=nogroup (or another low privilege user/group) to silence this warning.
 ```
@@ -334,7 +334,7 @@ with open(sys.argv[1], encoding="utf-8") as events:
 PY
 ```
 
-For centralizing these logs into a SIEM alongside your other detection sources, see **[IncidentResponse/log_agg.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/log_agg.md)** and **[IncidentResponse/SIEM/README.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/SIEM/README.md)**.
+For centralizing these logs into a SIEM alongside your other detection sources, see **[IncidentResponse/log_agg.md](../log_agg.md)** and **[IncidentResponse/SIEM/README.md](../SIEM/README.md)**.
 
 ---
 
@@ -357,7 +357,7 @@ For centralizing these logs into a SIEM alongside your other detection sources, 
 
 ## ⚠️ Security Notes
 
-```
+```text
 ═══════════════════════════════════════════════════════════════
                     ⚠️ CRITICAL WARNING ⚠️
 ═══════════════════════════════════════════════════════════════
@@ -402,10 +402,10 @@ For centralizing these logs into a SIEM alongside your other detection sources, 
 ## 📎 See Also
 
 - [IDS & IPS Deployment Guides](../IDS%26IPS/readme.md) - Signature/protocol-based detection on real traffic, the complement to this deception-based approach
-- [IncidentResponse/log_agg.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/log_agg.md) - Centralized log collection, including wireless IDS forwarding patterns applicable here too
-- [IncidentResponse/SIEM/README.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/SIEM/README.md) - Forward honeypot alerts into a SIEM for correlation with other detection sources
-- [PlayBooks/unauth_access.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/PlayBooks/unauth_access.md) - Unauthorized-access investigation playbook; a honeypot trigger is explicitly a low-severity classification there
-- [Homelab/HomeLab_Setup.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Homelab/HomeLab_Setup.md) - Repurposing spare lab hardware as a honeypot device
+- [IncidentResponse/log_agg.md](../log_agg.md) - Centralized log collection, including wireless IDS forwarding patterns applicable here too
+- [IncidentResponse/SIEM/README.md](../SIEM/README.md) - Forward honeypot alerts into a SIEM for correlation with other detection sources
+- [PlayBooks/unauth_access.md](../../PlayBooks/unauth_access.md) - Unauthorized-access investigation playbook; a honeypot trigger is explicitly a low-severity classification there
+- [Homelab/HomeLab_Setup.md](../../Homelab/HomeLab_Setup.md) - Repurposing spare lab hardware as a honeypot device
 - [HoneyPi — Simple Internal-Network Honeypot (PSAD-based)](./honeypi.md)
 
 ---

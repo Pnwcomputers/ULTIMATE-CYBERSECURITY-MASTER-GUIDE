@@ -197,7 +197,7 @@ guidance](https://www.kali.org/docs/general-use/kali-apt-sources/)
 | **LoRa** | SX1262 transceiver | 868 MHz (EU) or 915 MHz (US) to match your region; the AIO v2 radio covers 860–960 MHz, so 433 MHz antennas do not apply |
 | **GPS** | GPS/BDS/GNSS receiver | Active or passive GPS antenna |
 
-### Gpio Control Tool - aiov2_ctl
+### GPIO Control Tool - aiov2_ctl
 
 All peripherals are controlled via GPIO using `aiov2_ctl` ([GitHub](https://github.com/hackergadgets/aiov2_ctl)):
 

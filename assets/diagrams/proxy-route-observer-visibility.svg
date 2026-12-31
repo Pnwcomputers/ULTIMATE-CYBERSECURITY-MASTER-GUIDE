@@ -36,7 +36,7 @@
 <path class="tls" d="M222 565H350"/><text class="small" x="236" y="553">encrypted tunnel</text>
 <rect class="lane" x="350" y="534" width="190" height="62" rx="12"/><text class="label" x="383" y="572">VPN provider</text>
 <path class="arrow" d="M540 565H680"/><rect class="secure" x="680" y="534" width="180" height="62" rx="12"/><text class="label" x="713" y="572">Web origin</text>
-<text class="body" x="900" y="545">Local network sees VPN endpoint and traffic patterns.</text><text class="body" x="900" y="570">Provider can see source/destination metadata;</text><text class="body" x="900" y="595">destination sees VPN exit. HTTPS protects contents.</text>
+<text class="body" x="880" y="545">Local network sees VPN endpoint and traffic patterns.</text><text class="body" x="880" y="570">Provider can see source/destination metadata;</text><text class="body" x="880" y="595">destination sees VPN exit. HTTPS protects contents.</text>
 
 <rect class="lane" x="48" y="650" width="1224" height="155" rx="14"/>
 <text class="label" x="72" y="684">Tor Browser</text>

@@ -58,7 +58,7 @@ Give a security operations team a single field guide covering the most common da
 #### Response Steps
 
 ##### Phase 1: Immediate Actions (0-15 Minutes)
-```
+```text
 □ Confirm incident with affected user
 □ Document initial report (who, what, when, where)
 □ Notify security team and management
@@ -67,7 +67,7 @@ Give a security operations team a single field guide covering the most common da
 ```
 
 ##### Phase 2: Containment (15-60 Minutes)
-```
+```text
 □ Disable/suspend compromised account
 □ Reset password for affected account
 □ Terminate all active sessions
@@ -100,7 +100,7 @@ Give a security operations team a single field guide covering the most common da
 ```
 
 ##### Phase 4: Eradication (2-8 Hours)
-```
+```text
 □ Remove malicious email rules
 □ Remove unauthorized delegates
 □ Delete suspicious emails
@@ -111,7 +111,7 @@ Give a security operations team a single field guide covering the most common da
 ```
 
 ##### Phase 5: Recovery (4-24 Hours)
-```
+```text
 □ Restore account with new credentials
 □ Re-enable MFA with new device
 □ Restore legitimate email rules
@@ -122,7 +122,7 @@ Give a security operations team a single field guide covering the most common da
 ```
 
 ##### Phase 6: Post-Incident (1-7 Days)
-```
+```text
 □ Complete incident report
 □ Timeline documentation
 □ Lessons learned session
@@ -192,7 +192,7 @@ Get-Content "$env:APPDATA\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_hi
 #### Response Steps
 
 ##### Phase 1: Immediate Actions (0-5 Minutes) ⚠️ Critical
-```
+```text
 □ Avoid unplanned reboots; incident lead decides based on safety, encryption/key state and volatile-evidence needs
 □ Isolate infected systems from network (pull cable)
 □ Disconnect or lock backups NOW, before anything else can reach them
@@ -203,7 +203,7 @@ Get-Content "$env:APPDATA\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_hi
 ```
 
 ##### Phase 2: Containment (5-30 Minutes)
-```
+```text
 □ Identify patient zero
 □ Isolate all affected systems
 □ Disable wireless connections
@@ -316,7 +316,7 @@ testdisk /cases/CASE-ID/disk-copy.dd
 ```
 
 ##### Phase 7: Post-Incident
-```
+```text
 □ Complete forensic analysis
 □ Root cause analysis
 □ Update security controls
@@ -330,7 +330,7 @@ testdisk /cases/CASE-ID/disk-copy.dd
 ```
 
 #### Prevention Checklist
-```
+```text
 □ Regular offline backups (3-2-1 rule)
 □ Endpoint protection with behavior analysis
 □ Email security and filtering
@@ -360,7 +360,7 @@ The CISA 3-2-1 rule is "3 copies of important files", "2 different types of stor
 #### Response Steps
 
 ##### Phase 1: Detection & Initial Assessment (0-1 Hour)
-```
+```text
 □ Confirm breach indicators
 □ Identify data classification level
 □ Estimate scope (number of records)
@@ -371,7 +371,7 @@ The CISA 3-2-1 rule is "3 copies of important files", "2 different types of stor
 ```
 
 ##### Phase 2: Containment (1-4 Hours)
-```
+```text
 □ Isolate affected systems
 □ Block unauthorized access
 □ Reset compromised credentials
@@ -414,7 +414,7 @@ grep -i "DUMP" /var/log/mysql/mysql.log
 ```
 
 ##### Phase 4: Eradication (24-72 Hours)
-```
+```text
 □ Remove attacker access
 □ Patch all vulnerabilities
 □ Update security configurations
@@ -424,7 +424,7 @@ grep -i "DUMP" /var/log/mysql/mysql.log
 ```
 
 ##### Phase 5: Recovery (3-7 Days)
-```
+```text
 □ Restore systems from clean backups
 □ Verify data integrity
 □ Implement additional security
@@ -436,7 +436,7 @@ grep -i "DUMP" /var/log/mysql/mysql.log
 ##### Phase 6: Notification & Compliance (Case-Specific Legal Deadline)
 
 **Important distinction:** Under [GDPR Article 33](https://eur-lex.europa.eu/eli/reg/2016/679/oj), controllers generally notify a competent supervisory authority without undue delay and, where feasible, within 72 hours **after becoming aware of a reportable personal-data breach**; exceptions and reasons for delays apply. [Article 34](https://eur-lex.europa.eu/eli/reg/2016/679/oj) separately requires communication to affected individuals **without undue delay** where the specified high-risk threshold is met, subject to exceptions. Not every security incident is a reportable personal-data breach. Do not interpret this checklist as legal advice or a fixed deadline for all recipients.
-```
+```text
 ⚠️ Legal/Regulatory Requirements
 
 □ Internal notification
@@ -461,7 +461,7 @@ grep -i "DUMP" /var/log/mysql/mysql.log
 ```
 
 ##### Phase 7: Post-Incident (1-30 Days)
-```
+```text
 □ Forensic analysis report
 □ Root cause analysis
 □ Lessons learned session
@@ -584,7 +584,7 @@ sqlmap -u "http://target/page?id=1" --dbs
 ```
 
 #### Phase 5: Analysis & Prioritization (2-4 Hours)
-```
+```text
 Risk Matrix:
 ┌─────────────┬──────────┬──────────┬──────────┐
 │             │   Low    │  Medium  │   High   │
@@ -600,7 +600,7 @@ Risk Matrix:
                Likelihood
 ```
 
-```
+```text
 Prioritization criteria:
 □ CVSS score
 □ Exploit availability
@@ -611,7 +611,7 @@ Prioritization criteria:
 ```
 
 #### Phase 6: Reporting (4-8 Hours)
-```
+```text
 Report Structure:
 □ Executive Summary
   - Overview of findings
@@ -777,7 +777,7 @@ site:example.test ext:sql | ext:txt | ext:log
 ```
 
 #### Deliverables Checklist
-```
+```text
 □ Asset inventory (IPs, domains, subdomains)
 □ Open ports and services
 □ Web application findings
@@ -878,7 +878,7 @@ admin'--
 Review how input reaches an interpreter, verify parameterization or fixed argument construction and confirm that rejected inputs leave application state unchanged. See the [OWASP control guide](../WebAppSecurity/owasp-top-10.md).
 
 ##### File Upload Vulnerabilities
-```
+```text
 Test cases:
 □ PHP web shell (shell.php)
 □ Double extension (shell.php.jpg)
@@ -890,7 +890,7 @@ Test cases:
 ```
 
 #### Phase 5: Business Logic Testing
-```
+```text
 Test for:
 □ Payment bypass
 □ Coupon code abuse
@@ -1052,7 +1052,7 @@ mimikatz # kerberos::golden /user:Administrator /domain:domain.com /sid:S-1-5-21
 ```
 
 #### Common AD Attacks Checklist
-```
+```text
 □ LLMNR/NBT-NS poisoning
 □ SMB relay
 □ Kerberoasting
@@ -1271,7 +1271,7 @@ tcpdump -i any -w capture.pcap &
 ```
 
 #### Indicators Of Compromise (IOCs)
-```
+```text
 Extract and document:
 □ File hashes
 □ IP addresses
@@ -1342,7 +1342,7 @@ Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" | Where-Object {$_.
 ```
 
 #### Response Actions
-```
+```text
 If lateral movement detected:
 □ Isolate affected systems
 □ Reset credentials
@@ -1593,7 +1593,7 @@ grep "Failed password" $LOG_FILE | tail -n 100
 ## ☑️ Checklist Templates
 
 ### Pre-Engagement Checklist
-```
+```text
 □ Scope of work defined
 □ Authorization letter signed
 □ Rules of engagement documented
@@ -1607,7 +1607,7 @@ grep "Failed password" $LOG_FILE | tail -n 100
 ```
 
 ### Post-Test Checklist
-```
+```text
 □ All access removed
 □ Testing tools removed from systems
 □ Evidence securely stored
@@ -1624,7 +1624,7 @@ grep "Failed password" $LOG_FILE | tail -n 100
 ## 🚨 Emergency Response Contacts
 
 ### Incident Response Team Template
-```
+```text
 Primary Contact:
 Name: _______________
 Phone: ______________
@@ -1660,6 +1660,7 @@ Law Enforcement Contact: _______________
 
 - [README.md](README.md) - PlayBooks section index
 - [GitHub Security Playbooks & DevSecOps Resources](./GitHubPlaybooks.md)
+- [Threat Hunting](../IncidentResponse/threat-hunting.md): looking for activity that no alert has raised
 
 ---
 

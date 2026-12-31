@@ -50,8 +50,7 @@ A portable field system separates operator management from sensor work, a contro
 | 7. Test disconnect, emergency stop and independent device shutdown | Documented stop result for each separately running device |
 | 8. Attach a client interface only after written, verified and specific authorization | Signed ROE, exclusion list, time window and emergency contacts |
 
-<a id="recommended-reading"></a>
-## 📚 Recommended Reading
+<a id="recommended-reading"></a><a id="-recommended-reading"></a>
 
 ## 📎 See Also
 

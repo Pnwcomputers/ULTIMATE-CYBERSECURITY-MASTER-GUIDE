@@ -682,7 +682,7 @@ shows how to correlate temperature with clock and workload observations.
 
 ### Output
 
-```
+```text
 ./Soak_Report_YYYYMMDD_HHMMSS.md   - full report with PASS/REVIEW/FAIL verdict (current working directory)
 ./soak_temps_YYYYMMDD_HHMMSS.csv   - complete thermal and fan log, one row per 5-second sample
 ```

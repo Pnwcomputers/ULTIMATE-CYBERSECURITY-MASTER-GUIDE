@@ -235,7 +235,7 @@ flowchart LR
 
 ### 🔴 Blue Team Legal & Ethical Guidelines
 
-```
+```text
 ═══════════════════════════════════════════════════════════════
                     ⚠️ CRITICAL WARNING ⚠️
 ═══════════════════════════════════════════════════════════════
@@ -311,7 +311,7 @@ We welcome contributions from SOC Analysts, Threat Hunters, and Incident Respond
 
 ## 📊 Repository Statistics
 
-```
+```text
 📁 Categories: SIEM, EDR, NSM, Forensics, Playbooks
 🔍 Focus: Threat Hunting, Log Aggregation, Artifact Analysis
 💻 Core Platforms: Windows, Linux, ELK, Wazuh, Splunk

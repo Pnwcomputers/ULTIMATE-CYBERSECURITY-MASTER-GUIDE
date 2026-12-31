@@ -45,7 +45,7 @@ Provide a complete reference for hardware qualification testing on Linux, enabli
 - [Bench & Client Quick References](#-bench--client-quick-references)
 - [Guides In This Section](#-guides-in-this-section)
 - [Manjaro Linux - Intel ✅](#-manjaro-linux---intel-)
-- [Python Scripts - `Py/`](#-python-scripts---py)
+- [Python Scripts - `py/`](#-python-scripts---py)
 - [Quick Start](#-quick-start)
 - [GPU Tooling](#-gpu-tooling)
 - [Optional GUI / Deep Benchmark Tools](#-optional-gui--deep-benchmark-tools)
@@ -122,6 +122,7 @@ For cable markings, USB-C power and data capability, and loss across longer copp
 | Platform                                                         | Cheat Sheet                                                | Scripts      |
 | :--------------------------------------------------------------- | :--------------------------------------------------------- | :----------- |
 | **Manjaro Linux - Intel CPU Platform (Z790 / 13th–14th Gen i9)** | [Manjaro_Intel_TestBench.md](./Manjaro_Intel_TestBench.md) | [py/](./py/) |
+| **Manjaro bench PC - customer drive data recovery** | [PNWC Recovery Console](./recovery/README.md) | [recovery/](./recovery/) |
 
 ### Windows Deployment & Recovery Companion
 
@@ -162,7 +163,7 @@ Includes:
 * Python automation scripts that generate client-facing Markdown reports.
 
 <a id="python-scripts---py"></a>
-## 🐍 Python Scripts - [`Py/`](./py/)
+## 🐍 Python Scripts - [`py/`](./py/)
 
 Modular Python scripts that orchestrate CLI tools, stream output live, and compile results into clean Markdown reports.
 
@@ -469,7 +470,7 @@ Will cover X670/Ryzen 7000 hardware on Debian stable. It will combine the AMD-sp
 
 These hardware testing guides and scripts are provided for:
 
-```
+```text
 ✅ AUTHORIZED USES:
    • Qualifying hardware you own or have explicit permission to test
    • Reliability testing for security labs, forensic workstations, and pentest rigs

@@ -33,7 +33,6 @@ During security reviews, defensive study, or authorized assessments when you nee
 <a id="table-of-contents"></a>
 ## 📑 Table Of Contents
 
-- [Compiled Study Guide From Professional Resource Library](#-compiled-study-guide-from-professional-resource-library)
 - [Ethical Hacking Fundamentals](#️-ethical-hacking-fundamentals)
 - [Reconnaissance & Information Gathering](#-reconnaissance--information-gathering)
 - [Network Security & Exposure Management](#-network-security--exposure-management)
@@ -50,8 +49,8 @@ During security reviews, defensive study, or authorized assessments when you nee
 - [Conclusion](#-conclusion)
 - [See Also](#-see-also)
 
-<a id="compiled-study-guide-from-professional-resource-library"></a>
-## 🎓 Compiled Study Guide From Professional Resource Library
+<a id="compiled-study-guide-from-professional-resource-library"></a><a id="-compiled-study-guide-from-professional-resource-library"></a>
+**Compiled study guide from professional resource library**
 
 <a id="ethical-hacking-fundamentals"></a>
 ## ⚖️ Ethical Hacking Fundamentals
@@ -306,7 +305,7 @@ king-phisher
 - **Avalanche Effect**: Small input change drastically changes hash
 
 ### Digital Signatures
-```
+```text
 Message → Hash → Sign hash with Private Key → Digital Signature
 Verify → Check signature against hash with Public Key → Valid / Invalid
 ```

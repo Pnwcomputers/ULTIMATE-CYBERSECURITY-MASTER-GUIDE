@@ -129,7 +129,7 @@ measurements there meet any accuracy spec. Other firmware can differ.
 <a id="13-ports-and-what-connects-where"></a>
 ## 🌐 1.3 Ports & What Connects Where
 
-```
+```text
    ┌──────────────────────────────┐
    │                              │
    │        NanoVNA screen        │
@@ -184,7 +184,7 @@ you crank torque on them.
 
 If taps land in the wrong place — which they will out of the box:
 
-```
+```text
 CONFIG → TOUCH CAL → tap the upper-left cross, then the lower-right cross
 CONFIG → TOUCH TEST → scribble to verify tracking
 CONFIG → SAVE CONFIG   ← do not skip this, or it resets on reboot
@@ -196,7 +196,7 @@ CONFIG → SAVE CONFIG   ← do not skip this, or it resets on reboot
 Press the jog switch or tap the right edge of the screen to open the top-level
 menu. Structure on current DiSlord-based firmware:
 
-```
+```text
 DISPLAY
 ├── TRACE           0 / 1 / 2 / 3       (enable, disable, pick active)
 ├── FORMAT          LOGMAG · PHASE · DELAY · SMITH · SWR · POLAR

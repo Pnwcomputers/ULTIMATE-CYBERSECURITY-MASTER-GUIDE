@@ -87,7 +87,7 @@ Open these on site. Guides with a checklist, commands or a quick reference also 
 | **Packet Capture** | [Wireshark Cheat Sheet](./Documentation/wireshark-cheatsheet.md) · [Wireshark Filter List](./Documentation/wireshark-master-filters.md) |
 | **System Commands** | [Debian-Based Linux](./Documentation/LinuxCheatSheet.md) · [Arch Linux](./Documentation/ArchLinux_CheatSheet.md) · [CLI Field Reference](./Documentation/devhints-cli-field-reference.md) · [Docker](./ContainerSecurity/docker-cli-operations-reference.md) |
 | **Wireless, RF & Devices** | [Wardriving Field Workflow](./Wardriving/field-workflow.md) · [Portable Device Checkouts](./Documentation/portable-device-checkouts.md) · [NanoVNA Quick Reference](./SDR/nanovna/07-quick-reference.md) · [Marauder Cheat Sheet](./Documentation/WifiMarauder_CheatSheet.md) |
-| **Incident & Evidence** | [Incident Response Playbook](./PlayBooks/BlueTeam_IncResp_Simple.md) · [Volatility Cheat Sheet](./IncidentResponse/Digital-Forensics/Memory/volatility_cheatsheet.md) · [Drive Assessment & Write Blocking](./IncidentResponse/Digital-Forensics/Disks/drive-assessment-write-blocking.md) · [Report Templates](./Templates/README.md) |
+| **Incident & Evidence** | [Incident Response Playbook](./PlayBooks/BlueTeam_IncResp_Simple.md) · [Volatility Cheat Sheet](./IncidentResponse/Digital-Forensics/Memory/volatility_cheatsheet.md) · [Drive Assessment & Write Blocking](./IncidentResponse/Digital-Forensics/Disks/drive-assessment-write-blocking.md) · [Data Recovery Console](./HardwareTesting/recovery/README.md) · [Report Templates](./Templates/README.md) |
 
 ---
 
@@ -546,18 +546,18 @@ Browse the [historical case study references](./CaseStudies/README.md#attack-cas
 
 | Device | Reference |
 |---|---|
-| Bit Pirate | [Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/BitPirate.md) |
-| Bus Pirate | [Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/BusPirate.md) |
-| ESP32 Bit Pirate | [Lab Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/esp32-bit-pirate.md) |
+| Bit Pirate | [Guide](./HardwareHacking/BitPirate.md) |
+| Bus Pirate | [Guide](./HardwareHacking/BusPirate.md) |
+| ESP32 Bit Pirate | [Lab Guide](./HardwareHacking/esp32-bit-pirate.md) |
 | Flipper Zero & Expansion Boards | [Flipper Zero Field Guide](./Documentation/flipper_zero_guide.md) · [CC1101 / nRF24 / AWOK / BW16 / Poltergeist Labs](./Documentation/flipper_zero_guide.md#flipper-zero-expansion-boards-selection-setup--field-assessment-labs) · [Project](https://flipper.net/) |
-| GreatFET One | [Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/GreatFETone.md) |
-| HiLetgo USB Logic Analyzer | [Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/HiLetgo.md) |
-| Innomaker LA1010 Logic Analyzer | [Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/LA1010.md) |
-| JTAGulator | [Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/JTAGulator.md) |
-| M5StickC Plus2 | [HackStarterPack Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/m5stickc-plus2-hackstarterpack.md) |
+| GreatFET One | [Guide](./HardwareHacking/GreatFETone.md) |
+| HiLetgo USB Logic Analyzer | [Guide](./HardwareHacking/HiLetgo.md) |
+| Innomaker LA1010 Logic Analyzer | [Guide](./HardwareHacking/LA1010.md) |
+| JTAGulator | [Guide](./HardwareHacking/JTAGulator.md) |
+| M5StickC Plus2 | [HackStarterPack Guide](./HardwareHacking/m5stickc-plus2-hackstarterpack.md) |
 | Proxmark3 | [Project](https://proxmark.com/) |
-| Raspberry Pi Pico / Pico-Ducky | [Lab Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/pico-ducky-lab.md) |
-| T48 / TL866-3G IC Programmer | [Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/T48_TL866-3G.md) |
+| Raspberry Pi Pico / Pico-Ducky | [Lab Guide](./HardwareHacking/pico-ducky-lab.md) |
+| T48 / TL866-3G IC Programmer | [Guide](./HardwareHacking/T48_TL866-3G.md) |
 | WiFi Pineapple Mark VII | [Authorized Wireless Assessment Guide](./Wardriving/README.md#wifi-pineapple-mark-vii--authorized-wireless-security-assessment) · [Product](https://shop.hak5.org/products/wifi-pineapple) |
 
 ### 📟 uConsole & Portable Operations
@@ -608,12 +608,12 @@ For evidence standards and how to submit a correction, see the [verification pro
 | Metric | Count |
 |---|---|
 | Content sections | 36 top-level folders |
-| Markdown documents | 728 |
-| Source files | 500 (Python 323 · Shell 104 · OpenSCAD 22 · PowerShell 17 · Go 15 · Rust 9 · C 6 · JavaScript 2 · Ruby 2) |
+| Markdown documents | 738 |
+| Source files | 511 (Python 333 · Shell 105 · OpenSCAD 22 · PowerShell 17 · Go 15 · Rust 9 · C 6 · JavaScript 2 · Ruby 2) |
 | Hands-on labs | 9 lab workspaces under `labs/` folders |
-| Original diagrams | 439 SVGs in `assets/diagrams/` |
-| Automated checks | 31 GitHub Actions workflows · 88 test modules |
-| Tracked files | 2,069 |
+| Original diagrams | 443 SVGs in `assets/diagrams/` |
+| Automated checks | 36 GitHub Actions workflows · 92 test modules |
+| Tracked files | 2,105 |
 
 *Generated by `tools/update_readme_stats.py` from tracked files and refreshed by the weekly housekeeping workflow. Counts describe the repository, not how much of it has been deployment-tested.*
 

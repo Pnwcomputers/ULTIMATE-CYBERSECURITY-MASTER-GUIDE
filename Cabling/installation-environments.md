@@ -95,6 +95,7 @@ Keep the record in the client's documentation system, export a copy with each pr
 - [Cable Selection & Signal Integrity: installation context](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md#installation-context)
 - [Copper Network Cabling: jacket fire ratings](./copper-network-cabling.md#jacket-fire-ratings-north-america)
 - [Physical security and OPSEC](../OPSEC/README.md)
+- [Network Testers: Field Guides](../Networking/Network-Testers/README.md): proving a run after it is installed
 
 ---
 

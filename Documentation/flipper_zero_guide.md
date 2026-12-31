@@ -96,7 +96,7 @@ one. Preserve logs and match companion applications to the accessory firmware.
 
 ### Physical Layout
 
-```
+```text
 ┌─────────────────────────────────────────────┐
 │  [←Back]              [Flipper Logo]         │
 │                                              │
@@ -135,7 +135,7 @@ one. Preserve logs and match companion applications to the accessory firmware.
 
 Single row of 18 pins on the top edge (per [official GPIO docs](https://docs.flipper.net/zero/gpio-and-modules) and firmware `furi_hal_resources.c`):
 
-```
+```text
  1  +5V        7  PC3        13  TX  (PB6, USART1)
  2  PA7 (MOSI) 8  GND        14  RX  (PB7, USART1)
  3  PA6 (MISO) 9  +3.3V      15  PC1
@@ -234,7 +234,7 @@ Install individual apps from the official [Flipper Lab app catalog](https://lab.
 
 Format as FAT32 (exFAT works but FAT32 is more reliable). The firmware will create the directory structure on first boot:
 
-```
+```text
 SD:/
 ├── apps/            # .fap app files by category
 ├── badusb/          # DuckyScript payloads
@@ -352,12 +352,12 @@ Iterates through all possible fixed codes for a given protocol and bit length. E
 ### Adding Custom Frequencies
 
 Unleashed and Momentum support frequencies beyond the defaults. Edit:
-```
+```text
 SD:/subghz/assets/setting_user
 ```
 
 Example entries:
-```
+```text
 Frequency: 303920000
 Frequency: 304250000
 Frequency: 390000000
@@ -625,7 +625,7 @@ When connected via USB, the Flipper can present itself as a USB HID keyboard and
 
 ### DuckyScript 1.0 Syntax Reference
 
-```
+```text
 REM          Comment line
 DELAY [ms]   Wait in milliseconds
 STRING       Type text
@@ -737,7 +737,7 @@ Presents a serial terminal over the Flipper's GPIO pins. Essential for accessing
 
 > ⚠️ A Cisco-standard RJ45 console port is **RS-232 (EIA/TIA-232) level**, not 3.3 V TTL. Wire it through an RS-232 ↔ 3.3 V TTL level converter (e.g. MAX3232 board); connecting it directly to Flipper GPIO can damage the Flipper.
 
-```
+```text
 Flipper Pin 13 (TX)  → level converter → RJ45 Pin 6 (RxD on Cisco console port)
 Flipper Pin 14 (RX)  ← level converter ← RJ45 Pin 3 (TxD on Cisco console port)
 Flipper Pin 8/11/18 (GND) → converter GND → RJ45 Pin 4 or 5 (Signal Ground)
@@ -1093,7 +1093,7 @@ BLE features require a **separate Bluetooth-capable ESP32 accessory and supporte
 Provides UI control of Marauder from the Flipper screen without needing a serial terminal. Install from Flipper Lab.
 
 **Menu structure:**
-```
+```text
 Marauder Companion
 ├── WiFi Attacks
 │   ├── Scan APs
@@ -1519,7 +1519,7 @@ Keep this reference on your phone or printed in your bag:
 
 ### Recommended Structure
 
-```
+```text
 SD:/
 ├── apps/
 │   ├── NFC/
@@ -1562,19 +1562,19 @@ SD:/
 ### Signal Databases To Add
 
 **Sub-GHz signals (UberGuidoZ):**
-```
+```text
 github.com/UberGuidoZ/Flipper/tree/main/Sub-GHz
 ```
 Download and place in `SD:/subghz/`
 
 **Infrared codes (UberGuidoZ):**
-```
+```text
 github.com/UberGuidoZ/Flipper/tree/main/Infrared
 ```
 Place in `SD:/infrared/`
 
 **NFC tools and extra files:**
-```
+```text
 github.com/UberGuidoZ/Flipper/tree/main/NFC
 ```
 
@@ -1650,7 +1650,7 @@ github.com/UberGuidoZ/Flipper/tree/main/NFC
 
 ### Common NFC Sector Keys (Mifare Classic)
 
-```
+```text
 FFFFFFFFFFFF  (default, most common)
 A0A1A2A3A4A5  (MAD sector default)
 B0B1B2B3B4B5
@@ -1662,7 +1662,7 @@ D3F7D3F7D3F7  (NFC Forum)
 
 ### DuckyScript Key Names
 
-```
+```text
 Special: ENTER, BACKSPACE, TAB, SPACE, CAPSLOCK, DELETE
 Navigation: HOME, END, INSERT, PAGEUP, PAGEDOWN
 Arrows: UP, DOWN, LEFT, RIGHT
@@ -1676,7 +1676,7 @@ Other: ESC, PRINTSCREEN, SCROLLLOCK, NUMLOCK, PAUSE/BREAK, MENU/APP
 
 Checked against upstream `CommandLine.h` (Marauder v1.21.0); older builds differ (e.g. `scanap`/`scansta`), so run `help` on your board.
 
-```
+```text
 scanall              Scan APs and stations (older builds: scanap / scansta)
 stopscan             Stop the current scan or attack
 list -a              List scanned APs

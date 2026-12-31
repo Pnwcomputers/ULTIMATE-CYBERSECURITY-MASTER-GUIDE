@@ -221,7 +221,7 @@ Look for the `wazuh.manager`, `wazuh.indexer` and `wazuh.dashboard` services. Co
 
 Open your browser and navigate to:
 
-```
+```text
 https://<SERVER-IP>
 ```
 

@@ -123,7 +123,7 @@ services:
 
 To customize which services run, drop service/handler YAML files into the mounted config path rather than editing inside the container:
 
-```
+```text
 conf/your-service.yaml    -> /opt/dionaea/etc/dionaea/services-enabled/
 conf/your-ihandler.yaml   -> /opt/dionaea/etc/dionaea/ihandlers-enabled/
 ```
@@ -197,7 +197,7 @@ The configured [incident handlers](https://dionaea.readthedocs.io/en/latest/ihan
 
 ## ⚠️ Security Notes
 
-```
+```text
 ═══════════════════════════════════════════════════════════════
                     ⚠️ CRITICAL WARNING ⚠️
 ═══════════════════════════════════════════════════════════════
@@ -241,8 +241,8 @@ The configured [incident handlers](https://dionaea.readthedocs.io/en/latest/ihan
 - [Honeypots/README.md](readme.md) - Sub-section index and platform comparison
 - [Honeypots/opencanary.md](./opencanary.md) - The connection-logging honeypot Dionaea complements with payload capture
 - [Honeypots/tpot.md](./tpot.md) - T-Pot bundles Dionaea as one of its 20+ honeypots, if you want it alongside many others
-- [IncidentResponse/Digital-Forensics/README.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/Digital-Forensics/README.md) - Handling and analyzing samples captured here
-- [IncidentResponse/SIEM/README.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/SIEM/README.md) - Forwarding capture events into a SIEM
+- [IncidentResponse/Digital-Forensics/README.md](../Digital-Forensics/README.md) - Handling and analyzing samples captured here
+- [IncidentResponse/SIEM/README.md](../SIEM/README.md) - Forwarding capture events into a SIEM
 
 ---
 

@@ -57,8 +57,7 @@ Avoid directly deploying internet-wide exposure until you have isolated outbound
 - A wireless event and a Cowrie login near the same time **may be unrelated**. Require site/asset mapping, controller/endpoint logs and session evidence.
 - For internal lateral movement tripwires, a honeypot in a controlled decoy VLAN with explicit access from a production segment can show unexpected access attempts; follow written authorization and preserve a fallback.
 
-<a id="cross-links"></a>
-## 📚 Cross-Links
+<a id="cross-links"></a><a id="-cross-links"></a>
 
 ## 📎 See Also
 

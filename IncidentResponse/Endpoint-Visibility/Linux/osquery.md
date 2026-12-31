@@ -1152,6 +1152,7 @@ Fleet endpoint paths and certificate handling depend on the server/proxy deploym
 - [auditd_syslog.md](auditd_syslog.md) - Kernel-level auditing to pair with osquery
 - [../Windows/sysmon.md](../Windows/sysmon.md) - Windows equivalent endpoint visibility
 - [../../SIEM/wazuh.md](../../SIEM/wazuh.md) - Wazuh can ingest osquery results
+- [Threat Hunting](../../threat-hunting.md): hunts that osquery results can support
 
 ---
 

@@ -155,6 +155,7 @@ An amplifier adds gain and noise; it cannot recover information or signal-to-noi
 
 - [LAN TAPs, Passive & Active Network Taps, SPAN & Packet Visibility](../../Documentation/network-taps-and-packet-visibility.md)
 - [03 — Calibration & Reference Planes](../../SDR/nanovna/03-calibration.md)
+- [Network Testers: Field Guides](../../Networking/Network-Testers/README.md): handheld testers for installed network cable and PoE
 
 ---
 

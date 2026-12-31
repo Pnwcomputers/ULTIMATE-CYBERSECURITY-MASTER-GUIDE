@@ -103,7 +103,7 @@ If `Get-Service` returns an existing Sysmon service, identify which implementati
 ### Method 1: Direct Download
 
 Download from the official Sysinternals page:
-```
+```text
 https://download.sysinternals.com/files/Sysmon.zip
 ```
 
@@ -350,7 +350,7 @@ Event IDs identify telemetry types; they are not enabled uniformly and are not f
 
 This event records process creation when enabled by the active configuration. Available fields and values depend on the host and Sysmon version:
 
-```
+```text
 Event ID: 1
 UtcTime: 2024-01-15 14:23:45.123
 ProcessGuid: {12345678-1234-1234-1234-123456789abc}
@@ -372,7 +372,7 @@ ParentCommandLine: "WINWORD.EXE" /n "C:\Users\victim\Downloads\invoice.docm"
 
 ### Event ID 3: Network Connection
 
-```
+```text
 Event ID: 3
 UtcTime: 2024-01-15 14:23:47.456
 ProcessGuid: {12345678-1234-1234-1234-123456789abc}
@@ -397,7 +397,7 @@ DestinationHostname: example.invalid
 
 Critical for detecting credential theft:
 
-```
+```text
 Event ID: 10
 SourceImage: C:\Temp\mimikatz.exe
 TargetImage: C:\Windows\System32\lsass.exe
@@ -412,7 +412,7 @@ Examples below are synthetic placeholders, not threat indicators.
 
 ### Event ID 22: DNS Query
 
-```
+```text
 Event ID: 22
 ProcessId: 4532
 QueryName: data.example.invalid

@@ -77,7 +77,7 @@ Plan scoped research, select sources, distinguish leads from verified findings a
 
 *Figure 1 — Original conceptual cycle based on [Bellingcat's toolkit](https://bellingcat.gitbook.io/toolkit/) and the [source-verification guide](bellingcat-source-verification.md); no real investigation is depicted.*
 
-~~~
+~~~text
 1. Requirements Definition
    └─> Define objectives and intelligence questions
 
@@ -1157,7 +1157,7 @@ For each discovered profile:
 
 Document legitimate purpose and authority/consent, minimize bystander data and define access/retention limits. Username reuse, names, photos and timestamps can mislead. Annotate relationships with supporting evidence and alternative explanations.
 
-~~~
+~~~text
 1. Start with Known Information
    └─> Name, email, username, location
 
@@ -1194,7 +1194,7 @@ Document legitimate purpose and authority/consent, minimize bystander data and d
 
 ### Workflow 2: Domain/Company Investigation
 
-~~~
+~~~text
 1. Initial Reconnaissance
    └─> Authoritative RDAP / available WHOIS context
    └─> DNS enumeration
@@ -1240,7 +1240,7 @@ Document legitimate purpose and authority/consent, minimize bystander data and d
 
 ### Workflow 3: Threat Intelligence Gathering
 
-~~~
+~~~text
 1. IOC (Indicator of Compromise) Collection
    └─> IP addresses, domains, hashes
 
@@ -1275,7 +1275,7 @@ Document legitimate purpose and authority/consent, minimize bystander data and d
 
 ### Workflow 4: Scam / Fraud Investigation
 
-~~~
+~~~text
 1. Triage & Authorization
    └─> Document the complaint
    └─> Verify legal authority to investigate
@@ -1367,7 +1367,7 @@ Preserve a local, access-controlled capture first, and record the requested URL,
 
 A consistent directory structure for each investigation:
 
-~~~
+~~~text
 ~/OSINT_Cases/
 └── CASE-ID/
     ├── case_info.md              # Metadata, objectives, authorization
@@ -1393,7 +1393,7 @@ A consistent directory structure for each investigation:
 
 ### Suggested Case ID Format
 
-~~~
+~~~text
 YYYY-NNN-TYPE
 
 Examples:
@@ -1431,7 +1431,7 @@ From your investigation, compile contacts for:
 
 Each report should include:
 
-~~~
+~~~text
 ✅ Observed incident type, clearly separating facts from allegations
 ✅ Specific URLs, IPs, and domains
 ✅ Timeline of observed activity (with UTC timestamps)
@@ -1511,7 +1511,7 @@ There is no universal “VPN + Tor = maximum anonymity” recipe. Login identity
 
 #### **Organization**
 
-~~~
+~~~text
 ✅ Use consistent folder/file naming conventions
 ✅ Timestamp all collected data
 ✅ Maintain chain of custody for evidence
@@ -1521,7 +1521,7 @@ There is no universal “VPN + Tor = maximum anonymity” recipe. Login identity
 
 #### **Documentation**
 
-~~~
+~~~text
 ✅ Capture necessary views with context and timestamps; minimize irrelevant personal data
 ✅ Capture locally first; public archive submission requires a separate disclosure decision
 ✅ Record video for dynamic content
@@ -1531,7 +1531,7 @@ There is no universal “VPN + Tor = maximum anonymity” recipe. Login identity
 
 #### **Evidence Preservation**
 
-~~~
+~~~text
 ✅ Use write-blockers where applicable to physical media acquisition; they do not authenticate an online page
 ✅ Calculate and verify file hashes
 ✅ Store multiple copies in different locations
@@ -1541,7 +1541,7 @@ There is no universal “VPN + Tor = maximum anonymity” recipe. Login identity
 
 ### Verification & Validation
 
-~~~
+~~~text
 ✅ Cross-reference information from multiple sources
 ✅ Verify with primary sources when possible
 ✅ Be aware of misinformation and fake profiles
@@ -1586,7 +1586,7 @@ There is no universal “VPN + Tor = maximum anonymity” recipe. Login identity
 
 #### **Red Lines - Never Cross**
 
-~~~
+~~~text
 🚫 Hacking or unauthorized access to systems
 🚫 Social engineering or pretexting
 🚫 Doxxing or harassment
@@ -1886,7 +1886,7 @@ This OSINT guide incorporates knowledge, tools, and methodologies from the follo
 <a id="legal-disclaimer"></a>
 ## ⚖️ Legal Disclaimer
 
-~~~
+~~~text
 ⚠️ IMPORTANT: Legal and Ethical Use Only
 
 This OSINT guide is provided for:

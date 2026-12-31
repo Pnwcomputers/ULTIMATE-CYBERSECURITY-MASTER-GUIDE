@@ -164,13 +164,13 @@ exercise, where evidence comes from and where it lands.
 
 **Where it lands** — reuse the repo's existing detection stack rather than inventing one:
 
-- [Wazuh](../IncidentResponse/SIEM/README.md) for agent-based endpoint/log collection and
+- [Wazuh](../IncidentResponse/SIEM/wazuh.md) for agent-based endpoint/log collection and
   rules — the same manager used in the [honeypot telemetry guide](../IncidentResponse/HoneyPot/wazuh-honeypot-integration.md).
 - [SIEM & log aggregation](../IncidentResponse/log_agg.md) for centralizing and searching events.
 - [Detection engineering](../IncidentResponse/DetectionEngineering/README.md) to turn an
   exercise into a tested rule, with the [Wazuh + Suricata canary lab](../IncidentResponse/DetectionEngineering/labs/wazuh-suricata/README.md)
   as a worked, engine-verified example.
-- Turnkey option: a [Security Onion](./virtualmachines.md) sensor on the target VLAN's
+- Turnkey option: a [Security Onion](../IncidentResponse/IDS%26IPS/security-onion.md) sensor on the target VLAN's
   mirror port for packets, Zeek and Suricata in one build; or **ELK/Elastic** as GOAD's
   `elk.yml` and the Ludus + Elastic blueprint deploy it.
 

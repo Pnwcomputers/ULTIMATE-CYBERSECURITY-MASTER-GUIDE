@@ -21,9 +21,9 @@
 <rect class="after" x="820" y="145" width="340" height="388" rx="15"/>
 <text class="h" x="844" y="181">3  AFTER: contain and recover</text>
 <text class="b" x="844" y="220"><tspan x="844" dy="0">Reach safety; contact editor, newsroom</tspan><tspan x="844" dy="23">security lead, and counsel.</tspan><tspan x="844" dy="36">Treat seized or returned devices as</tspan><tspan x="844" dy="23">potentially compromised; preserve where</tspan><tspan x="844" dy="23">required and avoid blind reconnection.</tspan><tspan x="844" dy="36">From a separate trusted device, review</tspan><tspan x="844" dy="23">sessions and contain accounts when</tspan><tspan x="844" dy="23">authorized and legally appropriate.</tspan><tspan x="844" dy="36">Assess source exposure across cloud,</tspan><tspan x="844" dy="23">carrier, colleagues, and backups.</tspan></text>
-<rect class="caution" x="40" y="565" width="1120" height="94" rx="14"/>
+<rect class="caution" x="40" y="565" width="1120" height="104" rx="14"/>
 <text class="h" x="64" y="600">Do not depend on emergency wipe controls</text>
-<text class="b" x="64" y="630">A seized device may be isolated from networks; wiping can create safety, evidence, and legal risks. Build protection through minimization, encryption, secure backup, and a pre-agreed human response.</text>
+<text class="b" x="64" y="630"><tspan x="64" y="628">A seized device may be isolated from networks; wiping can create safety, evidence, and legal risks.</tspan><tspan x="64" y="652">Build protection through minimization, encryption, secure backup, and a pre-agreed human response.</tspan></text>
 <rect class="panel" x="40" y="684" width="1120" height="92" rx="14"/>
 <text class="small" x="64" y="719">This is a conceptual planning aid, not legal advice or a universal incident procedure. Follow the newsroom plan, qualified local counsel,</text>
 <text class="small" x="64" y="746">and trusted safety support for the specific jurisdiction and circumstances.</text>

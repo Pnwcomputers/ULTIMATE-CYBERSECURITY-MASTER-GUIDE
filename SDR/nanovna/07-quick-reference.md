@@ -56,7 +56,7 @@ Print this. Tape it inside the case lid.
 <a id="pre-flight-every-measurement"></a>
 ## 📊 Pre-Flight (Every Measurement)
 
-```
+```text
 □ Radio physically DISCONNECTED
 □ DC block inline (unknown systems)
 □ Coax center shorted to shield for 3 s
@@ -72,7 +72,7 @@ Any transmitter, any power, destroys the front end.**
 <a id="the-90-second-calibration"></a>
 ## ⚙️ The 90-second Calibration
 
-```
+```text
 1.  STIMULUS → START / STOP
 2.  Attach test cable + adapters
 3.  CAL → RESET
@@ -111,7 +111,7 @@ better). `S11 LOGMAG = −(return loss)`. Never say "−20 dB return loss."
 <a id="smith-chart--instant-diagnosis"></a>
 ## 🩹 Smith Chart — Instant Diagnosis
 
-```
+```text
          INDUCTIVE  (+jX)  →  diagnose: may be too long for simple resonant wire
        ┌────────────────────┐
       ╱                      ╲
@@ -127,7 +127,7 @@ SHORT│          ● 50Ω         │OPEN
 <a id="key-formulas"></a>
 ## 🔑 Key Formulas
 
-```
+```text
 Γ          = (Z − 50) / (Z + 50)
 Z          = 50 · (1 + Γ) / (1 − Γ)
 |Γ|        = (SWR − 1) / (SWR + 1)
@@ -215,7 +215,7 @@ TDR, sweep bandwidth B and step Δf, c = 299,792,458 m/s:
 <a id="troubleshooting-flowchart"></a>
 ## 🩹 Troubleshooting Flowchart
 
-```
+```text
 Sweep looks wrong
 │
 ├─ No "C" indicator? ──────────────→ Calibrate
@@ -256,7 +256,7 @@ Sweep looks wrong
 <a id="stop-and-diagnose-before-trimming-if"></a>
 ## 🩹 Stop & Diagnose Before Trimming If…
 
-```
+```text
 ✗ The calibration load does not read correctly
 ✗ The trace jumps when a connector is flexed
 ✗ You cannot identify which dip is the intended resonance
@@ -282,7 +282,7 @@ Sweep looks wrong
 <a id="marker-operations"></a>
 ## 🔄 Marker Operations
 
-```
+```text
 MARKER → SEARCH → MINIMUM      drop marker on the SWR/RL minimum
 MARKER → SEARCH → TRACKING     marker follows the minimum live (use while tuning)
 MARKER → SEARCH → MAXIMUM      peak finding (S21 filter passband)
@@ -308,7 +308,7 @@ MARKER → SELECT → DELTA        show differences between markers
 <a id="things-that-kill-the-instrument"></a>
 ## 🔌 Things That Kill The Instrument
 
-```
+```text
 ✗ Transmitting into it (any power)
 ✗ DC on the feedline
 ✗ Static from an outdoor antenna

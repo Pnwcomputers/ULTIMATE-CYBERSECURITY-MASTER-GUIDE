@@ -342,17 +342,17 @@ Workspaces in AnythingLLM organize your conversations and documents.
 ### Example System Prompts
 
 **General Assistant**:
-```
+```text
 You are a helpful, knowledgeable AI assistant. Provide clear, accurate, and concise responses. When uncertain, acknowledge limitations.
 ```
 
 **Technical Expert**:
-```
+```text
 You are an expert programmer and system administrator. Provide detailed technical explanations with code examples. Focus on best practices and security.
 ```
 
 **Creative Writer**:
-```
+```text
 You are a creative writing assistant. Help with storytelling, character development, and prose improvement. Be imaginative and supportive.
 ```
 
@@ -446,13 +446,13 @@ Use the catalog snapshot and model-specific constraints in [Part 2](#part-2-inst
 ### Prompt Engineering Tips
 
 **Be Specific**:
-```
+```text
 ❌ "Tell me about networking"
 ✅ "Explain how TCP/IP three-way handshake works with a diagram"
 ```
 
 **Provide Context**:
-```
+```text
 ❌ "Fix this code"
 ✅ "This Python function should validate email addresses but returns False for valid emails. Please fix it: [code]"
 ```
@@ -604,7 +604,7 @@ journalctl -u ollama -f
 ### Programming Assistant
 
 **Prompt**:
-```
+```text
 I need a Python function that reads a CSV file and returns a dictionary where keys are values from the first column and values are lists of remaining column values. Include error handling.
 ```
 
@@ -617,7 +617,7 @@ I need a Python function that reads a CSV file and returns a dictionary where ke
 ### Research & Analysis
 
 **Prompt**:
-```
+```text
 I'm uploading a research paper about quantum computing. Please:
 1. Summarize the main findings
 2. Explain the methodology
@@ -634,7 +634,7 @@ I'm uploading a research paper about quantum computing. Please:
 ### Creative Writing
 
 **Prompt**:
-```
+```text
 Help me develop a character for my sci-fi novel:
 - Name: Dr. Sarah Chen
 - Role: Xenobiologist on Mars colony
@@ -652,7 +652,7 @@ Create a character profile with background, motivations, and potential story arc
 ### Technical Documentation
 
 **Prompt**:
-```
+```text
 Convert this technical specification into user-friendly documentation for non-technical staff. Include:
 - Overview in plain language
 - Step-by-step instructions

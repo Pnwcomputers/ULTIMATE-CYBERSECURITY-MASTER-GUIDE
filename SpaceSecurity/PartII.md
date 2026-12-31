@@ -31,7 +31,6 @@ Identify and assess vulnerabilities in the ground segment of a space system - th
 - [Chapter 4: Ground-Space Communications](#️-chapter-4-ground-space-communications)
 - [Chapter 5: Mission Control Systems](#️-chapter-5-mission-control-systems)
 - [Chapter 6: Exploiting Ground Segment Protocols](#️-chapter-6-exploiting-ground-segment-protocols)
-- [Chapter 7---](#️-chapter-7---)
 - [Chapter 7: Hacking Ground Systems](#-chapter-7-hacking-ground-systems)
 - [See Also](#-see-also)
 
@@ -79,7 +78,7 @@ Every satellite system relies on a chain of RF links between ground and spacecra
 
 The Consultative Committee for Space Data Systems (CCSDS) publishes a widely used family of space-data standards:
 
-```
+```text
 ┌─────────────────────────────┐
 │    Mission-specific app      │  (mission data, health reports)
 ├─────────────────────────────┤
@@ -261,8 +260,7 @@ def ccsds_space_packet(apid: int, data: bytes) -> bytes:
 
 ```
 
-<a id="chapter-7---"></a>
-## 🗂️ Chapter 7---
+<a id="chapter-7---"></a><a id="️-chapter-7---"></a>
 
 <a id="chapter-7-hacking-ground-systems"></a>
 ## 🔋 Chapter 7: Hacking Ground Systems

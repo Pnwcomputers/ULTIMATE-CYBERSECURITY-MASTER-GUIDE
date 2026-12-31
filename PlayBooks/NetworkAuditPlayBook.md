@@ -529,7 +529,7 @@ All testing activities must be documented in real-time with the following standa
 
 For each testing activity, document:
 
-```
+```text
 [TIMESTAMP] - Activity Initiated
 Tool: [Tool name and version]
 Target: [IP/Hostname/SSID]
@@ -541,7 +541,7 @@ Notes: [Any relevant observations]
 ```
 
 **Example Entry:**
-```
+```text
 2025-10-23 14:32:15 PDT (UTC-07:00) - Wireless Network Scan Initiated
 Tool: Airodump-ng v1.7
 Target: Corporate Network Vicinity (Building A)
@@ -579,7 +579,7 @@ Maintain a master testing log with sections:
 
 #### Daily Log Structure:
 
-```
+```text
 Date: [YYYY-MM-DD]
 Tester(s): [Names]
 Testing Location: [Physical location]
@@ -691,7 +691,7 @@ Follow-up Required:
 
 #### Directory Structure For Each Engagement:
 
-```
+```text
 [CLIENT_NAME]_[ENGAGEMENT_DATE]/
 ├── 01_Planning/
 │   ├── Authorization_Letter.pdf
@@ -769,7 +769,7 @@ For software and hardware vulnerabilities, use the client's required scoring pol
 
 For Each Finding:
 
-```
+```text
 Title: [Clear, concise title]
 Risk Rating: [Critical/High/Medium/Low/Informational]
 CVSS Version / Score / Vector: [If applicable; include the full vector string]

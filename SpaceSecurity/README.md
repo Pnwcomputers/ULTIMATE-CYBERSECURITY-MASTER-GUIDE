@@ -86,7 +86,7 @@ This section provides an **overview of selected space-security topics**, organiz
 
 ### Reading Order
 
-```
+```text
 New to space security?
   └─> Start with Part I (Foundations) for terminology, threat landscape, and methodology
   └─> Then Part II (Ground): most attacks originate here
@@ -116,7 +116,7 @@ This guide uses a common three-segment model. Real mission topologies vary, and 
 
 ### Segment Interdependency
 
-```
+```text
          ┌─────────────┐
          │   GROUND     │  Mission control, ground stations
          │   SEGMENT    │  TT&C uplink/downlink
@@ -212,7 +212,7 @@ This guide uses a common three-segment model. Real mission topologies vary, and 
 
 ### 🔴 Critical: Authorized Use Only
 
-```
+```text
 ⚠️ LEGAL AND ETHICAL USE ONLY ⚠️
 
 This section contains attack techniques targeting space systems infrastructure.
@@ -251,7 +251,7 @@ This section contains attack techniques targeting space systems infrastructure.
 
 ### Warranty Disclaimer
 
-```
+```text
 These materials are provided "AS IS" without warranty of any kind.
 
 THE AUTHORS AND CONTRIBUTORS:
@@ -327,7 +327,7 @@ USERS EXPLICITLY ACKNOWLEDGE:
 
 ## 📊 Repository Statistics
 
-```
+```text
 📁 Sections: 4 (Foundations, Ground Segment, Space Segment, User Segment)
 📖 Chapters: 11 + 2 Appendices
 🔄 Last Updated: November 2026
