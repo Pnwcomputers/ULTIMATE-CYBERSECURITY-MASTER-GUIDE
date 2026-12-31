@@ -95,7 +95,7 @@ All of these come in the [kit](https://www.fnirsi.com/products/lpm-10c). No FNIR
 | [GAT-USBC adapter](https://shop.poetexas.com/products/gat-usbc) | Turns 802.3at PoE into USB-C power up to 25 W. Data leaves on a separate RJ45 |
 | [GPOE-Extender](https://shop.poetexas.com/products/pt-gpoe-extender) | Adds about 300 ft to a run, outdoors, up to 60 W |
 
-The last three are equipment you install and then measure, not parts of the tester.
+The last three are equipment you install and then measure, not parts of the tester. The [RTN PoE-T100](./poe-texas.md#rtn-poe-t100) is a separate meter and comes with its own DC lead.
 
 <a id="klein-scout"></a>
 ## 🗺️ Klein Scout

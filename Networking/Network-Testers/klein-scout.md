@@ -57,6 +57,23 @@ Sources: [Pro Max manual](https://data.kleintools.com/sites/all/product_assets/d
 - **Phone plugs can damage an RJ45 jack.** An ordinary RJ11 or RJ12 plug can bend the outer contacts. Use the right adapter.
 - Look at each plug first. A badly crimped plug can damage the tester's jack.
 
+## 🧰 What The -851 Starter Kit Can Do
+
+The VDV501-851 is the most basic Pro 3 kit, and its limits are easy to miss.
+
+| In The Kit | What It Does |
+|---|---|
+| One self-storing remote (ID 1) | The **only** part in the kit that can wiremap |
+| Five LanMap remotes | Tell you which room a cable goes to. No wiremap |
+| Five CoaxMap remotes | Coax ID and continuity |
+| F adapter and 9V battery | Joins the F port to coax; powers the tester |
+
+- **No PoE test, and it is for dead cable only.** Check an unknown cable with a [PoE detector](./poe-texas.md#check-an-unknown-cable-first) first.
+- **No tone probe is included.** Tracing needs an analog probe such as the [VDV500-123](./accessories.md#klein-scout).
+- **Take a LanMap remote off before measuring length.** It makes the 3-6 pair reading unreliable.
+
+Sources: [starter kit page](https://www.kleintools.com/catalog/cable-testers-accessories/scout-pro-3-tester-starter-kit), [starter kit manual](https://data.kleintools.com/sites/all/product_assets/documents/instructions/klein/VDV501851_Instructions.pdf).
+
 ## 🛠️ Scout Pro 3 Steps
 
 | Button | Short Press | Long Press |
@@ -138,6 +155,10 @@ Fix opens and shorts first. The Pro 3 and Jr. 2 show those ahead of a miswire.
 2. At the panel, plug each unknown cable into the tester.
 3. Press **Data**, or **Video** for coax, and read **ID**.
 4. Label the cable from your list.
+
+![Five numbered LanMap remotes sit in five rooms. At the patch panel, the Scout Pro 3 is plugged into one unknown cable and shows ID 3, so that cable goes to room 3.](../../assets/diagrams/klein-lanmap-room-labeling.svg)
+
+*Each remote reports its own number, so one walk covers five rooms.*
 
 | Remote | Wiremap | ID | Numbers |
 |---|---|---|---|
