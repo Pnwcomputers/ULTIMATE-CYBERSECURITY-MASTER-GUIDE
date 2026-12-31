@@ -2,7 +2,7 @@
 
 *Part of the [Enclosure & Case Design Reference](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
-_Last reviewed: 2026-12-27_
+_Last reviewed: 2026-12-31_
 
 **Evidence status:** source-reviewed. The clearances are starting points until you print a gauge on your own machine.
 
@@ -22,10 +22,12 @@ Get the board in, the plugs in and the lid on, first time. Clearance values for 
 - [Room Around The Board](#-room-around-the-board)
 - [Holding The Board](#-holding-the-board)
 - [Ports, Buttons & Screens](#-ports-buttons--screens)
+- [Cables That Leave The Case](#-cables-that-leave-the-case)
 - [Choosing A Closure](#-choosing-a-closure)
 - [Screws & Heat-Set Inserts](#️-screws--heat-set-inserts)
 - [Batteries](#-batteries)
 - [Heat & Vents](#️-heat--vents)
+- [Antennas](#-antennas)
 - [Dust & Water](#️-dust--water)
 - [Troubleshooting](#-troubleshooting)
 - [See Also](#-see-also)
@@ -99,6 +101,49 @@ The USB figure comes from revision 2.0 (2020), read from a copy on a test lab's 
 - **Buttons:** a separate cap needs a sliding fit all round and a flange so it cannot fall out. A flexing tab cut into the wall needs no extra part, but it must bend *along* the layers.
 - **Screens:** let the window bezel cover the inactive border and slope the edge toward the glass, so a finger can reach the corners. Never let the case press on the glass.
 
+## 🧷 Cables That Leave The Case
+
+Sooner or later someone trips over a permanently attached cable. **The pull has to stop at the case, not at a solder joint.** NASA's wiring standard states the goal plainly: [wires leaving a connector must be stress relieved](https://standards.nasa.gov/sites/default/files/standards/NASA/A/4/nasa-std-87394a_w_change_4_0.pdf) (NASA-STD-8739.4A, Change 4).
+
+| Method | Good For | Watch Out For |
+|---|---|---|
+| **Cable-tie anchor** inside the case | Round cables of any size; the default choice | Needs room beside it to feed the tie |
+| **Clamp bar** with two screws | Heavy cables, or cables you will replace | Screws need inserts and solid posts |
+| **Cable gland** in the wall | Outdoor or rough use | Needs a thick flat wall and room for the nut |
+| **U-notch closed by the lid** | Light, pre-made cables with plugs on them | Holds lightly; see [Cable Entry Notch](../OpenSCAD/04-tutorial-gps-cradle.md#-step-9-cable-entry-notch) |
+| **Plain rubber grommet** | Protecting the jacket from the edge of the hole | It does not hold the cable unless it grips. Add an anchor behind it |
+
+The choices and warnings in this table are *judgment*. The [OpenAT Design Guide](https://makersmakingchange.github.io/OpenAT_Design_Guide/Design_Elements_For_3D_Printed_Parts/Strain-Relief-And-Cable-Retention.html) also shows a printed zigzag channel that holds a thin cable without hardware. It advises against hot glue, because the heat can warp the print and the joint is hard to repair.
+
+**Four rules for any of them:**
+
+1. **Grip the outer jacket, not the wires inside.** Hold it firmly [without crushing it](https://qidi3d.com/blogs/guides/3d-printed-electronics-enclosure). NASA's test for a cable tie is a good one: tight enough that it [does not slide, but not so tight that it dents the wires](https://standards.nasa.gov/sites/default/files/standards/NASA/A/4/nasa-std-87394a_w_change_4_0.pdf).
+2. **Leave slack inside.** The wires between the anchor and the board should stay loose when you pull hard on the outside (*judgment*).
+3. **Don't bend it tightly.** Use the cable maker's figure. Without one, start at a bend radius of 6 × the cable's diameter, which cable maker Tensility gives as [typical for its own cables](https://forum.digikey.com/t/tensility-cable-bending-radius/29660). That is 24 mm for a 4 mm cable, so plan the space for it.
+4. **Round the exit hole on both sides**, at least 0.5 mm. See [Edges People Forget](./04-edges-feel-and-handling.md#edges-people-forget).
+
+**A small anchor to copy.** The tie passes through the tunnel under the cable, so tightening it pulls the cable down into the groove. OpenAT suggests ties [at least 3 mm wide and 1 mm thick](https://makersmakingchange.github.io/OpenAT_Design_Guide/Commercial_Components/Cable-Ties.html); measure yours.
+
+```openscad
+// Cable-tie anchor: the cable runs along X in the groove, the tie goes under it along Y.
+// Stands on the case floor (z = 0). Leave about 5 mm free on both sides for the tie.
+module tie_anchor(cable_d, tie_w = 3, tie_t = 1, gap = 0.5) {
+    slot   = [tie_w + 2 * gap, tie_t + 2 * gap];   // tunnel for the tie
+    roof   = 2;                                    // plastic between tie and cable
+    groove = cable_d / 3;                          // less than half, so the tie can squeeze
+    size   = [slot[0] + 6, cable_d + 4, slot[1] + roof + groove];
+    difference() {
+        translate([-size[0] / 2, -size[1] / 2, 0]) cube(size);
+        translate([-slot[0] / 2, -size[1], -0.01]) cube([slot[0], 2 * size[1], slot[1] + 0.01]);
+        translate([0, 0, slot[1] + roof + cable_d / 2]) rotate([0, 90, 0])
+            cylinder(d = cable_d, h = size[0] + 1, center = true, $fn = 48);
+    }
+}
+tie_anchor(cable_d = 4);
+```
+
+The other sizes are *judgment*. The anchor renders cleanly in OpenSCAD 2021.01, and the starter enclosure's support checker passes it with a 4 mm bridge. **It has been checked in CAD only, not printed or pull-tested.** Because it stands on the floor, a hard pull loads it across the layers. Round the edges the jacket rests on, keep the block low, put it against a wall where you can, and try it with the [cable pull test](./01-strength-and-reinforcement.md#-bench-tests-for-a-printed-case).
+
 <a id="choosing-a-closure"></a>
 ## 🔀 Choosing A Closure
 
@@ -159,6 +204,26 @@ Most plastics [insulate, so heat stays inside](https://ecadcam.com/thermal-manag
 - **Check the plastic.** PLA Basic deflects at [57 °C](https://wiki.bambulab.com/filament-acc/abs-asa-pc/bambu_pla_basic_technical_data_sheet.pdf) under a light load, which a hot component or a parked car can reach.
 - **Check the hand.** NASA's human-factors standard (Rev E) treats a skin temperature of [15 to 43 °C as normal and 43 to 49 °C as painful](https://ntrs.nasa.gov/citations/20250004555). That is the skin, not the case, but a surface well under 43 °C is a sensible target for something you hold.
 
+## 📶 Antennas
+
+A case can shorten the range of a radio that worked well on the bench. For its modules with an on-board PCB antenna, such as many ESP32 boards, Espressif asks you to [consider the housing, keep a clear area around the antenna inside it and test the finished product](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/pcb-layout-design.html#general-principles-of-pcb-layout-for-modules-positioning-a-module-on-a-base-board).
+
+| Source | Room To Leave Around A PCB Antenna |
+|---|---|
+| [Espressif, ESP32](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/pcb-layout-design.html) (the [ESP32-S3 page](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html) says the same) | At least 15 mm in all directions |
+| [Microchip, RNBD350 Bluetooth module](https://onlinedocs.microchip.com/oxy/GUID-0694B390-A057-4C70-9143-0742043DE4D8-en-US-4/GUID-6B01B06C-9FD8-44B7-A637-AB6E30C81E99.html) | 10 mm in all directions, 31.75 mm to metal, and no contact with a plastic case |
+| [Digi, XBee S2C Zigbee module](https://docs.digi.com/resources/documentation/Digidocs/90002002/Reference/r_design_notes_pcb.htm) | 25.4 mm (1 in) to a metal chassis or mounting structure |
+
+Each figure belongs to that maker's module, so look yours up. A pocket-sized case often can't give 15 mm on every side. When it can't, spend the space in this order (*judgment*):
+
+1. **Put the antenna end of the board at an outside wall**, away from the hand that holds the case.
+2. **Move metal away first:** battery, screws, heat-set inserts, USB shells, foil labels and coiled wires.
+3. **Leave an air gap to the plastic** and keep thick ribs and posts out of that corner.
+4. **Use plain filament there.** Carbon-fiber and metal-filled filaments [can be conductive or lossy](../OpenSCAD/05-design-for-printing.md#materials-for-field-gear).
+5. **Still short of range? Use a module with an antenna connector** and bring the antenna outside. Digi says the same for any [metal enclosure](https://docs.digi.com/resources/documentation/Digidocs/90002002/Reference/r_design_notes_pcb.htm).
+
+**Check it with the case closed.** Note the signal strength and transfer speed on the bare board, then repeat with everything assembled, in the same spot, on the same channel and held as you would use it. [Shielding & enclosure effectiveness](../../SDR/nanovna/06-cables-filters-other-uses.md#67-shielding-and-enclosure-effectiveness) covers measuring it properly.
+
 <a id="dust--water"></a>
 ## 🖨️ Dust & Water
 
@@ -174,6 +239,8 @@ For outdoor use without a claim: put openings underneath, add a drip edge above 
 | Board fits but the lid will not close | Tall part or cable bend not modeled | Add it to the mockup and re-run the clash test |
 | Board jams in one corner | Rounded cavity corner | Use the [corner-gap formula](#room-around-the-board) |
 | Holes do not line up | Every hole is tight | Two locating holes, the rest oversize |
+| Cable pulls loose, or a wire breaks at the board | Nothing grips the jacket | [Anchor the cable](#-cables-that-leave-the-case) and leave slack inside |
+| Wi-Fi or Bluetooth is weaker in the case | Metal, battery or plastic too close to the antenna | See [Antennas](#-antennas) |
 | Lid rattles | No tongue, or gap too large | Tongue at 0.20 mm per side |
 | Insert went in crooked | Hole too tight or iron too cool | Larger hole; press the last tenth with a cold flat plate |
 

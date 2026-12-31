@@ -2,7 +2,7 @@
 
 *Part of the [Enclosure & Case Design Reference](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
-_Last reviewed: 2026-12-27_
+_Last reviewed: 2026-12-31_
 
 **⚡ Jump to:** [Quick Numbers](#-quick-numbers)
 
@@ -28,6 +28,8 @@ Starting points for a 0.4 mm nozzle, 0.45 mm lines and 0.2 mm layers. Your own g
 | Board edge to wall | 0.5 mm; more under big round corners | [Fit](./02-fit-and-function.md#room-around-the-board) |
 | Lid tongue to base | 0.20 mm per side | [Fit](./02-fit-and-function.md#choosing-a-closure) |
 | Port opening | Plug body + 1 mm per side; USB-C 14.35 × 8.5 mm | [Fit](./02-fit-and-function.md#ports-buttons--screens) |
+| Cable bend radius | 6 × the cable diameter, unless its maker says otherwise | [Fit](./02-fit-and-function.md#-cables-that-leave-the-case) |
+| Clear space around a PCB antenna | The module maker's figure; 15 mm all round for an ESP32 module | [Fit](./02-fit-and-function.md#-antennas) |
 | Snap-arm strain | About 1.5 to 2% PLA, 3% PETG | [Snap Fits](../OpenSCAD/05-design-for-printing.md#snap-fits) |
 | Overhang | 45° | [Easy Printing](./03-simple-design-easy-printing.md#avoid-supports-by-design) |
 | Bridge | 10 mm or less where it shows | [Easy Printing](./03-simple-design-easy-printing.md#avoid-supports-by-design) |
@@ -68,6 +70,8 @@ Starting points for a 0.4 mm nozzle, 0.45 mm lines and 0.2 mm layers. Your own g
 - [ ] Screws cannot reach a battery, a trace or a component
 - [ ] A battery has a smooth pocket, room to grow and nothing pressing on it
 - [ ] Warm parts have low inlets and high outlets that a desk or hand won't block
+- [ ] A cable that leaves the case is held by its jacket, with slack inside
+- [ ] Antennas have the clear space their maker asks for, with metal and battery kept away
 - [ ] The case can be opened without prying
 
 <a id="printing"></a>
@@ -104,6 +108,7 @@ Starting points for a 0.4 mm nozzle, 0.45 mm lines and 0.2 mm layers. Your own g
 - [ ] Files render cleanly and the units are millimeters
 - [ ] Notes list the printer, filament, layer height, wall count, screws and inserts
 - [ ] Third-party models and libraries are credited and their licenses allow my use
+- [ ] The [bench tests](./01-strength-and-reinforcement.md#-bench-tests-for-a-printed-case) that matter for this case are done and written down
 - [ ] "Print-tested" appears only if someone printed it and wrote down the result
 
 ## 📎 See Also

@@ -2,7 +2,7 @@
 
 *Part of the [Enclosure & Case Design Reference](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
-_Last reviewed: 2026-12-27_
+_Last reviewed: 2026-12-31_
 
 **Evidence status:** source-reviewed; stiffness figures marked *our arithmetic* are beam theory, not measurements.
 
@@ -25,6 +25,7 @@ Make a case stronger by changing its shape before you make it heavier. This page
 - [Gussets, Fillets & Feet](#️-gussets-fillets--feet)
 - [Screw Posts & Bosses](#️-screw-posts--bosses)
 - [Stiffen The Open Edge](#️-stiffen-the-open-edge)
+- [Bench Tests For A Printed Case](#-bench-tests-for-a-printed-case)
 - [Troubleshooting](#-troubleshooting)
 - [See Also](#-see-also)
 
@@ -164,6 +165,31 @@ An open tray is a floppy shape. Its long walls bow in and out until something ti
 - **A tongue on the lid** that sits inside the rim ties both walls together when closed. The starter lid does this with a 1.35 mm tongue, 2 mm deep.
 - **A thicker rim** or a small 45° flange stiffens the tray before the lid goes on.
 - **Curved plans beat straight ones.** A long flat side is the weakest face of a box, so add a rib, a shallow bow or a row of vents with solid strips between them (*judgment*).
+
+## 🧪 Bench Tests For A Printed Case
+
+A model can show that parts fit. Only a test on the printed part shows that they hold. **Decide what counts as a pass before you start**, then write down what happened.
+
+| Claim | How To Test It | A Pass Looks Like |
+|---|---|---|
+| **The lid is stiff enough** | Support the closed, empty case at its edges. Set a known weight in the middle of the lid, such as a 1 L bottle of water (about 1 kg), and measure how far the lid sinks | It sinks less than the free space above your tallest part and springs back |
+| **Screw posts survive assembly** | Print several test posts. Fit the real inserts and screws with your usual tools, then tighten and undo each one 10 times | No cracks, and no insert that turns or lifts |
+| **A clip can be reused** | Open and close it as often as you expect in its life. Stop at set counts to look at the root and feel the grip | No whitening or cracks at the root, and it still holds |
+| **A connector is supported** | Fit an unpowered board. Plug and unplug the real cable 25 times while watching the socket | The board does not shift or bend, and the plug still seats fully |
+| **A cable can take a pull** | Mark the jacket where it leaves the case. Hang the weight of the finished device from the cable for a minute | The mark has not moved and the wires inside are still slack |
+| **The case survives handling** | Put a dummy weight in an empty case and drop it from the height you expect, on each face and a few corners | The seam stays shut, nothing cracks and nothing rattles |
+
+The claims are a starting list. The weights and counts are *judgment*, so swap in numbers that match how you will use the case. Two of them have something to compare against:
+
+- **Plug force:** a standard USB-C plug takes [5 to 20 N to push in and 8 to 20 N to pull out when new](https://mkfetlabs.com/wp-content/uploads/2021/05/USB-Type-C_Compliance-Document_rev_2_0.pdf) (revision 2.0, 2020). 20 N is about 2 kg of push, and the post behind the socket has to take it every time.
+- **Clip life:** there is [no universal cycle count for a printed clip](https://www.goodprints3d.com/blogs/3d/snap-fit-fatigue-pla-petg-nylon-cycle-life). It depends on the strain, root shape, layer direction and temperature, so only your own clip can tell you.
+
+**Write down** the date, printer, filament, layer height, walls, print direction, room temperature and result. Test more than one print, because a single good part can be luck.
+
+> [!WARNING]
+> Test empty or dummy-loaded cases only. Never bend, drop or load a case that is powered, damaged or has a battery in it. Wear eye protection when you load a part until it breaks.
+
+These are proposed bench tests, not a certification, and **nobody has recorded results for them here yet**. A pass covers the part you tested, printed the way you printed it.
 
 ## 🩹 Troubleshooting
 

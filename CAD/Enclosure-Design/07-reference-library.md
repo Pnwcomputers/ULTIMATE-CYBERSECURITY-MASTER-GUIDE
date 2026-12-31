@@ -2,7 +2,7 @@
 
 *Part of the [Enclosure & Case Design Reference](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
-_Last reviewed: 2026-12-27_
+_Last reviewed: 2026-12-31_
 
 **Navigate:** [Section Index](./README.md) · [Strength](./01-strength-and-reinforcement.md) · [Fit & Function](./02-fit-and-function.md) · [Easy Printing](./03-simple-design-easy-printing.md) · [Edges & Feel](./04-edges-feel-and-handling.md) · [Looks](./05-looks-proportion-and-finish.md) · [Checklist](./06-design-checklist.md) · **Library**
 
@@ -55,6 +55,8 @@ Books, free PDFs, standards, tutorials and code that are worth your time for enc
 | [Bayer, *Snap-Fit Joints for Plastics*](https://fab.cba.mit.edu/classes/S62.12/people/vernelle.noel/Plastic_Snap_fit_design.pdf) (PDF copy) | The snap-fit math used in the [OpenSCAD track](../OpenSCAD/05-design-for-printing.md#snap-fits) |
 | [Slocum, *FUNdaMENTALs of Design*](https://pergatory.mit.edu/resources/fundamentals.html) (MIT, free download) | A full machine-design course: structures, joints and how to think about a problem |
 | 📖 [Formlabs: snap-fit enclosures](https://formlabs.com/blog/designing-3d-printed-snap-fit-enclosures/) | Snap-joint types and a worked single-board-computer case, with separate gaps for FDM |
+| 📖 [OpenAT Design Guide: strain relief](https://makersmakingchange.github.io/OpenAT_Design_Guide/Design_Elements_For_3D_Printed_Parts/Strain-Relief-And-Cable-Retention.html) and [cable ties](https://makersmakingchange.github.io/OpenAT_Design_Guide/Commercial_Components/Cable-Ties.html) | Holding cables in printed assistive-technology devices |
+| 📖 [Espressif: PCB layout design](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/pcb-layout-design.html) | Antenna clearance for ESP32 modules, housing included |
 | [SparkFun: 3D printing with Tinkercad](https://learn.sparkfun.com/tutorials/getting-started-with-3d-printing-using-tinkercad/all) | First enclosure, beginner level |
 | [Adafruit: PyGamer snap-fit case](https://cdn-learn.adafruit.com/downloads/pdf/pygamer-snapfit-case.pdf) (PDF) | How a published gadget case is split and assembled |
 | [BASF snap-fit calculator](https://ultrasimweb.basf.com/snapfit/) | Checks a clip design; asks you to sign in |
@@ -104,6 +106,7 @@ The Bayer PDFs are copies on third-party sites, because the original publisher's
 | [MIL-STD-1472H](https://quicksearch.dla.mil/qsdocdetails.aspx?ident_number=36903) | Buttons, labels and handles sized for gloves |
 | [FAA HF-STD-001B](https://hf.tc.faa.gov/hfds/download-hfds/) | Controls, displays and labeling |
 | Tilley & Dreyfuss, [*The Measure of Man and Woman*](https://wiley-vch.de/en/areas-interest/engineering/the-measure-of-man-and-woman-978-0-471-09955-0), 2nd ed., Wiley, 2002 | Hand and body dimensions, drawn to scale |
+| 📖 [NASA-STD-8739.4A, Change 4](https://standards.nasa.gov/standard/nasa/nasa-std-87394) | Cable stress relief, bend radii and how tight a cable tie should be |
 | 📖 [IEC: IP ratings](https://www.iec.ch/ip-ratings) and [NEMA enclosure types](https://www.nema.org/docs/default-source/products-document-library/nema-enclosure-types.pdf) | What dust and water ratings mean |
 | 📖 [USB-IF document library](https://usb.org/documents) | Plug and socket dimensions |
 
