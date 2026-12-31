@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 echo "============================================================"
 echo "  PNWC Manjaro / Arch Hardware Test Bench Tool Installer"
 echo "============================================================"
@@ -202,7 +204,13 @@ cd "$PNWC_SRC_DIR"
 
 checkout_pinned_source "$PNWC_SRC_DIR/memtest_vulkan" \
   "$MEMTEST_VULKAN_REPO" "$MEMTEST_VULKAN_COMMIT"
-cd "$PNWC_SRC_DIR/memtest_vulkan"
+# With Resizable BAR on, upstream picks CPU-visible VRAM, which the NVIDIA driver
+# only hands out in blocks of about 4 GB, so most of a larger card is never tested.
+# Build a patched copy and leave the verified checkout clean.
+MEMTEST_BUILD_DIR="$(mktemp -d)"
+git -C "$PNWC_SRC_DIR/memtest_vulkan" archive HEAD | tar -x -C "$MEMTEST_BUILD_DIR"
+cd "$MEMTEST_BUILD_DIR"
+patch -p1 < "$SCRIPT_DIR/patches/memtest_vulkan-full-vram.patch"
 cargo build --release
 sudo install -m 755 target/release/memtest_vulkan /usr/local/bin/memtest_vulkan
 

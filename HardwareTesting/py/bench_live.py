@@ -377,12 +377,14 @@ def estimate_s(stage: str, cmd: list[str] | None) -> int:
             if "--skip-memtest" not in cmd:
                 total += int(_arg(cmd, "--memtest-duration", 360))
             if "--skip-vkmark" not in cmd:
-                total += min(int(_arg(cmd, "--vkmark-timeout", 600)), 60)
+                total += min(int(_arg(cmd, "--vkmark-timeout", 600)), 105)
             if "--skip-glmark2" not in cmd:
                 g = int(_arg(cmd, "--glmark2-timeout", 600))
                 total += g if "--glmark2-run-forever" in cmd else min(g, 300)
             if "--gpu-burn" in cmd:
                 total += int(_arg(cmd, "--gpu-burn-duration", 300)) + 15
+                if script == "nvidia_gpu_tester.py" and "--skip-power-swing" not in cmd:
+                    total += 110
             return total
         if script == "standalone_gpu_tester.py":
             total = 45

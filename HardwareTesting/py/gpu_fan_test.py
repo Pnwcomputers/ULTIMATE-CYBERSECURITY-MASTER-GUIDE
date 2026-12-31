@@ -56,7 +56,7 @@ POLICY_AUTO = 0         # NVML_FAN_POLICY_TEMPERATURE_CONTINOUS_SW
 
 HEAT_CHECKS = {"Load Temperature", "Thermal Throttling"}
 # Setup problems that extra airflow cannot change; kept out of the comparison.
-SETUP_CHECKS = {"PCIe Link", "GPU Engaged", "Renderer Path"}
+SETUP_CHECKS = {"PCIe Link", "GPU Engaged", "Renderer Path", "VRAM Coverage", "Tests Not Run"}
 
 
 class NvmlError(RuntimeError):
@@ -277,6 +277,7 @@ def run_load(tag: str, args, fans: GpuFans, burn: bool) -> dict:
         os.remove(json_path)
     cmd = [sys.executable, os.path.join(HERE, "nvidia_gpu_tester.py"), "--gpu-index", str(args.gpu_index),
            "--memtest-duration", str(min(args.duration, VRAM_MAX_S)), "--skip-vkmark",
+           "--skip-video", "--skip-power-swing",
            "--non-interactive", "--json-out", json_path]
     if burn:
         cmd += ["--skip-glmark2", "--gpu-burn", "--gpu-burn-duration", str(args.duration)]

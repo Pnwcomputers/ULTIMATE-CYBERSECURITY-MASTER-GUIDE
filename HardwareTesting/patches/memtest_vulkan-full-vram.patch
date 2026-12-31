@@ -1,0 +1,19 @@
+diff --git a/src/main.rs b/src/main.rs
+index 5b8f260..b7fbc75 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -797,11 +797,11 @@ fn test_device<Writer: std::io::Write>(
+         .max_by_key(|mem_index| {
+             let memory_type = memory_props.memory_types[*mem_index as usize];
+             let heap_size = memory_props.memory_heaps[memory_type.heap_index as usize].size;
+-            // Among greatest heap_size select index with HOST_VISIBLE flag if it is available,
+-            // but with the minimum count of other flags and minimal index
++            // Among greatest heap_size prefer an index without HOST_VISIBLE: with Resizable BAR
++            // the NVIDIA driver refuses large HOST_VISIBLE allocations, which limits coverage
+             (
+                 heap_size,
+-                memory_type
++                !memory_type
+                     .property_flags
+                     .contains(vk::MemoryPropertyFlags::HOST_VISIBLE),
+                 std::cmp::Reverse(memory_type.property_flags),
