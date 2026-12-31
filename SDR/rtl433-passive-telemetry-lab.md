@@ -122,7 +122,7 @@ before building parser contracts. Keep observation time separate from any sensor
 - [rtl_433 source and docs](https://github.com/merbanan/rtl_433) (see upstream license).
 - [SDR target list](target_frequencies_protocols.md) ·
   [NanoVNA impedance measurements](nanovna/README.md) ·
-  [Wazuh integration](../IncidentResponse/SIEM/README.md).
+  [Wazuh integration](../IncidentResponse/SIEM/wazuh.md).
 
 **Status:** guide only. No RF data collected, service enabled, decoder
 installed, radio transmissions or client monitoring performed.

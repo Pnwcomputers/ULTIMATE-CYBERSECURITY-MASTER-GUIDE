@@ -68,7 +68,7 @@ Enable blue team practitioners to build an effective network detection stack, wr
 
 Separate raw captures, Zeek protocol logs, Suricata detection events and indexed SIEM alerts. A detector can miss traffic because its tap, mirror feed or interface never saw the packet.
 
-```
+```text
 Raw Packets → [Capture] → [Parser/Decoder] → [Detection Engine] → [Alert/Log]
                                 │
                                 └──► [PCAP Storage for Forensics]
@@ -210,7 +210,7 @@ tcp.time_relative > 300 && tcp.len < 100     # Long idle connection with small d
 
 ### Wireshark Analysis Workflow
 
-```
+```text
 1. Protocol Hierarchy Statistics
    Statistics → Protocol Hierarchy
    → Identify unexpected protocols (IRC, Tor, non-standard high ports)
@@ -1183,6 +1183,7 @@ foreach ($event in $events) {
 - [../Documentation/wireshark.md](../Documentation/wireshark.md) - Wireshark deep-dive reference
 - [../IncidentResponse/network_intrusion.md](../IncidentResponse/network_intrusion.md) - Network intrusion response procedures
 - [VoIP Checklist](../Checklists/voip-checklist.md)
+- [Security Onion](../IncidentResponse/IDS%26IPS/security-onion.md): platform that runs Suricata and Zeek together
 
 ---
 

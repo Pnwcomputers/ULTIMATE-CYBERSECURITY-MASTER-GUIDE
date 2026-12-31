@@ -204,7 +204,7 @@ Primary documentation: [WAN failover](https://help.ui.com/hc/en-us/articles/3600
 
 Use the wired interface and a supported LTE/5G interface or Ethernet CPE as separate WANs. Configure the preferred and fallback routes with distinct distances; for upstream failures use recursive route monitoring as documented, binding the probe paths to their respective uplinks. DHCP-learned routes and routing tables must be reconciled with the design. Apply the appropriate firewall and source NAT per WAN; test FastTrack/policy-routing interactions where used. A second router may use VRRP for gateway ownership and RouterOS v7 connection tracking synchronization where supported and appropriately configured. VRRP alone does not copy configuration.
 
-Primary documentation: [WAN backup](https://help.mikrotik.com/docs/spaces/ROS/pages/26476608/Failover%2B%28WAN%2BBackup%29), [VRRP](https://help.mikrotik.com/docs/spaces/ROS/pages/81362945/VRRP), [LTE/5G](https://manual.mikrotik.com/docs/mobile-networking/lte-5g/). [CLI companion](./Network-CLI/mikrotik-routeros.md).
+Primary documentation: [WAN backup](https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/), [VRRP](https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/), [LTE/5G](https://manual.mikrotik.com/docs/mobile-networking/lte-5g/). [CLI companion](./Network-CLI/mikrotik-routeros.md).
 
 ### Cisco & Meraki
 

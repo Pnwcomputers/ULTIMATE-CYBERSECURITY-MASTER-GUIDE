@@ -91,7 +91,7 @@ The key's **bitting** - the pattern of cuts - lifts each key pin to a precise he
 
 **Disassembly for practice:**
 
-```
+```text
 Tools needed: follower tool (same diameter as plug), plug follower block or pinning tray
 
 1. Insert follower behind plug after removing cylinder from lock body
@@ -341,7 +341,7 @@ Rules on purchasing, possessing, carrying, importing, and using lock tools vary 
 
 SPP exploits a universal manufacturing reality: due to tolerances, pin chambers in a lock plug are never all perfectly aligned with their driver pins simultaneously. When the plug is under light rotational tension, only **one** chamber is binding at any given moment - the rest are loose.
 
-```
+```text
 Plug under tension (exaggerated):
 
 Chamber 1: binding  ← driver pin catches on shear line edge
@@ -534,7 +534,7 @@ Manipulation is the locksport-relevant method - no damage, no drilling, recovera
 
 A standard 3-wheel combination lock:
 
-```
+```text
 Dial → Spindle → Drive cam
                      │ 
                [Pick-up pin/fly]
@@ -564,7 +564,7 @@ Rotate the dial while holding the handle with very light upward or downward pres
 
 Plot resistance readings against dial position on a manipulation graph. Three wheels produce three distinct contact zones. The graph will show valleys or dips at each wheel's gate position.
 
-```
+```text
 Resistance
     │
  ───┤
@@ -693,7 +693,7 @@ Security pins are the most important intermediate concept in locksport. Most loc
 
 **Spool Pins (most common):**
 
-```
+```text
 Cross-section of spool pin:
      ___
     |   |   ← top (wide)
@@ -786,7 +786,7 @@ Antique locks present unique challenges and rewards for locksport practitioners:
 
 A standard competition table setup:
 
-```
+```text
 Competitor station:
 ┌─────────────────────────────────────────────────────┐
 │  Lock 1    Lock 2    Lock 3    Lock 4    Lock 5      │
@@ -856,7 +856,7 @@ Gathering information about competition locks before the event is a legitimate p
 
 **Lock profiling template:**
 
-```
+```text
 Lock: [Manufacturer Model]
 Pin count: [N]
 Security pins: [Spool / Serrated / Mixed / None]

@@ -23,7 +23,7 @@
   <text x="355" y="440" text-anchor="middle" class="label">Restricted internal copy</text><text x="355" y="476" text-anchor="middle" class="body">Access-controlled retention</text><text x="355" y="509" text-anchor="middle" class="small">Analyze working copies</text>
   <rect x="710" y="395" width="370" height="150" class="box" fill="#fde8e7" stroke="#d66b63"/>
   <text x="895" y="440" text-anchor="middle" class="label">Optional public archive</text><text x="895" y="476" text-anchor="middle" class="body">Third-party disclosure</text><text x="895" y="509" text-anchor="middle" class="small">Permanent/shareable URL; check completeness</text>
-  <rect x="315" y="575" width="610" height="46" rx="12" fill="#dce7f0"/>
+  <rect x="230" y="575" width="780" height="46" rx="12" fill="#dce7f0"/>
   <text x="620" y="604" text-anchor="middle" class="small">Treat archive captures as corroborating context, not proof of authorship or a complete forensic record.</text>
   <path d="M895 545 V568" class="line"/>
 </svg>

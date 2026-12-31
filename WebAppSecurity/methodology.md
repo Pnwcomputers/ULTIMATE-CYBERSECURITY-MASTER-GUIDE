@@ -465,6 +465,7 @@ flowchart LR
 - [webhooks-graphql-and-grpc.md](webhooks-graphql-and-grpc.md) - Webhooks, GraphQL & gRPC
 - [../OSINT/scripts/Domain_IP_Recon.md](../OSINT/scripts/Domain_IP_Recon.md) - recon that feeds Phase 1
 - [../IncidentResponse/SIEM/README.md](../IncidentResponse/SIEM/README.md) - the defensive/detection side
+- [sqlmap: SQL Injection Assessment & Defensive Validation](./sqlmap-guide.md): authorized checks for SQL injection findings
 
 ---
 

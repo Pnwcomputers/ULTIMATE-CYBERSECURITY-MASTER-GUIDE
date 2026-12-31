@@ -280,7 +280,7 @@ Options and Variable blocks configure the flowgraph; they are not sample-stream 
 - Press your target transmitter button. You will see a spike appear in the QT GUI Sink.
 - Click the **Stop** icon immediately after transmission to keep your output file size small and manageable.
 
-```
+```text
 💡 TIP: This receive-only graph uses an SDR SOURCE, not a transmit sink.
    For an offline wiring check, replace the hardware source with a synthetic
    source and verify output formats; this does not validate the RF hardware.
@@ -594,7 +594,7 @@ result.
 
 ## 📊 Repository Statistics
 
-```
+```text
 📁 Numbered Manual Sections: 12 (Theory, Hardware, Flowgraphs, Pipelines, Reference, Logging)
 📻 Target Hardware: Flipper Zero, HackRF, RTL-SDR, ESP32 Marauder, Bruce (CC1101)
 📡 Focus: Selected sub-GHz device bands + separate 2.4 GHz comparisons

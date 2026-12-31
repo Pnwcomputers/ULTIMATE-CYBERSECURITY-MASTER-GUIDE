@@ -999,7 +999,7 @@ Embedded in the [Xerox DocuColor case study](../CaseStudies/hardware/xerox-docuc
 | Asset | Purpose and provenance |
 |---|---|
 | [Printer dots](./printerdots.jpg) | Owner-supplied illustrative introduction; not authenticated as a physical capture. |
-| [MIC overview](./printerdotsbasic%20breakdown.jpg) | Owner-supplied conceptual breakdown; caption explains layout and lighting limitations. |
+| [MIC overview](./printerdots-basic-breakdown.jpg) | Owner-supplied conceptual breakdown; caption explains layout and lighting limitations. |
 | [DocuColor grid](./diagrams/xerox-docucolor-grid.svg) | Original synthetic grid and minute-decoding example based on EFF's format. |
 | [Evidence workflow](./diagrams/xerox-docucolor-evidence-flow.svg) | Original conceptual preservation, observation, decoding, and corroboration workflow. |
 

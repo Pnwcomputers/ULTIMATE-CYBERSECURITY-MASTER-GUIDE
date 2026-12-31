@@ -76,7 +76,7 @@ This is expensive, inflexible, and fundamentally limiting. A police scanner that
 
 **SDR flips this model:** Move the analog-to-digital conversion as close to the antenna as possible, then do everything else - tuning, filtering, demodulation, decoding - in software running on a general-purpose computer. Software can change processing within the hardware's tuning, bandwidth, dynamic-range and interface limits.
 
-```
+```text
 Traditional Radio:
   Antenna → [Tuned Circuit] → [Mixer] → [IF Filter] → [Detector] → [Audio Amp] → Speaker
   (Hardware for each function; one radio = one purpose)
@@ -104,7 +104,7 @@ With appropriate hardware and software, a single SDR platform can function as:
 
 #### The SDR Signal Chain
 
-```
+```text
 RF Environment
      │
   [Antenna]          Converts electromagnetic wave to voltage
@@ -149,7 +149,7 @@ Instead, SDR hardware **down-converts** the desired signal to near-DC (baseband)
 
 When down-converting to baseband, you need to capture **two** quadrature components to preserve complete information about the original signal (both amplitude and phase):
 
-```
+```text
 I (In-phase):     Result of mixing RF with LO: cos(2π·f_LO·t)
 Q (Quadrature):   Result of mixing RF with LO: sin(2π·f_LO·t) = cos(2π·f_LO·t - 90°)
 
@@ -158,7 +158,7 @@ Together: s(t) = I(t) + j·Q(t)  (complex baseband signal)
 
 The key insight: **a complex (IQ) sample represents a rotating phasor in the complex plane.** The phasor's magnitude is signal amplitude; its angle is instantaneous phase; its rotation rate is instantaneous frequency offset from the LO.
 
-```
+```text
        Q
        │
    s = I + jQ
@@ -186,7 +186,7 @@ Phase sign and image orientation depend on the I/Q convention. Use known synthet
 
 Real hardware has imperfect IQ components. Small amplitude or phase mismatches between I and Q paths create a **mirror image** artifact in the spectrum - a weaker copy of every signal reflected around the center frequency. This is a common source of confusion for new SDR users.
 
-```
+```text
 Perfect IQ:           IQ with amplitude imbalance:
   [signal] [noise]      [signal] [noise] [mirror image]
    -1MHz    0    +1MHz   -1MHz    0    +1MHz
@@ -202,7 +202,7 @@ Correction: GNU Radio includes an IQ Balance block; RTL-SDR Blog's SDR# has auto
 
 For complex IQ, the nominal unaliased frequency interval has width equal to the complex sample rate. Analog filters, transition bands, hardware response and dropped samples reduce the usable span:
 
-```
+```text
 Sample rate 2.4 MSa/s = 2.4 MHz bandwidth visible around center frequency
 Sample rate 20 MSa/s = 20 MHz bandwidth (HackRF, USRP at modest rates)
 ```
@@ -327,7 +327,7 @@ An antenna converts electromagnetic waves to electrical signals (and vice versa 
 
 The simplest and most common antenna. Length = λ/4 at resonant frequency.
 
-```
+```text
 Frequency (MHz) → Wavelength (m) = 300 / freq → λ/4 length (cm) = 7500 / freq(MHz)
 
 Examples:
@@ -460,7 +460,7 @@ gnuradio-companion
 
 #### The GRC Interface
 
-```
+```text
 ┌──────────────────────────────────────────────────────────┐
 │  Menu bar                                                │
 ├────────────────────────────────┬─────────────────────────┤
@@ -505,7 +505,7 @@ gnuradio-companion
 
 A minimal flowgraph to display what your SDR is receiving:
 
-```
+```text
 [osmocom Source] → [QT GUI Frequency Sink]
                  → [QT GUI Waterfall Sink]
 ```
@@ -538,7 +538,7 @@ This produces a live spectrum display showing all signals within the SDR's curre
 
 Amplitude Modulation encodes audio by varying the carrier wave's amplitude:
 
-```
+```text
 Carrier:     sin(2π·f_c·t)
 Audio:       m(t)  (normalized to -1 to +1 range)
 AM signal:   [1 + m(t)] · sin(2π·f_c·t)
@@ -546,7 +546,7 @@ AM signal:   [1 + m(t)] · sin(2π·f_c·t)
 
 The audio signal appears as two sidebands (upper and lower) symmetrically around the carrier frequency. Demodulation recovers the audio by extracting the envelope (amplitude) of the received signal.
 
-```
+```text
 Spectrum of AM signal:
     carrier (f_c)
          │
@@ -565,7 +565,7 @@ Multiplies received signal by a phase-locked copy of the carrier; more noise-res
 
 #### AM Receiver Flowgraph
 
-```
+```text
 [osmocom Source] 
      │ (complex, 2.4 MSa/s)
      ▼
@@ -615,7 +615,7 @@ Multiplies received signal by a phase-locked copy of the carrier; more noise-res
 
 Frequency Modulation encodes audio by varying the instantaneous frequency of the carrier:
 
-```
+```text
 FM signal:   sin(2π·f_c·t + 2π·k_f·∫m(τ)dτ)
 ```
 
@@ -623,7 +623,7 @@ Where `k_f` is the frequency deviation constant. For wideband FM broadcast (WBFM
 
 **FM demodulation:** Extract instantaneous frequency from the baseband IQ signal:
 
-```
+```text
 Instantaneous phase: φ(t) = atan2(Q(t), I(t))
 Instantaneous frequency: f(t) = (1/2π) · dφ/dt
 ```
@@ -632,7 +632,7 @@ In discrete form: `f_offset[n] = Fs/(2π) · angle(conj(s[n-1]) * s[n])` - the a
 
 #### WBFM (Broadcast FM) Receiver Flowgraph
 
-```
+```text
 [osmocom Source]           ← 2.4 MSa/s, center on station
      │ (complex, 2.4 MSa/s)
      ▼
@@ -697,7 +697,7 @@ tb.stop()
 
 #### NBFM (Voice/Public Safety) Receiver Flowgraph
 
-```
+```text
 [osmocom Source]           ← 2.4 MSa/s
      │
      ▼
@@ -905,7 +905,7 @@ a candidate modulation; confirm with measurement and demodulation (see
 
 BPSK uses two phases (0° and 180°) to encode binary data. A complete BPSK demodulator chain in GNU Radio:
 
-```
+```text
 [osmocom Source]
      │
      ▼
@@ -1119,7 +1119,7 @@ content access and lawful collection scope require separate evidence.
 APRS is a digital communications system for real-time position reporting, weather data, messaging, and telemetry. Operates primarily on **144.390 MHz** (North America), 144.800 MHz (Europe).
 
 **Protocol stack:**
-```
+```text
 APRS application data
     └─→ AX.25 packet (amateur radio layer 2)
          └─→ AFSK 1200 baud (Bell 202: 1200 Hz = mark, 2200 Hz = space)
@@ -1335,7 +1335,7 @@ archived test recording before live reception.
 
 Identifying an unknown signal is a systematic process combining visual analysis, measurement, and database lookup.
 
-```
+```text
 Step 1: Visual identification (spectrum + waterfall)
   └─> Note: center frequency, bandwidth, modulation appearance,
              on/off timing, duty cycle, any visible structure

@@ -93,6 +93,7 @@ Pick a new block that does not overlap these, and add any new Wazuh rule file to
 - [README.md](./README.md) - Detection Engineering index
 - [labs/wazuh-suricata/README.md](./labs/wazuh-suricata/README.md) - worked example with rule files for all four lab engines
 - [../../tools/tests/test_wazuh_rule_contracts.py](../../tools/tests/test_wazuh_rule_contracts.py) - offline Wazuh rule ID and structure contract
+- [Wazuh Deployment Guide](../SIEM/wazuh.md): installing the engine that runs the Wazuh rules
 
 ---
 

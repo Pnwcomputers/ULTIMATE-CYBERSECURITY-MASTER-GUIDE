@@ -181,7 +181,7 @@ Before spinning up vulnerable VMs or executing malware, you must architect the n
 
 ### 🔴 Lab Containment & Legal Warning
 
-```
+```text
 ═══════════════════════════════════════════════════════════════
                     ⚠️ CRITICAL WARNING ⚠️
 ═══════════════════════════════════════════════════════════════
@@ -259,7 +259,7 @@ To contribute to the Homelab section:
 
 ## 📊 Repository Statistics
 
-```
+```text
 📁 Categories: Virtualization, Hardware/RF, Network Security
 💻 Focus: Infrastructure provisioning, Isolation, Active Directory simulation
 ⚙️ Tech Stack: Proxmox, VMware, pfSense, Linux, Windows Server
@@ -278,6 +278,7 @@ Reviewed: November 2026
 - [../Documentation/wireshark.md](../Documentation/wireshark.md) - Wireshark for monitoring the lab's network traffic
 - **Development reference:** [CLI & Development Environments](../Programming/development-environment.md) · [AI Coding & Self-Hosted Agents](../Programming/ai-assisted-development.md).
 - **Additional operating references:** [Docker CLI, Compose and hardening cheat sheet](../ContainerSecurity/docker-cli-operations-reference.md) for self-hosted container labs; [curated technical documentation](../Documentation/curated-technical-docs.md) links to Packer for reproducible VM image workflows. Docker containers are not the same isolation boundary as VMs.
+- [uConsole CM5 Parrot Setup](../uConsole/PARROT-CM5.md): Parrot OS on the uConsole CM5
 
 ---
 

@@ -115,7 +115,7 @@ Either method is fine on your setup since you already have both TWRP and Magisk;
 
 Before a major package update, back up the chroot with Chroot Manager or another verified method. From a NetHunter terminal (or via the app's terminal tool), review the update and package changes:
 
-```
+```bash
 sudo apt update
 sudo apt full-upgrade
 ```

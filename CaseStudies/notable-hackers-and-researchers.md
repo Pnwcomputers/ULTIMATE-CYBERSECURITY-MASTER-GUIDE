@@ -258,7 +258,7 @@ These researchers shaped how vulnerabilities are reported, fixed and paid for. N
 
 **Defensive lesson.** Browser-wide defaults such as HTTPS-by-default and process isolation protect far more people than any single bug fix. Push for secure defaults in the products you control.
 
-**Sources:** [Chrome Dev Insider: "The Year That Was" (Tabriz, 2022)](https://developer.chrome.com/blog/insider-dec-22?hl=en) · [Fortune 40 Under 40 (2019)](https://fortune.com/40-under-40/2019/parisa-tabriz) · [Code.org leadership page](https://code.org/about/leadership/parisa_tabriz)
+**Sources:** [Chrome Dev Insider: "The Year That Was" (Tabriz, 2022)](https://developer.chrome.com/blog/insider-dec-22?hl=en) · [Fortune 40 Under 40 (2019)](https://fortune.com/40-under-40/2019/parisa-tabriz) · [Code.org leadership page](https://code.org/about/leadership)
 
 <a id="investigative-reporting"></a>
 ## 🔍 Investigative Reporting

@@ -346,7 +346,7 @@ python3 vol.py -f memory.dmp windows.pstree
 - `svchost.exe` should be a child of `services.exe`
 
 **Normal Windows process tree:**
-```
+```text
 System (4)
 └── smss.exe (session master)
 csrss.exe (Session 0)      ← parent: exited smss.exe child instance (no live parent)
@@ -621,7 +621,7 @@ python3 vol.py -f memory.dmp windows.registry.hashdump
 ```
 
 **Output format:**
-```
+```text
 Administrator:500:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::
 ```
 

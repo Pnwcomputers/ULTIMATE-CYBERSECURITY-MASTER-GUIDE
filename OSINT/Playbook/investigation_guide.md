@@ -74,7 +74,7 @@ Before starting any investigation:
 
 ### Recommended Case ID Format
 
-```
+```text
 YYYY-NNN-TYPE
 
 Examples:
@@ -546,7 +546,7 @@ From investigation, compile:
 ### Step 2: Prepare Abuse Report
 
 Use template from toolkit:
-```
+```text
 bash osint_investigator.sh → [5] Reports & Abuse Reports → [A] Launch Abuse Report Generator
 # or run ./abuse_report_generator.sh directly; numbered entries 1-5 are not wired up
 ```

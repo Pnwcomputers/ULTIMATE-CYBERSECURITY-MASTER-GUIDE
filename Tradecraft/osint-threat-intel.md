@@ -21,7 +21,9 @@ Enable practitioners to build comprehensive target intelligence pictures using o
 
 > **Scope:** Open-source intelligence methodology, tooling, and threat intelligence platforms. Covers passive recon, active enumeration, people/organization research, infrastructure mapping, and threat intel operationalization.
 
-### [Click Here For The Basic/General OSINT Guide](../OSINT/OSINT_GUIDE.md)
+<a id="click-here-for-the-basicgeneral-osint-guide"></a>
+
+**New to OSINT?** Start with the [basic OSINT guide](../OSINT/OSINT_GUIDE.md).
 
 <a id="table-of-contents"></a>
 ## 📑 Table Of Contents
@@ -345,7 +347,7 @@ gitrob AUTHORIZED_ORG_SLUG
 
 Job postings reveal technology stack, internal tools, infrastructure, and team structure:
 
-```
+```text
 "We use Kubernetes, Terraform, and AWS" → Cloud infrastructure details
 "Experience with CrowdStrike required" → EDR vendor
 "Our data team uses Snowflake and dbt"  → Data stack
@@ -582,7 +584,7 @@ ips = [attr.value for event in iocs for attr in event.attributes]
 
 ### IOC Lifecycle
 
-```
+```text
 Collection → Validation → Enrichment → Scoring → Deployment → Expiration
 ```
 
@@ -623,7 +625,7 @@ taxii-collections --host taxii.example.com --port 443 --https --path /COLLECTION
 
 When building a threat actor profile, document:
 
-```
+```text
 Name / Aliases:
 Suspected origin:
 Motivation: (financial, espionage, hacktivism, disruption)
@@ -650,7 +652,7 @@ References:
 
 ### Isolation Architecture
 
-```
+```text
 [Analyst Workstation] 
     → [VPN / Tor] 
         → [Dedicated Research VM] 
@@ -680,7 +682,7 @@ References:
 
 ### Operational Security Checklist
 
-```
+```text
 ☐ Verify the chosen approved network route for the specific applications in use; VPN and Tor do not make every program anonymous
 ☐ Using dedicated VM, not host OS
 ☐ Avoid unnecessary browser fingerprint changes; use the browser's supported privacy defaults and document the test context

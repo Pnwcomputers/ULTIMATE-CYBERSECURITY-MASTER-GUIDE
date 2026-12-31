@@ -31,31 +31,33 @@ The Marauder handles the packet capture and attack functions directly via its me
 ```text
 CLI: channel -s <channel>
 ```
-### v1.21.0 Has No On-Device "Set Channel" Menu Item; Set The Channel Over The Serial CLI (`channel [-s <channel>]`) To Match The Target AP's Channel.
+
+<a id="v1210-has-no-on-device-set-channel-menu-item-set-the-channel-over-the-serial-cli-channel--s-channel-to-match-the-target-aps-channel"></a>v1.21.0 has no on-device "Set Channel" menu item; set the channel over the serial CLI (`channel [-s <channel>]`) to match the target AP's channel.
 
 **2. Scan for Networks (Reconnaissance)**
 ```text
 Menu: WiFi -> Sniffers -> Scan AP/STA
 ```
-<a id="find-bssid-ap-mac-and-channel-of-the-target-network"></a>
-### Find BSSID (AP MAC) & Channel Of The Target Network.
+
+<a id="find-bssid-ap-mac-and-channel-of-the-target-network"></a><a id="find-bssid-ap-mac--channel-of-the-target-network"></a>Find BSSID (AP MAC) and Channel of the target network.
 
 **3. Capture Handshakes & PMKID (Saved to SD Card)**
 ```text
 Menu: WiFi -> Sniffers -> EAPOL/PMKID Scan
 ```
-<a id="primary-capture-mode-may-collect-some-wpa2-psk-pmkideapol-evidence-depending-on-ap-client-and-firmware-wpa3-sae-is-not-equivalent-to-a-wpa2-psk-handshake-and-cannot-simply-be-cracked-as-hashcat-22000"></a>
-### Primary Capture Mode: May Collect Some WPA2-PSK PMKID/EAPOL Evidence, Depending On AP, Client & Firmware. **WPA3-SAE Is Not Equivalent To A WPA2-PSK Handshake & Cannot Simply Be Cracked As Hashcat 22000.**
-<a id="verify-actual-file-naming-storage-path-and-pcappcapng-format-in-your-firmware-build-before-processing"></a>
-### Verify Actual File Naming, Storage Path & PCAP/PCAPNG Format In Your Firmware Build Before Processing.
+
+<a id="primary-capture-mode-may-collect-some-wpa2-psk-pmkideapol-evidence-depending-on-ap-client-and-firmware-wpa3-sae-is-not-equivalent-to-a-wpa2-psk-handshake-and-cannot-simply-be-cracked-as-hashcat-22000"></a><a id="primary-capture-mode-may-collect-some-wpa2-psk-pmkideapol-evidence-depending-on-ap-client--firmware-wpa3-sae-is-not-equivalent-to-a-wpa2-psk-handshake--cannot-simply-be-cracked-as-hashcat-22000"></a>Primary capture mode: May collect some WPA2-PSK PMKID/EAPOL evidence, depending on AP, client and firmware. **WPA3-SAE is not equivalent to a WPA2-PSK handshake and cannot simply be cracked as Hashcat 22000.**
+
+<a id="verify-actual-file-naming-storage-path-and-pcappcapng-format-in-your-firmware-build-before-processing"></a><a id="verify-actual-file-naming-storage-path--pcappcapng-format-in-your-firmware-build-before-processing"></a>Verify actual file naming, storage path and PCAP/PCAPNG format in your firmware build before processing.
 
 **4. Deauth Attack (Force Handshake Capture)**
 ```text
 Menu: WiFi -> Attacks -> Deauth Flood
 ```
-<a id="choose-the-target-aps-and-target-mode-eg-broadcast--all-stations--pick-stations-when-prompted"></a>
-### Choose The Target AP(s) & Target Mode (e.g. Broadcast / All Stations / Pick Stations) When Prompted.
-### This Forces Clients To Re-Authenticate, Which Triggers A Handshake Capture (Step 3).
+
+<a id="choose-the-target-aps-and-target-mode-eg-broadcast--all-stations--pick-stations-when-prompted"></a><a id="choose-the-target-aps--target-mode-eg-broadcast--all-stations--pick-stations-when-prompted"></a>Choose the target AP(s) and target mode (e.g. Broadcast / All Stations / Pick Stations) when prompted.
+
+<a id="this-forces-clients-to-re-authenticate-which-triggers-a-handshake-capture-step-3"></a>This forces clients to re-authenticate, which triggers a handshake capture (Step 3).
 
 <a id="advanced-on-device-techniques"></a>
 ## 🔌 Advanced On-Device Techniques
@@ -64,28 +66,34 @@ Menu: WiFi -> Attacks -> Deauth Flood
 ```text
 Menu: WiFi -> Attacks -> Beacon Spam List / Beacon Spam Random
 ```
-### Broadcasts Many Fake APs (Used For Client Probe Request Collection Or DoS).
-### `Funny SSID Beacon` (Same Menu) Is The 'Funny SSIDs' Mode For Social Engineering Tests.
+
+<a id="broadcasts-many-fake-aps-used-for-client-probe-request-collection-or-dos"></a>Broadcasts many fake APs (used for client probe request collection or DoS).
+
+<a id="funny-ssid-beacon-same-menu-is-the-funny-ssids-mode-for-social-engineering-tests"></a>`Funny SSID Beacon` (same menu) is the 'Funny SSIDs' mode for social engineering tests.
 
 **AirTag/BLE Tracking Device Detection (Defensive)**
 ```text
 Menu: Bluetooth -> Sniffers -> FindMy Monitor
 ```
-### v1.21.0 Label (Older Builds: "AirTag Monitor"). Lists Apple Find My-Style Advertisements; Check The Installed Build For Which Fields (e.g. 'Last-Seen' Time) It Shows.
+
+<a id="v1210-label-older-builds-airtag-monitor-lists-apple-find-my-style-advertisements-check-the-installed-build-for-which-fields-eg-last-seen-time-it-shows"></a>v1.21.0 label (older builds: "AirTag Monitor"). Lists Apple Find My-style advertisements; check the installed build for which fields (e.g. 'Last-Seen' time) it shows.
 
 **Quick Network Triaging**
 ```text
 Menu: WiFi -> Scanners -> ARP Scan / SSH Scan / Telnet Scan
 ```
-### Quickly Probe Devices On A Known Local Network To Assess Active Services.
+
+<a id="quickly-probe-devices-on-a-known-local-network-to-assess-active-services"></a>Quickly probe devices on a known local network to assess active services.
 
 **GPS-Tagged Site Survey (Wardriving)**
 ```text
 Menu: WiFi -> Sniffers -> Wardrive   (shown only when a GPS is attached)
 Menu: GPS -> GPS POI -> Mark POI
 ```
-### Logs All Captured Data With GPS Coordinates To The SD Card For Mapping.
-### POI (Points Of Interest) Marks Specific Locations For Later Review.
+
+<a id="logs-all-captured-data-with-gps-coordinates-to-the-sd-card-for-mapping"></a>Logs all captured data with GPS coordinates to the SD card for mapping.
+
+<a id="poi-points-of-interest-marks-specific-locations-for-later-review"></a>POI (Points of Interest) marks specific locations for later review.
 
 <a id="post-capture-workflow-requires-linuxkali"></a>
 ## 🌐 Post-Capture Workflow (Requires Linux/Kali)

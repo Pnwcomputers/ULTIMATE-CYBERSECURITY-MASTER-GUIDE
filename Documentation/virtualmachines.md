@@ -166,6 +166,8 @@ Use security tools only against systems you own or have explicit written authori
 - [Docker operations and diagnostics](../ContainerSecurity/docker-cli-operations-reference.md)
 - [Homelab virtualization](../Homelab/README.md)
 - [Dynamic Malware Analysis](../ReverseEngineering/dynamic-malware-analysis.md) (isolated analysis VMs and sandboxes)
+- [Security Onion](../IncidentResponse/IDS%26IPS/security-onion.md): installing and running the sensor VM
+- [uConsole CM5 Parrot Setup](../uConsole/PARROT-CM5.md): Parrot OS on the uConsole CM5
 
 ---
 

@@ -386,7 +386,7 @@ Select instruments by target voltage, signal bandwidth, probe loading, isolation
 
 ### 🔴 Critical: Authorized Use Only
 
-```
+```text
 ⚠️ LEGAL AND ETHICAL USE ONLY ⚠️
 
 This section contains hardware attack techniques and methodologies for:
@@ -425,7 +425,7 @@ The entries below are pointers, not legal advice or an exhaustive analysis. Appl
 
 ### Warranty Disclaimer
 
-```
+```text
 These materials are provided "AS IS" without warranty of any kind.
 
 THE AUTHORS AND CONTRIBUTORS:
@@ -444,7 +444,7 @@ USERS EXPLICITLY ACKNOWLEDGE:
 
 ### ⚡ Safety Warning
 
-```
+```text
 🔴 ELECTRICAL SAFETY:
 
 Hardware hacking involves potentially dangerous equipment:
@@ -521,7 +521,7 @@ To contribute to the Hardware Hacking section:
 
 ## 📊 Repository Statistics
 
-```
+```text
 📁 Chapters: 5
 📖 Covers: Threat modeling, electrical fundamentals, fault injection, side-channel analysis, power analysis
 Reviewed: November 2026

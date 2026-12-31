@@ -314,7 +314,7 @@ A SPAN feed is a Layer 2 copy to a sensor capture interface, not a routed firewa
 
 **Approach 1: Physical Switch + Software Firewall** (Recommended)
 
-```
+```text
 Hardware:
 - Managed switch (TP-Link, Netgear, Cisco)
 - Hypervisor server connects to switch
@@ -330,7 +330,7 @@ Configuration:
 
 **Approach 2: Hypervisor-Only VLANs** (Simple)
 
-```
+```text
 Hardware:
 - Hypervisor with multiple NICs OR single NIC
 
@@ -343,7 +343,7 @@ Configuration:
 
 **Approach 3: Nested VLANs** (Advanced)
 
-```
+```text
 Hardware:
 - Managed switch with 802.1Q support
 - Multiple hypervisor nodes
@@ -593,7 +593,7 @@ iface vmbr2 inet static
 ### TrueNAS Storage Configuration
 
 **Dataset Structure**:
-```
+```text
 tank/
 ├── proxmox/
 │   ├── isos/              # OS ISOs
@@ -1417,7 +1417,7 @@ Use the current Security Onion setup guide for the selected release; the followi
 5. Verify capture interface mapping, logs, storage limits, and sensor health.
 
 **SPAN / Mirror Port for Sensor Visibility**:
-```
+```text
 Configure SPAN on the managed switch or place a network TAP between the monitored links. Connect the mirror destination to a dedicated Security Onion capture NIC. OPNsense packet capture is useful for traffic visible to the firewall, but it does not configure a switch SPAN session. See the [OPNsense packet capture guide](https://docs.opnsense.org/manual/diagnostics_interfaces.html) and the switch manufacturer's SPAN documentation.
 ```
 
@@ -1595,7 +1595,7 @@ Benchmarks vary by hash mode, driver/runtime, power and thermal limits. Use synt
 - API integration for asset management
 - Configure for VLAN monitoring
 
-#### Pi #2 - OpenWRT Reconfiguration Options
+#### Pi #2 - OpenWrt Reconfiguration Options
 
 **Option 1: Authorized Wireless Lab AP**
 - Use a clearly identified lab SSID and test clients you own or are authorized to administer.
@@ -1753,7 +1753,7 @@ From a target VM, confirm it has no default route and no new cross-segment flow 
 - ❌ Sharing exploits publicly without disclosure process
 
 **Authorization Template** (for legal pentests):
-```
+```text
 Penetration Testing Authorization
 
 I, [Client Name], authorize [Your Name/Company] to perform penetration 
@@ -2041,6 +2041,8 @@ Use related guides and tools only after verifying that the linked file exists, i
 - [../IncidentResponse/log_agg.md](../IncidentResponse/log_agg.md) - Log aggregation infrastructure that runs in this homelab
 - [../Documentation/bjorn_pi.md](../Documentation/bjorn_pi.md) - Bjorn Pi: a key lab tool for network assessment practice in the isolated lab environment
 - [../Documentation/wireshark.md](../Documentation/wireshark.md) - Wireshark for monitoring traffic within the lab network segments
+- [Security Onion](../IncidentResponse/IDS%26IPS/security-onion.md): packet, Zeek and Suricata sensor for the lab
+- [Splunk SIEM Deployment Guide](../IncidentResponse/SIEM/splunk.md): SIEM option for lab logs
 
 ---
 

@@ -115,7 +115,7 @@ Specifications below identify representative model variants. Frequency coverage 
 
 #### Warranty Disclaimer
 
-```
+```text
 These materials are provided "AS IS" without warranty of any kind.
 
 THE AUTHORS AND CONTRIBUTORS:

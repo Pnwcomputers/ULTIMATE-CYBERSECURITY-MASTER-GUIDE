@@ -131,7 +131,7 @@ A TRNG provides random values for designs that consume them; its presence alone 
 
 For each target, record:
 
-```
+```text
 TARGET:
   Device/model/revision:
   Owner and authorized assessment scope:

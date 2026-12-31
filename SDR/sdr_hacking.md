@@ -89,7 +89,7 @@ The training CTF methodology mirrors this: start at the RF layer, work up throug
 
 **Demodulation fingerprint:** Waterfalls and constellations provide candidate hypotheses. Receiver settings, filtering, interference and synchronization affect their appearance; confirm with signal processing and protocol evidence.
 
-```
+```text
 OOK:      Waterfall shows discrete blobs; no carrier when off
 FSK:      Two parallel lines in waterfall at ±deviation
 GFSK:     Same but with blurred transitions between tones
@@ -189,7 +189,7 @@ SIGINT (Signals Intelligence) in the SDR context means rapidly characterizing un
 
 #### The SIGINT Mindset
 
-```
+```text
 See it → Measure it → Name it → Decode it → Exploit it
 
 Time budget:
@@ -203,7 +203,7 @@ Time budget:
 
 **Visual spectrum classification (30-second drill):**
 
-```
+```text
 Step 1: Look at bandwidth
   < 5 kHz     → Narrowband voice, CW, simple data
   5–25 kHz    → NBFM voice, basic digital
@@ -297,7 +297,7 @@ Build the environment around a preserved sample file, its validated SigMF metada
 
 A multi-view analyzer can display time, frequency, constellation and envelope information. Shared input does not imply that every display is time-aligned or calibrated:
 
-```
+```text
 [osmocom Source]
       │ (complex, samp_rate)
       ├──────────────────────────────────────┐
@@ -330,7 +330,7 @@ Connect to osmocom Source's `center_freq` parameter via the variable name. The s
 
 For testing demodulators and decoders against realistic impairments, GNU Radio's channel model blocks simulate real propagation:
 
-```
+```text
 [Signal Source] → [AWGN Channel] → [Selective Fading Channel] → [Demodulator]
 ```
 
@@ -351,7 +351,7 @@ For a complex signal with measured mean power (P_s), a target linear SNR implies
 
 **CTF-style analog reversing workflow:**
 
-```
+```text
 Scenario: You receive a mystery IQ file. No information provided.
 
 Flowgraph 1: Visual identification
@@ -370,7 +370,7 @@ Flowgraph 3: Extract and analyze content
 
 **CTF-style digital reversing workflow:**
 
-```
+```text
 Scenario: Captured burst signal; appears FSK; unknown protocol.
 
 Step 1: Measure symbol rate
@@ -398,7 +398,7 @@ Real-time processing of high-sample-rate data challenges CPU performance. Optimi
 
 **Minimize sample rate early:**
 
-```
+```text
 BAD:  [Source @ 2.4MSa/s] → [many blocks] → [Decimator at end]
 GOOD: [Source @ 2.4MSa/s] → [Anti-alias filter + decimator] → [blocks at 240kSa/s]
 ```
@@ -434,7 +434,7 @@ Dumb fuzzing applies random mutations to known-good packets and transmits them t
 
 **Fuzzing architecture:**
 
-```
+```text
 [Capture baseline packet]
        │
        ▼
@@ -457,7 +457,7 @@ Before any hardware fuzzing, define an offline parser harness, mutation boundari
 
 **GNU Radio-based fuzzer flowgraph:**
 
-```
+```text
 [Python Source Block]     ← Generates mutated packet bytes from fuzzer
       │ (message)
       ▼
@@ -479,7 +479,7 @@ An owned disposable remote/receiver pair can support a controlled study, but ope
 
 #### The Remote Control Attack Chain
 
-```
+```text
 1. CAPTURE: Record IQ during button press
 2. IDENTIFY: Determine frequency, modulation, encoding
 3. DECODE: Extract the bit pattern
@@ -560,7 +560,7 @@ Custom signals (proprietary protocols from devices with no public documentation)
 
 #### The Unknown Signal Methodology
 
-```
+```text
 Phase 1: Physical characterization
   ├── Frequency (from FCC ID, spectrum measurement)
   ├── Bandwidth (-3 dB and -20 dB)
@@ -635,7 +635,7 @@ Receive paths can contain parsing, state handling and authorization weaknesses. 
 
 **Finding the RF receive handler:**
 
-```
+```text
 Strategy 1: String search
   Search → For Strings → "received", "packet", "frame", "CRC error"
   These strings often appear near the packet parsing code
@@ -672,7 +672,7 @@ Some parser flaws can be reached over a radio link; exploitability also depends 
 
 **Exploit delivery pipeline:**
 
-```
+```text
 [Vulnerability in baseband code]
        │
        ▼
@@ -786,7 +786,7 @@ TEMPEST (a name associated with compromising-emanations research and controls) r
 
 Every electronic circuit emits RF radiation as a byproduct of operation. Rapidly switching digital signals radiate according to their frequency content. A CPU, display controller or keyboard may produce observable emissions. Recoverability depends on signal leakage, coupling, bandwidth, noise, synchronization and the inference task; an RF peak does not establish recovered information.
 
-```
+```text
 Potential emission paths:
   Digital switching and signal activity
   → Frequency components shaped by currents, geometry and coupling
@@ -803,7 +803,7 @@ Attacker receives:
 
 Van Eck phreaking (named after Wim van Eck, 1985) is the reconstruction of a CRT or LCD display's contents from its electromagnetic emissions.
 
-```
+```text
 CRT/LCD controller → Video cable (unintentional antenna) → Radiates sync + pixel data
                                                            ↓
                                                     Nearby antenna + SDR
@@ -854,7 +854,7 @@ Near-field probe placement is common, but neither these research areas nor attai
 
 Probe sensitivity, geometry, bandwidth, loading and position must match the target and acquisition setup. A simple loop is not sufficient for every measurement:
 
-```
+```text
 Probe-selection considerations:
   Target frequency content and bandwidth
   Probe transfer characteristics and loading
@@ -944,7 +944,7 @@ RSSI-to-distance inversion is a calibrated propagation model, not a direct range
 
 These are candidate visual cues only. Bandwidth, display settings and channel effects can produce similar shapes across unrelated signals; no row identifies a protocol or security result by itself.
 
-```
+```text
 Bandwidth    Shape           Behavior      → Most Likely
 ─────────────────────────────────────────────────────────────
 < 1 kHz      Narrow spike    Constant       CW carrier / beacon

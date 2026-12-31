@@ -837,7 +837,7 @@ go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
 
 #### 15.8 OSINT OPSEC Checklist
 
-```
+```text
 ✅ Choose network routing and account use from the approved scope, service rules, and threat model
 ✅ Use an isolated research environment where appropriate
 ✅ Use only accounts and contact details authorized for the investigation; do not impersonate or evade platform controls

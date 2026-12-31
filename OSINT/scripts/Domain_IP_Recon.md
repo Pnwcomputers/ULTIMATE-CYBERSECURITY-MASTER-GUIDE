@@ -21,6 +21,14 @@ Collect organized OSINT findings. Passive lookups need no target authorization; 
 - Investigating a scam/phishing domain or its hosting infrastructure as part of the fraud investigation workflow
 - Active testing is optional and can affect third-party/shared infrastructure. Use `--active` only when written scope specifically authorizes the domain and every IP supplied with `-i`/`-f`. A domain lookup or discovered address is not authorization to probe it.
 
+## 📑 Table Of Contents
+
+- [Setup & Script](#-setup--script)
+- [Passive-First Workflow](#-passive-first-workflow)
+- [See Also](#-see-also)
+
+## 💻 Setup & Script
+
 **Required:** Bash, `curl`, and `jq`. `theHarvester` is optional for provider-based discovery. **Active-scan tools:** `nmap`, `whatweb`, `nuclei`, and `dirsearch`; RustScan additionally needs Docker and its pinned image.  
 **Install:** `sudo apt install jq curl`; install optional tools only for the lookups and expressly authorized active scans you plan to use.  
 **Usage:** The block below is an archived, non-runnable excerpt kept for reference. Use the maintained script at [`../Playbook/scripts/scammer_audit.sh`](../Playbook/scripts/scammer_audit.sh) after reviewing it; it is passive unless you add `-a`/`--active`.
@@ -626,11 +634,6 @@ EOF
 log "${GREEN}[+] Master summary: $SUMMARY_FILE${NC}"
 section "Investigation Complete!"
 ```
-
-## 📑 Table Of Contents
-
-- [Passive-First Workflow](#-passive-first-workflow)
-- [See Also](#-see-also)
 
 <a id="passive-first-workflow"></a>
 ## 🔄 Passive-First Workflow

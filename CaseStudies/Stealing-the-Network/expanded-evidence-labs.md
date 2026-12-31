@@ -104,7 +104,7 @@ python -B CaseStudies/Stealing-the-Network/labs/expanded-evidence/forensic_fixtu
 
 Use a separate working copy; never overwrite originals. The recovery routine is limited to the known fixture geometry and rejects the test case when cluster 3 is reallocated. It is not a general FAT recovery utility. The buffer is not a Windows/Linux memory image and cannot support Volatility process or kernel analysis. For real authorized acquisition and supported memory plugins, use the [DFIR hub](../../IncidentResponse/Digital-Forensics/README.md) and [Volatility 3 cheat sheet](../../IncidentResponse/Digital-Forensics/Memory/volatility_cheatsheet.md).
 
-For optional independent filesystem examination, open the copied image in a read-only image analysis tool such as Autopsy; compare its active and deleted entries with the manifest. The Sleuth Kit or Volatility have not been run on these fixtures. Record recovery status as inconclusive if data is overwritten, fragmented or reallocated; don't infer that a residual byte proves current ownership. See [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final) and [NIST IR 8354](https://csrc.nist.gov/pubs/ir/8354/final).
+For optional independent filesystem examination, open the copied image in a read-only image analysis tool such as Autopsy; compare its active and deleted entries with the manifest. The Sleuth Kit or Volatility have not been run on these fixtures. Record recovery status as inconclusive if data is overwritten, fragmented or reallocated; don't infer that a residual byte proves current ownership. See [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final) and [NIST IR 8354](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8354.pdf).
 
 ### Local Forensic Verification
 

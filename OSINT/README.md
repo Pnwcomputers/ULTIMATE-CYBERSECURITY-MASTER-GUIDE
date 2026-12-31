@@ -227,7 +227,7 @@ See [OSINT_GUIDE.md - VM Setup](./OSINT_GUIDE.md#osint-vm-setup) for complete in
 
 ### 🔴 Critical: Read Before Using Any OSINT Techniques
 
-```
+```text
 ⚠️ LEGAL USE ONLY ⚠️
 
 This content is provided for:
@@ -361,7 +361,7 @@ This OSINT knowledge base is continuously growing. Contributions are welcome!
 
 ## 📊 Repository Statistics
 
-```
+```text
 📁 Total Files: Growing collection
 🛠️ Tools Documented: Curated catalog; count and availability vary
 📖 Guides: Core guide complete, more coming
@@ -445,7 +445,7 @@ All tools referenced are property of their respective creators. This is an educa
 
 ### Disclaimer
 
-```
+```text
 THE AUTHORS AND CONTRIBUTORS PROVIDE THIS CONTENT "AS IS" WITHOUT
 WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. USE AT YOUR OWN RISK.
 
@@ -525,8 +525,8 @@ This OSINT collection wouldn't exist without:
 - Some countries restrict OSINT activities more strictly than others
 - Cross-border investigations may trigger multiple legal frameworks
 
-### Terms Of Service (Tos) Compliance
-```
+### Terms Of Service (ToS) Compliance
+```text
 ⚠️ Violating website Terms of Service can result in:
 - Legal action from the website operator
 - Account termination and IP bans
@@ -673,7 +673,7 @@ Choose controls from the investigation's threat model, approved scope and organi
 ---
 
 ### Red Lines - Never Cross These Boundaries
-```
+```text
 🔴 Automated actions that violate ToS
 🔴 Circumventing authentication or security measures
 🔴 Accessing protected or private information without authorization
@@ -689,7 +689,7 @@ Choose controls from the investigation's threat model, approved scope and organi
 ---
 
 ### Disclaimer & Liability
-```
+```text
 ⚠️ IMPORTANT LEGAL NOTICE ⚠️
 
 The authors, contributors, and maintainers of this OSINT resource:
@@ -756,7 +756,7 @@ This OSINT resource collection has **zero tolerance** for misuse. We strongly co
 ---
 
 ### Final Reminder
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                                                             │
 │  OSINT is a powerful capability that must be used           │

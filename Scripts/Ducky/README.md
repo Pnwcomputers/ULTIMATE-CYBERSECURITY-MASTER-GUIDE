@@ -126,7 +126,7 @@ These steps apply only to a device generation that uses a removable microSD card
 5. Connect only to the dedicated, isolated lab host after confirming consent and a blank editor is in focus.
 
 ### File Structure
-```
+```text
 /
 ├── inject.bin          # Your compiled payload (REQUIRED)
 ├── config.txt          # Optional configuration

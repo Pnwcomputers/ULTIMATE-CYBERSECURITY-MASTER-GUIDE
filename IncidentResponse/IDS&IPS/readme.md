@@ -115,7 +115,7 @@ Hands-on fixed-channel Kismet deauthentication monitoring, read-only API to JSON
 ### 📶 [nzyme + Wazuh Wireless Integration](./nzyme-wazuh-integration.md)
 Configure per-network disconnection thresholds, forward nzyme native detection events to Wazuh by secure localhost webhook JSONL, and compare nzyme's grouped alerts with Kismet and independent AP/controller evidence. Includes sample code, service unit, Wazuh rules and synthetic tests.
 
-### 📡 [nzyme Wids](./nzyme_wids.md)
+### 📡 [nzyme WIDS](./nzyme_wids.md)
 Wireless Intrusion Detection System — a Proxmox VM node plus Raspberry Pi tap sensors with USB adapters. Covers node install on Ubuntu Server + PostgreSQL, the 2.4/5 GHz band-split sensor strategy, out-of-tree DKMS driver fixes for adapter chipsets that crash under channel hopping, and alert-tuning heuristics for telling a real rogue AP from RF noise. Detection-only — nzyme does not block wireless traffic.
 
 ### 🛡️ [Suricata & Zeek](./suricata+zeek.md)

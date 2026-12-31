@@ -920,7 +920,7 @@ net user /domain
 net group /domain
 ```
 ---
-> 📁 **Full Reference:** [Active Directory - Attacks & Defense](Tradecraft/active-directory.md)
+> 📁 **Full Reference:** [Active Directory - Attacks & Defense](Tradecraft/active-directory.md) · [Active Directory Checklist](Checklists/ActiveDirectory.md)
 > covers BloodHound/SharpHound, Kerberoasting, AS-REP roasting, Golden/Silver/Diamond tickets,
 > DCSync, ACL abuse, GPO abuse, domain persistence, and the full hardening checklist.
 
@@ -1402,7 +1402,7 @@ vol -f memory.dmp windows.malware.hollowprocesses   # older releases: windows.ho
 ```
 
 **Key Detection Tools**
-```
+```text
 PE-sieve    - scan running processes for injection/hollowing (Windows)
 Moneta      - in-memory IOC scanner (Windows)
 Zeek        - protocol log generation from PCAP or live (Linux primary)
@@ -1443,7 +1443,7 @@ Invoke-AtomicTest T1071.004   # DNS C2               → network-detection.md
 
 #### Exploitation Tools
 - Metasploit - Exploitation framework
-- sqlmap - SQL injection
+- [sqlmap](WebAppSecurity/sqlmap-guide.md) - SQL injection
 - BeEF - Browser exploitation
 - Responder - Credential capture
 
@@ -1454,7 +1454,7 @@ Invoke-AtomicTest T1071.004   # DNS C2               → network-detection.md
 - Empire - Post-exploitation framework (maintained by BC Security; the original project is archived)
 
 ### Common Ports Reference
-```
+```text
 21    - FTP
 22    - SSH
 23    - Telnet

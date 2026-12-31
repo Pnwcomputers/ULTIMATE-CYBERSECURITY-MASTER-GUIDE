@@ -82,7 +82,7 @@ Is the host's link up, with an address in the right subnet?
 
 | Observation | Likely Cause | Next |
 |---|---|---|
-| Link down, or up with rising CRC or input errors | Cable, optic, speed or duplex mismatch | Replace or reseat in a window; see [Performance](performance.md) |
+| Link down, or up with rising CRC or input errors | Cable, optic, speed or duplex mismatch | Test the run with a [network tester](../../../Networking/Network-Testers/README.md); replace or reseat in a window; see [Performance](performance.md) |
 | Link up, no address or a self-assigned one | DHCP failure or wrong VLAN | [DNS & DHCP](dns-dhcp.md), [VLAN](vlan.md) |
 | Gateway neighbor entry incomplete or failed | Wrong VLAN, port isolation, ARP or ND filtered | [VLAN](vlan.md) |
 | Gateway reachable, trace stops at the first router | No route, or the first router filters | [Routing](routing.md) |

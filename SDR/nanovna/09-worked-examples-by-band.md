@@ -102,7 +102,7 @@ network needed once it's resonant.
 
 ### Arithmetic
 
-```
+```text
 Δf% = (7.150 − 6.985) / 6.985 = +2.362%
 Shorten total length by 2.362%:
   0.02362 × 19.95 m = 0.471 m total
@@ -113,7 +113,7 @@ Shorten total length by 2.362%:
 
 ### Iteration 1 — After 12 cm/Leg (Total 19.71 m)
 
-```
+```text
 Predicted: 6.985 × (19.95 / 19.71) = 7.070 MHz
 Measured:  7.068 MHz   ✓ model tracks
 ```
@@ -175,7 +175,7 @@ antenna.** Now tune it.
 
 ### Arithmetic
 
-```
+```text
 Δf% = (14.20 − 13.92) / 13.92 = +2.011%
 0.02011 × 10.07 m = 0.203 m total  →  10.1 cm per leg
 Cut 5 cm per leg first.
@@ -183,7 +183,7 @@ Cut 5 cm per leg first.
 
 ### Iteration 1 — After 5 cm/Leg (Total 9.97 m)
 
-```
+```text
 Predicted: 13.92 × (10.07 / 9.97) = 14.06 MHz
 Measured:  14.06 MHz  ✓
 ```
@@ -230,7 +230,7 @@ Fix resonance first.
 
 ### Arithmetic
 
-```
+```text
 Δf% = (27.205 − 26.62) / 26.62 = +2.197%
 0.02197 × 2.59 m = 5.7 cm
 Trim 3 cm first.
@@ -238,7 +238,7 @@ Trim 3 cm first.
 
 ### Iteration 1 — 2.56 m
 
-```
+```text
 Predicted: 26.62 × (2.59 / 2.56) = 26.93 MHz
 Measured:  26.94 MHz  ✓
 ```
@@ -272,7 +272,7 @@ roof isn't an option, continue.
 Match **24 Ω → 50 Ω** at 27.205 MHz. R_low is the antenna, so series element on
 the antenna side, shunt on the coax side:
 
-```
+```text
 Q        = √(50/24 − 1) = √1.0833 = 1.041
 X_series = 1.041 × 24   = 25.0 Ω    (series, antenna side)
 X_shunt  = 50 / 1.041   = 48.0 Ω    (shunt, coax side)
@@ -330,7 +330,7 @@ does.
 
 ### Trim For Resonance
 
-```
+```text
 Δf% = (52.0 − 51.6) / 51.6 = +0.775%
 0.00775 × 1.371 m = 10.6 mm
 Trim 10 mm.
@@ -368,7 +368,7 @@ Good resistance, wrong length.
 
 ### Arithmetic
 
-```
+```text
 Δf% = (146.0 − 143.2) / 143.2 = +1.955%
 0.01955 × 50 cm = 9.8 mm
 Trim 5 mm first.
@@ -376,7 +376,7 @@ Trim 5 mm first.
 
 ### Iteration 1 — 49.5 cm
 
-```
+```text
 Predicted: 143.2 × (50.0 / 49.5) = 144.65 MHz
 Measured:  144.7 MHz  ✓
 ```
@@ -384,7 +384,7 @@ Remaining: +0.898% → 4.4 mm. Trim 4 mm.
 
 ### Iteration 2 — 49.1 cm
 
-```
+```text
 Predicted: 144.7 × (49.5 / 49.1) = 145.88 MHz
 Measured:  145.9 MHz
 ```
@@ -433,7 +433,7 @@ length-to-diameter ratio.
 
 The bandwidth problem is solved; now re-centre.
 
-```
+```text
 Δf% = (125 − 121) / 121 = +3.306%
 0.03306 × 57.0 cm = 1.88 cm  →  trim to 55.1 cm
 ```
@@ -484,7 +484,7 @@ Resistance came up, coax sensitivity gone. Now it's just a length problem.
 
 ### Arithmetic
 
-```
+```text
 Δf% = (465 − 455.5) / 455.5 = +2.086%
 Whip length 15.8 cm
 0.02086 × 15.8 cm = 3.3 mm
@@ -493,7 +493,7 @@ Trim 2 mm first.
 
 ### Iteration 1 — 15.6 cm
 
-```
+```text
 Predicted: 455.5 × (15.8 / 15.6) = 461.3 MHz
 Measured:  461.2 MHz  ✓
 ```
@@ -552,7 +552,7 @@ Load: **Z_L = 31 + j29 Ω**, at ω = 2π × 433.92e6 = **2.726e9 rad/s**.
 R_load (31 Ω) < 50 Ω, so: **series element at the antenna, shunt element at the
 radio side.**
 
-```
+```text
 Q = √(50/31 − 1) = √0.6129 = 0.7829
 
 Required TOTAL series reactance (choosing the inductive branch):
@@ -570,7 +570,7 @@ Shunt element (capacitive, to pair with the inductive series branch):
 
 ### Populate The Pi-Footprint
 
-```
+```text
   antenna ──┤ 75 pF ├──┬── to radio
                        │
                     5.6 pF
@@ -609,7 +609,7 @@ U.FL test point, **with the final enclosure closed**. ω = 2π × 868e6 = **5.45
 
 ### Design
 
-```
+```text
 Step 1 — cancel the −j40 and transform 18 Ω → 50 Ω in one network.
 
 Q = √(50/18 − 1) = √1.7778 = 1.3333
@@ -629,7 +629,7 @@ Shunt element (capacitive):
 
 ### Populate
 
-```
+```text
   antenna ──┤ 12 nH ├──┬── to transceiver
                        │
                     4.7 pF
@@ -681,14 +681,14 @@ feedpoint transforms the low resistance up to 50 Ω.
 For a shunt inductor to transform R_s + jX_s up to exactly 50 Ω, the series
 reactance must satisfy:
 
-```
+```text
 |X_s| = √( R_s × (50 − R_s) ) = √(22 × 28) = √616 = 24.8 Ω
 ```
 
 Measured X_s is **−28 Ω**; we need **−24.8 Ω**. Slightly less capacitive means
 slightly **longer** driven element.
 
-```
+```text
 Adjust driven element length until X = −24.8 Ω at 915 MHz.
 (Watch the REACTANCE trace, not SWR — it's the direct readout.)
 ```
@@ -701,7 +701,7 @@ Adjust driven element length until X = −24.8 Ω at 915 MHz.
 
 ### Calculate The Hairpin
 
-```
+```text
 |Z|² = 22.1² + 24.9² = 488 + 620 = 1108
 Y    = (22.1 + j24.9) / 1108 = 0.01995 + j0.02247 S
 
@@ -752,7 +752,7 @@ wire in an SO-239. Span 950–1250 MHz.
 
 ### Arithmetic
 
-```
+```text
 Δf% = (1090 − 1032) / 1032 = +5.62%
 0.0562 × 6.9 cm = 3.9 mm
 Trim 2 mm first.
@@ -760,7 +760,7 @@ Trim 2 mm first.
 
 ### Iteration 1 — 6.7 cm
 
-```
+```text
 Predicted: 1032 × (6.9 / 6.7) = 1063 MHz
 Measured:  1061 MHz  (close — harmonic-mode readings are noisier)
 ```
@@ -791,7 +791,7 @@ coupled feed loop. Extremely high Q.
 
 ### The Trap: Sweeping Too Wide
 
-```
+```text
 Span 1–30 MHz, 101 points = 290 kHz per point
 Result: the trace looks completely flat. No dip anywhere.
 ```
@@ -801,7 +801,7 @@ over it. The antenna is fine; the measurement is wrong.
 
 ### Correct Setup
 
-```
+```text
 STIMULUS → CENTER 14.200 MHz → SPAN 400 kHz
 H4: CONFIG → POINTS → 401     →  1 kHz per point
 Re-calibrate on this span.

@@ -70,14 +70,14 @@ This directory contains **mobile security resources for penetration testers, for
 
 ## 📂 Current Content
 
-### Engagement Sops
+### Engagement SOPs
 
 | File | Description | Status |
 |------|-------------|--------|
 | **[mobile_pentest_sop.md](mobile_pentest_sop.md)** | Engagement-level mobile assessment planning, passive review, authorized asset review, defensive validation, detection, minimized evidence, teardown, and reporting | ✅ Complete |
 | **[Nethunter_SOP.md](OnePlus_A6003/Nethunter_SOP.md)** | OnePlus 6 device setup, scope confirmation, passive diagnostics, defensive configuration review, evidence handling, and teardown; offensive features are discussed only as risks and detection topics | ✅ Complete |
 
-### Oneplus 6 / Kali Nethunter (Device-Specific)
+### OnePlus 6 / Kali NetHunter (Device-Specific)
 
 | File | Description | Status |
 |------|-------------|--------|
@@ -182,9 +182,9 @@ References: [Android Network Security Configuration](https://developer.android.c
 
 ## 🔬 Testing Methodology Overview
 
-### Android App Assessment (OWASP Mastg Order)
+### Android App Assessment (OWASP MASTG Order)
 
-```
+```text
 1. Reconnaissance
    - Download APK (APK Mirror, Google Play via gplaydl, direct from device)
    - Identify app version, permissions, target SDK
@@ -213,9 +213,9 @@ References: [Android Network Security Configuration](https://developer.android.c
    - Provide PoC screenshots/Burp captures
 ```
 
-### iOS App Assessment (OWASP Mastg Order)
+### iOS App Assessment (OWASP MASTG Order)
 
-```
+```text
 1. Reconnaissance
    - Obtain IPA (from device with ipainstaller, from developer, or via Frida dump)
    - unzip target.ipa && cd Payload/target.app
@@ -296,7 +296,7 @@ The following files would round out this section:
 
 ### 🔴 Critical: Authorized Use Only
 
-```
+```text
 ⚠️ LEGAL AND ETHICAL USE ONLY ⚠️
 
 This section contains attack techniques and tools for:
@@ -347,7 +347,7 @@ Mobile security testing intersects multiple legal frameworks:
 - **State/Local Laws** - vary by jurisdiction; some states have stricter computer crime laws
 - **International Laws** - GDPR (EU), Computer Misuse Act (UK), and equivalents apply when testing crosses borders
 
-```
+```text
 ✅ IN SCOPE (With Explicit Authorization):
    - Devices and apps explicitly listed in engagement letter
    - Networks and SSIDs defined in written agreement

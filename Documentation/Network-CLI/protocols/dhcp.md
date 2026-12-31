@@ -135,6 +135,7 @@ Wireshark 3.0 and later name the protocol `dhcp`. Older releases used `bootp`.
 
 - [Wireshark Field Cheat Sheet](../../wireshark-cheatsheet.md)
 - [DNS & DHCP Troubleshooting Playbook](../troubleshooting/dns-dhcp.md)
+- [Network Testers: Field Guides](../../../Networking/Network-Testers/README.md): handheld testers for checks at the wall jack
 
 ---
 

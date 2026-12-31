@@ -9,6 +9,6 @@
 <rect class="card green" x="960" y="145" width="195" height="150" rx="18"/><text class="label" x="980" y="184">4 · Scope</text><text class="body" x="980" y="220"><tspan x="980">Confirm lawful</tspan><tspan x="980" dy="28">purpose and test</tspan><tspan x="980" dy="28">authorization.</tspan></text>
 <path class="line" d="M290 220h45"/><path class="line" d="M595 220h45"/><path class="line" d="M900 220h45"/>
 <rect class="card" x="145" y="365" width="420" height="145" rx="18"/><text class="label" x="170" y="405">If any check is unknown</text><text class="body" x="170" y="443"><tspan x="170">Do not transmit yet. Check current regulator</tspan><tspan x="170" dy="28">and manufacturer guidance for this setup.</tspan></text>
-<rect class="card" x="635" y="365" width="420" height="145" rx="18"/><text class="label" x="660" y="405">Passive reception is different</text><text class="body" x="660" y="443"><tspan x="660">Receiving does not transmit, but monitoring,</tspan><tspan x="660" dy="28">recording or sharing may raise privacy issues.</tspan></text>
+<rect class="card" x="635" y="365" width="420" height="145" rx="18"/><text class="label" x="660" y="405">Passive reception is different</text><text class="body" x="660" y="443" style="font-size:17px"><tspan x="660">Receiving does not transmit, but monitoring,</tspan><tspan x="660" dy="28">recording or sharing may raise privacy issues.</tspan></text>
 <text class="small" x="48" y="565">Conceptual checklist only. Rules vary by jurisdiction, band, radio, antenna and actual operating configuration.</text>
 </svg>

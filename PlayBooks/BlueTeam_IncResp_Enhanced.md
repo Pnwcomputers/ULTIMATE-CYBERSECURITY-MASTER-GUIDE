@@ -234,6 +234,7 @@ scope, and see [LEGAL.md](../LEGAL.md).
 - [Incident Response Playbook](./BlueTeam_IncResp_Simple.md)
 - [Ransomware Response Playbook](./ransomware-response-playbook.md)
 - [SOP: Phishing Email Analysis](./sop_phishing_analysis.md)
+- [Splunk SIEM Deployment Guide](../IncidentResponse/SIEM/splunk.md): searching the logs this playbook asks for
 
 ---
 

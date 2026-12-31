@@ -35,7 +35,7 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#183247}.title{font-size:30px;f
 <text x="972" y="198" text-anchor="middle" class="body">Use the correct IQ</text>
 <text x="972" y="224" text-anchor="middle" class="body">format, decoder,</text>
 <text x="972" y="250" text-anchor="middle" class="body">and validation</text>
-<text x="972" y="293" text-anchor="middle" class="small">Separate facts from hypotheses</text>
+<text x="972" y="293" text-anchor="middle" class="small"><tspan x="972" y="291">Separate facts from</tspan><tspan x="972" y="311">hypotheses</tspan></text>
 <rect x="1090" y="125" width="180" height="205" rx="14" class="card"/>
 <text x="1180" y="163" text-anchor="middle" class="head">6. Corroborate</text>
 <text x="1180" y="198" text-anchor="middle" class="body">Compare controlled</text>

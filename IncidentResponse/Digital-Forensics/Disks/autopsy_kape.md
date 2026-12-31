@@ -333,7 +333,7 @@ Processors:
 
 After running KAPE, output is organized:
 
-```
+```text
 E:\Cases\Case001\
 ├── Collection\                    # Raw collected artifacts
 │   ├── C\                         # Source drive letter
@@ -523,7 +523,7 @@ Ingest modules automatically analyze data as it's added.
 
 Autopsy 4.19.0 and later (4.23.1, released May 7, 2026, was the latest release as of December 2026) group the tree as shown below, per the [Tree Viewer documentation](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/tree_viewer_page.html). Releases up to 4.18.0 used `Views` and `Results → Extracted Content` instead. Artifact node names come from The Sleuth Kit artifact types and only appear once ingest has produced them.
 
-```
+```text
 ├── Persons / Hosts / Data Sources
 │   └── [Disk Image Name]
 │
@@ -753,7 +753,7 @@ For multi-case correlation:
 
 #### Workflow 1: Malware Investigation
 
-```
+```text
 1. Create case, add disk image
 2. Enable ingest modules (especially hash lookup, interesting files)
 3. Check Analysis Results → Hashset Hits for known malware
@@ -766,7 +766,7 @@ For multi-case correlation:
 
 #### Workflow 2: Data Theft Investigation
 
-```
+```text
 1. Create case, add disk image
 2. Enable Recent Activity module
 3. Review Web History and Downloads
@@ -779,7 +779,7 @@ For multi-case correlation:
 
 #### Workflow 3: KAPE + Autopsy Combined
 
-```
+```text
 1. Collect artifacts with KAPE (!SANS_Triage)
 2. Process with KAPE modules (!EZParser)
 3. Create Autopsy case

@@ -17,14 +17,14 @@
 <text x="725" y="271" text-anchor="middle" fill="#d1e1f0" font-size="16">Position • velocity • time</text>
 <path d="M405 186H912V205H928" fill="none" stroke="#34d399" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#a)"/><text x="690" y="176" fill="#6ee7b7" font-size="14">OSNMA: E1-B message data</text>
 <path d="M856 254h65" stroke="#9fb4cc" stroke-width="3" marker-end="url(#a)"/>
-<rect x="930" y="130" width="430" height="255" rx="16" fill="#172d41" stroke="#60a5fa" stroke-width="2"/>
+<rect x="930" y="130" width="430" height="276" rx="16" fill="#172d41" stroke="#60a5fa" stroke-width="2"/>
 <text x="958" y="169" fill="#93c5fd" font-size="20" font-weight="700">Coverage checks</text>
 <text x="958" y="206" fill="#f8fafc" font-size="17" font-weight="700">Galileo OSNMA → navigation message only</text>
 <text x="958" y="233" fill="#d1e1f0" font-size="15">E1-B data authentication; compatible receiver required.</text>
 <text x="958" y="272" fill="#f8fafc" font-size="17" font-weight="700">RAIM → measurement consistency</text>
 <text x="958" y="299" fill="#d1e1f0" font-size="15">Limited against some coherent or misleading signals.</text>
 <text x="958" y="338" fill="#f8fafc" font-size="17" font-weight="700">AGC / C/N₀ → interference clues</text>
-<text x="958" y="365" fill="#d1e1f0" font-size="15">Device- and band-specific; baseline and corroboration needed.</text>
+<text x="958" y="365" fill="#d1e1f0" font-size="15"><tspan x="958" y="365">Device- and band-specific;</tspan><tspan x="958" y="386">baseline and corroboration needed.</tspan></text>
 <rect x="40" y="445" width="650" height="148" rx="16" fill="#211c3a" stroke="#a78bfa" stroke-width="2"/>
 <text x="68" y="484" fill="#c4b5fd" font-size="20" font-weight="700">Independent corroboration</text>
 <text x="68" y="521" fill="#f1f5f9" font-size="16">Inertial sensors, independent clocks, network timing, or other sources</text>

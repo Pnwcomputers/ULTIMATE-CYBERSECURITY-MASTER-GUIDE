@@ -85,7 +85,7 @@ The standard companion application. Cross-platform Python (Windows, Linux, macOS
 
 *Illustrative sweep over the same frequency range with fewer points drawn for clarity. The denser spacing helps reveal narrow features. Check repeatability, calibration and the exported frequencies before drawing conclusions.*
 
-```
+```text
 Segments: 10  →  1010 effective points
 Segments: 50  →  5050 effective points
 ```
@@ -227,7 +227,7 @@ screen /dev/ttyACM0 115200
 
 Common commands (firmware-dependent — type `help` to see the list on your unit):
 
-```
+```text
 help                      list available commands
 info                      firmware / board info
 scan <start> <stop> <pts> sweep and return data
@@ -272,7 +272,7 @@ cycle to prove water ingress.
 
 ### Check What You Have First
 
-```
+```text
 CONFIG → VERSION
 ```
 
@@ -339,7 +339,7 @@ point near the MCU.
 <a id="86-suggested-workflow-for-service-work"></a>
 ## 🔄 8.6 Suggested Workflow For Service Work
 
-```
+```text
 FIELD (NanoVNA standalone)
  └─ recall band cal slot
  └─ discharge, connect, sweep

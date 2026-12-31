@@ -91,7 +91,7 @@ These priority labels and response times are **illustrative**. They are not cont
 
 Answer these to determine priority:
 
-```
+```text
 □ Did any authentication attempt succeed?
 □ Is the targeted account privileged (admin, executive)?
 □ Is the attack still ongoing?
@@ -119,7 +119,7 @@ Answer these to determine priority:
 
 #### Windows Event Logs
 
-```
+```text
 Event ID 4625 - Failed logon
 Event ID 4624 - Successful logon
 Event ID 4771 - Kerberos pre-auth failed
@@ -358,7 +358,7 @@ index=* user="jsmith" OR Account_Name="jsmith"
 
 ### 2.5 Brute Force Investigation Checklist
 
-```
+```text
 INITIAL ASSESSMENT
 □ Identify all targeted accounts
 □ Determine attack timeframe
@@ -491,7 +491,7 @@ Create a timeline of all authentications:
 
 #### Step 2: Calculate Travel Feasibility
 
-```
+```text
 Distance between locations: ~4,600 miles
 Time between logins: 30 minutes
 Required speed: 9,200 mph (impossible)
@@ -516,7 +516,7 @@ Required speed: 9,200 mph (impossible)
 
 **Questions to ask:**
 
-```
+```text
 1. Were you traveling on [date]?
 2. Do you use any VPN services (personal or corporate)?
 3. Did you share your credentials with anyone?
@@ -539,7 +539,7 @@ Required speed: 9,200 mph (impossible)
 
 ### 3.5 Impossible Travel Investigation Checklist
 
-```
+```text
 INITIAL ASSESSMENT
 □ Document both login locations and times
 □ Calculate distance and required travel speed
@@ -724,7 +724,7 @@ Get-MgUserAuthenticationMethod -UserId jsmith@example.com
 
 ### 4.3 Containment Checklist
 
-```
+```text
 IMMEDIATE (First 30 minutes)
 □ Disable/block compromised account
 □ Reset password
@@ -849,7 +849,7 @@ Update-MgUser -UserId jsmith@example.com -AccountEnabled:$true
 
 **Template: Account Compromise Notification**
 
-```
+```text
 Subject: Security Incident - Account Recovery Required
 
 Dear [User],
@@ -964,7 +964,7 @@ SigninLogs
 
 ### 8.1 Executive Summary Template
 
-```
+```text
 INCIDENT SUMMARY
 ================
 
@@ -1014,7 +1014,7 @@ TIMELINE
 
 ### 8.2 Technical Report Template
 
-```
+```text
 INCIDENT TECHNICAL REPORT
 =========================
 
@@ -1137,6 +1137,7 @@ SigninLogs | where RiskEventTypes_V2 contains "unlikelyTravel" or RiskEventTypes
 ## 📎 See Also
 
 - [README.md](README.md) - PlayBooks section index
+- [Splunk SIEM Deployment Guide](../IncidentResponse/SIEM/splunk.md): searching the logs this playbook asks for
 
 ---
 

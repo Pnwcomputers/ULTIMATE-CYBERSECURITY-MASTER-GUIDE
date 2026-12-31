@@ -365,7 +365,7 @@ echo "[+] Reboot recommended"
 #### Essential Hardware (From Your Notion)
 
 ##### All-In-One (AIO) Devices
-```
+```text
 FlipperZero
 ├── RFID/NFC cloning
 ├── Sub-GHz radio
@@ -606,7 +606,7 @@ Work on a hashed working copy. ExifTool extracts all metadata or only the GPS ta
 
 #### Technical Details
 
-```
+```text
 Stuxnet Attack Chain:
 ├── Exploits Used (includes a previously patched flaw):
 │   ├── MS10-046 (Shell LNK vulnerability)
@@ -663,7 +663,7 @@ Stuxnet Attack Chain:
 
 #### Attack Mechanism
 
-```
+```text
 WannaCry Kill Chain:
 ├── Propagation: EternalBlue (MS17-010)
 ├── Encryption: AES-128 & RSA-2048
@@ -771,7 +771,7 @@ WannaCry Kill Chain:
 
 #### Attack Methodology
 
-```
+```text
 Carbanak Attack Lifecycle:
 ├── Phase 1: Initial Compromise
 │   ├── Spear-phishing emails
@@ -1876,7 +1876,7 @@ A long DNS label is not an entropy calculation and does not establish tunneling.
 
 ### Active Directory - Attacks & Defense
 
-*Full reference: [Tradecraft/active-directory.md](Tradecraft/active-directory.md)*
+*Full reference: [Tradecraft/active-directory.md](Tradecraft/active-directory.md) · [Active Directory Checklist](Checklists/ActiveDirectory.md)*
 
 This overview maps common identity attack paths to defensive control points. The stages are illustrative; environments differ, and a single event or tool result does not establish compromise.
 

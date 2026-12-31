@@ -52,6 +52,7 @@ For version-specific setup, read the [Proxmox network configuration](https://pve
 - [Raspberry Pi Network Monitoring Terminal](./raspberry-pi-network-monitoring-terminal.md): a physical SPAN sensor build with measured drops, coverage gaps and a reboot test
 - [Additional curated sources](../Documentation/awesome-hacking-collections-integration.md)
 - [WIDS lab](../IncidentResponse/IDS%26IPS/kismet-wazuh-wireless-lab.md)
+- [Security Onion](../IncidentResponse/IDS%26IPS/security-onion.md): sensor VM and mirror-port build
 
 ---
 

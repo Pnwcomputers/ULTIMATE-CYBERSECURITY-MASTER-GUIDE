@@ -94,7 +94,7 @@ the reactance zero-crossing separately, SWR bandwidth, worst-case SWR, and — w
 `--at` — the impedance at an exact frequency plus whether the element reads
 electrically long or short.
 
-```
+```text
 Resonance     : 146.0000 MHz  (VSWR 1.042:1, RL 33.80 dB)
 X = 0 crossing: 146.0000 MHz (-0.0000 MHz from SWR minimum)
 2:1 bandwidth: 140.0000 - 152.0000 MHz  (12.0000 MHz)  [CLIPPED by sweep edge]
@@ -235,7 +235,7 @@ series-RLC antenna model — regenerate or extend them freely.
 <a id="naming-convention-for-archived-sweeps"></a>
 ## 🏷️ Naming Convention For Archived Sweeps
 
-```
+```text
 2026-09-18_sitename_2m-base_system-shackend.s1p
 2026-09-18_sitename_2m-base_antenna-feedpoint.s1p
 2026-09-18_sitename_2m-base_feedline-tdr.png

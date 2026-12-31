@@ -78,7 +78,7 @@ This guide focuses on configuring critical log sources to feed into your SIEM (W
 
 ### Typical Log Flow
 
-```
+```text
 ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
 │   Log Sources   │────▶│   Aggregation   │────▶│      SIEM       │
 │                 │     │     Layer       │     │                 │
@@ -861,6 +861,9 @@ These facilities are **site-selected routing examples**, not universal source id
 - [network_intrusion.md](network_intrusion.md) - Network intrusion IR playbook: the log sources configured here are what feeds that detection
 - [../Documentation/wireshark.md](../Documentation/wireshark.md) - Wireshark complements log aggregation: captures what syslog misses at the packet level
 - [../Homelab/](../Homelab/) - Homelab build: the hardware platform where this log aggregation infrastructure runs
+- [Wazuh Deployment Guide](./SIEM/wazuh.md): full setup for the Wazuh option
+- [Graylog SIEM Deployment Guide](./SIEM/graylog.md): full setup for the Graylog option
+- [Splunk SIEM Deployment Guide](./SIEM/splunk.md): full setup for the Splunk option
 
 ---
 

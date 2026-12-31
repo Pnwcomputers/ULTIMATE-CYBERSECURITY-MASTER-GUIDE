@@ -496,7 +496,7 @@ curl -I http://localhost:5601
 
 Open your browser:
 
-```
+```text
 http://127.0.0.1:5601
 ```
 

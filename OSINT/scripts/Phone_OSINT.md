@@ -21,6 +21,13 @@ Run authorized provider lookups and organize their returned metadata for human r
 - Phone-only investigation step in a scam/fraud case (see `../Playbook/investigation_guide.md`'s Phone Investigation Procedure)
 - Reviewing provider-reported line-type metadata as an uncertain clue; it cannot prove burner-app use, identity, or fraud.
 
+## 📑 Table Of Contents
+
+- [Setup & Script](#-setup--script)
+- [See Also](#-see-also)
+
+## 💻 Setup & Script
+
 **Dependencies:** `jq`, `curl`  
 **Usage:** Copy the fenced script into a file such as `phone_audit.sh`, then run `chmod +x phone_audit.sh`. Do not try to execute this Markdown document.
 
@@ -994,10 +1001,6 @@ done
 log ""
 log "${GREEN}Investigation completed: $(date)${NC}"
 ```
-
-## 📑 Table Of Contents
-
-- [See Also](#-see-also)
 
 <a id="related-files"></a>
 ## 📎 See Also

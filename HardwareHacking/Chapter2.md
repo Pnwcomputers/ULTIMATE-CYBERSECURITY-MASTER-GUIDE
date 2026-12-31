@@ -38,7 +38,7 @@ Understanding the relationships between electrical quantities is foundational fo
 
 **Ohm's Law and Power:**
 
-```
+```text
 V = I × R        (voltage = current × resistance)
 P = V × I        (power = voltage × current)
 P = I² × R       (power through a resistor)
@@ -77,7 +77,7 @@ These are examples of named I/O standards, not universal voltage rules. Use the 
 
 A serial interface found on some embedded boards for logs or maintenance. Whether a usable console is exposed depends on the device design and security configuration.
 
-```
+```text
 Signal lines: TX, RX, and a shared ground reference; a header may also expose VCC
 Voltage: Common logic levels include 1.8V, 3.3V, and 5V; confirm the exact target before connecting
 Framing: Start bit | 8 data bits | [Parity] | Stop bit(s)
@@ -103,7 +103,7 @@ Common baud rates: 9600, 38400, 57600, 115200, 230400, 921600
 
 Synchronous full-duplex bus. Dominant interface for external flash memory (firmware storage), EEPROMs, DACs, ADCs.
 
-```
+```text
 Signal lines: SCLK, MOSI (Master Out Slave In), MISO (Master In Slave Out), CS (Chip Select, active low)
 Modes: CPOL/CPHA (0,0), (0,1), (1,0), (1,1) - set clock polarity and phase
 Speed: Up to tens of MHz; typically 1–25 MHz for flash
@@ -151,7 +151,7 @@ strings firmware.bin | grep -i password
 
 Two-wire synchronous bus. Common for configuration EEPROMs, sensors, real-time clocks, PMICs.
 
-```
+```text
 Signal lines: SDA (data), SCL (clock) - both open-drain with pull-up resistors
 Addressing: 7-bit or 10-bit device address; a 7-bit field has 128 encodings, including reserved values
 Speed: Standard (100 kHz), Fast (400 kHz), Fast-Plus (1 MHz), High-Speed (3.4 MHz)
@@ -171,7 +171,7 @@ Some I²C EEPROM families use addresses in the 0x50–0x57 range, but address ma
 
 IEEE 1149.1 test interface that may also connect to a processor's debug architecture. Available operations depend on the target, debug configuration, authentication, and device lifecycle state; interface presence does not guarantee memory access or breakpoints.
 
-```
+```text
 Signal lines: TCK (clock), TMS (mode select), TDI (data in), TDO (data out), TRST (reset, optional)
 Protocol: State machine driven by TMS; TAP (Test Access Port) controller
 ```

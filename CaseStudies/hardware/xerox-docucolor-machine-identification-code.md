@@ -41,7 +41,7 @@ The 2005 announcement explicitly limited the decoded format to DocuColor. It was
 <a id="the-published-dot-format"></a>
 ## 📰 The Published Dot Format
 
-![User-supplied overview of machine identification codes, a dot grid, magnification, and decoding](../../assets/printerdotsbasic%20breakdown.jpg)
+![User-supplied overview of machine identification codes, a dot grid, magnification, and decoding](../../assets/printerdots-basic-breakdown.jpg)
 
 *Figure 2 — User-supplied overview, retained as a conceptual aid. Its filled grid, field arrows, and magnification label are not a decoding template. Use the column table and Figure 3 for the documented layout. Blue light and ultraviolet (UV) are different; EFF describes blue illumination making yellow dots appear dark. [2]*
 

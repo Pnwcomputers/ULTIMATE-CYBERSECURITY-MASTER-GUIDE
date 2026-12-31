@@ -21,6 +21,13 @@ Run one command against a suspected scammer's email address and get back breach 
 - Email-only investigation step in a scam/fraud case (see `../Playbook/investigation_guide.md`'s Email Investigation Procedure)
 - Verifying whether an email address is disposable/deliverable and checking its associated breach history before further investigation
 
+## 📑 Table Of Contents
+
+- [Setup & Script](#-setup--script)
+- [See Also](#-see-also)
+
+## 💻 Setup & Script
+
 **Dependencies:** `jq`, `curl`, `dig`, `whois`  
 **Usage:** The block below is an archived, non-runnable excerpt kept for reference. Use the maintained script at [`../Playbook/scripts/email_audit.sh`](../Playbook/scripts/email_audit.sh) after reviewing it.
 
@@ -736,10 +743,6 @@ done
 log "${GREEN}[+] Master summary: $SUMMARY_FILE${NC}"
 section "Investigation Complete!"
 ```
-
-## 📑 Table Of Contents
-
-- [See Also](#-see-also)
 
 <a id="related-files"></a>
 ## 📎 See Also

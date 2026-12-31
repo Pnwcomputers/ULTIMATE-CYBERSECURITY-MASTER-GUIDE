@@ -193,7 +193,7 @@ against 50 Ω and 1.00:1 against 75 Ω.
 
 ![The same 75 ohm resistive load gives 1.50 to 1 SWR at a 50 ohm reference and 1.00 to 1 at a 75 ohm reference](../../assets/diagrams/nanovna-swr-reference-impedance.svg)
 
-```
+```text
 Γ = (75 − 50)/(75 + 50) = 0.20
 SWR = (1 + |Γ|)/(1 − |Γ|) = 1.50:1
 ```

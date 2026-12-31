@@ -61,7 +61,7 @@ Help defenders assess access-control design with synthetic test media, report pr
 <a id="-critical-warning"></a>
 ## ⚠️ Critical Warning
 
-```
+```text
 This guide is limited to synthetic test media and defensive reader-policy review. It does not provide credential recovery, cloning, or emulation procedures. Keep UIDs, raw IDs, card dumps, keys, payment data, and personal identifiers out of repository notes and screenshots.
 
 Use device-specific vendor documentation for safe setup and compatibility details. Follow applicable access-control, privacy, payment, and computer-misuse rules; authorization and legal requirements depend on the activity, jurisdiction, and facts. The [18 U.S.C. § 1029](https://uscode.house.gov/us/usc/t18/s1029/) statute defines specific access-device offenses and does not make every act of reading card data a federal crime.
@@ -401,7 +401,7 @@ Unauthorized credential use may violate applicable access-device, trespass, priv
 
 ### Defensive Lab Checklist
 
-```
+```text
 ☐ Is this an isolated lab with a synthetic test fixture?
 ☐ Is the reader owned by the lab and configured for this test?
 ☐ Are the expected allow/deny results and stop conditions documented?
@@ -453,7 +453,7 @@ This guide is an educational reference, not a certification of device compatibil
 
 ## 📊 Repository Statistics
 
-```
+```text
 📁 Manual Sections: 12 (Theory, Hardware, Reader Interfaces, Security Review, Reference, Result Logging)
 💳 Target Hardware: Proxmark3, Flipper Zero, Chameleon Ultra, PN532/libnfc, iCopy-X
 📡 Spectrum Coverage: 125 kHz LF + 13.56 MHz HF (ISO 14443 / 15693 / FeliCa)

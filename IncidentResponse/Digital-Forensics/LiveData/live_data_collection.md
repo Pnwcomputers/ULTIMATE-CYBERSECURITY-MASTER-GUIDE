@@ -88,7 +88,7 @@ Example volatility considerations (adapt to the actual incident, acquisition acc
 
 ### Collection Drive Structure
 
-```
+```text
 E:\IR_Toolkit\
 ├── Windows\
 │   ├── KAPE\
@@ -1011,7 +1011,7 @@ sudo insmod lime-$(uname -r).ko "path=/media/ir-usb/memory.lime format=lime"
 
 ### Chain Of Custody Form
 
-```
+```text
 CHAIN OF CUSTODY FORM
 =====================
 
@@ -1044,7 +1044,7 @@ _______________________________________________________
 
 ### Collection Notes Template
 
-```
+```text
 LIVE RESPONSE COLLECTION NOTES
 ==============================
 

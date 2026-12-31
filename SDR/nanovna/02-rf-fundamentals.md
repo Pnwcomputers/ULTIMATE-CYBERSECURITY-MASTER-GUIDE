@@ -59,7 +59,7 @@ part of the wave is **reflected** back toward the source.
 The **reflection coefficient**, Γ (gamma), describes that returning wave as a
 complex number:
 
-```
+```text
 Γ = (Z_load − Z_0) / (Z_load + Z_0)        where Z_0 = 50 Ω
 ```
 
@@ -125,7 +125,7 @@ those, physically reverse the device under test and sweep again.
 Two quantities get muddled constantly, including in a lot of published material.
 They are not the same thing and they have opposite signs:
 
-```
+```text
 S11 LOGMAG (dB) = 20 · log₁₀(|Γ|)      ← what the screen shows. NEGATIVE.
 Return loss (dB) = −20 · log₁₀(|Γ|)     ← the conventional figure. POSITIVE.
 
@@ -171,7 +171,7 @@ SWR.**
 **Voltage Standing Wave Ratio** is the ratio of maximum to minimum voltage along
 the transmission line caused by the interference of forward and reflected waves.
 
-```
+```text
 VSWR = (1 + |Γ|) / (1 − |Γ|)
 ```
 
@@ -353,7 +353,7 @@ determine *what matching you need*.
 
 Your frequency resolution per data point is:
 
-```
+```text
 Resolution = Span / (Points − 1)
 ```
 
@@ -378,7 +378,7 @@ of points (see [08](08-pc-software-and-firmware.md)).
 
 Across the top of the screen you'll see something like:
 
-```
+```text
 CH0 LOGMAG 10dB/  1  -18.4dB  433.920MHz
                   ↑    ↑          ↑
             marker#  value    frequency

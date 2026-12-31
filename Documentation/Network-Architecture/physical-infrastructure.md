@@ -129,6 +129,7 @@ Retain sanitized diagrams and inventories; keep real cable routes, credentials, 
 - [Copper Network Cabling: Categories, Pinouts, Shielding & PoE](../../Cabling/copper-network-cabling.md)
 - [Fiber Optics & Transceivers: OM/OS Types, Connectors, SFP Families & Loss Budgets](../../Cabling/fiber-optics-and-transceivers.md)
 - [Large Networks — Architecture & Configuration Profiles](large.md)
+- [Network Testers: Field Guides](../../Networking/Network-Testers/README.md): testing jacks, cable runs, PoE and link on site
 
 ---
 

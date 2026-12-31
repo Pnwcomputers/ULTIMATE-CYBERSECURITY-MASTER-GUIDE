@@ -17,7 +17,7 @@
 <text x="190" y="368" text-anchor="middle" class="s">Bootable OS</text>
 <text x="190" y="393" text-anchor="middle" class="s">and supported upgrades</text>
 <rect class="persist" x="315" y="298" width="205" height="116"/>
-<text x="417" y="334" text-anchor="middle" class="h">Optional persistence</text>
+<text x="417" y="334" text-anchor="middle" class="h" style="font-size:18px">Optional persistence</text>
 <text x="417" y="368" text-anchor="middle" class="s">Encrypted, separate data</text>
 <text x="417" y="393" text-anchor="middle" class="s">Discoverable; not hidden</text>
 <rect class="memory" x="610" y="234" width="245" height="218"/>
@@ -41,7 +41,7 @@
 <text x="1055" y="516" text-anchor="middle" class="h">Unsafe Browser</text>
 <text x="1055" y="546" text-anchor="middle" class="warn">Direct network path</text>
 <path class="arr" d="M855 390C880 390 895 520 915 520"/>
-<text x="1055" y="609" text-anchor="middle" class="s">Use only for captive portals or approved local access.</text>
+<text x="1055" y="609" text-anchor="middle" class="s"><tspan x="1055" y="600">Use only for captive portals</tspan><tspan x="1055" y="622">or approved local access.</tspan></text>
 <rect class="note" x="65" y="540" width="790" height="104"/>
 <text x="460" y="578" text-anchor="middle" class="h">Shutdown clears the live session, not everything else</text>
 <text x="460" y="609" text-anchor="middle" class="s">Persistent files remain encrypted; websites, accounts, network operators, and other people may retain records.</text>

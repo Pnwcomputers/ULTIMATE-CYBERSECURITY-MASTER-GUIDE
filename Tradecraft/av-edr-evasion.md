@@ -51,7 +51,7 @@ Give defenders a complete technical understanding of evasion techniques so they 
 
 Understanding where EDR detects is essential to understanding what attackers try to bypass - and therefore what defenders must protect.
 
-```
+```text
 ┌──────────────────────────────────────────────────────────────────┐
 │  Layer 1: Static File Scanning          (AV signatures, YARA)    │
 │  Layer 2: AMSI                          (Script content scanning) │
@@ -216,7 +216,7 @@ Event Tracing for Windows is a kernel-level logging infrastructure. ETW provider
 
 When an EDR's agent DLL is injected into a process, it hooks sensitive API functions in `ntdll.dll` by overwriting the first bytes with a jump to the EDR's inspection code:
 
-```
+```text
 Normal: Process → ntdll!NtAllocateVirtualMemory → syscall → kernel
 Hooked: Process → ntdll!NtAllocateVirtualMemory → [JMP to EDR] → EDR inspects → syscall → kernel
 ```
@@ -852,7 +852,7 @@ Enable-WindowsOptionalFeature -FeatureName "Containers-DisposableClientVM" -Onli
 
 **Regshot** (Windows) - Take a registry/filesystem snapshot before and after running a suspicious binary to see exactly what changed:
 
-```
+```text
 1. Open Regshot, click "1st shot" → scans registry + optional filesystem
 2. Run the suspicious binary
 3. Click "2nd shot"
@@ -1024,7 +1024,7 @@ These run natively on both Windows and Linux:
 
 ### Choosing The Right Environment
 
-```
+```text
 Analyzing a Windows binary?
   → Start on Windows: FLARE VM + x64dbg + Process Monitor + PE-sieve
   → Static analysis: Ghidra or IDA (both platforms)

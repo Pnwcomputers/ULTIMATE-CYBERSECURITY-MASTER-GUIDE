@@ -113,7 +113,7 @@ The following custom AgentFlows are referenced in these workflows:
 ### Analyst-Guided Vulnerability Triage
 **Use Case:** Organize authorized scan evidence and prioritize questions for verification
 
-```
+```text
 Nmap Scan
     ↓
 NmapAnalyzer (prioritize findings)
@@ -128,7 +128,7 @@ VulnReportGenerator (document findings)
 ### Deep OSINT Package
 **Use Case:** Comprehensive intelligence gathering
 
-```
+```text
 CompanyOSINT (company intelligence)
     ↓
 EmailOSINT (authorized address exposure check)
@@ -143,7 +143,7 @@ BreachChecker (breach history)
 ### Network Mapping
 **Use Case:** Attack surface enumeration
 
-```
+```text
 DomainRecon (discover assets)
     ↓
 Nmap Scan (active scanning)
@@ -158,7 +158,7 @@ NmapAnalyzer (analyze results)
 ### Report Generation Sprint
 **Use Case:** Batch document multiple findings
 
-```
+```text
 All vulnerability findings
     ↓
 VulnReportGenerator (repeat for each)
@@ -217,7 +217,7 @@ These workflows can be:
 **Scenario:** Illustrative external assessment of a fictional organization; replace placeholders only with assets and accounts listed in written scope.
 
 ### Phase 1: Reconnaissance (Week 1)
-```
+```text
 CompanyOSINT → company: Example Organization, domain: example.com
 DomainRecon → domain: example.com
 GitHubSecrets → target: example.com
@@ -234,14 +234,14 @@ ThreatIntelCheck → IPs discovered from scan
 ```
 
 ### Phase 3: Vulnerability Analysis (Week 2)
-```
+```text
 CVELookup → each CVE from NmapAnalyzer
 Manual testing of discovered services
 Additional targeted scans
 ```
 
 ### Phase 4: Reporting (Week 3)
-```
+```text
 VulnReportGenerator → each finding documented
 Compile all outputs into final report
 Executive summary creation

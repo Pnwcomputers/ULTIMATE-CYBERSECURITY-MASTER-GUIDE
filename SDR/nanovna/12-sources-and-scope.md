@@ -122,7 +122,7 @@ Physical dimensions given are **starting estimates**, not finished dimensions.
 Do this once per unit and write the answers into the worksheet in
 [11](11-worksheet-and-exercises.md).
 
-```
+```text
 □ CONFIG → VERSION — record board ID and firmware string verbatim
 □ Count the calibration slots the menu actually offers
 □ Check whether POINTS is selectable, and what values

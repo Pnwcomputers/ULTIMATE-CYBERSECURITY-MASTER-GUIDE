@@ -18,12 +18,12 @@
   <rect x="670" y="112" width="520" height="330" class="box" fill="#fde8e7" stroke="#d66b63"/>
   <text x="704" y="155" class="label">ACTIVE / DISRUPTIVE</text>
   <rect x="710" y="190" width="195" height="92" rx="12" fill="#fff" stroke="#e2a09a" stroke-width="2"/>
-  <text x="807" y="227" text-anchor="middle" class="label">Pwnagotchi / deauth</text><text x="807" y="255" text-anchor="middle" class="small">Transmits management frames</text>
+  <text x="807" y="227" text-anchor="middle" class="label">Pwnagotchi / deauth</text><text x="807" y="255" text-anchor="middle" class="small" style="font-size:13px">Transmits management frames</text>
   <path d="M905 236 H955" class="line"/>
   <rect x="965" y="190" width="185" height="92" rx="12" fill="#fff" stroke="#e2a09a" stroke-width="2"/>
   <text x="1057" y="227" text-anchor="middle" class="label">Test AP + client</text><text x="1057" y="255" text-anchor="middle" class="small">Dedicated to the test</text>
   <text x="930" y="335" text-anchor="middle" class="body">Separate authorization, low volume, monitoring,</text><text x="930" y="362" text-anchor="middle" class="body">communications plan and a clear stop condition.</text>
   <text x="930" y="401" text-anchor="middle" class="small">Omitting the client selector can affect every client on the AP.</text>
-  <rect x="190" y="490" width="860" height="55" rx="14" fill="#dce7f0"/>
+  <rect x="160" y="490" width="920" height="55" rx="14" fill="#dce7f0"/>
   <text x="620" y="524" text-anchor="middle" class="label">Never move from passive capture to active frames without a separate scope and impact review.</text>
 </svg>

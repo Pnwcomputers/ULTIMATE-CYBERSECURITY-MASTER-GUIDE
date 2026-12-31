@@ -6,7 +6,7 @@ _Last reviewed: 2026-12-07_
 
 **Section index:** [OPSEC (Operational Security)](README.md)
 
-**Prerequisites:** none. Read this before choosing a VPN, cloud or messaging provider "because of its jurisdiction", and before writing a threat model that names state-level adversaries. Pairs with [Anonymity Layering](./anonymity-layering.md) and the [VPN recommendations](./README.md#whonix-vs-tails).
+**Prerequisites:** none. Read this before choosing a VPN, cloud or messaging provider "because of its jurisdiction", and before writing a threat model that names state-level adversaries. Pairs with [Anonymity Layering](./anonymity-layering.md) and the [VPN recommendations](./README.md#-vpn-recommendations-by-environment).
 
 ## 🎯 Purpose
 
@@ -148,7 +148,7 @@ Reporting and analysis: [The Intercept on SIGINT Seniors (2018)](https://theinte
 <a id="see-also"></a>
 ## 📎 See Also
 
-- [OPSEC Hub](./README.md) and [VPN Recommendations By Environment](./README.md#whonix-vs-tails)
+- [OPSEC Hub](./README.md) and [VPN Recommendations By Environment](./README.md#-vpn-recommendations-by-environment)
 - [Anonymity Layering for OSINT & Active Engagements](./anonymity-layering.md)
 - [Press Freedom & Source Protection](./press-freedom/README.md)
 - [Encrypted Storage](../Cryptography/encrypted-storage.md)

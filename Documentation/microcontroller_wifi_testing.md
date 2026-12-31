@@ -684,8 +684,8 @@ The goal is not simply to generate wireless activity. The goal is to create a re
 - [ESP32 Marauder Hardware and Feature Matrix](https://github.com/justcallmekoko/ESP32Marauder/wiki/marauder-versions)
 - [ESP32 Marauder Evil Portal Documentation](https://github.com/justcallmekoko/ESP32Marauder/wiki/evilportal)
 - [Flipper Zero Sub-GHz Documentation](https://docs.flipper.net/zero/sub-ghz)
-- [MikroTik RouterOS Packet Sniffer](https://help.mikrotik.com/docs/spaces/ROS/pages/8323088/Packet+Sniffer)
-- [MikroTik RouterOS Wireless Interface Documentation](https://help.mikrotik.com/docs/spaces/ROS/pages/8978446/Wireless+Interface)
+- [MikroTik RouterOS Packet Sniffer](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/)
+- [MikroTik RouterOS Wireless Interface Documentation](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/)
 - [WiFiMarauder_Guide.md](WiFiMarauder_Guide.md) / [WifiMarauder_CheatSheet.md](WifiMarauder_CheatSheet.md) - ESP32 Marauder reference and commands
 - [pwnagotchi_cheatsheet.md](pwnagotchi_cheatsheet.md) - Pwnagotchi setup and command reference
 - [evil_m5.md](evil_m5.md) / [bruce_firmware.md](bruce_firmware.md) - M5Stack / Cardputer firmware workflows
