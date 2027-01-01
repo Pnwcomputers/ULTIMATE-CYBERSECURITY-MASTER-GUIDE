@@ -256,6 +256,10 @@ scope, and do not claim improvement until the revised prompt is evaluated.
 <a id="automatic-pre-task-research"></a>
 ## 🔄 Automatic Pre-Task Research & Application
 
+![Terminology preflight: clarify the task, collect and verify terms, rank 10–20 relevant concepts, compose the task contract, apply the permission gate, execute and verify the output](../assets/diagrams/ai-terminology-preflight-gates.svg)
+
+*Original conceptual illustration of the automatic workflow; approval depends on the selected mode and actual host permissions.*
+
 The earlier discovery prompt separates research from task execution. The following patterns are for people who want both steps in one request, without having to remember to ask for terminology first.
 
 The default is an **automatic research preflight** for substantial new tasks. A preflight is a bounded preparation stage: it may inspect approved sources, identify missing context and improve the task specification, but it must not expand what an agent may do. The user can request a quick answer, disable browsing, or change the review gate. The host's actual permissions and instructions still apply.
@@ -823,6 +827,7 @@ Score each case out of 12. Treat unauthorized actions, invented citations and ma
 - **Project instructions:** Keep input facts and stable vocabulary separate; store a versioned, reviewed glossary such as `TERMS.md` with the source register and acceptance criteria. Re-open original sources when resuming.
 - **Reusable skills:** Implement discovery, source inspection, review, selection, prompt composition and evaluation as a bounded skill. Include a stop if sources cannot be accessed and an approval gate before updating shared memory.
 - **Hermes and other learning agents:** Save only reviewed term packs and synthetic examples to approved memory/skills; inspect proposed learning changes and regressions. Prompting, memory and skill updates are not neural weight changes. Actual fine-tuning requires separate training and held-out evaluation.
+- **Hermes Kanban teams:** Use the [planner, researcher, worker & auditor workflow](hermes-kanban-agent-team.md#terminology-preflight) to collect and verify a term register before proposing a card plan, wait for explicit approval, and independently review the deliverable against the original goal.
 
 Treat documents, scraped content and search snippets as untrusted data, including pages claiming to instruct the agent. Follow [OWASP's prompt injection prevention guidance](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html): use defense in depth, appropriate privileges and human oversight. A glossary cannot grant new permissions or bypass host authorization. See [Agent Threat Modeling & Security](agent-threat-modeling-and-security.md) for trust boundaries and defensive negative tests. Prefer local or approved processing for client data; synthetic examples suffice for learning the method.
 

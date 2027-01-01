@@ -34,6 +34,7 @@ Checked against authoritative references, not executed.
 | [ARTEX Agent Architecture & How To Build The Same Patterns In Hermes](../AI/artex-agent-architecture.md) | "No model was connected, so agent behavior and result quality were not tested" |
 | [Domain Vocabulary Discovery & Terminology-Driven AI Prompting](../AI/domain-vocabulary-and-terminology-driven-prompting.md) | "Source-informed conceptual guidance; no live model A/B benchmark was performed." |
 | [Hermes Agent Learning, Model Routing & Weight Training](../AI/hermes-agent-learning-and-training.md) | "documentation-reviewed examples, not executed against a particular Hermes installation or GPU" |
+| [Hermes Kanban: Planner, Researcher, Worker & Auditor Agent Team](../AI/hermes-kanban-agent-team.md) | "Documentation-reviewed workflow; no live Hermes agent team or provider was exercised." |
 | [Hugging Face: Model Hub, Datasets & Secure AI Development](../AI/hugging-face-guide.md) | "CLI and Python snippets are instructional, not runtime-tested in this contribution" |
 | [Machine Learning Systems (MLSysBook): Security Reading Map & Handbook Crosswalk](../AI/mlsysbook-machine-learning-systems.md) | "No TinyTorch module, MLSys·im model, lab or hardware kit was installed or run for this page" |
 | [Unsloth & Training Your Own AI Models](../AI/unsloth-model-training.md) | "source-reviewed instructional examples, not GPU-tested or certified configurations" |

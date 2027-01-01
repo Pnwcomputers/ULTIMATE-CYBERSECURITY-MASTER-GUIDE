@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1060" role="img" aria-labelledby="title desc">
+<title id="title">Four-agent Hermes Kanban workflow</title>
+<desc id="desc">The user provides a goal. Planner clarifies it and researcher checks relevant terminology and sources. Human approval gates runnable cards. Worker creates a candidate; auditor returns defects or accepts it. Planner reconciles the result and reports to the human, who retains publication authority.</desc>
+<defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:32px;font-weight:700}.sub{font-size:20px;fill:#435a72}.head{font-size:24px;font-weight:700}.body{font-size:20px}.small{font-size:18px;fill:#435a72}.label{font-size:19px;font-weight:700;fill:#435a72}.lane{font-size:20px;font-weight:700;letter-spacing:.7px;fill:#435a72}.blue{fill:#eef5ff;stroke:#4e78a3;stroke-width:2}.green{fill:#eaf7f0;stroke:#548d68;stroke-width:2}.amber{fill:#fff7e8;stroke:#c39339;stroke-width:2}.purple{fill:#f3f0ff;stroke:#7763a5;stroke-width:2}.neutral{fill:#fff;stroke:#8ea5b9;stroke-width:2}.arrow{stroke:#486883;stroke-width:3;fill:none;marker-end:url(#arrow)}.return{stroke:#7763a5;stroke-width:3;stroke-dasharray:8 5;fill:none;marker-end:url(#return)}.warn{stroke:#b77918;stroke-width:3;fill:none;marker-end:url(#warn)}</style>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker>
+<marker id="return" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7763a5"/></marker>
+<marker id="warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b77918"/></marker>
+</defs>
+<rect width="1000" height="1060" fill="#f5f8fc"/>
+<text x="500" y="45" text-anchor="middle" class="title">Four-agent Hermes Kanban workflow</text>
+<text x="500" y="78" text-anchor="middle" class="sub">Plan first; dispatch only after a human approves the exact scope.</text>
+<rect x="205" y="110" width="590" height="85" rx="13" class="neutral"/>
+<text x="225" y="142" text-anchor="start" class="head">Human goal</text>
+<text x="225" y="172" text-anchor="start" class="body">Outcome, limits, audience and permitted research</text>
+<path d="M340 195V235" class="arrow"/>
+<rect x="45" y="245" width="425" height="130" rx="13" class="blue"/>
+<text x="65" y="277" text-anchor="start" class="head">Planner</text>
+<text x="65" y="307" text-anchor="start" class="body">Clarify scope and acceptance checks</text>
+<text x="65" y="334" text-anchor="start" class="body">Draft the task and ask questions</text>
+<text x="65" y="361" text-anchor="start" class="body">Request read-only research</text>
+<rect x="530" y="245" width="425" height="130" rx="13" class="purple"/>
+<text x="550" y="277" text-anchor="start" class="head">Researcher</text>
+<text x="550" y="307" text-anchor="start" class="body">Find 10–20 relevant concepts</text>
+<text x="550" y="334" text-anchor="start" class="body">Validate sources and applicability</text>
+<text x="550" y="361" text-anchor="start" class="body">Return evidence and uncertainty</text>
+<path d="M470 278H520" class="arrow"/>
+<path d="M530 350H480" class="return"/>
+<path d="M258 375V416H500V435" class="arrow"/>
+<rect x="205" y="445" width="590" height="90" rx="13" class="amber"/>
+<text x="225" y="477" text-anchor="start" class="head">Human approval</text>
+<text x="225" y="507" text-anchor="start" class="body">Approve the exact plan; otherwise revise and wait</text>
+<path d="M500 535V574" class="arrow"/>
+<rect x="24" y="584" width="952" height="350" rx="18" fill="#eaf0f7" stroke="#a6b7c9" stroke-width="2"/>
+<text x="50" y="617" text-anchor="start" class="lane">SHARED BOARD · APPROVED CARDS ONLY</text>
+<rect x="50" y="645" width="420" height="115" rx="13" class="blue"/>
+<text x="70" y="677" text-anchor="start" class="head">Worker</text>
+<text x="70" y="707" text-anchor="start" class="body">Perform scoped work</text>
+<text x="70" y="734" text-anchor="start" class="body">Stage candidate and observed checks</text>
+<rect x="530" y="645" width="420" height="115" rx="13" class="green"/>
+<text x="550" y="677" text-anchor="start" class="head">Auditor</text>
+<text x="550" y="707" text-anchor="start" class="body">Verify goal, sources and artifact</text>
+<text x="550" y="734" text-anchor="start" class="body">Reject with defects or accept</text>
+<path d="M470 682H520" class="arrow"/>
+<path d="M530 747V798H260V770" class="return"/>
+<text x="500" y="822" text-anchor="middle" class="label">Revision with concrete defects</text>
+<path d="M740 760V852H510V862" class="arrow"/>
+<rect x="215" y="872" width="570" height="55" rx="13" class="purple"/>
+<text x="235" y="904" text-anchor="start" class="head">Planner · integrate accepted evidence</text>
+
+<path d="M500 934V953" class="arrow"/>
+<rect x="205" y="963" width="590" height="85" rx="13" class="amber"/>
+<text x="225" y="995" text-anchor="start" class="head">Human receives report</text>
+<text x="225" y="1025" text-anchor="start" class="body">External actions still require separate permission</text>
+</svg>

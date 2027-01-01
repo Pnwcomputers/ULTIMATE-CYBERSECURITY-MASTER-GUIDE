@@ -653,6 +653,7 @@ Community articles on "graph engineering" informed the vocabulary in Section 5 o
 ## 📎 See Also
 
 - [ARTEX Agent Architecture & Hermes](artex-agent-architecture.md) - a planner and worker loop over shared state, rebuilt in Hermes
+- [Hermes Kanban Agent Team](hermes-kanban-agent-team.md#native-review-lifecycle) - a persistent card lifecycle with researcher, worker, auditor and planner, bounded review corrections and human escalation
 - [Multi-Agent Orchestration, Delegation & Conflict Resolution](./multi-agent-orchestration.md)
 - [Agent Reliability & Failure Recovery](./agent-reliability-and-recovery.md)
 - [Milestones & Acceptance Criteria](./milestones-and-acceptance-criteria.md)

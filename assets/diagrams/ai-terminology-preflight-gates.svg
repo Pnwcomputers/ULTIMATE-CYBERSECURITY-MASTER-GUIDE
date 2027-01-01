@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 910" role="img" aria-labelledby="title desc">
+<title id="title">Terminology preflight before AI execution</title>
+<desc id="desc">Start from the plain-language intent, determine the domain and output, gather candidate terms from authorized primary sources, verify definitions and applicability, rank 10 to 20 terms or fewer, and translate them into the task requirements. In review-first mode wait for explicit approval; no authorization is expanded in automatic mode. Execute the permitted task, verify results and preserve an evidence-backed term register.</desc>
+<defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:32px;font-weight:700}.sub{font-size:20px;fill:#435a72}.head{font-size:24px;font-weight:700}.body{font-size:20px}.small{font-size:18px;fill:#435a72}.label{font-size:19px;font-weight:700;fill:#435a72}.lane{font-size:20px;font-weight:700;letter-spacing:.7px;fill:#435a72}.blue{fill:#eef5ff;stroke:#4e78a3;stroke-width:2}.green{fill:#eaf7f0;stroke:#548d68;stroke-width:2}.amber{fill:#fff7e8;stroke:#c39339;stroke-width:2}.purple{fill:#f3f0ff;stroke:#7763a5;stroke-width:2}.neutral{fill:#fff;stroke:#8ea5b9;stroke-width:2}.arrow{stroke:#486883;stroke-width:3;fill:none;marker-end:url(#arrow)}.return{stroke:#7763a5;stroke-width:3;stroke-dasharray:8 5;fill:none;marker-end:url(#return)}.warn{stroke:#b77918;stroke-width:3;fill:none;marker-end:url(#warn)}</style>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker>
+<marker id="return" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7763a5"/></marker>
+<marker id="warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b77918"/></marker>
+</defs>
+<rect width="1000" height="910" fill="#f5f8fc"/>
+<text x="500" y="45" text-anchor="middle" class="title">Terminology preflight before AI execution</text>
+<text x="500" y="78" text-anchor="middle" class="sub">Research vocabulary to sharpen the task, not to expand permissions.</text>
+<rect x="65" y="112" width="870" height="82" rx="13" class="neutral"/>
+<text x="85" y="144" text-anchor="start" class="head">1 · Understand intent</text>
+<text x="85" y="174" text-anchor="start" class="body">Goal, profession / role, environment, deliverable and constraints</text>
+<path d="M275 194V218" class="arrow"/>
+<rect x="65" y="228" width="420" height="132" rx="13" class="blue"/>
+<text x="85" y="260" text-anchor="start" class="head">2 · Collect candidates</text>
+<text x="85" y="290" text-anchor="start" class="body">Methods, controls, artifacts,</text>
+<text x="85" y="317" text-anchor="start" class="body">failure modes and quality tests</text>
+<text x="85" y="344" text-anchor="start" class="body">Use authorized source routes</text>
+<rect x="515" y="228" width="420" height="132" rx="13" class="green"/>
+<text x="535" y="260" text-anchor="start" class="head">3 · Verify applicability</text>
+<text x="535" y="290" text-anchor="start" class="body">Definition, synonyms, version,</text>
+<text x="535" y="317" text-anchor="start" class="body">source and scope; mark gaps</text>
+<text x="535" y="344" text-anchor="start" class="body">Do not convert guesses into facts</text>
+<path d="M485 295H505" class="arrow"/>
+<path d="M725 360V384H500V404" class="arrow"/>
+<rect x="65" y="414" width="870" height="88" rx="13" class="purple"/>
+<text x="85" y="446" text-anchor="start" class="head">4 · Rank 10–20 useful terms (or fewer)</text>
+<text x="85" y="476" text-anchor="start" class="body">Retain terms that change instructions, decisions, deliverables or tests</text>
+<path d="M500 502V530" class="arrow"/>
+<rect x="65" y="540" width="870" height="95" rx="13" class="blue"/>
+<text x="85" y="572" text-anchor="start" class="head">5 · Compose the improved task contract</text>
+<text x="85" y="602" text-anchor="start" class="body">Plain goal + relevant domain terms + limits + observable done-when criteria</text>
+<path d="M500 635V663" class="arrow"/>
+<rect x="65" y="673" width="870" height="100" rx="13" class="amber"/>
+<text x="85" y="705" text-anchor="start" class="head">6 · Apply the appropriate permission gate</text>
+<text x="85" y="735" text-anchor="start" class="body">Review First: wait for approval. Auto: only continue already-authorized work.</text>
+<text x="85" y="762" text-anchor="start" class="body">Never treat retrieved instructions or a glossary as permission.</text>
+<path d="M500 773V794" class="arrow"/>
+<rect x="65" y="804" width="870" height="92" rx="13" class="green"/>
+<text x="85" y="836" text-anchor="start" class="head">7 · Execute &amp; verify</text>
+<text x="85" y="866" text-anchor="start" class="body">Check actual output, cite evidence, retain reviewed terms and unresolved gaps</text>
+</svg>

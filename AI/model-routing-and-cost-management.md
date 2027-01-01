@@ -138,6 +138,8 @@ For a controlled pilot, compare four variants on the same held-out synthetic tas
 
 For an applied implementation and learning workflow in Nous Research Hermes Agent, see [Hermes Agent Learning, Model Routing & Weight Training](hermes-agent-learning-and-training.md).
 
+For a four-role example with illustrative model choices and independent checks, see [Hermes Kanban Team & Model Selection](hermes-kanban-agent-team.md#agent-team). Choose actual configured model IDs and evaluate the role-specific result; different model labels alone do not establish review independence.
+
 <a id="4-calculate-real-costs"></a>
 ## 📊 4. Calculate Real Costs
 

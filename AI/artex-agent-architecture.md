@@ -153,6 +153,8 @@ References: [Kanban][h-kanban], [Goals][h-goals], [Delegation][h-delegation], [P
 <a id="set-it-up-in-hermes"></a>
 ## 🤖 Set It Up In Hermes
 
+For a dedicated four-role workflow using Hermes's actual Kanban board, see [Planner, Researcher, Worker & Auditor](hermes-kanban-agent-team.md). It adds automatic domain-term preflight, explicit approval before execution, copyable role prompts, same-card review and revision limits. The older version-specific lab results below do not validate that newer review workflow.
+
 Run this in a lab profile first. Replace every `UPPERCASE` value.
 
 > [!NOTE]

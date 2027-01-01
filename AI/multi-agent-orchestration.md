@@ -31,6 +31,8 @@ Multi-agent systems can split work into specialist roles, but create new failure
 
 Use **one orchestrator, separate scoped workers, an evidence verifier, and a human owner for sensitive decisions**. The orchestrator owns the dependency graph and integrated status, not unlimited system permissions.
 
+[Hermes Kanban: Planner, Researcher, Worker & Auditor](hermes-kanban-agent-team.md) is a concrete persistent-board example of this pattern, including terminology research before approval, dependency-aware dispatch and the native review/revision lane.
+
 When roles use models of different capabilities, compare strong-first, lightweight-first cascades and policy-based hybrid routing in [Model Orchestration Patterns](model-routing-and-cost-management.md#model-orchestration-patterns). A formatting worker must not become the authority for technical facts or release approval.
 
 <a id="2-define-a-task-contract-before-delegation"></a>
