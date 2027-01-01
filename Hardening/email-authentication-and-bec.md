@@ -10,7 +10,7 @@ _Last reviewed: 2026-12-10_
 <a id="purpose"></a>
 ## 🎯 Purpose
 
-Stop attackers from sending mail that appears to come from your domain, make sure your own mail is delivered, and add the business-process controls that catch the payment-fraud emails authentication cannot stop.
+Help receivers identify unauthorized use of your visible From domain, support delivery of legitimate mail, and add the business-process controls that catch the payment-fraud emails authentication cannot stop.
 
 <a id="why-it-matters"></a>
 ## ❓ Why It Matters
@@ -149,7 +149,7 @@ Get-InboxRule -Mailbox user@example.com |
 | Test | Pass Criterion |
 |---|---|
 | Send from each approved system to a Gmail or Outlook.com test inbox and view the original headers | `spf=pass`, `dkim=pass`, `dmarc=pass` with your domain |
-| Send from an unapproved server with your domain in From (in a lab, to your own test inbox) | Rejected or quarantined once policy is enforced |
+| Send from an unapproved server with your domain in From (in a lab, to your own test inbox) | DMARC fails; record observed disposition (rejection or quarantine when expected by receiver policy) |
 | Aggregate reports | Reviewed monthly; unknown sources investigated |
 | Payment-change drill (tabletop) | Staff follow the callback procedure |
 

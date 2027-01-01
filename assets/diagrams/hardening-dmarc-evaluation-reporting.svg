@@ -17,7 +17,7 @@
 <text x="51" y="390" text-anchor="start" class="body">passes and aligns?</text>
 <rect x="415" y="260" width="350" height="145" rx="12" class="blue"/>
 <text x="431" y="294" text-anchor="start" class="head">DKIM</text>
-<text x="431" y="328" text-anchor="start" class="body">Valid signature?</text>
+<text x="431" y="328" text-anchor="start" class="body">Any valid signature?</text>
 <text x="431" y="359" text-anchor="start" class="body">Signing domain</text>
 <text x="431" y="390" text-anchor="start" class="body">passes and aligns?</text>
 <path d="M210 405V432H400V454" class="arrow"/>
@@ -49,6 +49,6 @@
 <path d="M765 677H788V951H740V972" class="control"/>
 <rect x="55" y="982" width="690" height="133" rx="12" class="purple"/>
 <text x="71" y="1016" text-anchor="start" class="head">Aggregate feedback · conditional</text>
-<text x="71" y="1050" text-anchor="start" class="body">When requested and sent, includes</text>
+<text x="71" y="1050" text-anchor="start" class="body">When requested and sent, may include</text>
 <text x="71" y="1081" text-anchor="start" class="body">pass and fail; destination is rua.</text>
 </svg>

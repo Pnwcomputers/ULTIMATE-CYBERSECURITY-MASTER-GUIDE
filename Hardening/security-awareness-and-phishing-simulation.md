@@ -28,7 +28,7 @@ These stop attacks that training will not:
 <a id="behaviors-to-train"></a>
 ## 🛡️ Behaviors To Train
 
-For a visual explanation of how reported messages, suspected credential or session exposure, and suspected execution lead to different defensive actions, see the [phishing response triage diagram](../PlayBooks/sop_phishing_analysis.md#1--triage--containment).
+For guidance on how reported messages, suspected credential or session exposure, and suspected execution lead to different defensive actions, see the [phishing response triage procedure](../PlayBooks/sop_phishing_analysis.md#1--triage--containment).
 
 Focus on a short list and repeat it:
 
