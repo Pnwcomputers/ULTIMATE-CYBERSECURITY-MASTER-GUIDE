@@ -11,6 +11,11 @@ AI/artex-agent-architecture.md:
   evidence: source
   evidence_quote: "No model was connected, so agent behavior and result quality were not tested"
 
+AI/domain-vocabulary-and-terminology-driven-prompting.md:
+  level: all-levels
+  evidence: source
+  evidence_quote: "Source-informed conceptual guidance; no live model A/B benchmark was performed."
+
 AI/hermes-agent-learning-and-training.md:
   evidence: source
   evidence_quote: "documentation-reviewed examples, not executed against a particular Hermes installation or GPU"
