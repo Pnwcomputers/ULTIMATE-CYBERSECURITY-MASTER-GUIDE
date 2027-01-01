@@ -12,7 +12,7 @@ Set up repeatable tests that show whether a model or agent meets its task specif
 
 AI evaluations (**evals**) measure whether a model or agent meets a defined task specification across a representative set of inputs. Evaluating a fluent answer is not the same as verifying tool execution, factual correctness or security. Build a suite that captures both desired behavior and prohibited actions.
 
-When changing wording with [Domain Vocabulary & Terminology-Driven Prompting](domain-vocabulary-and-terminology-driven-prompting.md), compare baseline and vocabulary-enriched prompts on the same fixtures, model/settings and evidence. Score useful accepted outputs and track hard failures; do not claim measured uplift without results.
+When changing wording with [Domain Vocabulary & Terminology-Driven Prompting](domain-vocabulary-and-terminology-driven-prompting.md), compare baseline and vocabulary-enriched prompts on the same fixtures, model/settings and evidence. Score useful accepted outputs and track hard failures; do not claim measured uplift without results. Use the [automatic preflight acceptance cases](domain-vocabulary-and-terminology-driven-prompting.md#preflight-test-cases) and [prompt comparison rubric](domain-vocabulary-and-terminology-driven-prompting.md#evaluate-prompt-return) as inputs to a versioned evaluation suite.
 
 <a id="1-choose-what-to-evaluate"></a>
 ## 🔀 1. Choose What To Evaluate
