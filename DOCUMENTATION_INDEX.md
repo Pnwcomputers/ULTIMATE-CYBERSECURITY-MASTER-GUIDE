@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**738 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**739 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -10,7 +10,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | --- | ---: | --- |
 | Root Guides & Repository Documents | 14 | [Open section](#root-guides--repository-documents) |
 | .github | 8 | [Open section](#github) |
-| AI | 43 | [Open section](#ai) |
+| AI | 44 | [Open section](#ai) |
 | Algorithms | 11 | [Open section](#algorithms) |
 | CAD | 20 | [Open section](#cad) |
 | Cabling | 7 | [Open section](#cabling) |
@@ -113,6 +113,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [context-engineering-and-memory.md](./AI/context-engineering-and-memory.md) | `AI/context-engineering-and-memory.md` |
 | [domain-vocabulary-and-terminology-driven-prompting.md](./AI/domain-vocabulary-and-terminology-driven-prompting.md) | `AI/domain-vocabulary-and-terminology-driven-prompting.md` |
 | [hermes-agent-learning-and-training.md](./AI/hermes-agent-learning-and-training.md) | `AI/hermes-agent-learning-and-training.md` |
+| [hermes-kanban-agent-team.md](./AI/hermes-kanban-agent-team.md) | `AI/hermes-kanban-agent-team.md` |
 | [hugging-face-guide.md](./AI/hugging-face-guide.md) | `AI/hugging-face-guide.md` |
 | [llm-security-evaluation-promptfoo.md](./AI/llm-security-evaluation-promptfoo.md) | `AI/llm-security-evaluation-promptfoo.md` |
 | [mcp-tooling-and-permissions.md](./AI/mcp-tooling-and-permissions.md) | `AI/mcp-tooling-and-permissions.md` |
