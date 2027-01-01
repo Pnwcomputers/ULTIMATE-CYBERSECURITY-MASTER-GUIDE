@@ -93,6 +93,7 @@ Sources disagree, because some describe injection molding, some industrial print
 
 ## 📎 See Also
 
+- [Automatic AI Enclosure Design Preflight](../../AI/domain-vocabulary-and-terminology-driven-prompting.md#preflight-enclosure-design): research applicable design and fabrication terms before drafting a measurable prototype checklist.
 - [Design for 3D Printing](../OpenSCAD/05-design-for-printing.md): tolerances, snap-fit math, inlays, materials
 - [Mockups & Fit Checks](../OpenSCAD/03-mockups-and-fit-checks.md): modeling the hardware and testing for clashes
 - [Circuit Design](../../HardwareHacking/CircuitDesign/README.md) · [PNWC Cyberdeck](../../Cyberdeck/README.md) · [uConsole](../../uConsole/README.md)
