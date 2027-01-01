@@ -209,7 +209,7 @@ Use this when auditing a **tool-using workflow**, not just a written answer:
 
 For AI security threats, start with [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) and [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework). Use actual access controls, sandboxing, scoped tools, deterministic checks and approval gates: prompt formatting alone cannot prevent injection. For CVEs consult [NVD](https://nvd.nist.gov/), [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) and vendor advisories.
 
-When auditing a domain glossary or a terminology-enriched prompt, inspect each term's source definition, applicable version and intended task. See [Domain Vocabulary & Terminology-Driven Prompting](domain-vocabulary-and-terminology-driven-prompting.md) for a candidate register and evaluation procedure. Glossary presence alone does not verify the answer.
+When auditing a domain glossary or a terminology-enriched prompt, inspect each term's source definition, applicable version and intended task. See [term-source register](domain-vocabulary-and-terminology-driven-prompting.md#term-source-register) and [prompt comparison procedure](domain-vocabulary-and-terminology-driven-prompting.md#evaluate-prompt-return). Glossary presence alone does not verify the answer.
 
 <a id="related-guides"></a>
 ## 📎 See Also
