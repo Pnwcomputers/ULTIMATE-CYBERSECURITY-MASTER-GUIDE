@@ -49,7 +49,7 @@ mapped to AWS-native controls and the CIS AWS Benchmark.
 
 *Figure 1 — Based on [AWS policy evaluation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html). Original conceptual review model, not an exhaustive decision tree.*
 
-Review the principal, request context and all applicable policy types. Key concepts:
+Review the principal or session, action, resource, conditions and account scope, then consider applicable grants, boundaries, session policies and organization controls. Apply the evaluation rules, including explicit denies, to that request; a boundary or service control policy does not itself grant permission. Key concepts:
 
 - **Users / Groups** - users can have credentials; groups organize user permissions and are not principals that can sign in or assume roles.
 - **Roles** - assumable identities with temporary credentials (preferred over keys).
@@ -110,7 +110,7 @@ scope instance-role permissions tightly. See [AWS metadata options](https://docs
 Start with the approved account, regions, services, and collection purpose. Use a dedicated assessment identity with the minimum permissions needed for the selected checks. Confirming the caller identity does not show its effective permissions; listing a user's attached policies omits permissions inherited through groups, roles, resource policies, permission boundaries, session policies, and organization controls.
 
 ```mermaid
-flowchart LR
+flowchart TB
     A[Confirm written scope:<br/>account · regions · services] --> B[Choose a posture tool<br/>and minimum-permission identity]
     B --> C[Collect only approved<br/>configuration evidence]
     C --> D[Protect raw output<br/>and generated reports]
@@ -118,6 +118,8 @@ flowchart LR
     E --> F[Report coverage, gaps,<br/>uncertainty, and evidence]
     F --> G[Owner-approved remediation<br/>and scoped retest]
 ```
+
+The assessment sequence is written scope → minimum-permission identity and selected tool → approved collection → protected output → effective-policy validation → coverage and limitations report → owner-approved remediation and scoped retest.
 
 | Tool | Appropriate use | Limits to record |
 |---|---|---|
@@ -146,6 +148,8 @@ Potential privilege-escalation paths depend on resource scope, policy conditions
 ## 🚨 Hardening & Detection
 
 ![CloudTrail event history covers recent regional management events, while selected data events require configured collection and delivery verification](../assets/diagrams/aws-cloudtrail-event-coverage.svg)
+
+*Conceptual evidence workflow — event history is distinct from configured data-event coverage and verified delivery.*
 
 CloudTrail Event history provides the past 90 days of management events for one account and Region.
 For an ongoing record, configure a trail with the retention your investigation needs. Select required

@@ -69,7 +69,7 @@ estate is enumerated and abused) with hardening and detection.
 
 ## 🔀 Shared Responsibility Model
 
-![Cloud provider and customer security responsibilities](../assets/diagrams/cloud-shared-responsibility.svg)
+![Typical provider and customer responsibilities across infrastructure, platform and software as a service; full comparison table below](../assets/diagrams/cloud-shared-responsibility.svg)
 
 *Responsibilities vary by service model, offering, and contractual terms.*
 
@@ -134,32 +134,13 @@ The same issues appear across all three providers:
 The baseline differs by provider, so validate the exact event types and sources a
 detection or investigation needs:
 
-```mermaid
-flowchart TD
-    Goal["Set evidence, detection, and retention goals"]
+![AWS, Azure and Google Cloud default logging differs from the additional sources, routing and retention a review may require](../assets/diagrams/cloud-logging-defaults-and-coverage.svg)
 
-    subgraph AWS["AWS"]
-        AWSBase["Event history: management events<br/>90 days, one Region"]
-        AWSMore["Trail or event data store<br/>for data events, longer retention,<br/>or organization-wide collection"]
-        AWSBase --> AWSMore
-    end
+*Original conceptual comparison — common defaults versus configuration to review, not a deployed environment.*
 
-    subgraph Azure["Azure and Microsoft Entra"]
-        AzureBase["Activity Log: collected automatically<br/>control-plane activity, 90 days"]
-        AzureMore["Diagnostic settings for resource logs<br/>and separate Entra sign-in / audit logs"]
-        AzureBase --> AzureMore
-    end
-
-    subgraph GCP["Google Cloud"]
-        GCPBase["Admin Activity and System Event<br/>logs are on by default"]
-        GCPMore["Enable Data Access logs for<br/>required services; plan routing<br/>and retention"]
-        GCPBase --> GCPMore
-    end
-
-    Goal --> AWSBase
-    Goal --> AzureBase
-    Goal --> GCPBase
-```
+- **AWS:** Event history covers 90 days of management events per Region; review trails or event data stores for data events, longer retention or organization-wide collection.
+- **Azure / Entra:** Activity Log automatically collects control-plane activity for 90 days; review diagnostic settings for resource logs and Entra sign-in and audit logs separately.
+- **Google Cloud:** Admin Activity and System Event logs are on by default; enable required Data Access logs and review routing and retention.
 
 *The diagram summarizes common defaults, not every service's logging behavior.
 Check provider documentation for service-specific exceptions, available event
@@ -187,7 +168,7 @@ Provider-native options include **AWS** IAM Access Analyzer, GuardDuty, and Secu
 ### Scope Collection & Protect Results
 
 ```mermaid
-flowchart LR
+flowchart TB
     A[Confirm owner approval<br/>and account, tenant, or project scope] --> B{Choose assessment surface}
     B -->|Live cloud inventory| C[Use an approved identity<br/>with only required access]
     B -->|IaC or image artifact| D[Scan the named artifact<br/>and record its revision]
@@ -198,6 +179,8 @@ flowchart LR
     G --> H[Owner reviews remediation<br/>and authorized retest]
     H --> I[Apply retention and<br/>delete expired exports]
 ```
+
+The collection sequence starts with owner approval and scope. Choose either approved live inventory or a named infrastructure-as-code (IaC) / image artifact at a known revision. Collect only required evidence; protect reports, verify findings, obtain owner review for remediation and retesting, then enforce retention.
 
 A live inventory and an offline artifact scan answer different questions: the first observes selected cloud API data at a point in time; the second evaluates the files and scan modes supplied to it. Neither alone proves full coverage. Read-only collection can still generate audit activity, consume API quotas, and produce sensitive reports, so check tool permissions, provider logging, cost, and retention before running it.
 

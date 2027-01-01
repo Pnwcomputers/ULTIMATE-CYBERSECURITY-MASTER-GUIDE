@@ -1,25 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
-<title id="title">S3: access, encryption, and evidence solve different problems</title>
-<desc id="desc">S3 access controls govern requests. Encryption protects stored data according to its key configuration. Logging records selected activity. These controls are complementary, not substitutes.</desc>
-<rect width="1200" height="540" fill="#f4f7fa"/>
-<text x="40" y="54" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" fill="#16354b">S3: access, encryption, and evidence solve different problems</text>
-<text x="40" y="90" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">Conceptual architecture • no AWS account or deployed configuration tested</text>
-<rect x="40" y="150" width="340" height="225" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="58" y="188" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Access controls</text>
-<text x="58" y="230" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Policies / Object Ownership</text>
-<text x="58" y="262" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Block Public Access</text>
-<text x="58" y="294" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Applicable access points</text>
-<rect x="430" y="150" width="340" height="225" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="448" y="188" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Stored-data protection</text>
-<text x="448" y="230" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Encryption configuration</text>
-<text x="448" y="262" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">KMS policy when used</text>
-<text x="448" y="294" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Version / recovery planning</text>
-<rect x="820" y="150" width="340" height="225" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="838" y="188" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Visibility</text>
-<text x="838" y="230" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Management activity</text>
-<text x="838" y="262" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Selected object data events</text>
-<text x="838" y="294" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Retention and investigation</text>
-<rect x="40" y="430" width="1120" height="80" rx="12" fill="#e0ebf1"/>
-<text x="58" y="460" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">Encrypted objects can still be exposed by an access policy. Encryption is not an authorization decision.</text>
-<text x="58" y="488" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">A normal authenticated bucket listing does not test anonymous object access or prove public exposure.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 894" role="img" aria-labelledby="title desc">
+<title id="title">S3: access, encryption and evidence</title>
+<desc id="desc">Access controls govern requests. Encryption protects stored data according to key configuration. Logging records selected activity. These controls are complementary, not substitutes.</desc>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:32px;font-weight:700;}.sub{font-size:25px;fill:#435a72;}.head{font-size:29px;font-weight:700;}.body{font-size:27px;}.small{font-size:25px;}.label{font-size:25px;font-weight:700;fill:#435a72;}</style><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker></defs>
+<rect width="680" height="894" fill="#f5f8fc"/>
+<text x="340.0" y="63" class="title" text-anchor="middle">S3: access, encryption and evidence</text>
+<text x="340.0" y="95" class="sub" text-anchor="middle">Complementary controls; no AWS account tested.</text>
+<rect x="30" y="113" width="620" height="164" rx="13" fill="#eef5ff" stroke="#4e78a3" stroke-width="2.5"/>
+<text x="48" y="157" class="head">Access controls</text>
+<text x="48" y="191" class="body">Policies / Object Ownership</text>
+<text x="48" y="225" class="body">Block Public Access</text>
+<text x="48" y="259" class="body">Applicable access points</text>
+<rect x="30" y="293" width="620" height="194" rx="13" fill="#eaf7f0" stroke="#548d68" stroke-width="2.5"/>
+<text x="48" y="337" class="head">Stored-data protection</text>
+<text x="48" y="371" class="body">Encryption configuration</text>
+<text x="48" y="405" class="body">Key Management Service (KMS) policy when</text>
+<text x="48" y="435" class="body">used</text>
+<text x="48" y="469" class="body">Version / recovery planning</text>
+<rect x="30" y="503" width="620" height="164" rx="13" fill="#f3f0ff" stroke="#7763a5" stroke-width="2.5"/>
+<text x="48" y="547" class="head">Visibility</text>
+<text x="48" y="581" class="body">Management activity</text>
+<text x="48" y="615" class="body">Selected object data events</text>
+<text x="48" y="649" class="body">Retention and investigation</text>
+<rect x="30" y="683" width="620" height="186" rx="13" fill="#fff7e8" stroke="#c39339" stroke-width="2.5"/>
+<text x="48" y="727" class="head">Review boundary</text>
+<text x="48" y="761" class="body">Encryption is not authorization; encrypted</text>
+<text x="48" y="791" class="body">objects may still be exposed. An authenticated</text>
+<text x="48" y="821" class="body">bucket listing does not test anonymous object</text>
+<text x="48" y="851" class="body">access or prove public exposure.</text>
 </svg>

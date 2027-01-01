@@ -1,27 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="510" viewBox="0 0 1200 510" role="img" aria-labelledby="title desc">
-<title id="title">ScubaGear: collect settings, evaluate policies, report</title>
-<desc id="desc">Approved product API queries produce settings. Open Policy Agent evaluates baseline rules. Reports record evaluation results; the assessment does not itself establish complete security.</desc>
-<style>text{font-family:Arial,Helvetica,sans-serif;fill:#16354b}</style>
-<rect width="1200" height="510" fill="#f4f7fa"/>
-<text x="40" y="54" font-size="32" font-weight="700">ScubaGear: collect settings, evaluate policies, report</text>
-<text x="40" y="90" font-size="19">Conceptual workflow • no tenant connection, assessment, or change performed</text>
-<rect x="40" y="145" width="340" height="215" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="58" y="183" font-size="23" font-weight="700">Collect configuration</text>
-<text x="58" y="228" font-size="20">Approved tenant and products</text>
-<text x="58" y="260" font-size="20">Required permissions</text>
-<text x="58" y="292" font-size="20">Versioned run context</text>
-<path d="M392 250 h24 l-8 -8 m8 8 l-8 8" stroke="#337b98" stroke-width="3" fill="none"/>
-<rect x="430" y="145" width="340" height="215" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="448" y="183" font-size="23" font-weight="700">Evaluate baseline</text>
-<text x="448" y="228" font-size="20">Open Policy Agent / Rego</text>
-<text x="448" y="260" font-size="20">Configuration / exceptions</text>
-<text x="448" y="292" font-size="20">Policy-specific evidence</text>
-<path d="M782 250 h24 l-8 -8 m8 8 l-8 8" stroke="#337b98" stroke-width="3" fill="none"/>
-<rect x="820" y="145" width="340" height="215" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="838" y="183" font-size="23" font-weight="700">Report results</text>
-<text x="838" y="228" font-size="20">HTML / JSON / CSV</text>
-<text x="838" y="260" font-size="20">Preserve original artifacts</text>
-<text x="838" y="292" font-size="20">Triage gaps and uncertainty</text>
-<rect x="40" y="411" width="1120" height="65" rx="12" fill="#e0ebf1"/>
-<text x="58" y="449" font-size="19">A baseline assessment is not a penetration test, full risk assessment, or automatic remediation.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 848" role="img" aria-labelledby="title desc">
+<title id="title">ScubaGear: collect, evaluate, report</title>
+<desc id="desc">Collect authorized tenant settings with specified version and permissions, evaluate with Open Policy Agent / Rego, report results and retain evidence. A baseline assessment does not prove security or automatically remediate findings.</desc>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:32px;font-weight:700;}.sub{font-size:25px;fill:#435a72;}.head{font-size:29px;font-weight:700;}.body{font-size:27px;}.small{font-size:25px;}.label{font-size:25px;font-weight:700;fill:#435a72;}</style><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker></defs>
+<rect width="680" height="848" fill="#f5f8fc"/>
+<text x="340.0" y="63" class="title" text-anchor="middle">ScubaGear: collect, evaluate, report</text>
+<text x="340.0" y="95" class="sub" text-anchor="middle">Conceptual workflow; no tenant assessment performed.</text>
+<rect x="30" y="113" width="620" height="164" rx="13" fill="#ffffff" stroke="#8ea5b9" stroke-width="2.5"/>
+<text x="48" y="157" class="head">Collect configuration</text>
+<text x="48" y="191" class="body">Approved tenant and products</text>
+<text x="48" y="225" class="body">Required permissions</text>
+<text x="48" y="259" class="body">Versioned run context</text>
+<path d="M340 277V306" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="315" width="620" height="164" rx="13" fill="#eef5ff" stroke="#4e78a3" stroke-width="2.5"/>
+<text x="48" y="359" class="head">Evaluate baseline</text>
+<text x="48" y="393" class="body">Open Policy Agent (OPA) / Rego</text>
+<text x="48" y="427" class="body">Configuration / exceptions</text>
+<text x="48" y="461" class="body">Policy-specific evidence</text>
+<path d="M340 479V508" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="517" width="620" height="164" rx="13" fill="#eaf7f0" stroke="#548d68" stroke-width="2.5"/>
+<text x="48" y="561" class="head">Report results</text>
+<text x="48" y="595" class="body">HTML / JSON / CSV</text>
+<text x="48" y="629" class="body">Preserve original artifacts</text>
+<text x="48" y="663" class="body">Triage gaps and uncertainty</text>
+<rect x="30" y="697" width="620" height="126" rx="13" fill="#fff7e8" stroke="#c39339" stroke-width="2.5"/>
+<text x="48" y="741" class="head">Review boundary</text>
+<text x="48" y="775" class="body">A baseline assessment is not a penetration test,</text>
+<text x="48" y="805" class="body">full risk assessment or automatic remediation.</text>
 </svg>

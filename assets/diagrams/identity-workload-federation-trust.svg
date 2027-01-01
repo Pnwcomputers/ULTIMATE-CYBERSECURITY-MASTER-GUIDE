@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 1031" role="img" aria-labelledby="title desc">
+<title id="title">Workload federation: trust ≠ authorization</title>
+<desc id="desc">An approved workflow obtains an OIDC token. A cloud provider verifies token trust conditions; only matching requests receive short-lived cloud credentials. Subsequent resource authorization is separate and depends on the cloud identity’s effective permissions.</desc>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:32px;font-weight:700;}.sub{font-size:25px;fill:#435a72;}.head{font-size:29px;font-weight:700;}.body{font-size:27px;}.small{font-size:25px;}.label{font-size:25px;font-weight:700;fill:#435a72;}</style><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker></defs>
+<rect width="680" height="1031" fill="#f5f8fc"/>
+<text x="340.0" y="63" class="title" text-anchor="middle">Workload federation: trust ≠</text>
+<text x="340.0" y="98" class="title" text-anchor="middle">authorization</text>
+<text x="340.0" y="130" class="sub" text-anchor="middle">Conceptual GitHub Actions to cloud exchange.</text>
+<rect x="30" y="148" width="620" height="126" rx="13" fill="#ffffff" stroke="#8ea5b9" stroke-width="2.5"/>
+<text x="48" y="192" class="head">Workflow identity</text>
+<text x="48" y="226" class="body">GitHub Actions job requests an OpenID Connect</text>
+<text x="48" y="256" class="body">(OIDC) token.</text>
+<path d="M340 274V303" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="312" width="620" height="160" rx="13" fill="#f3f0ff" stroke="#7763a5" stroke-width="2.5"/>
+<text x="48" y="356" class="head">Cloud trust boundary</text>
+<text x="48" y="390" class="body">Validate issuer, audience and subject / mapped</text>
+<text x="48" y="420" class="body">claims against configured trust.</text>
+<text x="48" y="454" class="body">Mismatch: reject exchange.</text>
+<path d="M340 472V501" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="510" width="620" height="126" rx="13" fill="#eef5ff" stroke="#4e78a3" stroke-width="2.5"/>
+<text x="48" y="554" class="head">Matching trust only</text>
+<text x="48" y="588" class="body">Cloud provider issues short-lived cloud</text>
+<text x="48" y="618" class="body">credentials for the configured identity.</text>
+<path d="M340 636V665" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="674" width="620" height="160" rx="13" fill="#eaf7f0" stroke="#548d68" stroke-width="2.5"/>
+<text x="48" y="718" class="head">Resource authorization</text>
+<text x="48" y="752" class="body">Use cloud credentials for a resource request.</text>
+<text x="48" y="786" class="body">Allow or deny using applicable cloud</text>
+<text x="48" y="816" class="body">permissions.</text>
+<rect x="30" y="850" width="620" height="156" rx="13" fill="#fff7e8" stroke="#c39339" stroke-width="2.5"/>
+<text x="48" y="894" class="head">Review boundary</text>
+<text x="48" y="928" class="body">No long-lived cloud secret needs to be stored in</text>
+<text x="48" y="958" class="body">the workflow. Narrow trust does not replace least</text>
+<text x="48" y="988" class="body">privilege or monitoring.</text>
+</svg>

@@ -40,6 +40,8 @@ When credentials or sessions are compromised, revoke them in an order that actua
 
 *Classify every credential type and verify rejection at the resource; provider-side changes alone are not proof of containment.*
 
+The boundaries are separate: record the credential type and evidence, stop issuance and reuse through the identity provider, apply resource-side controls where required, hunt for added credentials or grants, and verify rejection and logs at both boundaries. Revocation delay and residual validity depend on credential, service and provider.
+
 Useful Entra sign-in fields for spotting replay: `IPAddress`, `AutonomousSystemNumber`, `UserAgent`, `SessionId`, `UniqueTokenIdentifier`, `IncomingTokenType`, `AuthenticationProtocol` and `TokenProtectionStatusDetails` ([SigninLogs reference](https://learn.microsoft.com/azure/azure-monitor/reference/tables/signinlogs)). A session used from a new network shortly after an interactive sign-in elsewhere is a common lead; check non-interactive sign-ins (`AADNonInteractiveUserSignInLogs`) as well: Microsoft lists "A client app uses an OAuth 2.0 refresh token to get an access token" among the events recorded there. For confidential clients, the logged IP of a non-interactive sign-in is the IP of the original token issuance, not the source of the refresh request ([non-interactive sign-ins](https://learn.microsoft.com/entra/identity/monitoring-health/concept-noninteractive-sign-ins)).
 
 ## 🧾 Federation & SAML Signing-Certificate Abuse

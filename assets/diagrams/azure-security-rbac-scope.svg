@@ -1,34 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
-<title id="title">Azure RBAC: role plus scope determines reach</title>
-<desc id="desc">A management group contains subscriptions, which contain resource groups and resources. Parent role permissions are inherited by descendants. The example assignment at resource group scope extends to its resources, not sibling groups; conditions and deny assignments still matter.</desc>
-<defs>
-<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-<path d="M0 0 L10 5 L0 10Z" fill="#337b98"/>
-</marker>
-</defs>
-<rect width="1200" height="600" fill="#f4f7fa"/>
-<text x="40" y="54" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" fill="#16354b">Azure RBAC: role plus scope determines reach</text>
-<text x="40" y="89" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">Conceptual hierarchy • example assignment • not a list of effective permissions</text>
-<rect x="40" y="158" width="250" height="220" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="58" y="192" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Management group</text>
-<text x="58" y="231" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Broader scope</text>
-<text x="58" y="261" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Review inherited roles</text>
-<path d="M298 265 L319 265" stroke="#337b98" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-<rect x="330" y="158" width="250" height="220" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="348" y="192" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Subscription</text>
-<text x="348" y="231" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Broader scope</text>
-<text x="348" y="261" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Review inherited roles</text>
-<path d="M588 265 L609 265" stroke="#337b98" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-<rect x="620" y="158" width="250" height="220" rx="16" fill="#fff3d7" stroke="#b5cbd7" stroke-width="2"/>
-<text x="638" y="192" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Resource group</text>
-<text x="638" y="231" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Example assignment</text>
-<text x="638" y="261" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Role + principal + scope</text>
-<path d="M878 265 L899 265" stroke="#337b98" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-<rect x="910" y="158" width="250" height="220" rx="16" fill="#fff3d7" stroke="#b5cbd7" stroke-width="2"/>
-<text x="928" y="192" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Resource</text>
-<text x="928" y="231" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Child scope</text>
-<text x="928" y="261" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Inherited permissions</text>
-<rect x="40" y="480" width="1120" height="86" rx="12" fill="#e0ebf1"/>
-<text x="58" y="510" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">Review direct and inherited assignments, conditions, deny assignments, and eligible versus active access.</text>
-<text x="58" y="539" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">Management actions and data actions are distinct; a familiar role name is not a complete access review.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 868" role="img" aria-labelledby="title desc">
+<title id="title">Azure RBAC: role + scope</title>
+<desc id="desc">Consider management group, subscription, resource group and resource scopes. Review broader inherited roles, direct assignments, conditions, deny assignments and eligible versus active access. Management actions and data actions differ.</desc>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:32px;font-weight:700;}.sub{font-size:25px;fill:#435a72;}.head{font-size:29px;font-weight:700;}.body{font-size:27px;}.small{font-size:25px;}.label{font-size:25px;font-weight:700;fill:#435a72;}</style><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker></defs>
+<rect width="680" height="868" fill="#f5f8fc"/>
+<text x="340.0" y="63" class="title" text-anchor="middle">Azure RBAC: role + scope</text>
+<text x="340.0" y="95" class="sub" text-anchor="middle">Conceptual hierarchy; example assignment.</text>
+<rect x="30" y="113" width="620" height="96" rx="13" fill="#ffffff" stroke="#8ea5b9" stroke-width="2.5"/>
+<text x="48" y="157" class="head">Management group</text>
+<text x="48" y="191" class="body">Broader scope: review inherited roles</text>
+<path d="M340 209V238" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="247" width="620" height="96" rx="13" fill="#ffffff" stroke="#8ea5b9" stroke-width="2.5"/>
+<text x="48" y="291" class="head">Subscription</text>
+<text x="48" y="325" class="body">Broader scope: review inherited roles</text>
+<path d="M340 343V372" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="381" width="620" height="96" rx="13" fill="#f3f0ff" stroke="#7763a5" stroke-width="2.5"/>
+<text x="48" y="425" class="head">Resource group</text>
+<text x="48" y="459" class="body">Example: role + principal + scope</text>
+<path d="M340 477V506" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="515" width="620" height="96" rx="13" fill="#eaf7f0" stroke="#548d68" stroke-width="2.5"/>
+<text x="48" y="559" class="head">Resource</text>
+<text x="48" y="593" class="body">Child scope: inherited permissions</text>
+<rect x="30" y="627" width="620" height="216" rx="13" fill="#fff7e8" stroke="#c39339" stroke-width="2.5"/>
+<text x="48" y="671" class="head">Review boundary</text>
+<text x="48" y="705" class="body">Review direct and inherited assignments,</text>
+<text x="48" y="735" class="body">conditions, deny assignments, and eligible</text>
+<text x="48" y="765" class="body">versus active access. Management actions and</text>
+<text x="48" y="795" class="body">data actions differ; a role name alone is not a</text>
+<text x="48" y="825" class="body">complete access review.</text>
 </svg>

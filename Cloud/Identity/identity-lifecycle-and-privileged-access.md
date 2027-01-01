@@ -93,6 +93,12 @@ An untested break-glass account is an assumption. Microsoft's guidance gives a c
 - Test regularly (Microsoft's example is every quarter) that the accounts can sign in under your *current* Conditional Access configuration.
 - In each drill: tell security monitoring first; review the list of people authorized to use the credentials; confirm the documented procedure is current and staff are trained; sign in and perform an administrative task; confirm no MFA or self-service password reset method is registered to one person's device; check any MFA device has two independent network paths; change safe combinations when someone with access leaves.
 
+![An emergency-access drill passes only if sign-in and a harmless administrative read succeed and the configured alert arrives](../../assets/diagrams/identity-emergency-access-drill.svg)
+
+*Conceptual authorized drill — adapted from the steps below and [Microsoft emergency-access account guidance](https://learn.microsoft.com/entra/identity/role-based-access-control/security-emergency-access). No actual account was tested.*
+
+Prepare and record the drill under approved credential-handling procedures. Verify access independently of alert delivery. If either check fails, mark the drill failed and return the credential according to policy. For a missing alert, investigate routing and retention before retesting. Pass only when both checks succeed and retain the alert ID.
+
 Use the same drill structure for AWS and Google Cloud:
 
 1. Announce the drill window to the SOC and record a ticket number.

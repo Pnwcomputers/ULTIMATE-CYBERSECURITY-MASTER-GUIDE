@@ -111,7 +111,7 @@ every child resource's grants, or all effective permissions. Verify the active
 account/configuration, actual target and required read permissions first.
 
 ```mermaid
-flowchart LR
+flowchart TB
     A[Confirm approved organization,<br/>folder, project, and data scope] --> B[Verify active identity,<br/>configuration, and target]
     B --> C[Collect only the authorized<br/>policy and resource evidence]
     C --> D[Record denied APIs,<br/>failures, and skipped checks]
@@ -119,6 +119,8 @@ flowchart LR
     E --> F[Validate grants across<br/>hierarchy and resource policies]
     F --> G[Report coverage, limits,<br/>and owner-reviewed findings]
 ```
+
+The assessment sequence is approved scope → active identity and target verification → authorized policy and resource collection → record inaccessible APIs, failures and skipped checks → protect exports → validate grants across the hierarchy and resource policies → report coverage and owner-reviewed findings.
 
 | Tool | Coverage To Verify Before Interpreting Results |
 |---|---|

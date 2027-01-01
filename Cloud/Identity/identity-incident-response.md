@@ -37,6 +37,12 @@ End the attacker's access across every provider the identity touches, remove the
 
 For on-premises and endpoint-side unauthorized access (Windows event logs, SSH, brute force), use the [unauthorized access playbook](../../PlayBooks/unauth_access.md) alongside this one.
 
+![Identity response proceeds from triage through containment and eradication; re-enable only after recovery prerequisites, then monitor and learn](../../assets/diagrams/identity-incident-recovery-gates.svg)
+
+*Conceptual authorized response lifecycle — overview of the five playbook phases below, with the recovery decision made explicit. No real incident was tested.*
+
+Confirm evidence and scope, contain new access and account for residual credential use, then remove attacker-added persistence. Before re-enabling an identity, check that eradication is complete and the applicable provider-specific containment limits are met. If not, hold re-enablement and revisit containment or eradication. Recover authentication and credentials, rotate exposed secrets, monitor through the longest relevant lifetime, and address detection and control gaps. The [token revocation guide](token-theft-and-session-revocation.md) is canonical for specific credential boundaries and residual windows.
+
 <a id="1️⃣-triage"></a>
 ## 🚨 1️⃣ Triage
 
@@ -51,7 +57,7 @@ Correlate with endpoint and email evidence through the [alert-to-case correlatio
 <a id="2️⃣-contain"></a>
 ## 🚨 2️⃣ Contain
 
-Act in this order so the attacker cannot re-enter between steps. Details and limits are in [token theft & session revocation](token-theft-and-session-revocation.md).
+Use the provider-specific sequence to reduce re-entry risk; coordinate changes with service owners, verify resource access and monitor residual sessions. Details and limits are in [token theft & session revocation](token-theft-and-session-revocation.md).
 
 | Step | Microsoft Entra ID | AWS | Google Cloud / Workspace |
 | --- | --- | --- | --- |

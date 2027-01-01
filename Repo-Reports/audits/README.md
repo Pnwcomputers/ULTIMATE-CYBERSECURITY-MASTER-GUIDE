@@ -54,6 +54,7 @@ Show what was checked, when and with what result, so later reviews can build on 
 | [Empty-Cell Review](./MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md) ([JSON](./MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.json)) | 2026-11-11 | Disposition of every empty Markdown table cell |
 | [Integration Quality Review](./INTEGRATION-QUALITY-REVIEW-2026-11-03.md) | 2026-11-03 | Quality review of recent integrations and pushes |
 | [Visual Coverage Review](./VISUAL-AUDIT-2026-11-02.md) | 2026-11-02 | Image inventory, placement and remaining visual needs |
+| [Cloud & Identity Visual Review](./visual-review-2027-01-01-cloud-identity.csv) | 2027-01-01 | Cloud and Identity document dispositions, asset traceability and review scope |
 | [Cheat Sheet & Reference Review Index](./CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md) | 2026-10-31 | Validation and provenance status of the quick references |
 
 The JSON manifests are read by `tools/tests/test_audit_manifests.py`; keep their paths stable.

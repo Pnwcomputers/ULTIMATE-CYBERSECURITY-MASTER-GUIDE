@@ -1,34 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
-<title id="title">Audit logging: generation, routing, and access differ</title>
-<desc id="desc">Admin Activity logs are always written. Data Access logging is generally opt-in except for BigQuery. Routing and retention must be verified, and private log access requires appropriate permissions. Collection configuration is not proof that detection works.</desc>
-<defs>
-<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-<path d="M0 0 L10 5 L0 10Z" fill="#337b98"/>
-</marker>
-</defs>
-<rect width="1200" height="600" fill="#f4f7fa"/>
-<text x="40" y="54" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" fill="#16354b">Audit logging: generation, routing, and access differ</text>
-<text x="40" y="89" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">Conceptual validation chain • no logs or cloud resources were accessed</text>
-<rect x="40" y="160" width="250" height="216" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="58" y="194" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Generation</text>
-<text x="58" y="233" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Admin Activity: always</text>
-<text x="58" y="263" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Data Access: verify</text>
-<path d="M298 267 L319 267" stroke="#337b98" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-<rect x="330" y="160" width="250" height="216" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="348" y="194" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Routing / storage</text>
-<text x="348" y="233" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Sinks and filters</text>
-<text x="348" y="263" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Retention / destinations</text>
-<path d="M588 267 L609 267" stroke="#337b98" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-<rect x="620" y="160" width="250" height="216" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="638" y="194" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Investigator access</text>
-<text x="638" y="233" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Required log permissions</text>
-<text x="638" y="263" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Scope and privacy</text>
-<path d="M878 267 L899 267" stroke="#337b98" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-<rect x="910" y="160" width="250" height="216" rx="16" fill="#fff3d7" stroke="#b5cbd7" stroke-width="2"/>
-<text x="928" y="194" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Validation</text>
-<text x="928" y="233" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Known benign events</text>
-<text x="928" y="263" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Delivery and coverage</text>
-<rect x="40" y="480" width="1120" height="86" rx="12" fill="#e0ebf1"/>
-<text x="58" y="510" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">Data Access logs are not universally enabled; service coverage and configuration need inspection.</text>
-<text x="58" y="539" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">A missing event can reflect generation, routing, retention, permissions, or ingestion problems.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 944" role="img" aria-labelledby="title desc">
+<title id="title">GCP audit logging coverage</title>
+<desc id="desc">Log generation, routing and storage, investigator access and validation are separate. Verify Data Access configuration by service, sinks and filters, retention and log permissions. A missing event can have several causes.</desc>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:32px;font-weight:700;}.sub{font-size:25px;fill:#435a72;}.head{font-size:29px;font-weight:700;}.body{font-size:27px;}.small{font-size:25px;}.label{font-size:25px;font-weight:700;fill:#435a72;}</style><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker></defs>
+<rect width="680" height="944" fill="#f5f8fc"/>
+<text x="340.0" y="63" class="title" text-anchor="middle">GCP audit logging coverage</text>
+<text x="340.0" y="95" class="sub" text-anchor="middle">Conceptual validation chain; no resources accessed.</text>
+<rect x="30" y="113" width="620" height="130" rx="13" fill="#ffffff" stroke="#8ea5b9" stroke-width="2.5"/>
+<text x="48" y="157" class="head">Generation</text>
+<text x="48" y="191" class="body">Admin Activity: always</text>
+<text x="48" y="225" class="body">Data Access: verify</text>
+<path d="M340 243V272" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="281" width="620" height="130" rx="13" fill="#eef5ff" stroke="#4e78a3" stroke-width="2.5"/>
+<text x="48" y="325" class="head">Routing / storage</text>
+<text x="48" y="359" class="body">Sinks and filters</text>
+<text x="48" y="393" class="body">Retention / destinations</text>
+<path d="M340 411V440" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="449" width="620" height="130" rx="13" fill="#f3f0ff" stroke="#7763a5" stroke-width="2.5"/>
+<text x="48" y="493" class="head">Investigator access</text>
+<text x="48" y="527" class="body">Required log permissions</text>
+<text x="48" y="561" class="body">Scope and privacy</text>
+<path d="M340 579V608" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="617" width="620" height="130" rx="13" fill="#eaf7f0" stroke="#548d68" stroke-width="2.5"/>
+<text x="48" y="661" class="head">Validation</text>
+<text x="48" y="695" class="body">Known benign events</text>
+<text x="48" y="729" class="body">Delivery and coverage</text>
+<rect x="30" y="763" width="620" height="156" rx="13" fill="#fff7e8" stroke="#c39339" stroke-width="2.5"/>
+<text x="48" y="807" class="head">Review boundary</text>
+<text x="48" y="841" class="body">Data Access logs are not universally enabled. A</text>
+<text x="48" y="871" class="body">missing event can reflect generation, routing,</text>
+<text x="48" y="901" class="body">retention, permissions or ingestion problems.</text>
 </svg>

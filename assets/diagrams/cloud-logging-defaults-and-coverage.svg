@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 956" role="img" aria-labelledby="title desc">
+<title id="title">Cloud logging: defaults ≠ coverage</title>
+<desc id="desc">AWS event history covers management events for 90 days by Region; assess trails or data stores for data events, retention and organization coverage. Azure Activity Log covers control plane for 90 days; configure resource collection and review Entra logs separately. Google Admin Activity and System Event logs are on by default; configure needed Data Access and plan routing and retention.</desc>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:32px;font-weight:700;}.sub{font-size:25px;fill:#435a72;}.head{font-size:29px;font-weight:700;}.body{font-size:27px;}.small{font-size:25px;}.label{font-size:25px;font-weight:700;fill:#435a72;}</style><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker></defs>
+<rect width="680" height="956" fill="#f5f8fc"/>
+<text x="340.0" y="63" class="title" text-anchor="middle">Cloud logging: defaults ≠ coverage</text>
+<text x="340.0" y="95" class="sub" text-anchor="middle">Set evidence, detection and retention goals; review</text>
+<text x="340.0" y="123" class="sub" text-anchor="middle">each relevant provider independently.</text>
+<rect x="30" y="141" width="620" height="220" rx="13" fill="#eef5ff" stroke="#4e78a3" stroke-width="2.5"/>
+<text x="48" y="185" class="head">AWS</text>
+<text x="48" y="219" class="body">Default: Event history, management events, 90</text>
+<text x="48" y="249" class="body">days, per Region.</text>
+<text x="48" y="283" class="body">Extend as needed: trail or event data store for</text>
+<text x="48" y="313" class="body">data events, longer retention or</text>
+<text x="48" y="343" class="body">organization-wide collection.</text>
+<rect x="30" y="377" width="620" height="220" rx="13" fill="#eef5ff" stroke="#4e78a3" stroke-width="2.5"/>
+<text x="48" y="421" class="head">Azure and Microsoft Entra</text>
+<text x="48" y="455" class="body">Default: Activity Log, control-plane activity,</text>
+<text x="48" y="485" class="body">automatically collected for 90 days.</text>
+<text x="48" y="519" class="body">Extend as needed: diagnostic settings for</text>
+<text x="48" y="549" class="body">resource logs; separate Entra sign-in and audit</text>
+<text x="48" y="579" class="body">logs.</text>
+<rect x="30" y="613" width="620" height="160" rx="13" fill="#eef5ff" stroke="#4e78a3" stroke-width="2.5"/>
+<text x="48" y="657" class="head">Google Cloud</text>
+<text x="48" y="691" class="body">Default: Admin Activity and System Event logs.</text>
+<text x="48" y="725" class="body">Extend as needed: enable Data Access for</text>
+<text x="48" y="755" class="body">required services; plan routing and retention.</text>
+<rect x="30" y="805" width="620" height="126" rx="13" fill="#fff7e8" stroke="#c39339" stroke-width="2.5"/>
+<text x="48" y="849" class="head">Review boundary</text>
+<text x="48" y="883" class="body">Verify service-specific exceptions, event types,</text>
+<text x="48" y="913" class="body">retention, configuration and charges.</text>
+</svg>

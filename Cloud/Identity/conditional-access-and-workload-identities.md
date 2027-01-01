@@ -83,6 +83,12 @@ Organization policies add guardrails for workload credentials: `iam.disableServi
 
 Federation lets a pipeline exchange a short-lived OIDC token for cloud credentials, so no cloud secret is stored in the CI system. The risk moves to the **trust condition**: by default GitHub uses one issuer (`https://token.actions.githubusercontent.com`) for every organization (GitHub Enterprise Cloud can opt in to an enterprise-specific issuer URL), so a condition that does not pin your organization and repository lets other GitHub users' workflows in.
 
+![A GitHub Actions OIDC token must match cloud trust before short-lived credentials can be issued; resource permissions are evaluated separately](../../assets/diagrams/identity-workload-federation-trust.svg)
+
+*Conceptual token exchange and authorization boundary — based on [GitHub’s OpenID Connect documentation](https://docs.github.com/en/actions/concepts/security/openid-connect); no workflow or cloud configuration was tested.*
+
+A job requests an OpenID Connect (OIDC) token, then presents it to the cloud provider. The provider checks the issuer, audience and subject or mapped claims against the trust configuration; a mismatch rejects the exchange. A matching trust can issue short-lived cloud credentials, but actual resource access still depends on the cloud identity’s effective permissions. Review both trust and least privilege.
+
 ### GitHub Subject Formats
 
 From GitHub's [OIDC reference](https://docs.github.com/actions/reference/security/oidc):

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 972" role="img" aria-labelledby="title desc">
+<title id="title">Emergency access: prove both gates</title>
+<desc id="desc">Announce and record the drill; retrieve the authorized credential under two-person control. Test sign-in and a harmless administrative read. Independently confirm the planned alert arrived. Pass only when both gates work; otherwise mark failed and investigate. Return the credential and rotate if policy requires; record results.</desc>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:32px;font-weight:700;}.sub{font-size:25px;fill:#435a72;}.head{font-size:29px;font-weight:700;}.body{font-size:27px;}.small{font-size:25px;}.label{font-size:25px;font-weight:700;fill:#435a72;}</style><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker></defs>
+<rect width="680" height="972" fill="#f5f8fc"/>
+<text x="340.0" y="63" class="title" text-anchor="middle">Emergency access: prove both gates</text>
+<text x="340.0" y="95" class="sub" text-anchor="middle">Conceptual authorized drill, not a real account test.</text>
+<rect x="30" y="113" width="620" height="126" rx="13" fill="#ffffff" stroke="#8ea5b9" stroke-width="2.5"/>
+<text x="48" y="157" class="head">Prepare the drill</text>
+<text x="48" y="191" class="body">Notify monitoring; record ticket; use authorized</text>
+<text x="48" y="221" class="body">two-person retrieval.</text>
+<path d="M340 239V268" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="277" width="620" height="126" rx="13" fill="#eef5ff" stroke="#4e78a3" stroke-width="2.5"/>
+<text x="48" y="321" class="head">Gate 1 · Access works?</text>
+<text x="48" y="355" class="body">Sign in and perform one harmless administrative</text>
+<text x="48" y="385" class="body">read.</text>
+<text x="340.0" y="434" class="label" text-anchor="middle">If access works</text>
+<path d="M340 438V467" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="476" width="620" height="96" rx="13" fill="#f3f0ff" stroke="#7763a5" stroke-width="2.5"/>
+<text x="48" y="520" class="head">Gate 2 · Alert arrives?</text>
+<text x="48" y="554" class="body">Confirm the configured alert and retain its ID.</text>
+<text x="340.0" y="603" class="label" text-anchor="middle">Both gates passed</text>
+<path d="M340 607V636" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="645" width="620" height="126" rx="13" fill="#eaf7f0" stroke="#548d68" stroke-width="2.5"/>
+<text x="48" y="689" class="head">Pass</text>
+<text x="48" y="723" class="body">Return credential; rotate if policy requires; close</text>
+<text x="48" y="753" class="body">ticket with alert ID.</text>
+<rect x="30" y="787" width="620" height="160" rx="13" fill="#fff7e8" stroke="#c39339" stroke-width="2.5"/>
+<text x="48" y="831" class="head">Either gate failed</text>
+<text x="48" y="865" class="body">Mark drill failed; return credential per policy.</text>
+<text x="48" y="899" class="body">If alert missing, check routing and retention;</text>
+<text x="48" y="929" class="body">retest.</text>
+<path d="M650 340.0H665V867.0H652 M650 524.0H665" stroke="#7763a5" stroke-width="3" stroke-dasharray="6 4" fill="none"/>
+<path d="M665 867.0H652" stroke="#7763a5" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+</svg>

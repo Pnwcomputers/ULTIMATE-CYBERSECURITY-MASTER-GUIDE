@@ -1,25 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
-<title id="title">Entra roles and Azure RBAC govern different resources</title>
-<desc id="desc">Microsoft Entra roles administer directory objects. Azure RBAC roles apply to Azure resource scopes. Global Administrator is not automatically subscription Owner; a separately auditable elevation grants User Access Administrator at root scope.</desc>
-<defs>
-<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-<path d="M0 0 L10 5 L0 10Z" fill="#337b98"/>
-</marker>
-</defs>
-<rect width="1200" height="600" fill="#f4f7fa"/>
-<text x="40" y="54" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" fill="#16354b">Entra roles and Azure RBAC govern different resources</text>
-<text x="40" y="89" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">Conceptual permission model • not a map of this tenant</text>
-<rect x="40" y="145" width="535" height="260" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="58" y="179" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Microsoft Entra roles</text>
-<text x="58" y="218" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Directory administration</text>
-<text x="58" y="248" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Users, groups, applications</text>
-<text x="58" y="278" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Example: Global Administrator</text>
-<rect x="625" y="145" width="535" height="260" rx="16" fill="#fff3d7" stroke="#b5cbd7" stroke-width="2"/>
-<text x="643" y="179" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Azure RBAC roles</text>
-<text x="643" y="218" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Azure resource permissions</text>
-<text x="643" y="248" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Assignment includes a resource scope</text>
-<text x="643" y="278" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Examples: Owner, Reader</text>
-<rect x="40" y="480" width="1120" height="86" rx="12" fill="#e0ebf1"/>
-<text x="58" y="510" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">Directory administration does not automatically imply Azure resource access.</text>
-<text x="58" y="539" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">Elevation and cross-plane relationships require explicit review; do not treat them as ordinary inheritance.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 684" role="img" aria-labelledby="title desc">
+<title id="title">Entra roles ≠ Azure RBAC</title>
+<desc id="desc">Entra roles govern directory administration, while Azure role-based access control (RBAC) governs Azure resource permissions at a scope. Directory roles do not automatically grant resource access. Explicit elevation and cross-plane relationships require review.</desc>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:32px;font-weight:700;}.sub{font-size:25px;fill:#435a72;}.head{font-size:29px;font-weight:700;}.body{font-size:27px;}.small{font-size:25px;}.label{font-size:25px;font-weight:700;fill:#435a72;}</style><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker></defs>
+<rect width="680" height="684" fill="#f5f8fc"/>
+<text x="340.0" y="63" class="title" text-anchor="middle">Entra roles ≠ Azure RBAC</text>
+<text x="340.0" y="95" class="sub" text-anchor="middle">Conceptual permission model, not a tenant map.</text>
+<rect x="30" y="113" width="620" height="164" rx="13" fill="#eef5ff" stroke="#4e78a3" stroke-width="2.5"/>
+<text x="48" y="157" class="head">Microsoft Entra roles</text>
+<text x="48" y="191" class="body">Directory administration</text>
+<text x="48" y="225" class="body">Users, groups, applications</text>
+<text x="48" y="259" class="body">Example: Global Administrator</text>
+<rect x="30" y="293" width="620" height="164" rx="13" fill="#f3f0ff" stroke="#7763a5" stroke-width="2.5"/>
+<text x="48" y="337" class="head">Azure role-based access control (RBAC)</text>
+<text x="48" y="371" class="body">Azure resource permissions</text>
+<text x="48" y="405" class="body">Assignment includes a resource scope</text>
+<text x="48" y="439" class="body">Examples: Owner, Reader</text>
+<rect x="30" y="473" width="620" height="186" rx="13" fill="#fff7e8" stroke="#c39339" stroke-width="2.5"/>
+<text x="48" y="517" class="head">Review boundary</text>
+<text x="48" y="551" class="body">Directory administration does not automatically</text>
+<text x="48" y="581" class="body">imply Azure resource access. Review elevation</text>
+<text x="48" y="611" class="body">and cross-plane relationships; do not treat them</text>
+<text x="48" y="641" class="body">as ordinary inheritance.</text>
 </svg>

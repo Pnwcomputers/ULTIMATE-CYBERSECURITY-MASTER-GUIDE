@@ -1,27 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="510" viewBox="0 0 1200 510" role="img" aria-labelledby="title desc">
-<title id="title">A report finding is the start of a controlled decision</title>
-<desc id="desc">A reviewer verifies the control evidence, makes a risk and exception decision, then plans separately approved changes and retesting. A tool error or missing scope is not a passing control.</desc>
-<style>text{font-family:Arial,Helvetica,sans-serif;fill:#16354b}</style>
-<rect width="1200" height="510" fill="#f4f7fa"/>
-<text x="40" y="54" font-size="32" font-weight="700">A report finding is the start of a controlled decision</text>
-<text x="40" y="90" font-size="19">Conceptual workflow • no tenant connection, assessment, or change performed</text>
-<rect x="40" y="145" width="340" height="215" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="58" y="183" font-size="23" font-weight="700">Verify the finding</text>
-<text x="58" y="228" font-size="20">Control and baseline version</text>
-<text x="58" y="260" font-size="20">Observed settings and scope</text>
-<text x="58" y="292" font-size="20">Manual / error conditions</text>
-<path d="M392 250 h24 l-8 -8 m8 8 l-8 8" stroke="#337b98" stroke-width="3" fill="none"/>
-<rect x="430" y="145" width="340" height="215" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="448" y="183" font-size="23" font-weight="700">Decide and document</text>
-<text x="448" y="228" font-size="20">Applicability / risk</text>
-<text x="448" y="260" font-size="20">Approved exception or change</text>
-<text x="448" y="292" font-size="20">Owner and review date</text>
-<path d="M782 250 h24 l-8 -8 m8 8 l-8 8" stroke="#337b98" stroke-width="3" fill="none"/>
-<rect x="820" y="145" width="340" height="215" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="838" y="183" font-size="23" font-weight="700">Change and retest</text>
-<text x="838" y="228" font-size="20">Separate change approval</text>
-<text x="838" y="260" font-size="20">Rollback and sign-in checks</text>
-<text x="838" y="292" font-size="20">Dated assessment evidence</text>
-<rect x="40" y="411" width="1120" height="65" rx="12" fill="#e0ebf1"/>
-<text x="58" y="449" font-size="19">A tool result and an accepted exception have different meanings; neither guarantees the tenant is secure.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 906" role="img" aria-labelledby="title desc">
+<title id="title">ScubaGear: finding to controlled change</title>
+<desc id="desc">Verify the finding and version; decide applicability and risk, approve an exception or change, then separately approve changes, plan rollback, test sign-in and retain dated evidence. A tool result and accepted exception have different meanings.</desc>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:32px;font-weight:700;}.sub{font-size:25px;fill:#435a72;}.head{font-size:29px;font-weight:700;}.body{font-size:27px;}.small{font-size:25px;}.label{font-size:25px;font-weight:700;fill:#435a72;}</style><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker></defs>
+<rect width="680" height="906" fill="#f5f8fc"/>
+<text x="340.0" y="63" class="title" text-anchor="middle">ScubaGear: finding to controlled change</text>
+<text x="340.0" y="95" class="sub" text-anchor="middle">Conceptual workflow; no assessment or change</text>
+<text x="340.0" y="123" class="sub" text-anchor="middle">performed.</text>
+<rect x="30" y="141" width="620" height="164" rx="13" fill="#ffffff" stroke="#8ea5b9" stroke-width="2.5"/>
+<text x="48" y="185" class="head">Verify the finding</text>
+<text x="48" y="219" class="body">Control and baseline version</text>
+<text x="48" y="253" class="body">Observed settings and scope</text>
+<text x="48" y="287" class="body">Manual / error conditions</text>
+<path d="M340 305V334" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="343" width="620" height="164" rx="13" fill="#f3f0ff" stroke="#7763a5" stroke-width="2.5"/>
+<text x="48" y="387" class="head">Decide and document</text>
+<text x="48" y="421" class="body">Applicability / risk</text>
+<text x="48" y="455" class="body">Approved exception or change</text>
+<text x="48" y="489" class="body">Owner and review date</text>
+<path d="M340 507V536" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="545" width="620" height="164" rx="13" fill="#eaf7f0" stroke="#548d68" stroke-width="2.5"/>
+<text x="48" y="589" class="head">Change and retest</text>
+<text x="48" y="623" class="body">Separate change approval</text>
+<text x="48" y="657" class="body">Rollback and sign-in checks</text>
+<text x="48" y="691" class="body">Dated assessment evidence</text>
+<rect x="30" y="725" width="620" height="156" rx="13" fill="#fff7e8" stroke="#c39339" stroke-width="2.5"/>
+<text x="48" y="769" class="head">Review boundary</text>
+<text x="48" y="803" class="body">A tool result and an accepted exception mean</text>
+<text x="48" y="833" class="body">different things; neither guarantees tenant</text>
+<text x="48" y="863" class="body">security.</text>
 </svg>

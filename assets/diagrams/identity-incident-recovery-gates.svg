@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 1444" role="img" aria-labelledby="title desc">
+<title id="title">Identity incident response: recovery gates</title>
+<desc id="desc">Confirm the alert and preserve evidence. Contain new access and residual credential use, coordinating workload effects. Remove persistence. Only re-enable after eradication and applicable containment limits; restore approved authentication and credentials, rotate exposed secrets, monitor through the longest relevant lifetime, and address control and detection gaps.</desc>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:32px;font-weight:700;}.sub{font-size:25px;fill:#435a72;}.head{font-size:29px;font-weight:700;}.body{font-size:27px;}.small{font-size:25px;}.label{font-size:25px;font-weight:700;fill:#435a72;}</style><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker></defs>
+<rect width="680" height="1444" fill="#f5f8fc"/>
+<text x="340.0" y="63" class="title" text-anchor="middle">Identity incident response: recovery</text>
+<text x="340.0" y="98" class="title" text-anchor="middle">gates</text>
+<text x="340.0" y="130" class="sub" text-anchor="middle">Conceptual authorized playbook; provider-specific</text>
+<text x="340.0" y="158" class="sub" text-anchor="middle">actions and limits apply.</text>
+<rect x="30" y="176" width="620" height="126" rx="13" fill="#ffffff" stroke="#8ea5b9" stroke-width="2.5"/>
+<text x="48" y="220" class="head">1 · Triage</text>
+<text x="48" y="254" class="body">Confirm raw evidence; identify reach, retention,</text>
+<text x="48" y="284" class="body">timeline and severity.</text>
+<path d="M340 302V331" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="340" width="620" height="126" rx="13" fill="#eef5ff" stroke="#4e78a3" stroke-width="2.5"/>
+<text x="48" y="384" class="head">2 · Contain</text>
+<text x="48" y="418" class="body">Block new access; revoke or rotate credentials;</text>
+<text x="48" y="448" class="body">account for residual access.</text>
+<path d="M340 466V495" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="504" width="620" height="126" rx="13" fill="#f3f0ff" stroke="#7763a5" stroke-width="2.5"/>
+<text x="48" y="548" class="head">3 · Eradicate</text>
+<text x="48" y="582" class="body">Remove added methods, grants, credentials,</text>
+<text x="48" y="612" class="body">privilege and trust changes.</text>
+<path d="M340 630V659" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="668" width="620" height="156" rx="13" fill="#fff7e8" stroke="#c39339" stroke-width="2.5"/>
+<text x="48" y="712" class="head">4a · Recovery gate</text>
+<text x="48" y="746" class="body">Eradication complete? Provider-specific</text>
+<text x="48" y="776" class="body">containment limits met? If not, hold re-enable</text>
+<text x="48" y="806" class="body">and revisit containment / eradication.</text>
+<text x="340.0" y="855" class="label" text-anchor="middle">Only when gate is satisfied</text>
+<path d="M340 859V888" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="897" width="620" height="186" rx="13" fill="#eaf7f0" stroke="#548d68" stroke-width="2.5"/>
+<text x="48" y="941" class="head">4b · Recover and monitor</text>
+<text x="48" y="975" class="body">Restore approved authentication and workload</text>
+<text x="48" y="1005" class="body">credentials; rotate exposed secrets. Monitor</text>
+<text x="48" y="1035" class="body">through longest relevant token or session</text>
+<text x="48" y="1065" class="body">lifetime.</text>
+<path d="M340 1083V1112" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="1121" width="620" height="126" rx="13" fill="#ffffff" stroke="#8ea5b9" stroke-width="2.5"/>
+<text x="48" y="1165" class="head">5 · Lessons learned</text>
+<text x="48" y="1199" class="body">Record detection, evidence, control and</text>
+<text x="48" y="1229" class="body">emergency-access gaps; assign follow-up.</text>
+<rect x="30" y="1263" width="620" height="156" rx="13" fill="#fff7e8" stroke="#c39339" stroke-width="2.5"/>
+<text x="48" y="1307" class="head">Review boundary</text>
+<text x="48" y="1341" class="body">Containment and eradication are verified, not</text>
+<text x="48" y="1371" class="body">inferred from password reset. See the token</text>
+<text x="48" y="1401" class="body">revocation guide for residual access boundaries.</text>
+</svg>
