@@ -205,6 +205,7 @@ Using, building, securing and evaluating AI systems.
 | [ARTEX Agent Architecture & How To Build The Same Patterns In Hermes](../AI/artex-agent-architecture.md) | Verified: Source |
 | [Domain Vocabulary Discovery & Terminology-Driven AI Prompting](../AI/domain-vocabulary-and-terminology-driven-prompting.md) | All Levels · Verified: Source |
 | [Hermes Agent Learning, Model Routing & Weight Training](../AI/hermes-agent-learning-and-training.md) | Verified: Source |
+| [Hermes Kanban: Planner, Researcher, Worker & Auditor Agent Team](../AI/hermes-kanban-agent-team.md) | All Levels · Verified: Source |
 | [Hugging Face: Model Hub, Datasets & Secure AI Development](../AI/hugging-face-guide.md) | Verified: Source |
 | [Machine Learning Systems (MLSysBook): Security Reading Map & Handbook Crosswalk](../AI/mlsysbook-machine-learning-systems.md) | All Levels · Verified: Source |
 | [Offensive AI](../AI/offensive_ai.md) | `AI/` |
