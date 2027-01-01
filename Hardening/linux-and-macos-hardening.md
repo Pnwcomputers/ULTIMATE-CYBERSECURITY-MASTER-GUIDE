@@ -15,6 +15,8 @@ Bring Linux servers and workstations and Macs to a documented baseline, using th
 <a id="linux-baseline"></a>
 ## 🖥️ Linux Baseline
 
+Use the [endpoint baseline rollout decision flow](./windows-endpoint-hardening.md#rollout-order-for-a-small-business) for the general audit, pilot, verify and staged rollout gates; the Windows ASR example in that diagram is Windows-specific. Test Linux changes before broad application and preserve console access, as noted below.
+
 ### Pick A Benchmark
 
 | Option | Notes |

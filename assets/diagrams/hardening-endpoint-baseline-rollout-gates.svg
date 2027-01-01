@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1155" role="img" aria-labelledby="title desc">
+<title id="title">Endpoint rollout: audit, pilot, verify</title>
+<desc id="desc">Select a published baseline and target systems. Audit the starting state and prepare recovery access. Apply changes to a pilot. In Windows ASR rules start in audit mode, review events, and only then approve block mode. Verify effective controls and compatibility. Pass permits authorized staged rollout; a failed or unknown result means hold broad rollout, document exceptions, preserve access and retest. Continue auditing after deployment.</desc>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:32px;font-weight:700}.sub{font-size:23px;fill:#435a72}.head{font-size:27px;font-weight:700}.body{font-size:25px}.label{font-size:23px;font-weight:700;fill:#435a72}.lane{font-size:24px;font-weight:700;fill:#435a72}.blue{fill:#eef5ff;stroke:#4e78a3;stroke-width:2.5}.green{fill:#eaf7f0;stroke:#548d68;stroke-width:2.5}.amber{fill:#fff7e8;stroke:#c39339;stroke-width:2.5}.purple{fill:#f3f0ff;stroke:#7763a5;stroke-width:2.5}.neutral{fill:#fff;stroke:#8ea5b9;stroke-width:2.5}.arrow{stroke:#486883;stroke-width:3;fill:none;marker-end:url(#arrow)}.control{stroke:#7763a5;stroke-width:3;stroke-dasharray:8 5;fill:none;marker-end:url(#return)}.bi{stroke:#486883;stroke-width:3;fill:none;marker-start:url(#biBack);marker-end:url(#biEnd)}</style><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker><marker id="return" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7763a5"/></marker><marker id="biBack" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M10 0L0 5L10 10z" fill="#486883"/></marker><marker id="biEnd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker></defs>
+<rect width="800" height="1155" fill="#f5f8fc"/>
+<text x="400.0" y="43" text-anchor="middle" class="title">Endpoint rollout: audit, pilot, verify</text>
+<text x="400.0" y="78" text-anchor="middle" class="sub">Conceptual change-control pattern</text>
+<rect x="45" y="110" width="710" height="95" rx="12" class="neutral"/>
+<text x="61" y="144" text-anchor="start" class="head">Choose baseline &amp; devices</text>
+<text x="61" y="178" text-anchor="start" class="body">Version, settings and exclusions</text>
+<path d="M400 205V233" class="arrow"/>
+<rect x="45" y="243" width="710" height="125" rx="12" class="blue"/>
+<text x="61" y="277" text-anchor="start" class="head">Audit the starting state</text>
+<text x="61" y="311" text-anchor="start" class="body">Read-only checks; prepare recovery</text>
+<text x="61" y="342" text-anchor="start" class="body">access and key escrow if applicable.</text>
+<path d="M400 368V396" class="arrow"/>
+<rect x="45" y="406" width="710" height="125" rx="12" class="blue"/>
+<text x="61" y="440" text-anchor="start" class="head">Pilot scoped changes</text>
+<text x="61" y="474" text-anchor="start" class="body">Windows ASR: Audit → review events</text>
+<text x="61" y="505" text-anchor="start" class="body">→ approved Block mode</text>
+<path d="M400 531V559" class="arrow"/>
+<rect x="45" y="569" width="710" height="125" rx="12" class="purple"/>
+<text x="61" y="603" text-anchor="start" class="head">Verify actual results</text>
+<text x="61" y="637" text-anchor="start" class="body">Check effective settings, access and</text>
+<text x="61" y="668" text-anchor="start" class="body">compatibility; record evidence.</text>
+<path d="M225 694V733H210V751" class="arrow"/>
+<path d="M650 694V733H590V751" class="arrow"/>
+<text x="272" y="723" text-anchor="middle" class="label">PASS</text>
+<text x="530" y="723" text-anchor="middle" class="label">FAIL / UNKNOWN</text>
+<rect x="45" y="761" width="340" height="174" rx="12" class="green"/>
+<text x="61" y="795" text-anchor="start" class="head">Approve rollout</text>
+<text x="61" y="829" text-anchor="start" class="body">Deploy in stages</text>
+<text x="61" y="860" text-anchor="start" class="body">Re-audit; record</text>
+<text x="61" y="891" text-anchor="start" class="body">exceptions and</text>
+<text x="61" y="922" text-anchor="start" class="body">monitor drift.</text>
+<rect x="415" y="761" width="340" height="174" rx="12" class="amber"/>
+<text x="431" y="795" text-anchor="start" class="head">Hold rollout</text>
+<text x="431" y="829" text-anchor="start" class="body">Record failure;</text>
+<text x="431" y="860" text-anchor="start" class="body">preserve access;</text>
+<text x="431" y="891" text-anchor="start" class="body">adjust pilot and</text>
+<text x="431" y="922" text-anchor="start" class="body">retest.</text>
+<path d="M755 846H780V468H765" class="control"/>
+<text x="400" y="990" text-anchor="middle" class="label">Pilot evidence applies to tested scope only.</text>
+<text x="400" y="1029" text-anchor="middle" class="body">No broad deployment without approval.</text>
+</svg>

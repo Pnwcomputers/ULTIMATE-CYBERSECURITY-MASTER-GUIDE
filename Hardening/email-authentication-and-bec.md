@@ -15,29 +15,22 @@ Stop attackers from sending mail that appears to come from your domain, make sur
 <a id="why-it-matters"></a>
 ## ❓ Why It Matters
 
-Business email compromise (BEC) was the second-largest loss category in the FBI's 2025 Internet Crime Report, at about $3 billion, mostly through wire transfers ([IC3 2025 report coverage](https://cyberscoop.com/fbi-internet-crime-complaint-center-annual-cybercrime-report/)). Many BEC emails carry no malware or links, so filters miss them. Authentication stops look-alike mail that uses your exact domain; it does nothing about a compromised real mailbox or a look-alike domain. You need both technical and process controls.
+Business email compromise (BEC) was the second-largest loss category in the FBI's 2025 Internet Crime Report, at about $3 billion, mostly through wire transfers ([IC3 2025 report coverage](https://cyberscoop.com/fbi-internet-crime-complaint-center-annual-cybercrime-report/)). Many BEC emails carry no malware or links, so filters miss them. Aligned domain authentication helps receivers identify unauthorized use of your exact visible From domain; it does not detect every spoof, compromised mailbox, or look-alike domain. You need both technical and process controls.
 
 <a id="how-the-pieces-fit"></a>
 ## 🖨️ How The Pieces Fit
 
-```mermaid
-flowchart TD
-    A[Message arrives claiming From: you@example.com] --> B{SPF: sending IP listed for the envelope domain?}
-    A --> C{DKIM: valid signature for a domain?}
-    B --> D{DMARC: does a passing SPF or DKIM domain align with the From domain?}
-    C --> D
-    D -->|Aligned pass| E[Deliver]
-    D -->|Fail| F[Apply published policy: none / quarantine / reject]
-    F --> G[Aggregate report to rua= address]
-```
+![DMARC evaluation: either aligned SPF or aligned DKIM can pass; both outcomes feed local message handling and optional aggregate reporting](../assets/diagrams/hardening-dmarc-evaluation-reporting.svg)
 
-*Original conceptual diagram of receiver evaluation. Real receivers also weigh reputation and content.*
+*Original conceptual diagram of receiver evaluation when a DMARC policy applies and authentication checks complete. A pass does not guarantee delivery; receivers also weigh reputation and content.*
+
+Sender Policy Framework (SPF) checks sending authorization for the MAIL FROM domain. DomainKeys Identified Mail (DKIM) verifies a signature for a signing domain. Domain-based Message Authentication, Reporting, and Conformance (DMARC) passes when at least one authenticated domain aligns with the visible From domain; otherwise it fails in this completed-check scenario. A receiver decides local handling independently and may use the published policy on failure. If requested and sent, aggregate reports to the `rua=` destination can include both passing and failing messages. No applicable policy or errors preventing completion are distinct cases, not automatic failures. See [RFC 9989, Sections 5.3–5.4](https://www.rfc-editor.org/rfc/rfc9989.html#section-5.4) and [RFC 9990, Section 3.1](https://www.rfc-editor.org/rfc/rfc9990.html#section-3.1).
 
 | Control | Standard | What It Proves | What It Does Not Prove |
 |---|---|---|---|
 | SPF | [RFC 7208](https://datatracker.ietf.org/doc/html/rfc7208) | The sending IP is authorized for the envelope (MAIL FROM) domain | That the visible From address is genuine |
 | DKIM | [RFC 6376](https://datatracker.ietf.org/doc/html/rfc6376) | A domain signed the message and the signed parts were not altered | That the signing domain matches the From address |
-| DMARC | [RFC 9989](https://datatracker.ietf.org/doc/rfc9989/) | SPF or DKIM passed **and** aligned with the visible From domain; tells receivers what to do on failure | That the sender is trustworthy |
+| DMARC | [RFC 9989](https://datatracker.ietf.org/doc/rfc9989/) | SPF or DKIM passed **and** aligned with the visible From domain; published policy can inform receiver handling on failure | That the sender is trustworthy |
 | MTA-STS | [RFC 8461](https://datatracker.ietf.org/doc/html/rfc8461) | Inbound mail to you must use verified TLS | Anything about the sender's identity |
 | TLS-RPT | [RFC 8460](https://datatracker.ietf.org/doc/html/rfc8460) | Senders report TLS delivery failures to you | — |
 

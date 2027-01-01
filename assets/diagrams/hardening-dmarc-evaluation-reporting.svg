@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1140" role="img" aria-labelledby="title desc">
+<title id="title">DMARC: authentication is not delivery</title>
+<desc id="desc">A receiver with an applicable DMARC policy and completed authentication checks tests SPF MAIL FROM and DKIM signing domain alignment with the visible From domain. At least one authenticated aligned domain produces a pass; otherwise a fail. Neither result guarantees a delivery outcome. Both feed local handling, and both can be represented in aggregate reporting when requested and sent.</desc>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:32px;font-weight:700}.sub{font-size:23px;fill:#435a72}.head{font-size:27px;font-weight:700}.body{font-size:25px}.label{font-size:23px;font-weight:700;fill:#435a72}.lane{font-size:24px;font-weight:700;fill:#435a72}.blue{fill:#eef5ff;stroke:#4e78a3;stroke-width:2.5}.green{fill:#eaf7f0;stroke:#548d68;stroke-width:2.5}.amber{fill:#fff7e8;stroke:#c39339;stroke-width:2.5}.purple{fill:#f3f0ff;stroke:#7763a5;stroke-width:2.5}.neutral{fill:#fff;stroke:#8ea5b9;stroke-width:2.5}.arrow{stroke:#486883;stroke-width:3;fill:none;marker-end:url(#arrow)}.control{stroke:#7763a5;stroke-width:3;stroke-dasharray:8 5;fill:none;marker-end:url(#return)}.bi{stroke:#486883;stroke-width:3;fill:none;marker-start:url(#biBack);marker-end:url(#biEnd)}</style><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker><marker id="return" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7763a5"/></marker><marker id="biBack" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M10 0L0 5L10 10z" fill="#486883"/></marker><marker id="biEnd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker></defs>
+<rect width="800" height="1140" fill="#f5f8fc"/>
+<text x="400.0" y="43" text-anchor="middle" class="title">DMARC: authentication is not delivery</text>
+<text x="400.0" y="78" text-anchor="middle" class="sub">Applicable policy and completed checks</text>
+<rect x="55" y="110" width="690" height="93" rx="12" class="neutral"/>
+<text x="71" y="144" text-anchor="start" class="head">Received message</text>
+<text x="71" y="178" text-anchor="start" class="body">Visible From; DMARC policy found</text>
+<path d="M220 203V230H195V250" class="arrow"/>
+<path d="M580 203V230H605V250" class="arrow"/>
+<rect x="35" y="260" width="350" height="145" rx="12" class="blue"/>
+<text x="51" y="294" text-anchor="start" class="head">SPF</text>
+<text x="51" y="328" text-anchor="start" class="body">Authorized sending IP?</text>
+<text x="51" y="359" text-anchor="start" class="body">MAIL FROM domain</text>
+<text x="51" y="390" text-anchor="start" class="body">passes and aligns?</text>
+<rect x="415" y="260" width="350" height="145" rx="12" class="blue"/>
+<text x="431" y="294" text-anchor="start" class="head">DKIM</text>
+<text x="431" y="328" text-anchor="start" class="body">Valid signature?</text>
+<text x="431" y="359" text-anchor="start" class="body">Signing domain</text>
+<text x="431" y="390" text-anchor="start" class="body">passes and aligns?</text>
+<path d="M210 405V432H400V454" class="arrow"/>
+<path d="M590 405V432H400V454" class="arrow"/>
+<rect x="55" y="464" width="690" height="78" rx="12" class="purple"/>
+<text x="71" y="498" text-anchor="start" class="head">At least one aligned pass?</text>
+
+<path d="M230 542V575H210V593" class="arrow"/>
+<path d="M570 542V575H590V593" class="arrow"/>
+<text x="260" y="567" text-anchor="middle" class="label">YES</text>
+<text x="540" y="567" text-anchor="middle" class="label">NO</text>
+<rect x="35" y="603" width="350" height="145" rx="12" class="green"/>
+<text x="51" y="637" text-anchor="start" class="head">DMARC pass</text>
+<text x="51" y="671" text-anchor="start" class="body">Authorized From</text>
+<text x="51" y="702" text-anchor="start" class="body">domain usage,</text>
+<text x="51" y="733" text-anchor="start" class="body">not sender trust</text>
+<rect x="415" y="603" width="350" height="145" rx="12" class="amber"/>
+<text x="431" y="637" text-anchor="start" class="head">DMARC fail</text>
+<text x="431" y="671" text-anchor="start" class="body">No aligned pass;</text>
+<text x="431" y="702" text-anchor="start" class="body">published policy</text>
+<text x="431" y="733" text-anchor="start" class="body">may guide handling</text>
+<path d="M210 748V773H400V793" class="arrow"/>
+<path d="M590 748V773H400V793" class="arrow"/>
+<rect x="55" y="803" width="690" height="112" rx="12" class="neutral"/>
+<text x="71" y="837" text-anchor="start" class="head">Receiver local handling</text>
+<text x="71" y="871" text-anchor="start" class="body">Delivery, rejection or quarantine depend</text>
+<text x="71" y="902" text-anchor="start" class="body">on local policy and filtering.</text>
+<path d="M35 677H12V951H60V972" class="control"/>
+<path d="M765 677H788V951H740V972" class="control"/>
+<rect x="55" y="982" width="690" height="133" rx="12" class="purple"/>
+<text x="71" y="1016" text-anchor="start" class="head">Aggregate feedback · conditional</text>
+<text x="71" y="1050" text-anchor="start" class="body">When requested and sent, includes</text>
+<text x="71" y="1081" text-anchor="start" class="body">pass and fail; destination is rua.</text>
+</svg>

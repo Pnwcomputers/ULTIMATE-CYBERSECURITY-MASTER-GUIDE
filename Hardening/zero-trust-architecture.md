@@ -36,17 +36,11 @@ NIST followed up in June 2025 with [SP 1800-35, *Implementing a Zero Trust Archi
 <a id="logical-components"></a>
 ## 🔌 Logical Components
 
-```mermaid
-flowchart LR
-    S[Subject: user or workload on a device] --> PEP[Policy Enforcement Point]
-    PEP <--> PDP[Policy Decision Point: policy engine + administrator]
-    PDP --> I[Identity provider & MFA]
-    PDP --> D[Device posture: MDM/EDR]
-    PDP --> T[Threat intel & logs]
-    PEP --> R[Resource: app, data, service]
-```
+![Zero trust separates policy decisions and enforcement commands from permitted bidirectional application traffic through the enforcement point](../assets/diagrams/hardening-zero-trust-policy-and-enforcement.svg)
 
-*Original conceptual diagram of the SP 800-207 logical model.*
+*Original conceptual diagram based on [NIST SP 800-207, Section 3](https://csrc.nist.gov/pubs/sp/800/207/final), showing logical roles, not a deployed topology.*
+
+The policy decision point (PDP) comprises the policy engine (PE), which evaluates policy, identity, device posture and activity signals, and the policy administrator (PA), which coordinates execution of the decision. The policy enforcement point (PEP) forwards access requests to the PA and receives instructions to permit or terminate access. In the control plane, dashed arrows show decision and enforcement signals; in the data plane, solid two-way arrows show permitted application traffic between a subject and a resource via the PEP. Access can be denied or revoked, and the logical roles need not be separate physical systems.
 
 <a id="the-cisa-maturity-model"></a>
 ## 🤖 The CISA Maturity Model

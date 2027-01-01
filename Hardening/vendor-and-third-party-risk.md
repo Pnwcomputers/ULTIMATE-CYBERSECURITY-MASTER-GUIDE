@@ -17,6 +17,12 @@ Your IT provider, payroll service, line-of-business SaaS and remote-support tool
 <a id="1-inventory--tier-your-vendors"></a>
 ## 🗂️ 1. Inventory & Tier Your Vendors
 
+![Vendor relationship lifecycle: tier vendors, review evidence and contracts, grant controlled access, monitor and reassess, and remove affected access on departure](../assets/diagrams/hardening-vendor-access-lifecycle.svg)
+
+*Original conceptual vendor relationship and access lifecycle, based on the risk tiers and steps in this guide.*
+
+Inventory the vendor and classify its risk before engagement. Match evidence and contract review to the tier; where access is needed, grant named accounts with multi-factor authentication (MFA), preferably approved just-in-time access, and log approved remote-support sessions. Review critical vendors yearly and after disclosed breaches, review access quarterly and monitor advisories continuously. Reassess the tier as conditions change. When a contract ends or a vendor employee leaves, remove the affected access the same day; apply contractual data-return and deletion terms when the relationship ends.
+
 | Tier | Typical Vendors | Review Depth |
 |---|---|---|
 | **Critical** | MSP/IT provider, remote-access tools, identity provider, email host, backup provider, payment processor | Full review at onboarding and yearly; contract clauses required |

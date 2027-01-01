@@ -39,7 +39,9 @@ flowchart TB
     L1 --- L0[Level 0: Sensors, actuators, physical process]
 ```
 
-*Original conceptual diagram of the Purdue model. No direct path should exist from Level 4–5 to Level 0–2; traffic passes through the DMZ.*
+*Original conceptual diagram of the Purdue model, not a verified site topology. No direct path should exist from Level 4–5 to Level 0–2; traffic passes through the industrial demilitarized zone (DMZ).*
+
+From enterprise IT (Levels 4–5), the model places the industrial DMZ between IT and site operations (Level 3, including SCADA servers). Below site operations are operator interfaces and engineering workstations (Level 2), PLCs and other controllers (Level 1), and the sensors, actuators and physical process (Level 0). The connecting lines show adjacent layers, not permission to communicate or a particular protocol.
 
 <a id="standards--guidance"></a>
 ## 💡 Standards & Guidance

@@ -92,6 +92,12 @@ Read-only snapshot you can run on a client PC during an assessment:
 <a id="rollout-order-for-a-small-business"></a>
 ## 💼 Rollout Order For A Small Business
 
+![Baseline change-control gates: select and audit a baseline, pilot changes, verify controls and compatibility, then either hold and retest or approve staged rollout](../assets/diagrams/hardening-endpoint-baseline-rollout-gates.svg)
+
+*Original conceptual endpoint rollout decision flow. Windows attack surface reduction (ASR) is an example of a control that benefits from audit-mode evaluation before enforcement.*
+
+Choose a baseline and target devices, assess the starting state, and prepare recovery access and key escrow where applicable. Pilot the baseline; for Windows ASR, review audit events before enabling Block. Verify effective settings and compatibility against the validation criteria below. If results fail or remain unknown, hold broad rollout, document exceptions, preserve recovery access and retest. If the pilot passes, approve a staged rollout and continue auditing. The table below gives the Windows-specific order; see [Linux & macOS Hardening](./linux-and-macos-hardening.md) for platform-specific checks.
+
 | Step | Action |
 |---|---|
 | 1 | Inventory devices and remove local admin rights from daily-use accounts |
