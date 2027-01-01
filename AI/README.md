@@ -99,6 +99,7 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 
 | Learning Stage | Detailed Guide | What You Will Build or Verify |
 |---|---|---|
+| **1. Foundations** | [Domain Vocabulary & Automatic Prompt Preflight](domain-vocabulary-and-terminology-driven-prompting.md#terminology-quick-start) | Research and verify 10–20 useful terms, choose a prompt mode, apply the terminology to the task and evaluate the result |
 | **1. Foundations** | [Context Engineering & Memory Management](context-engineering-and-memory.md) | Trusted source hierarchy, durable notes, retrieval budgets, safe context compaction, session resume and memory-poisoning defenses |
 | **1. Foundations** | [Hugging Face Hub & Model Security](hugging-face-guide.md) | Model and dataset discovery, safe downloads, licenses, tokens, local inference and publication |
 | **1. Foundations** | [Unsloth & Training Your Own AI](unsloth-model-training.md) | SFT, LoRA/QLoRA, dataset preparation, local training lab, evaluation and deployment |
