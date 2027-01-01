@@ -39,6 +39,8 @@ For an existing GPT, inventory its instructions, files, tools, users and test pr
 
 Specify mission, tool permissions, source precedence, example inputs, failure handling and evaluation criteria. Use synthetic adversarial tests and enforce external-action permissions outside model prompts. Self-hosting does not automatically guarantee data isolation.
 
+Use the [persistent terminology preflight instruction](domain-vocabulary-and-terminology-driven-prompting.md#persistent-preflight) with a reviewed vocabulary register when a project needs repeatable domain research. Verify supported source tools, settings and approval boundaries; begin with Review First and run the [preflight acceptance tests](domain-vocabulary-and-terminology-driven-prompting.md#preflight-test-cases).
+
 For implementation details consult [Offline LLM](offline-llm.md), [AnythingLLM](AnythingLLM/README.md) and [OpenClaw](OpenClaw/README.md).
 
 <a id="build-an-evidence-backed-ai-project-workspace"></a>
