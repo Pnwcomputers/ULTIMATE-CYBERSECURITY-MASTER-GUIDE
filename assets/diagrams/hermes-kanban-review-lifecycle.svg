@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 880" role="img" aria-labelledby="title desc">
+<title id="title">Native review: one card, multiple attempts</title>
+<desc id="desc">A prerequisite-gated task becomes ready and is claimed by the implementer. The implementer stages artifacts and requests review; a reviewer checks the same card. Acceptance makes it done; changes requested return it to its original implementer. A genuine blocker or exhausted revision budget requires a human decision.</desc>
+<defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:32px;font-weight:700}.sub{font-size:20px;fill:#435a72}.head{font-size:24px;font-weight:700}.body{font-size:20px}.small{font-size:18px;fill:#435a72}.label{font-size:19px;font-weight:700;fill:#435a72}.lane{font-size:20px;font-weight:700;letter-spacing:.7px;fill:#435a72}.blue{fill:#eef5ff;stroke:#4e78a3;stroke-width:2}.green{fill:#eaf7f0;stroke:#548d68;stroke-width:2}.amber{fill:#fff7e8;stroke:#c39339;stroke-width:2}.purple{fill:#f3f0ff;stroke:#7763a5;stroke-width:2}.neutral{fill:#fff;stroke:#8ea5b9;stroke-width:2}.arrow{stroke:#486883;stroke-width:3;fill:none;marker-end:url(#arrow)}.return{stroke:#7763a5;stroke-width:3;stroke-dasharray:8 5;fill:none;marker-end:url(#return)}.warn{stroke:#b77918;stroke-width:3;fill:none;marker-end:url(#warn)}</style>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker>
+<marker id="return" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7763a5"/></marker>
+<marker id="warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b77918"/></marker>
+</defs>
+<rect width="1000" height="880" fill="#f5f8fc"/>
+<text x="500" y="45" text-anchor="middle" class="title">Native review: one card, multiple attempts</text>
+<text x="500" y="78" text-anchor="middle" class="sub">Keep normal review feedback separate from blocked work.</text>
+<rect x="75" y="120" width="385" height="90" rx="13" class="neutral"/>
+<text x="95" y="152" text-anchor="start" class="head">Waiting / ready</text>
+<text x="95" y="182" text-anchor="start" class="body">Prerequisites satisfied → ready</text>
+<path d="M268 210V245" class="arrow"/>
+<rect x="75" y="255" width="385" height="105" rx="13" class="blue"/>
+<text x="95" y="287" text-anchor="start" class="head">Running · worker</text>
+<text x="95" y="317" text-anchor="start" class="body">Build candidate and run checks</text>
+<text x="95" y="344" text-anchor="start" class="body">Preserve evidence and artifacts</text>
+<path d="M460 308H520" class="arrow"/>
+<rect x="530" y="255" width="395" height="105" rx="13" class="purple"/>
+<text x="550" y="287" text-anchor="start" class="head">Review · auditor</text>
+<text x="550" y="317" text-anchor="start" class="body">Inspect candidate and criteria</text>
+<text x="550" y="344" text-anchor="start" class="body">Record actual evidence</text>
+<text x="495" y="238" text-anchor="middle" class="label">Request review</text>
+<path d="M728 360V422" class="arrow"/>
+<rect x="530" y="432" width="395" height="95" rx="13" class="green"/>
+<text x="550" y="464" text-anchor="start" class="head">Done · accepted</text>
+<text x="550" y="494" text-anchor="start" class="body">All mandatory checks passed</text>
+<path d="M728 527V565" class="arrow"/>
+<rect x="530" y="575" width="395" height="85" rx="13" class="neutral"/>
+<text x="550" y="607" text-anchor="start" class="head">Dependent work</text>
+<text x="550" y="637" text-anchor="start" class="body">Eligible after all parents finish</text>
+<path d="M530 340H495V540H470" class="return"/>
+<rect x="75" y="490" width="385" height="105" rx="13" class="purple"/>
+<text x="95" y="522" text-anchor="start" class="head">Changes requested</text>
+<text x="95" y="552" text-anchor="start" class="body">Return to original implementer</text>
+<text x="95" y="579" text-anchor="start" class="body">Record defects and required retest</text>
+<path d="M75 540H32V165H65" class="return"/>
+<text x="480" y="445" text-anchor="end" class="label">Return defects</text>
+<path d="M268 595V669" class="warn"/>
+<rect x="75" y="680" width="850" height="140" rx="13" class="amber"/>
+<text x="95" y="712" text-anchor="start" class="head">Blocked / human decision</text>
+<text x="95" y="742" text-anchor="start" class="body">External dependency, missing authority or exhausted review budget.</text>
+<text x="95" y="769" text-anchor="start" class="body">Stop, preserve evidence and resolve or end work; do not force completion.</text>
+<text x="95" y="796" text-anchor="start" class="body">Ordinary review rejection is not a failure-limit event.</text>
+<path d="M900 360H955V750H935" class="warn"/>
+</svg>
