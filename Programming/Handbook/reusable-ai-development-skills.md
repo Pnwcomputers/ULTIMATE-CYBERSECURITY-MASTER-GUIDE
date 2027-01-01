@@ -118,7 +118,7 @@ Evaluate skills against positive and negative synthetic tasks: does the right sk
 [Notes, hooks and automation](../../AI/notes-hooks-and-automation.md) · [MCP permissions](../../AI/mcp-tooling-and-permissions.md) · [AI threat modeling](../../AI/agent-threat-modeling-and-security.md) · [Spec-driven AI](spec-and-test-driven-ai.md) · [Release engineering](release-engineering.md)
 
 <a id="see-also"></a>
-For an upstream discovery workflow and reviewed term register, see [Domain Vocabulary & Terminology-Driven Prompting](../../AI/domain-vocabulary-and-terminology-driven-prompting.md). Convert accepted vocabulary into a small set of instructions and test both wording variants.
+For an upstream discovery workflow and reviewed term register, see [Domain Vocabulary & Terminology-Driven Prompting](../../AI/domain-vocabulary-and-terminology-driven-prompting.md). Convert accepted vocabulary into a small set of instructions and test both wording variants. Use the [automatic pre-task research procedure](../../AI/domain-vocabulary-and-terminology-driven-prompting.md#automatic-pre-task-research) as a bounded skill instruction with explicit source status, action scope and review gates.
 
 ## 📎 See Also
 
