@@ -242,6 +242,7 @@ Primary references: [Wazuh Documentation](https://documentation.wazuh.com/) · [
 
 ## 📎 See Also
 
+- [Terminology Preflight For Synthetic Detection Validation](domain-vocabulary-and-terminology-driven-prompting.md#preflight-detection-validation) — research the applicable concepts before preparing the lab worksheet.
 - [AI Project Milestones, Acceptance Criteria & Evidence-Driven Progress](milestones-and-acceptance-criteria.md)
 - [PNWC Staged Security Assessment: Integration Blueprint](../PlayBooks/assessment-service-integration-map.md)
 - [MCP, Tool Integration & Secure Agent Permissions](mcp-tooling-and-permissions.md)
