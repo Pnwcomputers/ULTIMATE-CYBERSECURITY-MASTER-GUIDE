@@ -57,6 +57,7 @@ Reference material to look things up in.
 | Guide | Roles |
 |---|---|
 | [Domain Vocabulary Discovery & Terminology-Driven AI Prompting](../AI/domain-vocabulary-and-terminology-driven-prompting.md) | AI & Agents |
+| [Hermes Kanban: Planner, Researcher, Worker & Auditor Agent Team](../AI/hermes-kanban-agent-team.md) | AI & Agents |
 | [Machine Learning Systems (MLSysBook): Security Reading Map & Handbook Crosswalk](../AI/mlsysbook-machine-learning-systems.md) | AI & Agents |
 | [Target Frequencies & Protocols (Master List)](../SDR/target_frequencies_protocols.md) | Hardware, RF & Field Devices |
 
