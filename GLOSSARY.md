@@ -93,6 +93,8 @@ A quick reference for acronyms and terms used across this repository. Terms are 
 - **LLM — Large Language Model:** A model trained to predict text, used for generation, summarization and tool-using agents.
 - **MCP — Model Context Protocol:** An open protocol for connecting AI applications to tools and data sources; see [MCP, Tool Integration & Secure Permissions](./AI/mcp-tooling-and-permissions.md).
 - **Prompt Injection:** Untrusted content crafted to make a model follow an attacker's instructions; see [AI Agent Threat Modeling & Security](./AI/agent-threat-modeling-and-security.md).
+- **Terminology-Driven Prompting:** Finding and verifying task-specific vocabulary before expressing actionable instructions; see [Domain Vocabulary & Terminology-Driven Prompting](./AI/domain-vocabulary-and-terminology-driven-prompting.md).
+- **Query Expansion:** Reformulating a search with relevant terms or aliases; verify relevance and avoid drift. See [Domain Vocabulary & Terminology-Driven Prompting](./AI/domain-vocabulary-and-terminology-driven-prompting.md).
 - **RAG — Retrieval-Augmented Generation:** Supplying a model with retrieved documents at query time; see [RAG & Knowledge Engineering](./AI/rag-and-knowledge-engineering.md).
 
 ## Deprecated / Renamed Tooling

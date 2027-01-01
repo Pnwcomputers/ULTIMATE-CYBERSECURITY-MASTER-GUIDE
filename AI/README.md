@@ -76,6 +76,7 @@ This directory contains **resources, configurations, guides, and methodologies**
 | File/Folder | Description |
 |-------------|-------------|
 | **[ai-usage-interaction-guide.md](ai-usage-interaction-guide.md)** | Practical AI interaction guide with prompt templates, how to operate a project, context loading, privacy, approval boundaries and completion checks |
+| **[domain-vocabulary-and-terminology-driven-prompting.md](domain-vocabulary-and-terminology-driven-prompting.md)** | Discover and verify 10–20 domain terms, use them to refine a prompt, and measure the result with starter vocabulary banks and reusable templates |
 | **[notes-hooks-and-automation.md](notes-hooks-and-automation.md)** | Full practical guide to notes vs memory vs instructions vs hooks, skills, cron and webhooks; note templates, Git pre-commit / Claude Code / OpenClaw hook setup, audit and troubleshooting |
 | **[milestones-and-acceptance-criteria.md](milestones-and-acceptance-criteria.md)** | End-to-end milestone methodology with acceptance criteria, approvals, evidence, status/handoff templates, a complete defensive-security example, progress, rollback and resuming work |
 | **[agent-project-workflows.md](agent-project-workflows.md)** | Apply goals, milestones and evidence to project and agent lanes, delegate scoped tasks, track blockers, review and resume checkpoints |
@@ -141,7 +142,7 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 | Goal | Suggested Sequence |
 |---|---|
 | Build a complete AI security-operations workflow | [Engineering Handbook](#ai-engineering--agent-operations-handbook) → [Security Operations](ai-security-operations-workflows.md) → [Testing & Evals](ai-evaluation-and-regression-testing.md) |
-| Get useful, verifiable AI answers | [AI Usage](ai-usage-interaction-guide.md) → [Prompt Engineering](ai_prompts.md) → [AI Audits](verification-and-ai-audits.md) |
+| Get useful, verifiable AI answers | [AI Usage](ai-usage-interaction-guide.md) → [Prompt Engineering](ai_prompts.md) → [Domain Vocabulary & Terminology-Driven Prompting](domain-vocabulary-and-terminology-driven-prompting.md) → [AI Audits](verification-and-ai-audits.md) |
 | Understand notes, memory, hooks and automation | [Notes, Memory, Hooks & Automation](notes-hooks-and-automation.md) → [OpenClaw Hooks](OpenClaw/agent_skill_config.md#hooks--triggers) |
 | Develop a secure agent integration | [MCP Permissions](mcp-tooling-and-permissions.md) → [Structured Outputs](structured-outputs-and-data-contracts.md) → [Agent Security](agent-threat-modeling-and-security.md) |
 | Run a planner and workers in Hermes | [Multi-Agent Orchestration](multi-agent-orchestration.md) → [Agent Loops & Graphs](agent-loops-and-graphs.md) → [ARTEX Architecture & Hermes](artex-agent-architecture.md) |
@@ -158,6 +159,7 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 | **[unsloth-model-training.md](unsloth-model-training.md)** | Fine-tune a local language model, evaluate and export an adapter |
 | **[offline-llm.md](offline-llm.md)** | Create a completely offline LLM system - hardware selection, model deployment, air-gapped setup, and operational security for sensitive environments |
 | **[ai_prompts.md](ai_prompts.md)** | Master resource and cheat sheet for high-performance AI prompting - templates, patterns, and techniques for security and IT workflows |
+| **[domain-vocabulary-and-terminology-driven-prompting.md](domain-vocabulary-and-terminology-driven-prompting.md)** | Research terminology by task, role or industry; turn verified terms into useful instructions and evaluate prompt return |
 | **[AnythingLLM/](AnythingLLM/)** | Generative AI configuration and AgentFlows for automating incident response, OSINT data collection, and security audits using a self-hosted AnythingLLM instance |
 | **[OpenClaw/](OpenClaw/)** | Complete setup guide and configurations for deploying OpenClaw on TrueNAS SCALE - multi-provider LLM routing, homelab integration, and cybersecurity agent workflows |
 | └ [README.md](OpenClaw/README.md) | TrueNAS SCALE installation guide - ixVolume setup, provider config, NPMplus HTTPS proxy, device pairing, and troubleshooting |
@@ -355,6 +357,7 @@ Provider model availability, context limits, quotas, pricing and data-use terms 
 - [offensive_ai.md](offensive_ai.md) - Adversarial ML and offensive AI techniques
 - [offline-llm.md](offline-llm.md) - Air-gapped LLM deployment with Ollama + AnythingLLM
 - [ai_prompts.md](ai_prompts.md) - Prompt engineering cheat sheet for security workflows
+- [Domain Vocabulary & Terminology-Driven Prompting](domain-vocabulary-and-terminology-driven-prompting.md) - task-specific professional vocabulary discovery and prompt comparison.
 - [OpenClaw/README.md](OpenClaw/README.md) - OpenClaw agent framework on TrueNAS SCALE
 - [AnythingLLM/README.md](AnythingLLM/README.md) - AnythingLLM AgentFlow configurations
 - [../OSINT/OSINT_GUIDE.md](../OSINT/OSINT_GUIDE.md) - OSINT workflows that AI automates

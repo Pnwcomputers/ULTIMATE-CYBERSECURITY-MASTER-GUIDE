@@ -436,6 +436,7 @@ These are source-attributed references, not claims that every upstream tool is i
 | **[MCP & Secure Agent Tooling](./AI/mcp-tooling-and-permissions.md)** | Tool integration, scopes, OAuth, host permissions, consent and safe execution contracts |
 | **[AI Agent Evaluations & Regression Tests](./AI/ai-evaluation-and-regression-testing.md)** | Evidence-backed quality gates, deterministic checks, model evaluations, security fixtures and CI |
 | **[Practical AI Usage](./AI/ai-usage-interaction-guide.md)** | Bounded prompts, context loading, privacy, evidence and repeatable work |
+| **[Domain Vocabulary & Terminology-Driven Prompting](./AI/domain-vocabulary-and-terminology-driven-prompting.md)** | Research and rank professional terms, improve prompt precision, reuse vetted glossaries and evaluate results |
 | **[Notes, Memory, Hooks & Automation](./AI/notes-hooks-and-automation.md)** | Detailed setup and comparison of persistent notes, skills, Git/AI hooks, cron and webhooks; testing, failure handling and security controls |
 | **[Agent Loops, Graphs & Self-Improving Systems](./AI/agent-loops-and-graphs.md)** | What agent loops are, the loop contract, goal/time/proactive loops, when a loop becomes a graph, guardrails and worked security, development and research examples |
 | **[Milestones & Acceptance Criteria](./AI/milestones-and-acceptance-criteria.md)** | Measurable project gates, complete worked cybersecurity example, evidence, reusable templates, handoffs and safe release |

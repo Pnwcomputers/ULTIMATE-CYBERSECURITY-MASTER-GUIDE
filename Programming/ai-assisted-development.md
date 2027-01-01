@@ -164,6 +164,8 @@ A useful first agent exercise is the [offline lifecycle lab](./labs/README.md): 
 
 **Verification status (2026-12-07):** Official documentation checked. No local model downloaded, benchmarked or deployed; compatibility, permissions and egress require validation on the target host.
 
+Before drafting coding instructions, use [Domain Vocabulary & Terminology-Driven Prompting](../AI/domain-vocabulary-and-terminology-driven-prompting.md) to turn terms such as interface contract, minimal reproduction, regression test and acceptance criteria into concrete requirements. Evaluate the result against the original prompt.
+
 <a id="related-guides"></a>
 ## 📎 See Also
 

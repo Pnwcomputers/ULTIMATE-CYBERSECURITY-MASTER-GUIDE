@@ -6,6 +6,8 @@ _Last reviewed: 2026-11-24_
 
 Use this guide to turn chats into reliable outputs. A model's assertion is not proof, and its statement that it performed an action is not a tool receipt.
 
+Before composing the task, use [Domain Vocabulary & Terminology-Driven Prompting](domain-vocabulary-and-terminology-driven-prompting.md) to identify relevant professional concepts, scope and definitions. Turn the shortlist into concrete requirements and check the output rather than treating terminology as expertise.
+
 <a id="choose-an-interaction-format"></a>
 ## 🔀 Choose An Interaction Format
 

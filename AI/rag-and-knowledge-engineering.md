@@ -34,6 +34,8 @@ Retrieval-augmented generation (RAG) provides a model with **relevant source mat
 
 For exact CVE IDs, hostnames and code symbols, **prefer keyword or hybrid retrieval** over semantic-only vectors. Always return source paths/versions with excerpts.
 
+For vocabulary mismatch, [Domain Vocabulary & Terminology-Driven Prompting](domain-vocabulary-and-terminology-driven-prompting.md) covers verified synonyms, disambiguation, exact identifier preservation and query expansion. Test the retrieval impact separately from the generated answer and enforce access controls on both original and expanded queries.
+
 <a id="3-build-a-trusted-document-ingestion-pipeline"></a>
 ## 🛠️ 3. Build A Trusted Document Ingestion Pipeline
 

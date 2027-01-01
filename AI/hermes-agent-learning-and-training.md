@@ -267,6 +267,8 @@ Use [AI Evaluation & Regression Testing](ai-evaluation-and-regression-testing.md
 - [ ] Document limitations, actual evidence and rollback; do not claim production readiness from documentation or synthetic tests.
 
 <a id="related-guides--primary-sources"></a>
+Use [Domain Vocabulary & Terminology-Driven Prompting](domain-vocabulary-and-terminology-driven-prompting.md) before proposing additions to an agent's glossary, skills or memory. The term register should carry sources and review status; reusable vocabulary does not change the underlying model weights.
+
 ## 📎 See Also & Sources
 
 - [Model Selection, Routing & Cost Management](model-routing-and-cost-management.md)

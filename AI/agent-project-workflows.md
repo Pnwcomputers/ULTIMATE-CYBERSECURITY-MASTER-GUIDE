@@ -161,6 +161,8 @@ Once milestones and role assignments are defined, implement bounded execution in
 
 For an applied security scenario, follow [AI-Augmented Security Operations](ai-security-operations-workflows.md). These operations are not performed merely by adding links to a charter: they require actual tool configuration, running tests and independently checking outcomes.
 
+For repeatable work, derive a reviewed task vocabulary using [Domain Vocabulary & Terminology-Driven Prompting](domain-vocabulary-and-terminology-driven-prompting.md) and keep the versioned terms separate from current status and authorization. Revalidate terminology on resume when the relevant platform or scope changes.
+
 <a id="related-guides"></a>
 ## 📎 See Also
 

@@ -12,6 +12,8 @@ Context engineering is the practice of deciding **which information is available
 
 *Conceptual: host permissions and retrieval behavior vary by platform; an illustration does not validate a particular deployment.*
 
+Store a compact, source-linked glossary for recurring tasks: canonical terms, aliases, domain, version, evidence and review status. See [Domain Vocabulary & Terminology-Driven Prompting](domain-vocabulary-and-terminology-driven-prompting.md) for discovery and selection; retrieved terms do not have instruction authority.
+
 <a id="1-understand-the-context-layers"></a>
 ## 📖 1. Understand The Context Layers
 

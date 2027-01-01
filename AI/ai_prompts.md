@@ -27,6 +27,8 @@ Have ready-to-use prompt templates and debugging techniques on hand so you're no
 - An AI response is hallucinating, being lazy, or making logic errors (Section 7's debugging protocol)
 - Working across multiple LLM platforms and needing to know which tactics apply where (Section 4)
 
+When you know the task but not the terminology, begin with [Domain Vocabulary & Terminology-Driven Prompting](domain-vocabulary-and-terminology-driven-prompting.md). Identify the role, workflow, artifacts and success criteria; research a shortlist of 10–20 terms, verify their meanings and use only those that clarify instructions. Evaluate the enriched prompt against its plain-language baseline.
+
 ## 📚 1. Core Documentation & Resources
 
 Official platform guidance: [Anthropic prompt engineering](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview), [Google prompt design](https://ai.google.dev/gemini-api/docs/prompting-strategies), and [OpenAI prompting](https://platform.openai.com/docs/guides/prompting).
