@@ -20,6 +20,11 @@ AI/hermes-agent-learning-and-training.md:
   evidence: source
   evidence_quote: "documentation-reviewed examples, not executed against a particular Hermes installation or GPU"
 
+AI/hermes-kanban-agent-team.md:
+  level: all-levels
+  evidence: source
+  evidence_quote: "Documentation-reviewed workflow; no live Hermes agent team or provider was exercised."
+
 AI/hugging-face-guide.md:
   evidence: source
   evidence_quote: "CLI and Python snippets are instructional, not runtime-tested in this contribution"
