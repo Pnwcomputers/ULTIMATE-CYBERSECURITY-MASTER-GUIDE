@@ -138,7 +138,7 @@ Log parent task ID, child IDs, source SHA, tool results, approvals and actual ex
 <a id="related-guides--primary-sources"></a>
 ## 📎 See Also & Sources
 
-[Agent Loops & Graphs](agent-loops-and-graphs.md) · [ARTEX Architecture & Hermes](artex-agent-architecture.md) · [Agent Project Workflows](agent-project-workflows.md) · [Reliability](agent-reliability-and-recovery.md) · [Milestones](milestones-and-acceptance-criteria.md) · [Observability](ai-observability-and-auditing.md) · [MCP](mcp-tooling-and-permissions.md)
+[Research-To-Execution Preflight Handoff](domain-vocabulary-and-terminology-driven-prompting.md#agent-preflight-handoff) · [Agent Loops & Graphs](agent-loops-and-graphs.md) · [ARTEX Architecture & Hermes](artex-agent-architecture.md) · [Agent Project Workflows](agent-project-workflows.md) · [Reliability](agent-reliability-and-recovery.md) · [Milestones](milestones-and-acceptance-criteria.md) · [Observability](ai-observability-and-auditing.md) · [MCP](mcp-tooling-and-permissions.md)
 
 References: [OpenAI Running Agents](https://developers.openai.com/api/docs/guides/agents/running-agents) · [OpenAI Agents SDK](https://developers.openai.com/api/docs/guides/agents/sdk) · [OpenAI Agent Evals](https://developers.openai.com/api/docs/guides/agent-evals).
 
