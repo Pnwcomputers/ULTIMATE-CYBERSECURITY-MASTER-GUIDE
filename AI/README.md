@@ -103,6 +103,7 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 | **1. Foundations** | [Hugging Face Hub & Model Security](hugging-face-guide.md) | Model and dataset discovery, safe downloads, licenses, tokens, local inference and publication |
 | **1. Foundations** | [Unsloth & Training Your Own AI](unsloth-model-training.md) | SFT, LoRA/QLoRA, dataset preparation, local training lab, evaluation and deployment |
 | **2. Agent Execution** | [Hermes Agent Learning & Weight Training](hermes-agent-learning-and-training.md) | /learn, /refine, skills, memory, model routing, reviewed learning prompts, trajectories and external fine-tuning |
+| **2. Agent Execution** | [Hermes Kanban Agent Team](hermes-kanban-agent-team.md) | Planner, researcher, worker and auditor; terminology preflight, approved task board, same-card review and evidence handoff |
 | **1. Foundations** | [RAG & Knowledge Engineering](rag-and-knowledge-engineering.md) | Authorized ingestion, semantic/keyword retrieval, versioned chunks, ACL-aware search, citation checking and freshness testing |
 | **2. Agent Execution** | [MCP, Tool Integration & Secure Permissions](mcp-tooling-and-permissions.md) | Tool/server contracts, OAuth and credentials, approval gates, least privilege, denied-call tests and safe integrations |
 | **2. Agent Execution** | [Structured Outputs & Data Contracts](structured-outputs-and-data-contracts.md) | JSON Schema, typed tool requests, versioned payloads, independent server-side authorization and readback |
@@ -146,6 +147,7 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 | Understand notes, memory, hooks and automation | [Notes, Memory, Hooks & Automation](notes-hooks-and-automation.md) → [OpenClaw Hooks](OpenClaw/agent_skill_config.md#hooks--triggers) |
 | Develop a secure agent integration | [MCP Permissions](mcp-tooling-and-permissions.md) → [Structured Outputs](structured-outputs-and-data-contracts.md) → [Agent Security](agent-threat-modeling-and-security.md) |
 | Run a planner and workers in Hermes | [Multi-Agent Orchestration](multi-agent-orchestration.md) → [Agent Loops & Graphs](agent-loops-and-graphs.md) → [ARTEX Architecture & Hermes](artex-agent-architecture.md) |
+| Build an approved four-role Kanban team | [Hermes Kanban Agent Team](hermes-kanban-agent-team.md#quick-start) → [Role Prompts](hermes-kanban-agent-team.md#planner-intake-prompt) → [Native Review](hermes-kanban-agent-team.md#native-review-lifecycle) |
 | Build a long-running AI project | [Milestones & Acceptance Criteria](milestones-and-acceptance-criteria.md) → [Project & Agent Workflows](agent-project-workflows.md) → [Projects & Notebooks](ai-workspaces-notebooks-and-assistants.md) |
 | Review AI claims and behavior | [Fact-Checking & AI Audits](verification-and-ai-audits.md) → [LLM Security Evaluation](llm-security-evaluation-promptfoo.md) |
 | Host or deploy an AI assistant | [Offline LLMs](offline-llm.md) → [AnythingLLM](AnythingLLM/README.md) or [OpenClaw](OpenClaw/README.md) |
@@ -157,6 +159,7 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 | **[mlsysbook-machine-learning-systems.md](mlsysbook-machine-learning-systems.md)** | Security reading map and crosswalk from this section's guides to Harvard's open *Machine Learning Systems* textbook series, TinyTorch and companion tools; licensing and reuse rules |
 | **[hugging-face-guide.md](hugging-face-guide.md)** | Model/dataset registry, secure acquisition, local inference and responsible publishing |
 | **[unsloth-model-training.md](unsloth-model-training.md)** | Fine-tune a local language model, evaluate and export an adapter |
+| **[hermes-kanban-agent-team.md](hermes-kanban-agent-team.md)** | Practical four-agent team, verified terminology preflight, explicit human approval, role prompts, durable Kanban tasks and revision gates |
 | **[offline-llm.md](offline-llm.md)** | Create a completely offline LLM system - hardware selection, model deployment, air-gapped setup, and operational security for sensitive environments |
 | **[ai_prompts.md](ai_prompts.md)** | Master resource and cheat sheet for high-performance AI prompting - templates, patterns, and techniques for security and IT workflows |
 | **[domain-vocabulary-and-terminology-driven-prompting.md](domain-vocabulary-and-terminology-driven-prompting.md)** | Research terminology by task, role or industry; turn verified terms into useful instructions and evaluate prompt return |
