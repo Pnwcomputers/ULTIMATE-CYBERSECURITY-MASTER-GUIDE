@@ -69,6 +69,8 @@ Use separate files or fields for separate kinds of truth. Examples below are **p
 | `HANDOFF.md` | Compact current state, unresolved risks, next safe action | Operator before session ends |
 | `AGENTS.md` | Agent roles, boundaries, tool access and escalation rules | Project owner when policy changes |
 
+For recurring domain-specific work, an optional, reviewed `TERMS.md` can contain canonical terms, source IDs, versions and review status. See the [source-aware term register](domain-vocabulary-and-terminology-driven-prompting.md#term-source-register) and keep it separate from trusted instructions. Update it only after review; a note is not a hook or authorization.
+
 #### Step-by-Step: Create A Reliable Project Note
 
 1. **Identify the purpose.** Decide whether this is a fact, hypothesis, decision, task, or completed result. Do not mix them silently.

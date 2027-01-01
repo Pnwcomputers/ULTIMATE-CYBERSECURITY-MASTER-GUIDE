@@ -142,7 +142,7 @@ Start with a mock read-only ticket service and synthetic records. Record discove
 <a id="related-guides--primary-sources"></a>
 ## 📎 See Also & Sources
 
-[Structured Output Contracts](structured-outputs-and-data-contracts.md) · [Agent Security](agent-threat-modeling-and-security.md) · [Reliability & Recovery](agent-reliability-and-recovery.md) · [Observability](ai-observability-and-auditing.md) · [OWASP MCP & agent cheat sheets](../WebAppSecurity/owasp-cheat-sheet-series.md#ai-llm--agent-security) · [Agent Loops, Graphs & Self-Improving Systems](./agent-loops-and-graphs.md)
+[Bounded Terminology Research Runner](domain-vocabulary-and-terminology-driven-prompting.md#research-agent-runner) · [Structured Output Contracts](structured-outputs-and-data-contracts.md) · [Agent Security](agent-threat-modeling-and-security.md) · [Reliability & Recovery](agent-reliability-and-recovery.md) · [Observability](ai-observability-and-auditing.md) · [OWASP MCP & agent cheat sheets](../WebAppSecurity/owasp-cheat-sheet-series.md#ai-llm--agent-security) · [Agent Loops, Graphs & Self-Improving Systems](./agent-loops-and-graphs.md)
 
 References: [MCP 2026-07-28 Specification](https://modelcontextprotocol.io/specification/2026-07-28) · [MCP Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [MCP Authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html).
 

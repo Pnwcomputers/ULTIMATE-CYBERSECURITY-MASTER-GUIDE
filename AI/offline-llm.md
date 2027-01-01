@@ -975,6 +975,7 @@ A: This guide covers inference, not training. Fine-tuning requires separate data
 - [README.md](README.md) - AI/ section index
 - [AnythingLLM/anything_llm_agentflows.md](AnythingLLM/anything_llm_agentflows.md) - AgentFlow automation built on top of the AnythingLLM instance this guide installs
 - [ai_prompts.md](ai_prompts.md) - Prompt engineering techniques that apply directly to locally-hosted Dolphin models
+- [Offline Terminology Research Mode](domain-vocabulary-and-terminology-driven-prompting.md#preflight-modes) — use approved local source material and mark missing source checks unverified.
 - [../Homelab/HomeLab_Setup.md](../Homelab/HomeLab_Setup.md) - Homelab hardware this offline LLM stack is typically deployed on
 - [../OSINT/README.md](../OSINT/README.md) - OSINT workflows that may benefit from verified local inference
 - [AnythingLLM/README.md](AnythingLLM/README.md) - AnythingLLM AgentFlows that run on top of this offline stack

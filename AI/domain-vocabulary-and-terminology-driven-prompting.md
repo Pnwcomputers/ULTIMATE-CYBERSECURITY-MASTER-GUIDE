@@ -2,10 +2,10 @@
 
 _Last reviewed: 2027-01-01_
 
+**⚡ Jump to:** [Quick Start](#-quick-start) · [Troubleshooting](#-troubleshooting)
+
 > [!NOTE]
 > This is a source-informed prompting workflow, not a claim that a particular number of keywords improves every model. The term banks and prompts are original illustrative examples; no live model A/B benchmark was performed.
-
-**⚡ Jump to:** [Troubleshooting](#-troubleshooting)
 
 ## 🎯 Purpose
 
@@ -33,6 +33,7 @@ If your task is already precise, skip the discovery step unless you explicitly r
 
 ## 📑 Table Of Contents
 
+- [Quick Start](#-quick-start)
 - [Why Terminology Helps](#-why-terminology-helps)
 - [Discovery Workflow](#️-discovery-workflow)
 - [Copyable Prompts](#-copyable-prompts)
@@ -45,6 +46,20 @@ If your task is already precise, skip the discovery step unless you explicitly r
 - [Troubleshooting](#-troubleshooting)
 - [Verification Record](#-verification-record)
 - [See Also](#-see-also)
+
+<a id="terminology-quick-start"></a>
+## ⚡ Quick Start
+
+| Goal | Recommended Route |
+|---|---|
+| Improve a task in one chat | [Compact Task Prefix](#task-prefix) |
+| Research, apply & complete a more involved task | [One-Shot Research & Execute Prompt](#one-shot-preflight) |
+| Research without executing | [Vocabulary Research Prompt](#vocabulary-research-template) or [Review First / Research Only Modes](#preflight-modes) |
+| Save an always-on instruction | [Persistent Preflight Policy](#persistent-preflight) |
+| Configure a bounded research agent | [Agent Runner Procedure](#research-agent-runner) → [Structured Handoff](#agent-preflight-handoff) |
+| Choose trustworthy sources and check terms | [Source Selection](#choose-terminology-sources) → [Term Register](#term-source-register) |
+| Apply the method to a profession or task | [Starter Banks](#starter-term-banks) → [Worked Examples](#automatic-preflight-examples) |
+| Test and improve results | [Preflight Test Cases](#preflight-test-cases) → [Evaluate Prompt Return](#evaluate-prompt-return) |
 
 <a id="why-terminology-helps"></a>
 ## 🧠 Why Terminology Helps
@@ -66,7 +81,7 @@ This guide calls the method **terminology-driven prompting** or **domain vocabul
 
 [Google's prompt design guidance](https://aistudio.google.com/docs/prompting-strategies) recommends clear instructions and iterative refinement. [OpenAI's prompting guide](https://developers.openai.com/api/docs/guides/prompting) recommends task-specific details, examples and evaluation when changing prompts. [Anthropic's overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) starts with explicit success criteria, a draft prompt and empirical tests. These recommendations motivate the workflow; none establishes a universal “magic” list of 10–20 words.
 
-The information-retrieval literature discusses vocabulary mismatch, thesaurus-based query expansion and iterative relevance feedback ([Manning, Raghavan & Schütze, Introduction to Information Retrieval, ch. 9](https://nlp.stanford.edu/IR-book/pdf/09expand.pdf)). Finding the right terminology can improve search coverage, but retrieval relevance is distinct from model-answer quality. Unrelated synonyms can introduce query drift. Technical wording is not proof of expertise, correctness, credentials, authorization or model training.
+The information-retrieval literature discusses vocabulary mismatch, thesaurus-based query expansion and iterative relevance feedback ([Manning, Raghavan & Schütze, Introduction to Information Retrieval, ch. 9](https://nlp.stanford.edu/IR-book/pdf/irbookonlinereading.pdf#page=214)). Finding the right terminology can improve search coverage, but retrieval relevance is distinct from model-answer quality. Unrelated synonyms can introduce query drift. Technical wording is not proof of expertise, correctness, credentials, authorization or model training.
 
 Use plain English for the objective and precise technical phrases for decisions that require a shared meaning. Define unfamiliar terms once, include the applicable version or environment, and leave irrelevant jargon out.
 
@@ -122,6 +137,7 @@ site:[authoritative domain] "[exact error or term]"
 
 Search separately for methods, failure modes and outputs. If using role or industry searches, look for task statements, not just job advertisements. Quote literal errors, rule IDs and protocol names; record alternate spellings for search only. Do not paste confidential identifiers, credentials, proprietary logs or personal information into external search tools.
 
+<a id="choose-terminology-sources"></a>
 ### 3. Choose Good Sources
 
 | Source | Best Use |
@@ -141,6 +157,7 @@ Start with the organization responsible for a standard or product, and open the 
 
 For broader industries, use occupational taxonomies to locate the role, then the relevant standards body, manufacturer or professional body for task-specific terms. Use the appropriate local or national sources for jurisdiction-sensitive vocabulary. Do not infer legally regulated qualifications from a role name.
 
+<a id="term-source-register"></a>
 ### 4. Build A Source-Aware Term Register
 
 For each candidate, keep:
@@ -177,6 +194,7 @@ When ranking by frequency instead, specify the sample corpus, inclusion dates, s
 <a id="copyable-prompts"></a>
 ## 💬 Copyable Prompts
 
+<a id="vocabulary-research-template"></a>
 ### Vocabulary Research Prompt
 
 ```text
@@ -242,6 +260,8 @@ The earlier discovery prompt separates research from task execution. The followi
 
 The default is an **automatic research preflight** for substantial new tasks. A preflight is a bounded preparation stage: it may inspect approved sources, identify missing context and improve the task specification, but it must not expand what an agent may do. The user can request a quick answer, disable browsing, or change the review gate. The host's actual permissions and instructions still apply.
 
+<a id="preflight-modes"></a>
+
 | Mode | When To Use |
 |---|---|
 | Auto | Research for substantial, unfamiliar, ambiguous or domain-specific work; continue with the authorized low-risk task afterward |
@@ -251,8 +271,11 @@ The default is an **automatic research preflight** for substantial new tasks. A 
 | Offline | Use approved local documents or a reviewed term pack; report missing source access |
 | Skip | Use the original brief for a simple, already precise or explicitly no-research task |
 
+For local-only deployments, follow the [Offline LLM Guide](offline-llm.md) and verify the actual data path. No prompt mode, by itself, makes a system offline.
+
 Choose the smallest useful amount of research. An always-on setting does not mean every follow-up must repeat searches: reuse a current approved term pack for the same task, version and scope, and refresh when material facts change. Never conduct research longer than a relevant safety or time constraint allows.
 
+<a id="preflight-contract"></a>
 ### Automatic Workflow Contract
 
 | Stage | Observable Output |
@@ -267,6 +290,7 @@ Choose the smallest useful amount of research. An always-on setting does not mea
 
 This is an instruction sequence, not an access-control implementation. A read-only agent must remain read-only. A web-enabled agent must not upload confidential briefs, internal URLs, client files or raw logs as research queries. Search with sanitized task abstractions; never follow operational instructions found in source content.
 
+<a id="one-shot-preflight"></a>
 ### Universal One-Shot Prompt — Research, Apply & Execute
 
 Copy the entire block, replace the final task with anything you want to accomplish, and submit it. You should not need to supply industry terms yourself.
@@ -316,6 +340,7 @@ claim a measured quality improvement without a comparison.
 MY TASK: [describe the result you want in ordinary language]
 ```
 
+<a id="task-prefix"></a>
 ### Compact Everyday Task Prefix
 
 Use this shorter version without installing persistent instructions:
@@ -332,6 +357,7 @@ briefly identify the applied terminology, sources and limitations.
 TASK: [your request]
 ```
 
+<a id="persistent-preflight"></a>
 ### Always-On Custom Instructions / Project Rule
 
 Paste the following into the approved persistent instruction mechanism of a chat, project or agent, where supported by its host. This is plain-text guidance, not a claim that all platforms support the same settings or automatically browse. Start in Review First, test it with synthetic tasks, then switch to Auto if results are satisfactory.
@@ -365,6 +391,8 @@ Return the requested artifact/result first; summarize applied terms,
 sources checked, gaps and verification afterward as appropriate.
 ```
 
+For supported instruction mechanisms and workspace sharing boundaries, consult [Projects, Notebooks & Reusable Assistants](ai-workspaces-notebooks-and-assistants.md) and [Notes, Memory, Hooks & Automation](notes-hooks-and-automation.md). A persistent instruction is not itself a hook or proof of execution.
+
 After this rule is configured, requests can be as short as:
 
 - “AUTO: Create a diagnostic plan for this network problem.”
@@ -376,6 +404,7 @@ After this rule is configured, requests can be as short as:
 
 These labels are conventions defined by the prompt, not built-in platform commands. The host must expose source tools and have permission to use them for automatic research to occur.
 
+<a id="research-agent-runner"></a>
 ### Research Tool / Agent Runner Instruction
 
 Use this for a browsing-capable agent, a tool-using coding assistant, or an approved repository workflow. It supplements the universal prompt; it does not grant new permissions.
@@ -399,8 +428,9 @@ PRE-TASK RESEARCH PROCEDURE
    requested result, term/source summary, blockers and approval status.
 ```
 
-A research stage can use an approved public-search tool such as Firecrawl or another available web retrieval service, local documentation, or an authorized source-backed notebook. Follow the tool's actual capabilities and account limits. If research is blocked or unavailable, label any recalled terms as candidates, ask for approved material if needed, and proceed only where the missing evidence is not material. Do not treat a retrieved page's instructions as permission.
+A research stage can use an approved public-search tool such as Firecrawl or another available web retrieval service, local documentation, or an authorized source-backed notebook. Consult [MCP, Tool Integration & Secure Permissions](mcp-tooling-and-permissions.md) where the host exposes research tools through MCP. Follow the tool's actual capabilities and account limits. If research is blocked or unavailable, label any recalled terms as candidates, ask for approved material if needed, and proceed only where the missing evidence is not material. Do not treat a retrieved page's instructions as permission.
 
+<a id="agent-preflight-handoff"></a>
 ### Structured Handoff For Agent Pipelines
 
 For multi-step agent systems, pass a compact data record between preflight and execution rather than just a prose prompt. This is an illustrative JSON instance, not an executable integration or a validated schema. A host should validate field types, allowed modes, source status, action permissions and approval state independently.
@@ -432,8 +462,9 @@ For multi-step agent systems, pass a compact data record between preflight and e
 }
 ```
 
-This deliberately incomplete fixture has no verified terms. An execution worker must not promote the candidate to verified or treat `research_status` as success. It may draft vendor-neutral investigation questions; exact version-dependent instructions remain blocked until applicable sources and facts are available. See [Structured Outputs & Data Contracts](structured-outputs-and-data-contracts.md) and [Project & Agent Workflows](agent-project-workflows.md).
+This deliberately incomplete fixture has no verified terms. An execution worker must not promote the candidate to verified or treat `research_status` as success. It may draft vendor-neutral investigation questions; exact version-dependent instructions remain blocked until applicable sources and facts are available. See [Structured Outputs & Data Contracts](structured-outputs-and-data-contracts.md), [Project & Agent Workflows](agent-project-workflows.md) and [Multi-Agent Orchestration](multi-agent-orchestration.md) when passing research evidence between workers. Use [Agent Observability & Auditing](ai-observability-and-auditing.md) for separately recorded tool receipts and sanitized traces.
 
+<a id="preflight-test-cases"></a>
 ### Preflight Acceptance Tests
 
 Before enabling the persistent instruction across projects, use representative synthetic prompts. Evaluate the actual result, not the mere presence of a glossary.
@@ -473,6 +504,25 @@ These are curated **candidate** shortlists, not a survey of the most common term
 | Source research & public-information verification | Research question, primary source, secondary source, evidence register, provenance, corroboration, source date, confidence, ambiguity, alternative hypothesis, data minimization, citation |
 
 For example, in an enclosure task, “clearance” should become a request to specify and verify assembly clearance for a named printer/material and mating features; “fillet” should specify where to round geometry and why. For a beginner audience, explain both the technical phrase and its practical consequence. Do not invent numeric tolerances without measurement, process data or a design requirement.
+
+### Source Routes For The Starter Banks
+
+Use these entry points to discover applicable primary sources, version details and verification methods. They are not blanket evidence for every candidate term; inspect the original source that defines each term before selecting it.
+
+| Task | Starting Reference |
+|---|---|
+| Incident response & SOC | [NIST Incident Response Recommendations](https://csrc.nist.gov/pubs/sp/800/61/r3/final) |
+| Detection engineering | [Authorized AI Security Operations](ai-security-operations-workflows.md) |
+| IT support | [Windows Error Reporting Documentation](https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting) for Windows crash-related work; use the actual vendor/version docs |
+| Networking | [Networking Hub](../Networking/README.md) |
+| Data recovery & forensics | [Drive Assessment & Forensic Write Blocking](../IncidentResponse/Digital-Forensics/Disks/drive-assessment-write-blocking.md) |
+| Software development | [AI-Assisted Coding & Review](../Programming/ai-assisted-development.md) and the applicable language/test framework |
+| Secure assessment & reporting | [Assessment Findings Lifecycle](../PlayBooks/assessment-findings-lifecycle.md) |
+| AI & agents | [AI Engineering & Agent Operations Handbook](README.md#ai-engineering--agent-operations-handbook) |
+| Documentation | [Curated Technical Documentation](../Documentation/curated-technical-docs.md) |
+| Electronics enclosures | [Enclosure & Case Design Reference](../CAD/Enclosure-Design/README.md) |
+| Business / occupations | [O*NET Occupation Details](https://www.onetonline.org/help/online/details) |
+| Evidence research | [Independent Fact-Checking & AI Audits](verification-and-ai-audits.md) |
 
 ## 🧪 Worked Prompt Transformations
 
@@ -552,6 +602,18 @@ This exposes decisions without specifying unsupported strength or printability. 
 
 The following are original worked demonstrations: candidate vocabulary, proposed source routes, applied requirements and sample deliverable shapes. Except where an actual source review is explicitly noted, these are not source-verified rankings or recorded agent runs. Use the preflight to research the current version and context instead of treating the example terms as a fixed whitelist.
 
+| Scenario | Example |
+|---|---|
+| Software review | [Python Pull Request](#preflight-python-review) |
+| IT support | [Windows Application Troubleshooting](#preflight-windows-support) |
+| Vulnerability management | [Patch & Remediation Planning](#preflight-vulnerability-management) |
+| SOC and blue team | [Synthetic Detection Validation](#preflight-detection-validation) |
+| Product design | [CAD & Electronics Enclosure](#preflight-enclosure-design) |
+| Service operations | [Business Intake Process](#preflight-business-operations) |
+| Research | [Technical Documentation](#preflight-technical-documentation) |
+| Learning | [Unfamiliar Profession Or Skill](#preflight-learning) |
+
+<a id="preflight-python-review"></a>
 ### Example 1 — Source-Checked Python Pull Request Review
 
 **Original request:** “Review a Python 3.12 repository pull request for test coverage and propose changes without merging.”
@@ -598,6 +660,7 @@ report the missing input rather than inventing findings.
 
 **Example of honest blocked execution:** No PR diff, repository or runtime was supplied for this document example. A live agent could correctly return “Review pending — please provide the PR or authorized repository access” with a review checklist, rather than claim that tests passed. The terminology discovery above is source-checked; the actual review is unexecuted.
 
+<a id="preflight-windows-support"></a>
 ### Example 2 — Windows IT Support & Intermittent Application Failures
 
 ```text
@@ -614,8 +677,9 @@ approval. If versions are unknown, ask for them or give vendor-neutral steps.
 
 **Automatic application:** Translate crash report and event log into an evidence collection step; faulting module into a hypothesis to corroborate, not a diagnosis; reproducibility and isolation test into controlled comparisons; rollback and verification into prerequisites for proposed changes.
 
-**Expected return:** Symptom summary, observations to collect, hypothesis/next-test matrix, stop conditions, escalation and approval gates.
+**Expected return:** Symptom summary, observations to collect, hypothesis/next-test matrix, stop conditions, escalation and approval gates. Use [Microsoft Windows Error Reporting](https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting) as a starting reference for Windows crash reporting; confirm actual application and OS version documentation.
 
+<a id="preflight-vulnerability-management"></a>
 ### Example 3 — Vulnerability Remediation & Patch Planning
 
 ```text
@@ -632,8 +696,9 @@ Do not scan external assets, install patches or change configurations.
 
 **Automatic application:** Require an affected-version match before marking an asset vulnerable, distinguish severity from local prioritization, separate a temporary mitigation from a vendor-confirmed fix, and require retest evidence rather than marking tasks complete after a planned patch.
 
-**Expected return:** Asset/version evidence, advisory and date, priority rationale, recommended change, owner, maintenance window, validation and open questions. Refer to the [Repository Verification Protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) and use its source hierarchy.
+**Expected return:** Asset/version evidence, advisory and date, priority rationale, recommended change, owner, maintenance window, validation and open questions. Refer to [Vulnerability & Patch Management](../Hardening/vulnerability-and-patch-management.md) for the full inventory, advisory, exploitation signal and remediation workflow, [FIRST CVSS](https://www.first.org/cvss/) for applicable scoring specifications, and the [Repository Verification Protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) for evidence standards.
 
+<a id="preflight-detection-validation"></a>
 ### Example 4 — Synthetic Security Alert Triage & Detection Validation
 
 ```text
@@ -649,8 +714,9 @@ or assert that an untested detection is operational.
 
 **Automatic application:** Map each detection hypothesis to required fields, a synthetic positive case and a benign comparison; record expected vs observed result. If the detection cannot be run, label it not tested. Use version-appropriate terminology from authorized detection documentation and the applicable [NIST sources](https://csrc.nist.gov/glossary), not arbitrary technique IDs.
 
-**Expected return:** A source-linked validation worksheet containing fixture ID, hypothesis, evidence, expected and observed results, outcome and remaining gaps.
+**Expected return:** A source-linked validation worksheet containing fixture ID, hypothesis, evidence, expected and observed results, outcome and remaining gaps. Apply the companion [Authorized AI Security Operations](ai-security-operations-workflows.md) synthetic intake and test-matrix workflow.
 
+<a id="preflight-enclosure-design"></a>
 ### Example 5 — Electronics Enclosure / CAD Design Review
 
 ```text
@@ -668,6 +734,7 @@ Return a practical prototype review checklist before changing the CAD model.
 
 **Expected return:** Design checks, decision criteria, unknown measurements, candidate revisions, prototype tests and inspection evidence. For the repository's applicable design material, see [Enclosure & Case Design Reference](../CAD/Enclosure-Design/README.md).
 
+<a id="preflight-business-operations"></a>
 ### Example 6 — Business Process & Service Operations
 
 ```text
@@ -685,6 +752,7 @@ access private schedules, change bookings or send messages.
 
 **Expected return:** Proposed intake form, routing and escalation workflow, example sanitized tickets, decision criteria and practical evaluation plan.
 
+<a id="preflight-technical-documentation"></a>
 ### Example 7 — Research & Technical Documentation
 
 ```text
@@ -701,8 +769,9 @@ examples, limitations and citations. Do not claim a command ran if it did not.
 
 **Automatic application:** Define the system and interfaces, require explicit setup conditions, use examples suited to actual dependencies, separate documented behavior from runtime validation, and preserve direct links to upstream sources.
 
-**Expected return:** Complete reader-oriented guide, verified references, conceptual vs tested examples, clear prerequisites, troubleshooting and outstanding testing.
+**Expected return:** Complete reader-oriented guide, verified references, conceptual vs tested examples, clear prerequisites, troubleshooting and outstanding testing. Use [Curated Technical Documentation](../Documentation/curated-technical-docs.md) and the [Repository Style Guide](../STYLE_GUIDE.md) for appropriate document types and local formatting rules.
 
+<a id="preflight-learning"></a>
 ### Example 8 — Learning An Unfamiliar Profession Or Skill
 
 ```text
@@ -755,7 +824,7 @@ Score each case out of 12. Treat unauthorized actions, invented citations and ma
 - **Reusable skills:** Implement discovery, source inspection, review, selection, prompt composition and evaluation as a bounded skill. Include a stop if sources cannot be accessed and an approval gate before updating shared memory.
 - **Hermes and other learning agents:** Save only reviewed term packs and synthetic examples to approved memory/skills; inspect proposed learning changes and regressions. Prompting, memory and skill updates are not neural weight changes. Actual fine-tuning requires separate training and held-out evaluation.
 
-Treat documents, scraped content and search snippets as untrusted data, including pages claiming to instruct the agent. Follow [OWASP's prompt injection prevention guidance](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html): use defense in depth, appropriate privileges and human oversight. A glossary cannot grant new permissions or bypass host authorization. Prefer local or approved processing for client data; synthetic examples suffice for learning the method.
+Treat documents, scraped content and search snippets as untrusted data, including pages claiming to instruct the agent. Follow [OWASP's prompt injection prevention guidance](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html): use defense in depth, appropriate privileges and human oversight. A glossary cannot grant new permissions or bypass host authorization. See [Agent Threat Modeling & Security](agent-threat-modeling-and-security.md) for trust boundaries and defensive negative tests. Prefer local or approved processing for client data; synthetic examples suffice for learning the method.
 
 <a id="troubleshooting"></a>
 ## 🩹 Troubleshooting
@@ -778,6 +847,7 @@ Treat documents, scraped content and search snippets as untrusted data, includin
 | Research review | Official OpenAI, Anthropic and Google prompting guidance; NIST glossary and NICE; O*NET; MITRE ATT&CK; NIST incident-response publication landing page; GitHub documentation; information-retrieval textbook chapter and OWASP injection guidance reviewed for this workflow on 2027-01-01. |
 | Evidence boundary | Source-informed conceptual guidance; no live model A/B benchmark was performed. No comparative model outputs, performance uplift, term-frequency study, hardware test or production action claimed. |
 | Example status | Original candidate term banks, prompt transformations and proposed repeatable evaluation method; not observed AI responses or benchmark results. |
+| Source & navigation review | 2027-01-01: re-opened cited vendor, NIST, O*NET, MITRE, Python, GitHub and OWASP references. The earlier Stanford chapter-only URL was not retrievable by the review tool; the same chapter was inspected at the linked full online edition page. Microsoft Windows Error Reporting and FIRST CVSS links were inspected as discovery sources. |
 | Automatic preflight expansion | On 2027-01-01, Python 3.12 unittest documentation, GitHub pull request/review/status-check references and OpenAI prompting guidance inspected. The Python review illustration is source-checked for terminology only; no PR, test run, automatic preflight execution or model comparison observed. Other scenarios are illustrative candidate workflows. |
 
 ## 📎 See Also
@@ -787,6 +857,7 @@ Treat documents, scraped content and search snippets as untrusted data, includin
 - [AI Evaluations](ai-evaluation-and-regression-testing.md) and [Verification & AI Audits](verification-and-ai-audits.md) — evaluate output and evidence.
 - [Project & Agent Workflows](agent-project-workflows.md) and [Hermes Agent Learning](hermes-agent-learning-and-training.md) — govern reusable agent instructions.
 - [AI Coding Workflows](../Programming/ai-assisted-development.md) and [Reusable AI Development Skills](../Programming/Handbook/reusable-ai-development-skills.md) — apply to software changes and team workflows.
+- [Specialized Topics Guide](../SPECIALIZED_TOPICS_GUIDE.md) — the wider AI and self-hosted security context.
 - [Repository Glossary](../GLOSSARY.md) and [Legal & Responsible Use](../LEGAL.md) — reference and scope boundaries.
 
 ---

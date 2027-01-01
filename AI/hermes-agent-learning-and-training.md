@@ -267,7 +267,7 @@ Use [AI Evaluation & Regression Testing](ai-evaluation-and-regression-testing.md
 - [ ] Document limitations, actual evidence and rollback; do not claim production readiness from documentation or synthetic tests.
 
 <a id="related-guides--primary-sources"></a>
-Use [Domain Vocabulary & Terminology-Driven Prompting](domain-vocabulary-and-terminology-driven-prompting.md) before proposing additions to an agent's glossary, skills or memory. The term register should carry sources and review status; reusable vocabulary does not change the underlying model weights. Test the [always-on preflight instruction and acceptance cases](domain-vocabulary-and-terminology-driven-prompting.md#automatic-pre-task-research) in a bounded workspace before reusing it as an agent skill.
+Use [Domain Vocabulary & Terminology-Driven Prompting](domain-vocabulary-and-terminology-driven-prompting.md) before proposing additions to an agent's glossary, skills or memory. The term register should carry sources and review status; reusable vocabulary does not change the underlying model weights. Test the [always-on preflight instruction](domain-vocabulary-and-terminology-driven-prompting.md#persistent-preflight) and [acceptance cases](domain-vocabulary-and-terminology-driven-prompting.md#preflight-test-cases) in a bounded workspace before reusing it as an agent skill.
 
 ## 📎 See Also & Sources
 

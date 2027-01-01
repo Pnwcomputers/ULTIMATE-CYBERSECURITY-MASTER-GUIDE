@@ -107,6 +107,8 @@ Choose the domain first, then read its **prerequisites, supported hardware, safe
 ## 🛡️ Part I: AI & Self-Hosted LLM Security
 
 > **Deeper reference:** [`AI/offensive_ai.md`](AI/offensive_ai.md) · [`AI/offline-llm.md`](AI/offline-llm.md) · [`AI/AnythingLLM/`](AI/AnythingLLM/README.md) · [`AI/OpenClaw/`](AI/OpenClaw/README.md)
+>
+> For practical use of AI as a research or development tool, start with [Domain Vocabulary & Automatic Prompt Preflight](AI/domain-vocabulary-and-terminology-driven-prompting.md#terminology-quick-start) and the [AI Hub](AI/README.md).
 
 ---
 
