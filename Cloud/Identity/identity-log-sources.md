@@ -35,7 +35,7 @@ Make sure the evidence an identity investigation needs is being collected and re
 | Actor fields | `UserPrincipalName`, `UserId`, `InitiatedBy` | `userIdentity.type`, `userIdentity.arn`, `userIdentity.onBehalfOf` (Identity Center) | `authenticationInfo.principalEmail`, `serviceAccountDelegationInfo` |
 | Source fields | `IPAddress`, `AutonomousSystemNumber`, `UserAgent` | `sourceIPAddress`, `userAgent` | `requestMetadata.callerIp`, `callerSuppliedUserAgent` |
 | Default retention | Free 7 days; P1/P2 30 days (audit and sign-in) | Event history: 90 days of management events per Region | `_Required` bucket 400 days (Admin Activity, System Event); `_Default` 30 days; Workspace audit 6 months |
-| Prerequisite to keep more | Diagnostic settings to Log Analytics, storage or event hub | A trail or CloudTrail Lake event data store | Log sinks / bucket retention; Workspace export |
+| Prerequisite to keep more | Diagnostic settings to Log Analytics, storage or event hub | A trail, or CloudTrail Lake event data store for eligible existing customers | Log sinks / bucket retention; Workspace export |
 
 ## 🟦 Microsoft Entra ID
 
@@ -66,7 +66,7 @@ Key sign-in columns:
 
 ## 🟧 AWS
 
-**CloudTrail event history** is an "immutable record of the past 90 days of management events in an AWS Region", per Region and per account, free to view, and excludes data, Insights and network activity events. Alerting and longer retention need a trail or a CloudTrail Lake event data store ([event history](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html)).
+**CloudTrail event history** is an "immutable record of the past 90 days of management events in an AWS Region", per Region and per account, free to view, and excludes data, Insights and network activity events. For alerting and longer retention, review a trail or a CloudTrail Lake event data store for eligible existing customers ([event history](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html)). AWS [closed CloudTrail Lake to new customers on May 31, 2026](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html); trails remain supported.
 
 **Console sign-in** ([sign-in events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html)):
 

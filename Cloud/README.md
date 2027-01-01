@@ -112,9 +112,10 @@ The same issues appear across all three providers:
 - **Logging coverage gaps** - Default audit coverage differs by provider and
   does not guarantee the data-plane, identity, retention, or centralization coverage
   an investigation needs. AWS CloudTrail Event history covers 90 days of management
-  events in one Region; it does not show data events. Configure trails or an event
-  data store for the event types and ongoing or organization-wide collection you
-  require. Azure Activity Log is collected automatically and retained for 90 days,
+  events in one Region; it does not show data events. Configure trails, or review a
+  CloudTrail Lake event data store for eligible existing customers, for the event
+  types and ongoing or organization-wide collection you require (see availability
+  note in [Logging Defaults & Coverage](#logging-defaults-and-coverage)). Azure Activity Log is collected automatically and retained for 90 days,
   but is primarily a control-plane log, does not typically capture reads, and is
   not an authentication or authorization audit log. Configure diagnostic settings
   for resource-log export and plan separately for Microsoft Entra sign-in and audit
@@ -138,7 +139,7 @@ detection or investigation needs:
 
 *Original conceptual comparison — common defaults versus configuration to review, not a deployed environment.*
 
-- **AWS:** Event history covers 90 days of management events per Region; review trails or event data stores for data events, longer retention or organization-wide collection.
+- **AWS:** Event history covers 90 days of management events per Region; review trails, or CloudTrail Lake event data stores for eligible existing customers, for data events, longer retention or organization-wide collection. AWS [closed CloudTrail Lake to new customers on May 31, 2026](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html); CloudTrail trails remain supported.
 - **Azure / Entra:** Activity Log automatically collects control-plane activity for 90 days; review diagnostic settings for resource logs and Entra sign-in and audit logs separately.
 - **Google Cloud:** Admin Activity and System Event logs are on by default; enable required Data Access logs and review routing and retention.
 

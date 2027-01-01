@@ -201,7 +201,7 @@ Evidence: [`evidence/ci-run-46223278498.json`](./evidence/ci-run-46223278498.jso
 <a id="evidence-interpretation"></a>
 ## 🔍 Evidence Interpretation
 
-For the distinction between fixture evidence and a verified live deployment, use the existing [detection evidence and verification gates](../../../IncidentResponse/SIEM/detection-content-validation.md#detection-evidence--validation-boundaries). The checks below are fixture and conversion evidence only.
+For the distinction between fixture evidence and a verified live deployment, read the existing [detection evidence and verification gates](../../../IncidentResponse/SIEM/detection-content-validation.md#detection-evidence--validation-boundaries) and its [text-based repeatable test and promotion workflow](../../../IncidentResponse/SIEM/detection-content-validation.md#repeatable-test-and-promotion-workflow). The checks below are fixture and conversion evidence only.
 
 - A `convert` pass means the pinned backend produced exactly the golden text. It does not mean the query is correct for your data or runs in your SIEM.
 - A `sqlite-eval` pass means the stdlib `sqlite3` engine, running the query sigma generated in that run, returned exactly the events marked `match`. The events are illustrative: they contain only the fields the rule needs plus some context, and they are not captured provider records.

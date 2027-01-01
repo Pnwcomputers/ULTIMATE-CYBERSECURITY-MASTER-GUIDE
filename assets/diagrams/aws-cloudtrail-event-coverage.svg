@@ -1,22 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 604" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 639" role="img" aria-labelledby="title desc">
 <title id="title">AWS CloudTrail evidence coverage</title>
-<desc id="desc">Regional event history contains recent management events. Configure a trail and event selection for required data events, then verify that the expected events arrive and retention and protection meet requirements.</desc>
+<desc id="desc">Regional event history contains recent management events. If additional coverage is required, configure a trail and event selection, then verify that the expected events arrive and retention and protection meet requirements.</desc>
 <defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:32px;font-weight:700;}.sub{font-size:25px;fill:#435a72;}.head{font-size:29px;font-weight:700;}.body{font-size:27px;}.small{font-size:25px;}.label{font-size:25px;font-weight:700;fill:#435a72;}</style><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker></defs>
-<rect width="680" height="604" fill="#f5f8fc"/>
+<rect width="680" height="639" fill="#f5f8fc"/>
 <text x="340.0" y="63" class="title" text-anchor="middle">AWS CloudTrail evidence coverage</text>
 <text x="340.0" y="95" class="sub" text-anchor="middle">Common defaults; confirm collection for your needs.</text>
 <rect x="30" y="113" width="620" height="130" rx="13" fill="#ffffff" stroke="#8ea5b9" stroke-width="2.5"/>
 <text x="48" y="157" class="head">Event history</text>
 <text x="48" y="191" class="body">Management events only</text>
 <text x="48" y="225" class="body">90 days per account and Region</text>
-<path d="M340 243V272" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
-<rect x="30" y="281" width="620" height="130" rx="13" fill="#eef5ff" stroke="#4e78a3" stroke-width="2.5"/>
-<text x="48" y="325" class="head">Trail and event selection</text>
-<text x="48" y="359" class="body">Select required data events</text>
-<text x="48" y="393" class="body">Scope S3 object activity</text>
-<path d="M340 411V440" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
-<rect x="30" y="449" width="620" height="130" rx="13" fill="#eaf7f0" stroke="#548d68" stroke-width="2.5"/>
-<text x="48" y="493" class="head">Delivery verification</text>
-<text x="48" y="527" class="body">Check expected events arrive</text>
-<text x="48" y="561" class="body">Protect logs and verify retention</text>
+<text x="340.0" y="274" class="label" text-anchor="middle">If additional coverage is needed</text>
+<path d="M340 278V307" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="316" width="620" height="130" rx="13" fill="#eef5ff" stroke="#4e78a3" stroke-width="2.5"/>
+<text x="48" y="360" class="head">Trail and event selection</text>
+<text x="48" y="394" class="body">Select required data events</text>
+<text x="48" y="428" class="body">Scope S3 object activity</text>
+<path d="M340 446V475" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="484" width="620" height="130" rx="13" fill="#eaf7f0" stroke="#548d68" stroke-width="2.5"/>
+<text x="48" y="528" class="head">Delivery verification</text>
+<text x="48" y="562" class="body">Check expected events arrive</text>
+<text x="48" y="596" class="body">Protect logs and verify retention</text>
 </svg>

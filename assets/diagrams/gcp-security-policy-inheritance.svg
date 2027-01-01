@@ -7,7 +7,7 @@
 <text x="340.0" y="95" class="sub" text-anchor="middle">Conceptual hierarchy, not an effective-access result.</text>
 <rect x="30" y="113" width="620" height="130" rx="13" fill="#ffffff" stroke="#8ea5b9" stroke-width="2.5"/>
 <text x="48" y="157" class="head">Organization</text>
-<text x="48" y="191" class="body">Organization policy</text>
+<text x="48" y="191" class="body">Organization-level IAM allow policy</text>
 <text x="48" y="225" class="body">Grants to principals</text>
 <path d="M340 243V272" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
 <rect x="30" y="281" width="620" height="130" rx="13" fill="#eef5ff" stroke="#4e78a3" stroke-width="2.5"/>

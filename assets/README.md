@@ -104,11 +104,17 @@ _Visual placements updated 2026-11-25. Figures show conceptual examples unless t
 |---|---|
 | [CLI automation contract](./diagrams/cli-automation-contract.svg) | [CLI Programming & Automation](../Data-Engineering/CLI-Programming/README.md): make the interface between tools explicit. |
 | [Identity telemetry coverage and readback](./diagrams/identity-logs-coverage-readback.svg) | [Identity Log Sources](../Cloud/Identity/identity-log-sources.md): distinguish collection configuration from verified delivery. |
+| [Windows host and guest tool placement](./diagrams/windows-workstation-tool-placement.svg) | [Windows Security Workstation](../Homelab/windows-security-workstation.md): distinguish host tools, guest isolation and controlled exports. |
+
+### Cloud & Identity Teaching Visuals (January 2027)
+
+| Diagram | Embedded guide |
+|---|---|
 | [Workload federation trust and authorization](./diagrams/identity-workload-federation-trust.svg) | [Conditional Access & Workload Identities](../Cloud/Identity/conditional-access-and-workload-identities.md): Separate token trust validation from effective cloud permissions. |
 | [Emergency access drill gates](./diagrams/identity-emergency-access-drill.svg) | [Identity Lifecycle & Privileged Access](../Cloud/Identity/identity-lifecycle-and-privileged-access.md): Verify access and alert delivery before closing a drill. |
 | [OAuth grant boundaries](./diagrams/identity-oauth-grant-boundaries.svg) | [OAuth Consent & App Investigation](../Cloud/Identity/oauth-consent-and-app-investigation.md): Distinguish delegated and app-only permissions and containment requirements. |
 | [Identity incident recovery gates](./diagrams/identity-incident-recovery-gates.svg) | [Identity Incident Response](../Cloud/Identity/identity-incident-response.md): Recovery prerequisites, residual monitoring and lessons learned. |
-| [Windows host and guest tool placement](./diagrams/windows-workstation-tool-placement.svg) | [Windows Security Workstation](../Homelab/windows-security-workstation.md): distinguish host tools, guest isolation and controlled exports. |
+| [Cloud logging defaults and coverage](./diagrams/cloud-logging-defaults-and-coverage.svg) | [Cloud Logging Defaults & Coverage](../Cloud/README.md): compare default logging and additional collection requirements. |
 
 ### Cable & Drive Assessment Visuals
 
@@ -836,7 +842,6 @@ These 19 newly authored diagrams provide short conceptual overviews beside the r
 | [SIEM telemetry correlation](./diagrams/siem-telemetry-correlation.svg) | [IncidentResponse/SIEM/README.md](../IncidentResponse/SIEM/README.md) | Collect, normalize, correlate and validate events |
 | [Honeypot sensor isolation](./diagrams/honeypot-segmented-logging.svg) | [IncidentResponse/HoneyPot/readme.md](../IncidentResponse/HoneyPot/readme.md) | Decoy isolation, log ingestion and safe triage |
 | [Cloud shared responsibility](./diagrams/cloud-shared-responsibility.svg) | [Cloud/README.md](../Cloud/README.md) | Provider/customer security responsibilities |
-| [Cloud logging defaults and coverage](./diagrams/cloud-logging-defaults-and-coverage.svg) | [Cloud/README.md](../Cloud/README.md) | Compare default logging and additional collection requirements |
 | [Container trust boundaries](./diagrams/container-security-boundaries.svg) | [ContainerSecurity/README.md](../ContainerSecurity/README.md) | Supply chain and shared-kernel risks |
 | [DFIR evidence lifecycle](./diagrams/dfir-evidence-custody.svg) | [IncidentResponse/Digital-Forensics/README.md](../IncidentResponse/Digital-Forensics/README.md) | Authorize, collect, verify, analyze and preserve |
 | [Autopsy and KAPE evidence workflows](./diagrams/dfir-autopsy-kape-workflows.svg) | [Autopsy + KAPE guide](../IncidentResponse/Digital-Forensics/Disks/autopsy_kape.md) | Separate disk imaging from selective artifact triage |

@@ -46,10 +46,11 @@ GCP-native controls and the CIS Google Cloud Benchmark.
 
 IAM allow policies bind **principals** to **roles** on a **resource**. Review
 organization/folder ancestors as well as project and resource policies.
-Inherited and local allow policies combine; conditions and deny policies also
-affect request evaluation. [Google's hierarchy model](https://cloud.google.com/iam/docs/resource-hierarchy-access-control).
+Inherited and local IAM allow policies combine; conditions and deny policies also
+affect request evaluation. Organization-level IAM allow policies grant roles; they
+are distinct from Organization Policy service constraints. See [IAM allow policies](https://docs.cloud.google.com/iam/docs/allow-policies) and [Google's hierarchy model](https://cloud.google.com/iam/docs/resource-hierarchy-access-control).
 
-![Organization, folder, project and resource policies contribute inherited and local grants](../assets/diagrams/gcp-security-policy-inheritance.svg)
+![Organization-level, folder, project and resource IAM allow policies contribute inherited and local grants](../assets/diagrams/gcp-security-policy-inheritance.svg)
 
 *Figure 1 — Original conceptual hierarchy. It illustrates where to gather evidence, not effective access in an assessed organization.*
 
