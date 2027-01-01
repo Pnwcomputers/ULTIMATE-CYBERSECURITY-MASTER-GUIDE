@@ -27,7 +27,7 @@ Have ready-to-use prompt templates and debugging techniques on hand so you're no
 - An AI response is hallucinating, being lazy, or making logic errors (Section 7's debugging protocol)
 - Working across multiple LLM platforms and needing to know which tactics apply where (Section 4)
 
-When you know the task but not the terminology, begin with [Domain Vocabulary & Terminology-Driven Prompting](domain-vocabulary-and-terminology-driven-prompting.md). Identify the role, workflow, artifacts and success criteria; research a shortlist of 10–20 terms, verify their meanings and use only those that clarify instructions. Evaluate the enriched prompt against its plain-language baseline.
+When you know the task but not the terminology, begin with [Domain Vocabulary & Terminology-Driven Prompting](domain-vocabulary-and-terminology-driven-prompting.md). Identify the role, workflow, artifacts and success criteria; research a shortlist of 10–20 terms, verify their meanings and use only those that clarify instructions. Evaluate the enriched prompt against its plain-language baseline. For a paste-and-run instruction that performs the original task automatically after vocabulary research, use the [automatic pre-task research templates](domain-vocabulary-and-terminology-driven-prompting.md#automatic-pre-task-research).
 
 ## 📚 1. Core Documentation & Resources
 
