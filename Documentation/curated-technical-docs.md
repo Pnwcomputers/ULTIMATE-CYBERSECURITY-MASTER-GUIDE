@@ -86,6 +86,7 @@ applying a linked how-to in production.
 
 ## 📎 See Also
 
+- [Terminology Preflight For Research & Technical Documentation](../AI/domain-vocabulary-and-terminology-driven-prompting.md#preflight-technical-documentation) — discover terminology and apply it before outlining a version-aware guide.
 - [Ultimate Cybersecurity Master Guide - Style & Maintenance Guide](../STYLE_GUIDE.md)
 - [Python Pen Testing Cheat Sheet](python.md)
 - [API Authorization: Object, Function & Property Level](../WebAppSecurity/api-authorization.md)
