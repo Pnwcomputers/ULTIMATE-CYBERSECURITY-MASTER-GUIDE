@@ -272,6 +272,7 @@ Use [Domain Vocabulary & Terminology-Driven Prompting](domain-vocabulary-and-ter
 ## 📎 See Also & Sources
 
 - [Model Selection, Routing & Cost Management](model-routing-and-cost-management.md)
+- [Hermes Kanban Agent Team](hermes-kanban-agent-team.md) - four reviewed role instructions, per-profile model setup, terminology preflight, approved cards and bounded feedback
 - [Unsloth & Training Your Own AI Models](unsloth-model-training.md)
 - [Hugging Face: Model Hub, Datasets & Secure AI Development](hugging-face-guide.md)
 - [Multi-Agent Orchestration](multi-agent-orchestration.md)
