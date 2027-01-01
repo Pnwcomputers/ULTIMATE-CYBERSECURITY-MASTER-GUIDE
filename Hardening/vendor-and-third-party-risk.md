@@ -17,7 +17,7 @@ Your IT provider, payroll service, line-of-business SaaS and remote-support tool
 <a id="1-inventory--tier-your-vendors"></a>
 ## 🗂️ 1. Inventory & Tier Your Vendors
 
-![Vendor relationship lifecycle: tier vendors, review evidence and contracts, grant controlled access, monitor and reassess, and remove affected access on departure](../assets/diagrams/hardening-vendor-access-lifecycle.svg)
+![Vendor relationship lifecycle: tier vendors, review evidence and contracts, grant controlled access only if needed, monitor and reassess, and remove affected access on departure](../assets/diagrams/hardening-vendor-access-lifecycle.svg)
 
 *Original conceptual vendor relationship and access lifecycle, based on the risk tiers and steps in this guide.*
 

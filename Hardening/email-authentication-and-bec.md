@@ -149,7 +149,7 @@ Get-InboxRule -Mailbox user@example.com |
 | Test | Pass Criterion |
 |---|---|
 | Send from each approved system to a Gmail or Outlook.com test inbox and view the original headers | `spf=pass`, `dkim=pass`, `dmarc=pass` with your domain |
-| Send from an unapproved server with your domain in From (in a lab, to your own test inbox) | DMARC fails; record observed disposition (rejection or quarantine when expected by receiver policy) |
+| In a lab, send to your own test inbox from an unapproved server with your domain in From and neither aligned SPF nor aligned DKIM passing | DMARC fails; record observed disposition (rejection or quarantine when expected by receiver policy) |
 | Aggregate reports | Reviewed monthly; unknown sources investigated |
 | Payment-change drill (tabletop) | Staff follow the callback procedure |
 
