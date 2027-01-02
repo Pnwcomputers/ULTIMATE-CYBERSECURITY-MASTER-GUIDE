@@ -1500,6 +1500,17 @@ These three original SVG diagrams support the [Rust For Cybersecurity](../Progra
 | [Ownership & borrowing rules](./diagrams/rust-ownership-borrowing-rules.svg) | [Rust fundamentals](../Programming/Rust/rust-fundamentals-for-security.md#ownership-borrowing--lifetimes) | Six compiler-enforced rules, the bug class each prevents, and what Rust does not prevent |
 | [Crate supply-chain controls](./diagrams/rust-crate-supply-chain-controls.svg) | [Cargo, crates & supply chain](../Programming/Rust/cargo-crates-and-supply-chain.md#supply-chain-controls) | Choose, pin, check, trust and ship stages, build-time code execution and real crates.io incidents |
 
+### Hardening & Defensive Baseline Visuals
+
+Original, editable SVGs summarizing logical relationships and decision gates in the defensive baseline guides. The diagrams use labeled arrows, high-contrast backgrounds and accompanying text equivalents; they do not depict measured environments or live interfaces.
+
+| Diagram | Embedded guide | Focus |
+|---|---|---|
+| [DMARC evaluation & reporting](./diagrams/hardening-dmarc-evaluation-reporting.svg) | [Email Authentication & BEC Defense](../Hardening/email-authentication-and-bec.md#how-the-pieces-fit) | Aligned pass, independent message disposition and optional reporting |
+| [Zero trust policy & enforcement](./diagrams/hardening-zero-trust-policy-and-enforcement.svg) | [Zero Trust Architecture](../Hardening/zero-trust-architecture.md#logical-components) | Policy decision, enforcement and application-data planes |
+| [Endpoint baseline rollout gates](./diagrams/hardening-endpoint-baseline-rollout-gates.svg) | [Windows Endpoint Hardening](../Hardening/windows-endpoint-hardening.md#rollout-order-for-a-small-business) | Pilot, verification, hold and staged rollout |
+| [Vendor access lifecycle](./diagrams/hardening-vendor-access-lifecycle.svg) | [Vendor & Third-Party Risk](../Hardening/vendor-and-third-party-risk.md#1-inventory--tier-your-vendors) | Risk tiering, evidence, access control, reassessment and departure |
+
 ## 📎 See Also
 
 - Return to [the main guide](../README.md) or [the visual reference notes](./imageplacement.md).

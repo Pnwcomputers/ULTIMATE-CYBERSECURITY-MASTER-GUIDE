@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1110" role="img" aria-labelledby="title desc">
+<title id="title">Vendor relationship &amp; access</title>
+<desc id="desc">Inventory and tier vendors before engagement. Check relevant evidence and contract terms based on the tier. Only if access is needed, grant named accounts with MFA, prefer approved just-in-time access, restrict approved remote tools and log sessions. Review critical vendors yearly and after disclosed breaches, review access quarterly and monitor advisories continuously. On contract end or employee departure remove affected access the same day; data return or deletion follows contract terms.</desc>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:32px;font-weight:700}.sub{font-size:23px;fill:#435a72}.head{font-size:27px;font-weight:700}.body{font-size:25px}.label{font-size:23px;font-weight:700;fill:#435a72}.lane{font-size:24px;font-weight:700;fill:#435a72}.blue{fill:#eef5ff;stroke:#4e78a3;stroke-width:2.5}.green{fill:#eaf7f0;stroke:#548d68;stroke-width:2.5}.amber{fill:#fff7e8;stroke:#c39339;stroke-width:2.5}.purple{fill:#f3f0ff;stroke:#7763a5;stroke-width:2.5}.neutral{fill:#fff;stroke:#8ea5b9;stroke-width:2.5}.arrow{stroke:#486883;stroke-width:3;fill:none;marker-end:url(#arrow)}.control{stroke:#7763a5;stroke-width:3;stroke-dasharray:8 5;fill:none;marker-end:url(#return)}.bi{stroke:#486883;stroke-width:3;fill:none;marker-start:url(#biBack);marker-end:url(#biEnd)}</style><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker><marker id="return" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7763a5"/></marker><marker id="biBack" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M10 0L0 5L10 10z" fill="#486883"/></marker><marker id="biEnd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker></defs>
+<rect width="800" height="1110" fill="#f5f8fc"/>
+<text x="400.0" y="43" text-anchor="middle" class="title">Vendor relationship &amp; access</text>
+<text x="400.0" y="78" text-anchor="middle" class="sub">Repeat review; revoke access on departure</text>
+<rect x="60" y="110" width="680" height="127" rx="12" class="neutral"/>
+<text x="76" y="144" text-anchor="start" class="head">Inventory &amp; tier</text>
+<text x="76" y="178" text-anchor="start" class="body">Owner, access, data, contract end</text>
+<text x="76" y="209" text-anchor="start" class="body">and access cutoff method</text>
+<path d="M400 237V263" class="arrow"/>
+<rect x="60" y="273" width="680" height="125" rx="12" class="blue"/>
+<text x="76" y="307" text-anchor="start" class="head">Review evidence &amp; contract</text>
+<text x="76" y="341" text-anchor="start" class="body">Match depth to vendor risk tier;</text>
+<text x="76" y="372" text-anchor="start" class="body">check scope and relevant obligations.</text>
+<path d="M400 398V424" class="arrow"/>
+<rect x="60" y="434" width="680" height="155" rx="12" class="green"/>
+<text x="76" y="468" text-anchor="start" class="head">Grant access only if needed</text>
+<text x="76" y="502" text-anchor="start" class="body">Named accounts; MFA; prefer</text>
+<text x="76" y="533" text-anchor="start" class="body">approved just-in-time access.</text>
+<text x="76" y="564" text-anchor="start" class="body">Restrict tools and log sessions.</text>
+<path d="M400 589V615" class="arrow"/>
+<rect x="60" y="625" width="680" height="158" rx="12" class="purple"/>
+<text x="76" y="659" text-anchor="start" class="head">Monitor &amp; re-review</text>
+<text x="76" y="693" text-anchor="start" class="body">Critical: yearly and after breach.</text>
+<text x="76" y="724" text-anchor="start" class="body">Access review: quarterly.</text>
+<text x="76" y="755" text-anchor="start" class="body">Advisories: continuous.</text>
+<path d="M60 703H35V170H50" class="control"/>
+<path d="M400 783V809" class="arrow"/>
+<rect x="60" y="819" width="680" height="158" rx="12" class="amber"/>
+<text x="76" y="853" text-anchor="start" class="head">Contract ends / staff leaves</text>
+<text x="76" y="887" text-anchor="start" class="body">Remove affected access same day.</text>
+<text x="76" y="918" text-anchor="start" class="body">At contract end, follow data</text>
+<text x="76" y="949" text-anchor="start" class="body">return or deletion terms.</text>
+<text x="400" y="1027" text-anchor="middle" class="label">Ongoing review is not a compliance claim.</text>
+</svg>

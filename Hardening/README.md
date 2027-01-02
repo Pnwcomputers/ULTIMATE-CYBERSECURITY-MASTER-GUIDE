@@ -71,7 +71,7 @@ Give a small IT team or a consultant a repeatable baseline they can apply to a n
 | 5 | Verify with an audit tool and record exceptions |
 
 ```mermaid
-flowchart LR
+flowchart TB
     A[Inventory] --> B[Email authentication]
     B --> C[Patch cadence]
     C --> D[Endpoint baselines]

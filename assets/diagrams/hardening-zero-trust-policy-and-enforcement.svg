@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1080" role="img" aria-labelledby="title desc">
+<title id="title">Zero trust: decision &amp; enforcement</title>
+<desc id="desc">In the control plane, policy, identity, device posture, threat intelligence and logs feed the policy engine. The policy administrator requests a policy engine decision and executes it by instructing the enforcement point. The enforcement point forwards requests and receives enforcement commands. In the data plane, the subject and resource exchange authorized application traffic only through the enforcement point. Dashed lines show policy signals; bidirectional solid lines show permitted application data.</desc>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:32px;font-weight:700}.sub{font-size:23px;fill:#435a72}.head{font-size:27px;font-weight:700}.body{font-size:25px}.label{font-size:23px;font-weight:700;fill:#435a72}.lane{font-size:24px;font-weight:700;fill:#435a72}.blue{fill:#eef5ff;stroke:#4e78a3;stroke-width:2.5}.green{fill:#eaf7f0;stroke:#548d68;stroke-width:2.5}.amber{fill:#fff7e8;stroke:#c39339;stroke-width:2.5}.purple{fill:#f3f0ff;stroke:#7763a5;stroke-width:2.5}.neutral{fill:#fff;stroke:#8ea5b9;stroke-width:2.5}.arrow{stroke:#486883;stroke-width:3;fill:none;marker-end:url(#arrow)}.control{stroke:#7763a5;stroke-width:3;stroke-dasharray:8 5;fill:none;marker-end:url(#return)}.bi{stroke:#486883;stroke-width:3;fill:none;marker-start:url(#biBack);marker-end:url(#biEnd)}</style><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker><marker id="return" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7763a5"/></marker><marker id="biBack" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M10 0L0 5L10 10z" fill="#486883"/></marker><marker id="biEnd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker></defs>
+<rect width="800" height="1080" fill="#f5f8fc"/>
+<text x="400.0" y="43" text-anchor="middle" class="title">Zero trust: decision &amp; enforcement</text>
+<text x="400.0" y="78" text-anchor="middle" class="sub">Conceptual logical model · NIST SP 800-207</text>
+<rect x="20" y="108" width="760" height="642" rx="16" fill="#eaf0f7" stroke="#a6b7c9" stroke-width="2"/>
+<text x="42" y="140" text-anchor="start" class="lane">CONTROL PLANE · PDP + INPUTS</text>
+<rect x="45" y="157" width="710" height="133" rx="12" class="neutral"/>
+<text x="61" y="191" text-anchor="start" class="head">Policy &amp; contextual inputs</text>
+<text x="61" y="225" text-anchor="start" class="body">Identity, device posture, resource policy</text>
+<text x="61" y="256" text-anchor="start" class="body">Threat intelligence and activity logs</text>
+<path d="M400 290V321" class="control"/>
+<rect x="155" y="331" width="490" height="111" rx="12" class="purple"/>
+<text x="171" y="365" text-anchor="start" class="head">Policy engine (PE)</text>
+<text x="171" y="399" text-anchor="start" class="body">Grants, denies or revokes</text>
+<text x="171" y="430" text-anchor="start" class="body">based on policy and context</text>
+<path d="M365 442V500" class="control"/>
+<path d="M435 500V452" class="control"/>
+<text x="340" y="478" text-anchor="end" class="label">Decision</text>
+<text x="460" y="478" text-anchor="start" class="label">Request</text>
+<rect x="155" y="510" width="490" height="111" rx="12" class="purple"/>
+<text x="171" y="544" text-anchor="start" class="head">Policy administrator (PA)</text>
+<text x="171" y="578" text-anchor="start" class="body">Executes decision; configures</text>
+<text x="171" y="609" text-anchor="start" class="body">the enforcement point</text>
+<text x="35" y="663" text-anchor="start" class="label">Enforce / terminate</text>
+<text x="550" y="663" text-anchor="start" class="label">Forward request</text>
+<rect x="20" y="766" width="760" height="292" rx="16" fill="#fff" stroke="#a6b7c9" stroke-width="2"/>
+<text x="42" y="798" text-anchor="start" class="lane">DATA PLANE</text>
+<path d="M360 621V704H320V826" class="control"/>
+<path d="M480 836V704H440V631" class="control"/>
+<rect x="37" y="856" width="190" height="126" rx="12" class="blue"/>
+<text x="53" y="890" text-anchor="start" class="head">Subject</text>
+<text x="53" y="924" text-anchor="start" class="body">User or</text>
+<text x="53" y="955" text-anchor="start" class="body">workload</text>
+<rect x="288" y="836" width="224" height="166" rx="12" class="green"/>
+<text x="304" y="870" text-anchor="start" class="head">PEP</text>
+<text x="304" y="904" text-anchor="start" class="body">Enforcement</text>
+<text x="304" y="935" text-anchor="start" class="body">point: monitors,</text>
+<text x="304" y="966" text-anchor="start" class="body">ends access</text>
+<rect x="573" y="856" width="190" height="126" rx="12" class="blue"/>
+<text x="589" y="890" text-anchor="start" class="head">Resource</text>
+<text x="589" y="924" text-anchor="start" class="body">App, data</text>
+<text x="589" y="955" text-anchor="start" class="body">or service</text>
+<path d="M232 915H278" class="bi"/>
+<path d="M512 915H563" class="bi"/>
+<text x="400" y="1037" text-anchor="middle" class="label">Solid: permitted data · Dashed: control</text>
+</svg>

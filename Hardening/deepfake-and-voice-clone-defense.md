@@ -33,7 +33,7 @@ flowchart TD
     F -->|No or unreachable| H[Refuse & report to IT/security]
 ```
 
-*Original conceptual diagram.*
+*Original conceptual diagram. For requests involving money, credentials, data or access, pause and verify through a previously established contact channel. If confirmed, obtain the required second approval before acting; otherwise refuse and report. Requests that do not involve those sensitive actions follow normal procedures, including reporting suspicious communications.*
 
 <a id="controls"></a>
 ## 🛡️ Controls

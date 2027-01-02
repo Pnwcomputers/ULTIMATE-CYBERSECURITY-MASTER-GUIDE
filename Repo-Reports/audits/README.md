@@ -46,6 +46,7 @@ Show what was checked, when and with what result, so later reviews can build on 
 
 | Record | Date | What it covers |
 |---|---|---|
+| [Visual Review — Repository Inventory](./visual-review-2027-01-01-inventory.csv) · [Hardening Dispositions & Visual Traceability](./visual-review-2027-01-01-hardening.csv) | 2027-01-01 | Initial pinned scope and batch plan; per-document Hardening decisions and factual traceability. Pending rows are not completed reviews. |
 | [Duplication Measurement](./DUPLICATION-MEASUREMENT-2026-12-25.md) | 2026-12-25 | Shared text between master guides, playbook variants and cheat sheets; HackRF consolidation record |
 | [Professional Layout & Evidence Review](./PROFESSIONAL-LAYOUT-AND-EVIDENCE-REVIEW-2026-12-07.md) | 2026-12-07 | Full-tree inventory, navigation fixes, worker changes and sampled fact checks |
 | [External Link Recheck](./EXTERNAL-LINK-RECHECK-2026-12-03.md) | 2026-12-03 | Follow-up check of external links flagged earlier |
