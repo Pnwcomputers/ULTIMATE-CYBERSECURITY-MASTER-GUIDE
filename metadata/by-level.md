@@ -10,6 +10,7 @@ Usable without prior background in the topic.
 
 | Guide | Roles |
 |---|---|
+| [Legion Go & Kali Linux Setup Guide](../Cyberdeck/docs/LEGION_GO_KALI.md) | Hardware, RF & Field Devices, Penetration Testing & Assessment |
 | [Localhost, 127.0.0.1 & 0.0.0.0 — Loopback vs. The Unspecified Address](../Documentation/localhost-127-0-0-1-vs-0-0-0-0.md) | Network Engineering, Blue Team & Incident Response |
 | [Network Tester Accessories & Spares](../Networking/Network-Testers/accessories.md) | Network Engineering |
 | [FNIRSI LPM-10C: Trace, Wiremap, Length, PoE & Ping](../Networking/Network-Testers/fnirsi-lpm-10c.md) | Network Engineering |

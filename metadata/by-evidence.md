@@ -12,6 +12,7 @@ Code or a procedure ran in an isolated environment; the page or the lab matrix r
 
 | Guide | What The Page Says |
 |---|---|
+| [Legion Go & Kali Linux Setup Guide](../Cyberdeck/docs/LEGION_GO_KALI.md) | "Checked on one original Legion Go (model 83E1, Ryzen Z1 Extreme)" |
 | [Data Engineering Fundamentals](../Data-Engineering/Phase1/data_engineering_fundamentals.md) | "Local lab verified on the versions listed in the Verification Record" |
 | [Data Quality & Schema Contracts](../Data-Engineering/Phase1/data_quality_schema_contracts.md) | "The validator and compatibility checker were executed against synthetic fixtures" |
 | [SQL & Data Modeling](../Data-Engineering/Phase1/sql_data_modeling.md) | "Every query in this guide was executed against the lab database; outputs shown are actual results" |

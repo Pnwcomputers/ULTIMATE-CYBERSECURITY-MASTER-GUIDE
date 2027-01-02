@@ -197,6 +197,7 @@
     {"path": "Cyberdeck/docs/EVIDENCE_AND_PRIVACY.md", "title": "Evidence, Privacy & Integrity", "last_reviewed": null, "roles": ["pentester", "hardware-rf"]},
     {"path": "Cyberdeck/docs/HARDWARE_AND_STATUS.md", "title": "Hardware Roles & Implementation Status", "last_reviewed": null, "roles": ["pentester", "hardware-rf"]},
     {"path": "Cyberdeck/docs/IMPLEMENTATION_ROADMAP.md", "title": "Public Reference To Private Implementation", "last_reviewed": null, "roles": ["pentester", "hardware-rf"]},
+    {"path": "Cyberdeck/docs/LEGION_GO_KALI.md", "title": "Legion Go & Kali Linux Setup Guide", "last_reviewed": "2027-01-01", "roles": ["hardware-rf", "pentester"], "level": "beginner", "evidence": "lab", "evidence_quote": "Checked on one original Legion Go (model 83E1, Ryzen Z1 Extreme)"},
     {"path": "Cyberdeck/docs/ORCHESTRATED_RUNS.md", "title": "One-Click Orchestrated Runs & Result-Driven Pivots", "last_reviewed": null, "roles": ["pentester", "hardware-rf"]},
     {"path": "Cyberdeck/docs/PORTABLE_WIRELESS_FIELD_DEVICES.md", "title": "Portable Wireless & Field Device Operations For The PNWC Cyberdeck", "last_reviewed": null, "roles": ["pentester", "hardware-rf"]},
     {"path": "Cyberdeck/docs/PUBLISHING_AND_RELEASE.md", "title": "Public/Private Separation & Publication Checklist", "last_reviewed": null, "roles": ["pentester", "hardware-rf"]},

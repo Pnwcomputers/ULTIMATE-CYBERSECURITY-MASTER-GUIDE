@@ -1,0 +1,21 @@
+{
+  "Start": [
+    {"label": "Terminal", "run": "konsole", "terminal": false},
+    {"label": "Check this device", "run": "./device-check.sh", "terminal": true},
+    {"label": "Update Kali", "run": "sudo apt update && sudo apt full-upgrade", "terminal": true}
+  ],
+  "Tools": [
+    {"label": "Wireshark", "run": "wireshark", "terminal": false},
+    {"label": "Burp Suite", "run": "burpsuite", "terminal": false},
+    {"label": "Passwords", "run": "keepassxc", "terminal": false},
+    {"label": "Screenshot", "run": "flameshot gui", "terminal": false}
+  ],
+  "Hardware": [
+    {"label": "System specs", "run": "inxi -Fzx", "terminal": true},
+    {"label": "Temperatures", "run": "watch -n 1 sensors", "terminal": true},
+    {"label": "Drive health", "run": "sudo smartctl -a /dev/nvme0", "terminal": true},
+    {"label": "Firmware updates (list only)", "run": "fwupdmgr refresh; fwupdmgr get-updates", "terminal": true},
+    {"label": "Power saver", "run": "powerprofilesctl set power-saver", "terminal": true},
+    {"label": "Balanced", "run": "powerprofilesctl set balanced", "terminal": true}
+  ]
+}

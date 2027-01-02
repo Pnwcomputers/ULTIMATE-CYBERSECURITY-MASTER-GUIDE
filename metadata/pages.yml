@@ -109,6 +109,12 @@ Cryptography/encrypted-storage.md:
   evidence: source
   evidence_quote: "primary-source and visual review; no hardware, mount, key, or encryption operations performed"
 
+Cyberdeck/docs/LEGION_GO_KALI.md:
+  roles: [hardware-rf, pentester]
+  level: beginner
+  evidence: lab
+  evidence_quote: "Checked on one original Legion Go (model 83E1, Ryzen Z1 Extreme)"
+
 Data-Engineering/Phase1/data_engineering_fundamentals.md:
   evidence: lab
   evidence_quote: "Local lab verified on the versions listed in the [Verification Record](#verification-record)"
