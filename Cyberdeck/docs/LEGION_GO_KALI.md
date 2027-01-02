@@ -32,6 +32,7 @@ Turn a Lenovo Legion Go into a handheld Kali computer with working Bluetooth, co
 - [Turn On The Services You Need](#-turn-on-the-services-you-need)
 - [Set Up Safe Remote Access](#-set-up-safe-remote-access)
 - [Controllers & Touchpad](#️-controllers--touchpad)
+- [Screen Rotation & Login Screen](#-screen-rotation--login-screen)
 - [On-Screen Keyboard](#️-on-screen-keyboard)
 - [Add A Touch Menu](#-add-a-touch-menu)
 - [Keep It Awake On Power](#-keep-it-awake-on-power)
@@ -47,7 +48,8 @@ Turn a Lenovo Legion Go into a handheld Kali computer with working Bluetooth, co
 
 | Part | Result On The Tested Device |
 |---|---|
-| Screen, touch and rotation | Worked; Plasma rotated the portrait panel correctly |
+| Screen and touch | Worked; Plasma showed the portrait panel in landscape |
+| Automatic rotation and login screen | Needed the [fix below](#-screen-rotation--login-screen) |
 | Wi-Fi and Bluetooth (MediaTek MT7922) | Worked with Kali's firmware packages; the Bluetooth service had to be enabled |
 | Controllers | Detected as an Xbox-style gamepad |
 | Right controller touchpad | Detected, but switched off inside the controller; see [Controllers & Touchpad](#️-controllers--touchpad) |
@@ -143,6 +145,36 @@ Log out and back in. The [plugin's source](https://invent.kde.org/plasma/kwin/-/
 
 The plugin stops sending input while another program has the controller open, so games keep normal control.
 
+<a id="rotation-and-login-screen"></a>
+## 🔄 Screen Rotation & Login Screen
+
+Two things were wrong on the tested device:
+
+- **Rotation was a quarter turn off.** The stock sensor map in systemd's `60-sensor.hwdb` turned the picture to portrait when the device was held in landscape.
+- **The login screen was sideways.** It ran on X11, which did not rotate the portrait panel.
+
+[setup-screen.sh](../examples/legion-go-kali/setup-screen.sh) corrects both. It reads the sensor while you hold the device in landscape, and runs the login screen on KWin so it rotates and can show an on-screen keyboard.
+
+```bash
+sudo bash setup-screen.sh
+```
+
+Restart, then turn on rotation for your desktop:
+
+```bash
+kscreen-doctor output.eDP-1.autoRotatePolicy.always
+```
+
+To lock it in landscape again:
+
+```bash
+kscreen-doctor output.eDP-1.autoRotatePolicy.never
+kscreen-doctor output.eDP-1.rotation.left
+```
+
+> [!WARNING]
+> A broken login screen can lock you out of the desktop. Set up SSH first. The script adds a check that returns to the old login screen if the new one does not start, and `sudo bash setup-screen.sh undo` reverses everything.
+
 <a id="on-screen-keyboard"></a>
 ## ⌨️ On-Screen Keyboard
 
@@ -163,6 +195,7 @@ The [example folder](../examples/legion-go-kali/) has these short scripts:
 | [device-check.sh](../examples/legion-go-kali/device-check.sh) | Read-only check of services, updates, open ports and encryption |
 | [toggle-keyboard.sh](../examples/legion-go-kali/toggle-keyboard.sh) | Turns the on-screen keyboard on or off |
 | [legion_controls.py](../examples/legion-go-kali/legion_controls.py) | Sets the stick lights and the touchpad switch; [controls-setup.sh](../examples/legion-go-kali/controls-setup.sh) allows access |
+| [setup-screen.sh](../examples/legion-go-kali/setup-screen.sh) | Corrects rotation and the login screen, with an undo option |
 | [touch_menu.py](../examples/legion-go-kali/touch_menu.py) | Large buttons, defined in [menu.json](../examples/legion-go-kali/menu.json) |
 
 ```bash
@@ -207,6 +240,7 @@ nmap -sL -n -iL scope.txt --excludefile exclude.txt
 | Remote access stops after a restart | Enable `ssh` and `tailscaled` |
 | Keyboard button does nothing | Confirm `plasma-keyboard` is installed and the session is Wayland: `echo $XDG_SESSION_TYPE` |
 | Sticks don't move the pointer | Close programs using the controller, then log out and back in |
+| Picture turns the wrong way | Run `setup-screen.sh`; the sensor map is a quarter turn off |
 | Touchpad is listed but does nothing | Run `./legion_controls.py status`. If it says off, run `./legion_controls.py touchpad on`. Otherwise Lenovo's [user guide](https://download.lenovo.com/pccbbs/pubs/legion_go_8apu1/user_guide/en/index.html) lists a right controller reset: hold **Legion R + RB + RS** for 3 seconds |
 | Wi-Fi drops in monitor mode | Expected: one radio can't do both. Use a separate USB adapter |
 | New kernel doesn't start | Choose **Advanced options** in the startup menu and pick the older kernel |
@@ -215,6 +249,7 @@ nmap -sL -n -iL scope.txt --excludefile exclude.txt
 ## ↩️ Undo The Changes
 
 ```bash
+sudo bash setup-screen.sh undo
 sudo rm -f /etc/ssh/sshd_config.d/10-tailscale-passwords.conf /etc/sysctl.d/90-legion-go.conf /etc/udev/rules.d/70-legion-go-controls.rules
 sudo systemctl reload ssh
 sudo systemctl disable --now ssh tailscaled bluetooth
@@ -236,7 +271,8 @@ Removing the SSH rule restores password logins from every network, so disable SS
 | `setup.sh` | Syntax and refusal without root only. The same services, SSH rule and kernel settings were applied with an earlier script |
 | Controllers | Worked as a mouse after the plugin was loaded. The button table comes from source code, not a button-by-button test |
 | `legion_controls.py` | Every light setting and the touchpad switch were changed on real controllers and read back. Pointer movement after switching the touchpad on was not yet confirmed |
-| Not tested | Encrypted install, login-screen keyboard, monitor-mode capture, battery life, other models |
+| `setup-screen.sh` | Rotation and the login screen worked after a real restart. The fallback was tested with simulated failures only |
+| Not tested | Encrypted install, monitor-mode capture, battery life, other models |
 
 ## 📚 References
 
