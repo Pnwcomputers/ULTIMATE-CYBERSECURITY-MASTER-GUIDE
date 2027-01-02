@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 976" role="img" aria-labelledby="title desc">
+<title id="title">App consent: two permission models</title>
+<desc id="desc">Delegated grants let an app act on behalf of a signed-in user within granted scopes and user access. AllPrincipals means an administrator consented for all users, not blanket access to all content. Application permissions allow app-only access according to granted roles and resource controls. Disabling an app and removing relevant grants are distinct from password reset or MFA.</desc>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:32px;font-weight:700;}.sub{font-size:25px;fill:#435a72;}.head{font-size:29px;font-weight:700;}.body{font-size:27px;}.small{font-size:25px;}.label{font-size:25px;font-weight:700;fill:#435a72;}</style><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker></defs>
+<rect width="680" height="976" fill="#f5f8fc"/>
+<text x="340.0" y="63" class="title" text-anchor="middle">App consent: two permission models</text>
+<text x="340.0" y="95" class="sub" text-anchor="middle">Conceptual Microsoft Entra / Microsoft Graph.</text>
+<rect x="30" y="113" width="620" height="224" rx="13" fill="#eef5ff" stroke="#4e78a3" stroke-width="2.5"/>
+<text x="48" y="157" class="head">Delegated permission</text>
+<text x="48" y="191" class="body">App acts on behalf of signed-in user.</text>
+<text x="48" y="225" class="body">Grant specifies scopes. Actual access is limited</text>
+<text x="48" y="255" class="body">by the scopes and user’s resource access.</text>
+<text x="48" y="289" class="body">AllPrincipals: admin consent for all users, not</text>
+<text x="48" y="319" class="body">unrestricted content access.</text>
+<rect x="30" y="353" width="620" height="190" rx="13" fill="#f3f0ff" stroke="#7763a5" stroke-width="2.5"/>
+<text x="48" y="397" class="head">Application permission</text>
+<text x="48" y="431" class="body">App acts as its own identity, without a signed-in</text>
+<text x="48" y="461" class="body">user.</text>
+<text x="48" y="495" class="body">Review granted application roles and applicable</text>
+<text x="48" y="525" class="body">resource controls.</text>
+<rect x="30" y="559" width="620" height="220" rx="13" fill="#eaf7f0" stroke="#548d68" stroke-width="2.5"/>
+<text x="48" y="603" class="head">Investigation and containment</text>
+<text x="48" y="637" class="body">Identify grants and evidence, disable the</text>
+<text x="48" y="667" class="body">malicious app, remove applicable grants or</text>
+<text x="48" y="697" class="body">assignments.</text>
+<text x="48" y="731" class="body">Revoke affected user sessions if also</text>
+<text x="48" y="761" class="body">compromised; verify residual access.</text>
+<rect x="30" y="795" width="620" height="156" rx="13" fill="#fff7e8" stroke="#c39339" stroke-width="2.5"/>
+<text x="48" y="839" class="head">Review boundary</text>
+<text x="48" y="873" class="body">Sign-in protection alone does not remove an</text>
+<text x="48" y="903" class="body">existing app grant. Issued access tokens can</text>
+<text x="48" y="933" class="body">remain valid until expiry.</text>
+</svg>

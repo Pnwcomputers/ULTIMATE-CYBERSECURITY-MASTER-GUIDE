@@ -1,37 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
-<title id="title">Logging coverage has separate sources and permissions</title>
-<desc id="desc">Entra sign-in and audit logs, Azure Activity Log and resource logs are distinct sources. Routing and access require configuration and permissions; resource logs are not collected by default. A collector must validate delivery and coverage before relying on detections.</desc>
-<defs>
-<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-<path d="M0 0 L10 5 L0 10Z" fill="#337b98"/>
-</marker>
-</defs>
-<rect width="1200" height="600" fill="#f4f7fa"/>
-<text x="40" y="54" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" fill="#16354b">Logging coverage has separate sources and permissions</text>
-<text x="40" y="89" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">Conceptual collection path • no log export or tenant configuration was performed</text>
-<rect x="40" y="139" width="330" height="102" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="58" y="173" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Entra sign-in / audit</text>
-<text x="58" y="212" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Tenant identity activity</text>
-<rect x="40" y="261" width="330" height="102" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="58" y="295" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Azure Activity Log</text>
-<text x="58" y="334" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Control-plane activity</text>
-<rect x="40" y="383" width="330" height="82" rx="16" fill="#fff3d7" stroke="#b5cbd7" stroke-width="2"/>
-<text x="58" y="417" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Resource logs</text>
-<rect x="485" y="210" width="300" height="198" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="503" y="244" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Configured routing</text>
-<text x="503" y="283" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Selected categories</text>
-<text x="503" y="313" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Destination permissions</text>
-<text x="503" y="343" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Retention and access</text>
-<rect x="885" y="210" width="275" height="198" rx="16" fill="#fff3d7" stroke="#b5cbd7" stroke-width="2"/>
-<text x="903" y="244" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Investigation</text>
-<text x="903" y="283" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Validate delivery</text>
-<text x="903" y="313" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Correlate evidence</text>
-<text x="903" y="343" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Document coverage</text>
-<path d="M382 190 L473 265" stroke="#337b98" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-<path d="M382 313 L473 313" stroke="#337b98" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-<path d="M382 420 L473 365" stroke="#337b98" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-<path d="M797 310 L873 310" stroke="#337b98" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-<rect x="40" y="480" width="1120" height="86" rx="12" fill="#e0ebf1"/>
-<text x="58" y="510" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">Resource logs need collection configuration; no single stream records every identity and resource operation.</text>
-<text x="58" y="539" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">Log viewing, routing configuration, and workspace access can require different privileges.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 943" role="img" aria-labelledby="title desc">
+<title id="title">Azure logging coverage</title>
+<desc id="desc">Entra sign-in and audit logs, Azure Activity Log and resource logs are distinct. Configure required routing, destination permissions, retention and access, then verify delivery and correlate evidence. No single stream records every identity and resource operation.</desc>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:32px;font-weight:700;}.sub{font-size:25px;fill:#435a72;}.head{font-size:29px;font-weight:700;}.body{font-size:27px;}.small{font-size:25px;}.label{font-size:25px;font-weight:700;fill:#435a72;}</style><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker></defs>
+<rect width="680" height="943" fill="#f5f8fc"/>
+<text x="340.0" y="63" class="title" text-anchor="middle">Azure logging coverage</text>
+<text x="340.0" y="95" class="sub" text-anchor="middle">Conceptual collection path; no tenant tested.</text>
+<rect x="30" y="113" width="620" height="164" rx="13" fill="#ffffff" stroke="#8ea5b9" stroke-width="2.5"/>
+<text x="48" y="157" class="head">Distinct log sources</text>
+<text x="48" y="191" class="body">Entra sign-in / audit: tenant identity activity</text>
+<text x="48" y="225" class="body">Azure Activity Log: control-plane activity</text>
+<text x="48" y="259" class="body">Resource logs: enable required collection</text>
+<text x="340.0" y="308" class="label" text-anchor="middle">Select and route required sources</text>
+<path d="M340 312V341" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="350" width="620" height="164" rx="13" fill="#eef5ff" stroke="#4e78a3" stroke-width="2.5"/>
+<text x="48" y="394" class="head">Configured routing</text>
+<text x="48" y="428" class="body">Selected categories</text>
+<text x="48" y="462" class="body">Destination permissions</text>
+<text x="48" y="496" class="body">Retention and access</text>
+<path d="M340 514V543" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="552" width="620" height="164" rx="13" fill="#eaf7f0" stroke="#548d68" stroke-width="2.5"/>
+<text x="48" y="596" class="head">Investigation</text>
+<text x="48" y="630" class="body">Validate delivery</text>
+<text x="48" y="664" class="body">Correlate evidence</text>
+<text x="48" y="698" class="body">Document coverage</text>
+<rect x="30" y="732" width="620" height="186" rx="13" fill="#fff7e8" stroke="#c39339" stroke-width="2.5"/>
+<text x="48" y="776" class="head">Review boundary</text>
+<text x="48" y="810" class="body">Resource logs require collection configuration;</text>
+<text x="48" y="840" class="body">no single stream records every operation.</text>
+<text x="48" y="870" class="body">Viewing logs, configuring routing and workspace</text>
+<text x="48" y="900" class="body">access may require different permissions.</text>
 </svg>

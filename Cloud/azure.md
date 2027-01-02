@@ -93,7 +93,7 @@ access path. [Role definitions](https://learn.microsoft.com/en-us/azure/role-bas
 Choose a tool for the specific review question and follow the selected release's authentication and permission guidance. Confirm the tenant, subscription, collection categories, and owner-approved identity before making API requests. Directory and resource exports can contain sensitive identity, relationship, and infrastructure data.
 
 ```mermaid
-flowchart LR
+flowchart TB
     A[Confirm written scope:<br/>tenant · subscriptions · data] --> B[Choose tool, release,<br/>and approved identity]
     B --> C[Collect only the<br/>approved API categories]
     C --> D[Protect exports<br/>and record provenance]
@@ -101,6 +101,8 @@ flowchart LR
     E --> F[Validate findings against<br/>effective policy and owner context]
     F --> G[Report verified results,<br/>limits, and remediation]
 ```
+
+The assessment sequence is written scope → approved identity and tool/release → authorized API collection → protected exports with provenance → coverage and freshness review → effective-policy validation → verified results, limits and remediation.
 
 | Tool | Assessment Role | Preparation and Limits |
 |---|---|---|

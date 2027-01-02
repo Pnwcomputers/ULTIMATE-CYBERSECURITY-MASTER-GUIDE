@@ -27,7 +27,13 @@ Find every app that holds delegated or application access it should not, remove 
 
 ## 🎣 Why Consent Abuse Is Different
 
-In an illicit consent grant, the attacker registers an app, tricks a user into consenting, and the app then reads data through its own tokens. Microsoft's [Defender for Office 365 guidance](https://learn.microsoft.com/defender-office-365/detect-and-remediate-illicit-consent-grants) notes that resetting passwords or requiring MFA isn't effective against this attack, because the app is external to the organization. Phishing-resistant sign-in also does not help: the user really did sign in to Microsoft and really did approve the app.
+In an illicit consent grant, the attacker registers an app, tricks a user into consenting, and the app then reads data through its own tokens. Microsoft's [Defender for Office 365 guidance](https://learn.microsoft.com/defender-office-365/detect-and-remediate-illicit-consent-grants) notes that resetting passwords or requiring MFA isn't effective against this attack, because the app is external to the organization. Phishing-resistant sign-in alone does not prevent a legitimately authenticated user from approving an app; sign-in protection does not remove an existing grant.
+
+![Delegated app grants involve signed-in user permissions; application permissions involve the app’s own identity; both require grant-aware containment](../../assets/diagrams/identity-oauth-grant-boundaries.svg)
+
+*Conceptual Microsoft Entra / Graph permission review — [Microsoft Graph permission types](https://learn.microsoft.com/graph/permissions-overview) and [delegated permission grants](https://learn.microsoft.com/graph/api/resources/oauth2permissiongrant).*
+
+A delegated scope authorizes actions on behalf of a signed-in user and does not exceed the user’s resource access. `AllPrincipals` is consent on behalf of all users, not unrestricted access to their content. Application permissions authorize app-only access based on granted roles and applicable resource controls, without a signed-in user. Preserve evidence, disable malicious apps, remove the relevant grants or role assignments and verify residual access; revoking user sessions is a separate decision.
 
 ## 🔎 Detection
 
@@ -58,7 +64,7 @@ Connect-MgGraph -Scopes "Application.Read.All","User.Read.All"
 
 In the output:
 
-1. `ConsentType` = `AllPrincipals` means the app can access every user's content. Review every non-Microsoft app with it.
+1. `ConsentType` = `AllPrincipals` means an administrator consented to delegated scopes on behalf of all users, not that the app can access every user’s content. Actual access depends on the granted scopes, signed-in user and resource authorization. Review every non-Microsoft app with it.
 2. Review the `Permission` column for read/write and `.All` permissions.
 3. Check which users granted consent; prioritize executives and administrators.
 4. Review `ClientDisplayName` for misspelled, bland or impersonating names.

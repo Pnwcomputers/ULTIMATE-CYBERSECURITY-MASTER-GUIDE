@@ -84,6 +84,8 @@ The [FIDO Alliance](https://fidoalliance.org/passkeys/) defines synced passkeys 
 
 ## 🛟 Recovery & Factor Replacement
 
+For protocol mechanics and recovery procedures, read the text in [What Is A Security Key?](../../Cryptography/security-keys-passkeys.md#what-is-a-security-key) and the [two-key enrollment checklist](../../Cryptography/security-keys-passkeys.md#practical-enrollment-two-key-policy). This section focuses on enterprise recovery and factor replacement.
+
 Recovery is where phishing resistance is most often lost: an attacker who can talk a help desk into registering a new factor never needs to phish the passkey.
 
 - Require identity proofing that is at least as strong as the method being replaced; see [recovery & factor replacement](../../Cryptography/applied-crypto.md#recovery-and-factor-replacement).

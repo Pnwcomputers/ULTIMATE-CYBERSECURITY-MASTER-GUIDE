@@ -106,6 +106,16 @@ _Visual placements updated 2026-11-25. Figures show conceptual examples unless t
 | [Identity telemetry coverage and readback](./diagrams/identity-logs-coverage-readback.svg) | [Identity Log Sources](../Cloud/Identity/identity-log-sources.md): distinguish collection configuration from verified delivery. |
 | [Windows host and guest tool placement](./diagrams/windows-workstation-tool-placement.svg) | [Windows Security Workstation](../Homelab/windows-security-workstation.md): distinguish host tools, guest isolation and controlled exports. |
 
+### Cloud & Identity Teaching Visuals (January 2027)
+
+| Diagram | Embedded guide |
+|---|---|
+| [Workload federation trust and authorization](./diagrams/identity-workload-federation-trust.svg) | [Conditional Access & Workload Identities](../Cloud/Identity/conditional-access-and-workload-identities.md): Separate token trust validation from effective cloud permissions. |
+| [Emergency access drill gates](./diagrams/identity-emergency-access-drill.svg) | [Identity Lifecycle & Privileged Access](../Cloud/Identity/identity-lifecycle-and-privileged-access.md): Verify access and alert delivery before closing a drill. |
+| [OAuth grant boundaries](./diagrams/identity-oauth-grant-boundaries.svg) | [OAuth Consent & App Investigation](../Cloud/Identity/oauth-consent-and-app-investigation.md): Distinguish delegated and app-only permissions and containment requirements. |
+| [Identity incident recovery gates](./diagrams/identity-incident-recovery-gates.svg) | [Identity Incident Response](../Cloud/Identity/identity-incident-response.md): Recovery prerequisites, residual monitoring and lessons learned. |
+| [Cloud logging defaults and coverage](./diagrams/cloud-logging-defaults-and-coverage.svg) | [Cloud Logging Defaults & Coverage](../Cloud/README.md): compare default logging and additional collection requirements. |
+
 ### Cable & Drive Assessment Visuals
 
 | Diagram | Embedded guide |

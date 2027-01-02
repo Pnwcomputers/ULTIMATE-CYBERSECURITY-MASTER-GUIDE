@@ -1,34 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
-<title id="title">IAM review includes inherited and local policy</title>
-<desc id="desc">Organization, folder, project and resource policies form a hierarchy. Effective allow permissions include inherited and local grants; conditions and deny policies also affect evaluation. A project policy listing alone does not show every effective permission.</desc>
-<defs>
-<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-<path d="M0 0 L10 5 L0 10Z" fill="#337b98"/>
-</marker>
-</defs>
-<rect width="1200" height="600" fill="#f4f7fa"/>
-<text x="40" y="54" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" fill="#16354b">IAM review includes inherited and local policy</text>
-<text x="40" y="89" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">Conceptual hierarchy • not an effective-access result for an organization</text>
-<rect x="40" y="160" width="250" height="216" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="58" y="194" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Organization</text>
-<text x="58" y="233" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Organization policy</text>
-<text x="58" y="263" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Grants to principals</text>
-<path d="M298 267 L319 267" stroke="#337b98" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-<rect x="330" y="160" width="250" height="216" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="348" y="194" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Folder</text>
-<text x="348" y="233" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Inherited allow grants</text>
-<text x="348" y="263" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Plus local grants</text>
-<path d="M588 267 L609 267" stroke="#337b98" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-<rect x="620" y="160" width="250" height="216" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="638" y="194" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Project</text>
-<text x="638" y="233" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Inherited allow grants</text>
-<text x="638" y="263" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Plus local grants</text>
-<path d="M878 267 L899 267" stroke="#337b98" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-<rect x="910" y="160" width="250" height="216" rx="16" fill="#fff3d7" stroke="#b5cbd7" stroke-width="2"/>
-<text x="928" y="194" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Resource</text>
-<text x="928" y="233" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Inherited allow grants</text>
-<text x="928" y="263" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Local resource grants</text>
-<rect x="40" y="480" width="1120" height="86" rx="12" fill="#e0ebf1"/>
-<text x="58" y="510" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">Review the relevant ancestor and resource policies; broad roles at a parent can affect many descendants.</text>
-<text x="58" y="539" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">A role binding is evidence of a grant, not a complete verdict about every request or service.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 944" role="img" aria-labelledby="title desc">
+<title id="title">GCP IAM: inherited and local policy</title>
+<desc id="desc">Review organization, folder, project and resource policies. Inherited allow grants and local grants may affect descendants. A role binding is evidence of a grant, not a verdict about every request or service.</desc>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:32px;font-weight:700;}.sub{font-size:25px;fill:#435a72;}.head{font-size:29px;font-weight:700;}.body{font-size:27px;}.small{font-size:25px;}.label{font-size:25px;font-weight:700;fill:#435a72;}</style><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker></defs>
+<rect width="680" height="944" fill="#f5f8fc"/>
+<text x="340.0" y="63" class="title" text-anchor="middle">GCP IAM: inherited and local policy</text>
+<text x="340.0" y="95" class="sub" text-anchor="middle">Conceptual hierarchy, not an effective-access result.</text>
+<rect x="30" y="113" width="620" height="130" rx="13" fill="#ffffff" stroke="#8ea5b9" stroke-width="2.5"/>
+<text x="48" y="157" class="head">Organization</text>
+<text x="48" y="191" class="body">Organization-level IAM allow policy</text>
+<text x="48" y="225" class="body">Grants to principals</text>
+<path d="M340 243V272" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="281" width="620" height="130" rx="13" fill="#eef5ff" stroke="#4e78a3" stroke-width="2.5"/>
+<text x="48" y="325" class="head">Folder</text>
+<text x="48" y="359" class="body">Inherited allow grants</text>
+<text x="48" y="393" class="body">Plus local grants</text>
+<path d="M340 411V440" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="449" width="620" height="130" rx="13" fill="#eef5ff" stroke="#4e78a3" stroke-width="2.5"/>
+<text x="48" y="493" class="head">Project</text>
+<text x="48" y="527" class="body">Inherited allow grants</text>
+<text x="48" y="561" class="body">Plus local grants</text>
+<path d="M340 579V608" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="617" width="620" height="130" rx="13" fill="#f3f0ff" stroke="#7763a5" stroke-width="2.5"/>
+<text x="48" y="661" class="head">Resource</text>
+<text x="48" y="695" class="body">Inherited allow grants</text>
+<text x="48" y="729" class="body">Local resource grants</text>
+<rect x="30" y="763" width="620" height="156" rx="13" fill="#fff7e8" stroke="#c39339" stroke-width="2.5"/>
+<text x="48" y="807" class="head">Review boundary</text>
+<text x="48" y="841" class="body">Review relevant ancestor and resource policies.</text>
+<text x="48" y="871" class="body">Broad roles at a parent can affect descendants;</text>
+<text x="48" y="901" class="body">a binding is not a complete authorization verdict.</text>
 </svg>

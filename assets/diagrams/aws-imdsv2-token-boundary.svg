@@ -1,25 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
-<title id="title">IMDSv2 adds a token exchange at the instance boundary</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 938" role="img" aria-labelledby="title desc">
+<title id="title">IMDSv2: instance token boundary</title>
 <desc id="desc">A local instance client requests an IMDSv2 session token, then supplies it with metadata requests. Instance-role credentials are distinct from this token. This protection does not replace application security or least privilege.</desc>
-<rect width="1200" height="540" fill="#f4f7fa"/>
-<text x="40" y="54" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" fill="#16354b">IMDSv2 adds a token exchange at the instance boundary</text>
-<text x="40" y="90" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">Conceptual architecture • no AWS account or deployed configuration tested</text>
-<rect x="40" y="150" width="340" height="225" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="58" y="188" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">1 · Instance client</text>
-<text x="58" y="230" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Requests session token</text>
-<text x="58" y="262" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">HTTP PUT to IMDS</text>
-<text x="58" y="294" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Configured token lifetime</text>
-<rect x="430" y="150" width="340" height="225" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="448" y="188" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">2 · Metadata request</text>
-<text x="448" y="230" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">GET with token header</text>
-<text x="448" y="262" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Session scoped to instance</text>
-<text x="448" y="294" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Metadata options apply</text>
-<rect x="820" y="150" width="340" height="225" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="838" y="188" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">3 · Role context</text>
-<text x="838" y="230" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Only if a role is attached</text>
-<text x="838" y="262" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Temporary role credentials</text>
-<text x="838" y="294" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Permissions still matter</text>
-<rect x="40" y="430" width="1120" height="80" rx="12" fill="#e0ebf1"/>
-<text x="58" y="460" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">The IMDSv2 session token is not an AWS STS credential. Token-required mode blocks IMDSv1 requests.</text>
-<text x="58" y="488" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">SSRF impact depends on request capabilities, metadata configuration, and the application's environment.</text>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:32px;font-weight:700;}.sub{font-size:25px;fill:#435a72;}.head{font-size:29px;font-weight:700;}.body{font-size:27px;}.small{font-size:25px;}.label{font-size:25px;font-weight:700;fill:#435a72;}</style><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker></defs>
+<rect width="680" height="938" fill="#f5f8fc"/>
+<text x="340.0" y="63" class="title" text-anchor="middle">IMDSv2: instance token boundary</text>
+<text x="340.0" y="95" class="sub" text-anchor="middle">Conceptual exchange; no AWS account tested.</text>
+<rect x="30" y="113" width="620" height="164" rx="13" fill="#ffffff" stroke="#8ea5b9" stroke-width="2.5"/>
+<text x="48" y="157" class="head">1 · Instance client</text>
+<text x="48" y="191" class="body">Requests session token</text>
+<text x="48" y="225" class="body">HTTP PUT to instance metadata service (IMDS)</text>
+<text x="48" y="259" class="body">Configured token lifetime</text>
+<path d="M340 277V306" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="315" width="620" height="164" rx="13" fill="#eef5ff" stroke="#4e78a3" stroke-width="2.5"/>
+<text x="48" y="359" class="head">2 · Metadata request</text>
+<text x="48" y="393" class="body">GET with token header</text>
+<text x="48" y="427" class="body">Session scoped to instance</text>
+<text x="48" y="461" class="body">Metadata options apply</text>
+<path d="M340 479V508" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="517" width="620" height="164" rx="13" fill="#f3f0ff" stroke="#7763a5" stroke-width="2.5"/>
+<text x="48" y="561" class="head">3 · Role context</text>
+<text x="48" y="595" class="body">Only if a role is attached</text>
+<text x="48" y="629" class="body">Temporary role credentials</text>
+<text x="48" y="663" class="body">Permissions still matter</text>
+<rect x="30" y="697" width="620" height="216" rx="13" fill="#fff7e8" stroke="#c39339" stroke-width="2.5"/>
+<text x="48" y="741" class="head">Review boundary</text>
+<text x="48" y="775" class="body">IMDSv2 session tokens are not AWS STS</text>
+<text x="48" y="805" class="body">credentials. Token-required mode blocks</text>
+<text x="48" y="835" class="body">IMDSv1 requests. Server-side request forgery</text>
+<text x="48" y="865" class="body">(SSRF) impact depends on request capabilities,</text>
+<text x="48" y="895" class="body">metadata settings and application environment.</text>
 </svg>

@@ -1,25 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
-<title id="title">AWS authorization depends on the request and its policies</title>
-<desc id="desc">Request context determines which identity, resource, session and organization policies apply. Policies can grant or constrain permissions. A user-policy list alone is not effective-permission analysis.</desc>
-<rect width="1200" height="540" fill="#f4f7fa"/>
-<text x="40" y="54" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" fill="#16354b">AWS authorization depends on the request and its policies</text>
-<text x="40" y="90" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">Conceptual architecture • no AWS account or deployed configuration tested</text>
-<rect x="40" y="150" width="340" height="225" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="58" y="188" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Request context</text>
-<text x="58" y="230" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Principal / session</text>
-<text x="58" y="262" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Action and resource</text>
-<text x="58" y="294" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Conditions and account scope</text>
-<rect x="430" y="150" width="340" height="225" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="448" y="188" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Applicable policy types</text>
-<text x="448" y="230" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Identity / resource grants</text>
-<text x="448" y="262" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Boundaries / session limits</text>
-<text x="448" y="294" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Organization controls</text>
-<rect x="820" y="150" width="340" height="225" rx="16" fill="#fff" stroke="#b5cbd7" stroke-width="2"/>
-<text x="838" y="188" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#16354b">Evaluation result</text>
-<text x="838" y="230" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Apply AWS evaluation rules</text>
-<text x="838" y="262" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Account for explicit denies</text>
-<text x="838" y="294" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#16354b">Allow or deny this request</text>
-<rect x="40" y="430" width="1120" height="80" rx="12" fill="#e0ebf1"/>
-<text x="58" y="460" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">These are review stages, not one universal intersection formula for all policy combinations.</text>
-<text x="58" y="488" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#16354b">An SCP or permissions boundary does not itself grant an identity permission.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 908" role="img" aria-labelledby="title desc">
+<title id="title">AWS authorization: request and policies</title>
+<desc id="desc">Request context determines which identity, resource, session and organization policies apply. Policies may grant or constrain permissions. A user-policy list alone cannot determine effective permissions. These are review stages, not a universal intersection formula.</desc>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:32px;font-weight:700;}.sub{font-size:25px;fill:#435a72;}.head{font-size:29px;font-weight:700;}.body{font-size:27px;}.small{font-size:25px;}.label{font-size:25px;font-weight:700;fill:#435a72;}</style><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#486883"/></marker></defs>
+<rect width="680" height="908" fill="#f5f8fc"/>
+<text x="340.0" y="63" class="title" text-anchor="middle">AWS authorization: request and policies</text>
+<text x="340.0" y="95" class="sub" text-anchor="middle">Conceptual review stages; no AWS account tested.</text>
+<rect x="30" y="113" width="620" height="164" rx="13" fill="#ffffff" stroke="#8ea5b9" stroke-width="2.5"/>
+<text x="48" y="157" class="head">Request context</text>
+<text x="48" y="191" class="body">Principal or session</text>
+<text x="48" y="225" class="body">Action and resource</text>
+<text x="48" y="259" class="body">Conditions and account scope</text>
+<path d="M340 277V306" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="315" width="620" height="164" rx="13" fill="#eef5ff" stroke="#4e78a3" stroke-width="2.5"/>
+<text x="48" y="359" class="head">Applicable policy types</text>
+<text x="48" y="393" class="body">Identity / resource grants</text>
+<text x="48" y="427" class="body">Permissions boundaries / session limits</text>
+<text x="48" y="461" class="body">Organization controls</text>
+<path d="M340 479V508" fill="none" stroke="#486883" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="517" width="620" height="164" rx="13" fill="#f3f0ff" stroke="#7763a5" stroke-width="2.5"/>
+<text x="48" y="561" class="head">Evaluation result</text>
+<text x="48" y="595" class="body">Apply AWS evaluation rules</text>
+<text x="48" y="629" class="body">Account for explicit denies</text>
+<text x="48" y="663" class="body">Allow or deny this request</text>
+<rect x="30" y="697" width="620" height="186" rx="13" fill="#fff7e8" stroke="#c39339" stroke-width="2.5"/>
+<text x="48" y="741" class="head">Review boundary</text>
+<text x="48" y="775" class="body">Review stages, not a universal intersection</text>
+<text x="48" y="805" class="body">formula. A service control policy (SCP) or</text>
+<text x="48" y="835" class="body">permissions boundary does not grant identity</text>
+<text x="48" y="865" class="body">permission.</text>
 </svg>

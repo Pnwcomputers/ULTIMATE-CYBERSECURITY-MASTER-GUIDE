@@ -26,7 +26,7 @@ Make sure the evidence an identity investigation needs is being collected and re
 
 ![Three stages for identity telemetry: identify the expected provider event, configure collection, and read the matching event back at the destination.](../../assets/diagrams/identity-logs-coverage-readback.svg)
 
-*Conceptual workflow.* A provider retention setting does not prove your SIEM received the event. In an approved test environment, compare a known, benign event with its destination record: preserve source and reception timestamps, verify identifiers rather than joining on usernames alone, and record any lag or missing fields. Microsoft Entra [diagnostic settings](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-stream-logs-to-event-hub), AWS [CloudTrail trails](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-trails.html), and Google Cloud [log sinks](https://docs.cloud.google.com/logging/docs/routing/overview) are different mechanisms, not interchangeable retention settings. For a local-only example of the consumer side, start with [CLI Programming & Automation](../../Data-Engineering/CLI-Programming/README.md).
+*Conceptual workflow.* A source setting is not a verified evidence path: select the expected event, route the required category to an approved destination, check access, and read it back by identifier and time. A provider retention setting does not prove your SIEM received the event. In an approved test environment, compare a known, benign event with its destination record: preserve source and reception timestamps, verify identifiers rather than joining on usernames alone, and record any lag or missing fields. Microsoft Entra [diagnostic settings](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-stream-logs-to-event-hub), AWS [CloudTrail trails](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-trails.html), and Google Cloud [log sinks](https://docs.cloud.google.com/logging/docs/routing/overview) are different mechanisms, not interchangeable retention settings. For a local-only example of the consumer side, start with [CLI Programming & Automation](../../Data-Engineering/CLI-Programming/README.md).
 
 | | Microsoft Entra ID | AWS | Google Cloud / Workspace |
 | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ Make sure the evidence an identity investigation needs is being collected and re
 | Actor fields | `UserPrincipalName`, `UserId`, `InitiatedBy` | `userIdentity.type`, `userIdentity.arn`, `userIdentity.onBehalfOf` (Identity Center) | `authenticationInfo.principalEmail`, `serviceAccountDelegationInfo` |
 | Source fields | `IPAddress`, `AutonomousSystemNumber`, `UserAgent` | `sourceIPAddress`, `userAgent` | `requestMetadata.callerIp`, `callerSuppliedUserAgent` |
 | Default retention | Free 7 days; P1/P2 30 days (audit and sign-in) | Event history: 90 days of management events per Region | `_Required` bucket 400 days (Admin Activity, System Event); `_Default` 30 days; Workspace audit 6 months |
-| Prerequisite to keep more | Diagnostic settings to Log Analytics, storage or event hub | A trail or CloudTrail Lake event data store | Log sinks / bucket retention; Workspace export |
+| Prerequisite to keep more | Diagnostic settings to Log Analytics, storage or event hub | A trail, or CloudTrail Lake event data store for eligible existing customers | Log sinks / bucket retention; Workspace export |
 
 ## 🟦 Microsoft Entra ID
 
@@ -66,7 +66,7 @@ Key sign-in columns:
 
 ## 🟧 AWS
 
-**CloudTrail event history** is an "immutable record of the past 90 days of management events in an AWS Region", per Region and per account, free to view, and excludes data, Insights and network activity events. Alerting and longer retention need a trail or a CloudTrail Lake event data store ([event history](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html)).
+**CloudTrail event history** is an "immutable record of the past 90 days of management events in an AWS Region", per Region and per account, free to view, and excludes data, Insights and network activity events. For alerting and longer retention, review a trail or a CloudTrail Lake event data store for eligible existing customers ([event history](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html)). AWS [closed CloudTrail Lake to new customers on May 31, 2026](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html); trails remain supported.
 
 **Console sign-in** ([sign-in events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html)):
 
