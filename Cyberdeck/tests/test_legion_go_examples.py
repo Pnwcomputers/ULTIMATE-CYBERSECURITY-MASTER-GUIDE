@@ -19,6 +19,12 @@ class LegionGoExamples(unittest.TestCase):
         for script in scripts:
             self.assertEqual(0, subprocess.run(["bash", "-n", str(script)]).returncode, script.name)
 
+    def test_failed_login_settings_leave_sddm_folder(self):
+        """SDDM reads every file in its folder whatever the name, so renaming one there does not disable it."""
+        text = (HERE / "setup-screen.sh").read_text(encoding="utf-8")
+        self.assertIn('mv "$CONF" /var/lib/legion-go/', text)
+        self.assertNotIn('mv "$CONF" "$CONF.', text)
+
     def test_setup_refuses_without_root(self):
         text = (HERE / "setup.sh").read_text(encoding="utf-8")
         self.assertLess(text.index('id -u'), text.index("systemctl"))

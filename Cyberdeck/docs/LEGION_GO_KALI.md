@@ -173,7 +173,7 @@ kscreen-doctor output.eDP-1.rotation.left
 ```
 
 > [!WARNING]
-> A broken login screen can lock you out of the desktop. Set up SSH first. The script adds a check that returns to the old login screen if the new one does not start, and `sudo bash setup-screen.sh undo` reverses everything.
+> A broken login screen can lock you out of the desktop. Set up SSH first. The script adds a check that returns to the old login screen if the new one does not start, and `sudo bash setup-screen.sh undo` reverses everything. If you ran a copy from before January 2, 2027, download it and run it again: its fallback did not work.
 
 <a id="on-screen-keyboard"></a>
 ## ⌨️ On-Screen Keyboard

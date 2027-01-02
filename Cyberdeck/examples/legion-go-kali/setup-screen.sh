@@ -13,7 +13,7 @@ reload_sensor(){ systemd-hwdb update && systemctl restart systemd-udevd && sleep
 
 if [ "${1:-}" = undo ]; then
   systemctl disable legion-go-login-guard.service 2>/dev/null
-  rm -f "$CONF" "$HWDB" "$GUARD" "$UNIT" "$OUT"; systemctl daemon-reload; reload_sensor
+  rm -rf /var/lib/legion-go; rm -f "$CONF" "$CONF.disabled" "$HWDB" "$GUARD" "$UNIT" "$OUT"; systemctl daemon-reload; reload_sensor
   echo "Removed. The old login screen returns at the next restart."; exit 0
 fi
 
@@ -37,8 +37,8 @@ if [ -n "$DEV" ]; then
 else echo "   No sensor found, so rotation stays off."; fi
 
 echo "2) Login screen"
-install -d -o sddm -g sddm -m 700 /var/lib/sddm/.config
-if ! python3 -I - "$H/.config/kwinoutputconfig.json" "$OUT" "$ROTATE" <<'P'
+TMP=$(mktemp) || exit 1; trap 'rm -f "$TMP"' EXIT
+if ! python3 -I - "$H/.config/kwinoutputconfig.json" "$TMP" "$ROTATE" <<'P'
 import json, sys
 src, out, rotate = sys.argv[1:]
 d = json.load(open(src)); screens = [o for part in d if part.get("name") == "outputs" for o in part["data"] if o.get("connectorName") == "eDP-1"]
@@ -47,8 +47,9 @@ for o in screens:
     o["transform"] = "Rotated90"; o["autoRotation"] = "Always" if rotate == "1" else "Never"; o["brightness"] = max(0.4, o.get("brightness", 1))
 json.dump(d, open(out, "w"))
 P
-then echo "   FAILED. The login screen wasn't changed."; rm -f "$OUT"; exit 1; fi
-chown sddm:sddm "$OUT"; chmod 600 "$OUT"
+then echo "   FAILED. The login screen wasn't changed."; exit 1; fi
+# written as sddm, not root, because sddm owns that folder
+runuser -u sddm -- sh -c 'umask 077; mkdir -p "${1%/*}" && rm -f "$1" && cat > "$1"' sh "$OUT" < "$TMP" || { echo "   FAILED. The login screen wasn't changed."; exit 1; }
 
 # If the new login screen doesn't start, go back to the old one by itself.
 cat > "$GUARD" <<'G'
@@ -62,7 +63,7 @@ for _ in $(seq 1 15); do
   loginctl list-sessions --no-legend | grep -E ' seat0 .* user ' >/dev/null && exit 0
 done
 logger -t legion-go-login-guard "No login screen appeared. Going back to the old one."
-mv "$CONF" "$CONF.disabled"; systemctl restart sddm
+mkdir -p /var/lib/legion-go; mv "$CONF" /var/lib/legion-go/login-settings-that-failed.conf; systemctl restart sddm     # SDDM reads every file in its folder, so move it right out
 G
 chmod 755 "$GUARD"
 cat > "$UNIT" <<G
