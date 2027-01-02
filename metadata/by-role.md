@@ -63,6 +63,7 @@ Scoped assessments, web and mobile testing, checklists and reporting.
 | [Mobile Security](../Mobile/README.md) | Section index: `Mobile/` |
 | [Tradecraft](../Tradecraft/README.md) | Section index: `Tradecraft/` |
 | [Web Application Security](../WebAppSecurity/README.md) | Section index: `WebAppSecurity/` |
+| [Legion Go & Kali Linux Setup Guide](../Cyberdeck/docs/LEGION_GO_KALI.md) | Beginner · Verified: Lab |
 | [Deliberately Vulnerable Systems & Practice Ranges — Turnkey, DIY & Logging](../Documentation/vulnerable-lab-targets.md) | Intermediate · Verified: Source |
 | [SOP: Mobile Platform Penetration Testing](../Mobile/mobile_pentest_sop.md) | Intermediate |
 | [Client Assessment Findings: DefectDojo & Retesting Workflow](../PlayBooks/assessment-findings-lifecycle.md) | `PlayBooks/` |
@@ -97,6 +98,7 @@ Embedded hardware, radio, wardriving and portable builds.
 | [Edges, Feel & Handling](../CAD/Enclosure-Design/04-edges-feel-and-handling.md) | Verified: Source |
 | [Looks: Proportion, Seams & Finish](../CAD/Enclosure-Design/05-looks-proportion-and-finish.md) | Verified: Source |
 | [Enclosure & Case Design Reference](../CAD/Enclosure-Design/README.md) | Verified: Source |
+| [Legion Go & Kali Linux Setup Guide](../Cyberdeck/docs/LEGION_GO_KALI.md) | Beginner · Verified: Lab |
 | [HackRF RF Audit: Engagement Run Sheet](../PlayBooks/HackRFAuditPlayBook.md) | Intermediate · Verified: Source |
 | [HackRF RF Spectrum & Wireless Security Audit Playbook](../SDR/hackrf.md) | Intermediate · Verified: Source |
 | [RFID & NFC Access Control Exploration & Card Engineering Guide](../SDR/rfid.md) | Intermediate |
