@@ -15,7 +15,7 @@ spec.loader.exec_module(touch_menu)
 class LegionGoExamples(unittest.TestCase):
     def test_shell_syntax(self):
         scripts = sorted(HERE.glob("*.sh"))
-        self.assertEqual(3, len(scripts))
+        self.assertEqual(4, len(scripts))
         for script in scripts:
             self.assertEqual(0, subprocess.run(["bash", "-n", str(script)]).returncode, script.name)
 

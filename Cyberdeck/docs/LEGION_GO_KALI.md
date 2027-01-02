@@ -17,7 +17,7 @@ _Last reviewed: 2027-01-01_
 
 ## 🎯 Purpose
 
-Turn a Lenovo Legion Go into a handheld Kali computer with working Bluetooth, controllers and on-screen keyboard, safe remote access and a touch menu.
+Turn a Lenovo Legion Go into a handheld Kali computer with working Bluetooth, controllers, touchpad, stick lights and on-screen keyboard, safe remote access and a touch menu.
 
 ## 📋 When To Use
 
@@ -50,7 +50,8 @@ Turn a Lenovo Legion Go into a handheld Kali computer with working Bluetooth, co
 | Screen, touch and rotation | Worked; Plasma rotated the portrait panel correctly |
 | Wi-Fi and Bluetooth (MediaTek MT7922) | Worked with Kali's firmware packages; the Bluetooth service had to be enabled |
 | Controllers | Detected as an Xbox-style gamepad |
-| Right controller touchpad | Detected, but did **not** move the pointer on the tested device; see [Troubleshooting](#-troubleshooting) |
+| Right controller touchpad | Detected, but switched off inside the controller; see [Controllers & Touchpad](#️-controllers--touchpad) |
+| Stick lights | Worked with the example script |
 | Power modes | Low power, balanced and performance available |
 | Sleep | `s2idle` only |
 | Battery charge limit | Not offered by the tested kernel |
@@ -107,7 +108,19 @@ Keep your current session open, test a second login, and only then close the fir
 <a id="controllers-and-touchpad"></a>
 ## 🕹️ Controllers & Touchpad
 
-Linux detects the touchpad through the standard `hid-multitouch` driver. Change its speed or scrolling in **System Settings > Touchpad**. The controller also has its own on/off setting for the touchpad, which Linux can change only through the [`hid-lenovo-go` driver](https://www.kernel.org/doc/Documentation/ABI/testing/sysfs-driver-hid-lenovo-go). The tested Kali kernel was built without that driver.
+Linux detects the touchpad through the standard `hid-multitouch` driver. Change its speed or scrolling in **System Settings > Touchpad**. The controller also has its own on/off setting for the touchpad, which Linux can change only through the [`hid-lenovo-go` driver](https://www.kernel.org/doc/Documentation/ABI/testing/sysfs-driver-hid-lenovo-go). The tested Kali kernel was built without that driver, and the touchpad was off.
+
+[legion_controls.py](../examples/legion-go-kali/legion_controls.py) sends the same touchpad and light commands without a kernel change. Allow access once, then run it:
+
+```bash
+cd Cyberdeck/examples/legion-go-kali
+sudo bash controls-setup.sh
+./legion_controls.py touchpad on
+./legion_controls.py color 2777FF
+./legion_controls.py
+```
+
+The last command opens a window with every option. `legion_controls.py restore` puts back your last choices, which is useful as a login item. The script sends only light and touchpad commands, never firmware, calibration or reset commands.
 
 Plasma 6.7 includes a plugin that lets the controllers act as a mouse and keyboard. It was available but off:
 
@@ -142,13 +155,14 @@ Keep a USB keyboard for the startup menu and encryption passphrase, because Plas
 <a id="touch-menu"></a>
 ## 📱 Add A Touch Menu
 
-The [example folder](../examples/legion-go-kali/) has four short scripts:
+The [example folder](../examples/legion-go-kali/) has these short scripts:
 
 | File | What It Does |
 |---|---|
 | [setup.sh](../examples/legion-go-kali/setup.sh) | Asks before each step: services, SSH rule, hardening and packages |
 | [device-check.sh](../examples/legion-go-kali/device-check.sh) | Read-only check of services, updates, open ports and encryption |
 | [toggle-keyboard.sh](../examples/legion-go-kali/toggle-keyboard.sh) | Turns the on-screen keyboard on or off |
+| [legion_controls.py](../examples/legion-go-kali/legion_controls.py) | Sets the stick lights and the touchpad switch; [controls-setup.sh](../examples/legion-go-kali/controls-setup.sh) allows access |
 | [touch_menu.py](../examples/legion-go-kali/touch_menu.py) | Large buttons, defined in [menu.json](../examples/legion-go-kali/menu.json) |
 
 ```bash
@@ -193,7 +207,7 @@ nmap -sL -n -iL scope.txt --excludefile exclude.txt
 | Remote access stops after a restart | Enable `ssh` and `tailscaled` |
 | Keyboard button does nothing | Confirm `plasma-keyboard` is installed and the session is Wayland: `echo $XDG_SESSION_TYPE` |
 | Sticks don't move the pointer | Close programs using the controller, then log out and back in |
-| Touchpad is listed but does nothing | The controller's own setting may be off. Lenovo's [user guide](https://download.lenovo.com/pccbbs/pubs/legion_go_8apu1/user_guide/en/index.html) lists a right controller reset: hold **Legion R + RB + RS** for 3 seconds. Not confirmed as a fix on the tested device |
+| Touchpad is listed but does nothing | Run `./legion_controls.py status`. If it says off, run `./legion_controls.py touchpad on`. Otherwise Lenovo's [user guide](https://download.lenovo.com/pccbbs/pubs/legion_go_8apu1/user_guide/en/index.html) lists a right controller reset: hold **Legion R + RB + RS** for 3 seconds |
 | Wi-Fi drops in monitor mode | Expected: one radio can't do both. Use a separate USB adapter |
 | New kernel doesn't start | Choose **Advanced options** in the startup menu and pick the older kernel |
 
@@ -201,7 +215,7 @@ nmap -sL -n -iL scope.txt --excludefile exclude.txt
 ## ↩️ Undo The Changes
 
 ```bash
-sudo rm -f /etc/ssh/sshd_config.d/10-tailscale-passwords.conf /etc/sysctl.d/90-legion-go.conf
+sudo rm -f /etc/ssh/sshd_config.d/10-tailscale-passwords.conf /etc/sysctl.d/90-legion-go.conf /etc/udev/rules.d/70-legion-go-controls.rules
 sudo systemctl reload ssh
 sudo systemctl disable --now ssh tailscaled bluetooth
 kwriteconfig6 --file kwinrc --group Plugins --key gamecontrollerEnabled --delete
@@ -221,7 +235,7 @@ Removing the SSH rule restores password logins from every network, so disable SS
 | `touch_menu.py` | Started without a display; individual buttons were not all pressed |
 | `setup.sh` | Syntax and refusal without root only. The same services, SSH rule and kernel settings were applied with an earlier script |
 | Controllers | Worked as a mouse after the plugin was loaded. The button table comes from source code, not a button-by-button test |
-| Touchpad | Detected and enabled in Plasma, but no pointer movement. Cause not confirmed |
+| `legion_controls.py` | Every light setting and the touchpad switch were changed on real controllers and read back. Pointer movement after switching the touchpad on was not yet confirmed |
 | Not tested | Encrypted install, login-screen keyboard, monitor-mode capture, battery life, other models |
 
 ## 📚 References
